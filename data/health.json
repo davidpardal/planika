@@ -1561,7 +1561,7 @@
    },
    {
     "date": "2026-11-29",
-    "count": 136,
+    "count": 137,
     "error": ""
    }
   ],
@@ -1628,7 +1628,7 @@
    },
    {
     "date": "2026-11-29",
-    "count": 17,
+    "count": 11,
     "error": ""
    }
   ],
@@ -1861,8 +1861,8 @@
    },
    {
     "date": "2026-11-29",
-    "count": 19,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page="
+    "count": 63,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -1942,8 +1942,6 @@
    }
   ]
  },
- "updated_at": "2026-11-29T18:46",
- "alerts": [
-  "Salas Jimmy Jazz y Kubik: hoy no ha respondido; se muestran los planes de la descarga del 2026-11-29"
- ]
+ "updated_at": "2026-11-29T20:31",
+ "alerts": []
 }
