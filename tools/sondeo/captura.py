@@ -556,13 +556,111 @@ def reel_editar(browser):
     ctx.close()
 
 
+def card_near(page, y=300):
+    """Índice de la primera tarjeta de la lista que asoma por debajo de `y` en la pantalla."""
+    cards = page.locator("#list article[data-id]")
+    for k in range(min(cards.count(), 40)):
+        b = cards.nth(k).bounding_box()
+        if b and b["y"] > y:
+            return k
+    return 0
+
+
+def reel_web(browser):
+    """Así funciona Planika: dónde, cuándo, qué, guardar las preferencias, la lista, favorito o plan, y la ficha."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "web")
+    open_site(page)
+    r.shot(1.8, "intro")
+    where = page.locator("#where")
+    cap = "1 · Dónde: tu ciudad"
+    r.glide_to(where, 260, 0.6, cap)
+    r.tap(where, cap, wait=1100, hold=0.4)
+    for ch in "Vit":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.45, cap)
+    r.tap(page.locator("#whereList li[data-i]").first, cap, wait=1300, hold=0.8)
+    cap = "2 · Cuándo: hoy, el finde…"
+    wk = page.locator('#quick [data-range="7"]')
+    r.glide_to(wk, 330, 0.5, cap)
+    r.tap(wk, cap, wait=900, hold=0.9)
+    cap = "3 · Qué te apetece"
+    r.tap(page.locator('#what a[data-cat="infantil"]'), cap, wait=900, hold=1.0)
+    cap = "4 · ☆ Guárdalo y se abre siempre así"
+    r.glide_to(page.locator(".filters-head"), 110, 0.6, cap)
+    r.tap(page.locator("#prefsBtn"), cap, wait=500, hold=1.8)
+    cap = "5 · Desliza y elige"
+    r.glide_to(page.locator("#count"), 70, 1.0, cap)
+    r.shot(0.5, cap)
+    r.glide(page.evaluate("window.scrollY") + 380, 1.1, cap)
+    card = page.locator("#list article[data-id]").nth(card_near(page, 140))
+    cap = "6 · ☆ Favorito o ＋ a tu plan"
+    r.glide_to(card, 150, 0.4, cap)
+    r.tap(card.locator(".fav"), cap, wait=500, hold=0.7)
+    r.tap(card.locator(".addplan"), cap, wait=700, hold=1.0)
+    cap = "7 · Toca y lo ves todo"
+    r.tap(card.locator("h3 a"), cap, wait=2200, hold=1.2)
+    r.glide(page.evaluate("window.scrollY") + 380, 1.0, cap)
+    r.shot(1.0, cap)
+    ctx.close()
+
+
+def reel_hacerplan(browser):
+    """Cómo montar tu plan: el sábado 5 de diciembre en Bilbao, de buscar a compartirlo."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "hacerplan")
+    open_site(page, SITE + "?prov=48&city=Bilbao&dias=2026-12-05")
+    r.shot(1.8, "intro")
+    cards = page.locator("#list article[data-id]")
+    cap = "1 · Pulsa «＋ Mi plan» en lo que te guste"
+    for k in pick_cards(page):
+        b = cards.nth(k).locator(".addplan")
+        r.glide_to(b, 470, 0.7, cap)
+        r.tap(b, cap, wait=600, hold=0.6)
+    cap = "2 · Abre tu plan y ponle nombre"
+    r.tap(page.locator("#planPill"), cap, wait=900, hold=0.6)
+    r.tap(page.locator("#planName"), cap, wait=300, hold=0.3)
+    page.locator("#planName").fill("")
+    for chunk in ("Sábado ", "en ", "Bilbao"):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.shot(0.7, cap)
+    dlg = "#planDlg"
+    cap = "3 · Añade lo tuyo: comer, vermú…"
+    r.glide_in_to(dlg, page.locator("#planNoteForm"), 430, 0.9, cap)
+    t = page.locator("#planNoteTime")
+    r.tap(t, cap, wait=200, hold=0.2)
+    t.fill("14:00")
+    r.shot(0.4, cap)
+    r.tap(page.locator("#planNoteText"), cap, wait=200, hold=0.2)
+    for chunk in ("Comer de ", "pintxos"):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.tap(page.locator("#planNoteForm button[type=submit]"), cap, wait=700, hold=0.3)
+    cap = "4 · Se ordena solo, por hora"
+    r.glide_in_to(dlg, page.locator("#planList"), 120, 1.0, cap)
+    r.shot(0.6, cap)
+    r.glide_in_to(dlg, page.locator("#planList .plan-item.note"), 300, 0.9, cap)
+    r.shot(1.2, cap)
+    cap = "5 · A tu calendario"
+    ics = page.locator("#planIcs")
+    r.glide_in_to(dlg, ics, 420, 0.8, cap)
+    r.tap(ics, cap, wait=1500, hold=1.0)
+    cap = "6 · Y compártelo con tu gente"
+    cp = page.locator("#planCopy")
+    r.glide_in_to(dlg, cp, 380, 0.7, cap)
+    r.tap(cp, cap, wait=500, hold=1.8)
+    ctx.close()
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
