@@ -2252,6 +2252,24 @@
 "Preferències esborrades",
 "Preferencias quitadas",
 "Preferences removed"
+],
+"Guardado": [
+"Gordeta",
+"Desat",
+"Gardado",
+"Saved"
+],
+"Quitar mis preferencias": [
+"Kendu nire hobespenak",
+"Treu les meves preferències",
+"Quitar as miñas preferencias",
+"Remove my preferences"
+],
+"Elige un lugar o un tipo de plan y guárdalo como tus preferencias": [
+"Aukeratu leku bat edo plan mota bat eta gorde zure hobespen gisa",
+"Tria un lloc o un tipus de pla i desa'l com a les teves preferències",
+"Escolle un lugar ou un tipo de plan e gárdao como as túas preferencias",
+"Pick a place or a type of plan and save it as your preferences"
 ]
 };
   /*END*/

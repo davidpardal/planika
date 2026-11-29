@@ -127,9 +127,23 @@ h1, h2 { letter-spacing: -.02em; }
 .count small { font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .count-ctx { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .countbox { min-width: 0; }
-.prefs { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.prefs span:first-child { font-weight: 800; }
-.prefs .linkbtn { min-height: 32px; font-size: 14px; color: inherit; }
+/* «¿Buscas un plan?» y, a su lado, el botón de preferencias */
+.filters-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
+.filters-head .sticker { margin: 0; white-space: nowrap; }
+.prefs-wrap { position: relative; flex: none; }
+.prefs-btn { border: var(--b2); border-radius: 999px; background: var(--white); color: var(--ink); box-shadow: var(--sh);
+  font-weight: 800; font-size: 15px; padding: 6px 12px; min-height: 38px; white-space: nowrap;
+  transition: transform .08s ease, box-shadow .08s ease; }
+.prefs-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.prefs-btn.on { background: var(--ink); color: var(--white); box-shadow: 3px 3px 0 var(--hot); }
+.prefs-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: min(280px, 80vw); background: var(--white);
+  border: var(--b2); border-radius: var(--r-in); box-shadow: var(--sh); padding: 10px; display: grid; gap: 6px; }
+.prefs-menu p { margin: 0 0 4px; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.prefs-menu p b { color: var(--ink); }
+.prefs-menu button { text-align: left; border: var(--b2); border-radius: 10px; background: var(--white); padding: 8px 10px;
+  font-weight: 700; font-size: 15px; min-height: 40px; }
+.prefs-menu button:hover { background: var(--yellow); }
+@media (max-width: 400px) { .filters-head { gap: 8px; } .filters-head .sticker { font-size: 17px; padding: 2px 9px; } .prefs-btn { font-size: 14px; padding: 6px 9px; min-height: 36px; } }
 
 /* ---------- tarjetas: cuatro colores pop */
 .pop0 { --c: var(--yellow); }

@@ -79,7 +79,13 @@
 
 <main class="wrap">
   <section class="filters" aria-label="Filtros">
-      <h2 class="sticker">🔎 ¿Buscas un plan?</h2>
+      <div class="filters-head">
+        <h2 class="sticker">🔎 ¿Buscas un plan?</h2>
+        <div class="prefs-wrap">
+          <button type="button" class="prefs-btn" id="prefsBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="prefsMenu">☆ Guardar</button>
+          <div class="prefs-menu" id="prefsMenu" role="menu" hidden></div>
+        </div>
+      </div>
       <div class="row">
         <label class="field grow">
           <span>Buscar</span>
@@ -163,7 +169,6 @@
     <div class="countbox">
       <div class="countwrap"><h2 class="count" id="count" aria-live="polite">13.728 planes</h2><button type="button" class="linkbtn" id="clearAll" hidden>Borrar filtros</button></div>
       <p class="count-ctx" id="countCtx"></p>
-      <p class="prefs" id="prefsBar" hidden></p>
     </div>
     <div class="barbtns">
       <div class="segmented view" id="view">
