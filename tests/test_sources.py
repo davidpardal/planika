@@ -439,6 +439,37 @@ class TestSameVenueDedupe(unittest.TestCase):
         y = self.ev("Ajuntament", "Taller de costura: avançat", venue="Centre Cívic")
         self.assertEqual(fetch_events.dedupe_venue([x, y])[1], 0)
 
+    def test_one_day_listing_inside_a_longer_run_is_merged(self):
+        # El Ayuntamiento de Vitoria publica la exposición solo el día 28; Euskadi, del 6 al 30
+        import fetch_events
+        expo = self.ev("Open Data Euskadi", '"Memoria de nuestro barrio"', venue="Centro Cívico Iparralde",
+                       end="2026-11-30", lat=42.86, lon=-2.68)
+        day = self.ev("Ayuntamiento de Vitoria-Gasteiz", 'Exposición fotográfica: "Memoria de nuestro barrio"', venue="",
+                      time="08:00", image="https://x/m.jpg")
+        out, n = fetch_events.dedupe_overlap([expo, day])
+        self.assertEqual(n, 1)
+        self.assertEqual(out[0]["end"], "2026-11-30")
+        self.assertEqual(out[0]["image"], "https://x/m.jpg")  # se rellena lo que faltaba
+        self.assertEqual(out[0]["time"], "")  # la hora de un día suelto no pasa a toda la exposición
+
+    def test_overlap_keeps_different_plans(self):
+        import fetch_events
+        a = self.ev("Agenda cultural de Catalunya", "Concert per a nadons", venue="")
+        cases = [
+            self.ev("Ajuntament de Barcelona", "Taller per a nadons", venue=""),  # otro tipo de plan
+            self.ev("Ajuntament de Barcelona", "Concert per a nadons", venue="", city="Girona"),  # otra localidad
+            dict(self.ev("Ajuntament de Barcelona", "Concert per a nadons", venue=""), start="2026-12-05", end="2026-12-05"),  # otro día
+            self.ev("Agenda cultural de Catalunya", "Concert per a nadons", venue="L'Auditori"),  # misma fuente
+            self.ev("Ajuntament de Barcelona", "Concert per a nadons", venue="Palau de la Música"),
+        ]
+        a["venue"] = "L'Auditori"
+        for c in cases:
+            self.assertEqual(fetch_events.dedupe_overlap([dict(a), c])[1], 0, (c["title"], c["city"], c["start"], c["venue"]))
+        x = self.ev("Ayuntamiento de Madrid", "Visitas guiadas a CentroCentro", venue="")
+        y = self.ev("esMADRID", "Visitas guiadas Madrid Islámico", venue="", city="Madrid")
+        x["city"] = "Madrid"
+        self.assertEqual(fetch_events.dedupe_overlap([x, y])[1], 0)
+
     def test_coordinates_from_another_plan_in_the_same_venue(self):
         import fetch_events
         a = self.ev("Open Data Euskadi", "Saurom", lat=42.85, lon=-2.67)

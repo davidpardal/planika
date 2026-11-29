@@ -127,6 +127,9 @@ h1, h2 { letter-spacing: -.02em; }
 .count small { font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .count-ctx { margin: 10px 0 0; font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .countbox { min-width: 0; }
+.prefs { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prefs span:first-child { font-weight: 800; }
+.prefs .linkbtn { min-height: 32px; font-size: 14px; color: inherit; }
 
 /* ---------- tarjetas: cuatro colores pop */
 .pop0 { --c: var(--yellow); }

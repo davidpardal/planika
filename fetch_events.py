@@ -138,6 +138,96 @@ def dedupe_venue(events):
     return [e for i, e in enumerate(events) if i not in drop], len(drop)
 
 
+def _same_place(a, b):
+    """Misma sala o, si una fuente no la da, se acepta (la localidad ya coincide)."""
+    va, vb = _venue_words(a), _venue_words(b)
+    return not va or not vb or bool(va & vb)
+
+
+_VENUE_STOP = set("centro civico cultural casa de del la el los las sala teatro auditorio biblioteca museo municipal kultur etxea".split())
+
+
+def _venue_words(e):
+    city = set(norm(e.get("city")).split())  # «Matadero Madrid» y «MAD (Madrid Artes Digitales)» no coinciden por «Madrid»
+    return {w for w in norm(e.get("venue")).split() if len(w) > 2 and w not in _VENUE_STOP and w not in city}
+
+
+# Tipo de plan y temporada: no bastan para decir que dos títulos son el mismo plan
+_TYPES = set("""taller talleres tailerra exposicion exposiciones exposicio exposicions erakusketa visita visitas visites guiada
+    guiadas guiades bisita concert concerts kontzertua espectacle espectaculo espectaculos ikuskizuna festival festivales fira
+    feria ferias azoka festa fiesta fiestas jaia obra teatre teatro antzerkia cine cinema zinema mostra muestra jornada jornadas
+    curso curs ikastaroa conferencia conferencies hitzaldia cuentacuentos contacontes ipuin""".split())
+_GENERIC = _TYPES | set("""actividad activitat jarduera familiar familia infantil musica musical navidad nadal gabon eguberri
+    reyes reis magos carnaval inauteriak halloween olentzero nochevieja cap any ano""".split())
+
+
+def _days(e):
+    try:
+        return (datetime.strptime(e["end"], "%Y-%m-%d") - datetime.strptime(e["start"], "%Y-%m-%d")).days
+    except (TypeError, ValueError):
+        return 0
+
+
+def dedupe_overlap(events):
+    """Une el mismo plan publicado por dos fuentes con fechas que se solapan: Open Data Euskadi da una
+    exposición del 25 sep al 31 dic y el Ayuntamiento de Vitoria la publica solo el 28 nov, o la agenda de
+    Cataluña empieza una exposición el 1 sep y la de Barcelona el 19. Mismo título (o casi: 60 % de palabras
+    en común y al menos dos), misma provincia y localidad, sala compatible y fuentes distintas: dentro de una
+    misma fuente, el mismo título en fechas solapadas son grupos u horarios distintos (talleres de Barcelona).
+    Se queda el de más días (o el más completo) y se rellenan sus huecos. Devuelve (planes, número unido)."""
+    from itertools import combinations
+    groups = {}
+    for i, e in enumerate(events):
+        if e.get("subtype") == "Permanente":
+            continue
+        groups.setdefault((e["province_code"], norm(e.get("city"))), []).append(i)
+    drop = set()
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        words = {i: _title_words(events[i]) for i in idxs}
+        spec = {i: words[i] - _GENERIC for i in idxs}
+        # Solo se comparan los que comparten alguna palabra del título
+        by_word = {}
+        for i in idxs:
+            for w in spec[i]:
+                by_word.setdefault(w, []).append(i)
+        seen = set()
+        for bucket in by_word.values():
+            if len(bucket) > 200:  # palabra demasiado común en esa localidad para servir de pista
+                continue
+            for a, b in combinations(bucket, 2):
+                if (a, b) in seen:
+                    continue
+                seen.add((a, b))
+                ea, eb = events[a], events[b]
+                if a in drop or b in drop or ea.get("source") == eb.get("source"):
+                    continue
+                if ea["start"] > eb["end"] or eb["start"] > ea["end"]:
+                    continue
+                # Las palabras que distinguen («Hip-hop», «Picasso»), no las del tipo de plan («Taller», «Exposició»)
+                sa, sb = spec[a], spec[b]
+                same = norm(ea["title"]) == norm(eb["title"])
+                if not same and (min(len(words[a]), len(words[b])) < 2 or len(sa & sb) / len(sa | sb) < 0.6):
+                    continue
+                # «Taller per a nadons» y «Concert per a nadons»: cada uno dice un tipo de plan distinto
+                ta, tb = words[a] & _TYPES, words[b] & _TYPES
+                if ta and tb and not ta & tb:
+                    continue
+                if not _same_place(ea, eb):
+                    continue
+                da, db = _days(ea), _days(eb)
+                keep, lose = (a, b) if (da, _richness(ea)) >= (db, _richness(eb)) else (b, a)
+                for k in _FILL + ("venue",):
+                    # La hora de un día suelto no es la de toda la temporada
+                    if k == "time" and da != db:
+                        continue
+                    if not events[keep].get(k) and events[lose].get(k):
+                        events[keep][k] = events[lose][k]
+                drop.add(lose)
+    return [e for i, e in enumerate(events) if i not in drop], len(drop)
+
+
 def fill_venue_coords(events):
     """Planes sin coordenadas en una sala que otra fuente ya sitúa en el mapa (misma provincia, localidad y
     nombre de sala): se toman de ahí. Devuelve cuántos se han completado."""
@@ -288,6 +378,9 @@ def main():
     before = len(all_events)
     all_events = dedupe(all_events)
     all_events, same_venue = dedupe_venue(all_events)
+    all_events, same_span = dedupe_overlap(all_events)
+    if same_span:
+        log("Mismo plan en dos fuentes con fechas solapadas: %d unidos" % same_span)
     all_events, same_match = partidos.dedupe_matches(all_events)
     if same_match:
         log("Mismo partido en dos fuentes: %d unidos" % same_match)

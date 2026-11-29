@@ -2216,6 +2216,42 @@
 "El teu pla és buit. Prem «＋ El meu pla» en qualsevol pla de la llista o de la seva fitxa, o apunta a sota un pla propi (dinar, quedar…). Tot surt aquí, ordenat per hora.",
 "O teu plan está baleiro. Preme «＋ O meu plan» en calquera plan da lista ou da súa ficha, ou apunta abaixo un plan propio (xantar, quedar…). Todo sae aquí, ordenado por hora.",
 "Your plan is empty. Tap «＋ My plan» on any plan in the list or on its page, or jot down your own plan below (lunch, meeting up…). Everything shows up here, sorted by time."
+],
+"Tus preferencias": [
+"Zure hobespenak",
+"Les teves preferències",
+"As túas preferencias",
+"Your preferences"
+],
+"Guardar como mis preferencias": [
+"Gorde nire hobespen gisa",
+"Desa-ho com a les meves preferències",
+"Gardar como as miñas preferencias",
+"Save as my preferences"
+],
+"Guardar estos filtros como preferencias": [
+"Gorde iragazki hauek hobespen gisa",
+"Desa aquests filtres com a preferències",
+"Gardar estes filtros como preferencias",
+"Save these filters as my preferences"
+],
+"Volver a mis preferencias": [
+"Itzuli nire hobespenetara",
+"Torna a les meves preferències",
+"Volver ás miñas preferencias",
+"Back to my preferences"
+],
+"Al entrar verás: {x}": [
+"Sartzean hau ikusiko duzu: {x}",
+"Quan entris veuràs: {x}",
+"Ao entrar verás: {x}",
+"Next time you open Planika: {x}"
+],
+"Preferencias quitadas": [
+"Hobespenak kenduta",
+"Preferències esborrades",
+"Preferencias quitadas",
+"Preferences removed"
 ]
 };
   /*END*/
