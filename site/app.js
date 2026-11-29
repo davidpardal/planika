@@ -1089,9 +1089,13 @@
     persist();
     liveSoon();
     var full = store.p.filter(function (p) { return planSize(p) && !isPast(p); }).length, cur = plan && planSize(plan) && !isPast(plan) ? plan : null;
-    $('planPill').hidden = !full;
-    $('planPillT').textContent = cur ? (cur.n || tr('Mi plan')) : tr('Mis planes');
-    $('planPillN').textContent = cur ? planSize(cur) : full;
+    // Barra fija abajo: el plan activo (nombre, día y cuántos) y «Mis planes» para ir a los demás
+    $('planBar').classList.toggle('empty', !cur);
+    $('planPillT').textContent = cur ? (cur.n || tr('Mi plan')) : full ? tr('Mis planes') : tr('Mi plan');
+    $('planPillS').textContent = cur ? planMeta(cur) : full ? (full === 1 ? tr('1 plan guardado') : tr('{n} planes guardados', { n: full }))
+      : tr('Pulsa «＋ Mi plan» en lo que te guste');
+    $('planBarAll').hidden = !cur;
+    $('planBarAllT').textContent = tr('Mis planes') + (full > 1 ? ' · ' + full : '');
     document.body.classList.toggle('has-plan', !!full);
     $('menuPlanCount').textContent = full ? String(full) : '';
   }
@@ -1587,6 +1591,8 @@
     openPlanId(p.id);
   }
   $('planPill').addEventListener('click', openPlan);
+  $('planBarAll').addEventListener('click', function () { openPlans(); track('plans_bar'); });
+  document.body.classList.add('has-bar');
   $('planClose').addEventListener('click', function () { $('planDlg').close(); });
   $('planDlg').addEventListener('click', function (ev) { if (ev.target === $('planDlg')) $('planDlg').close(); });
   $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; savePlan(); });

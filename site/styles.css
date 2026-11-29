@@ -406,9 +406,24 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- mis planes */
 .btn.addplan.on { background: var(--teal); }
-.plan-pill { position: fixed; right: 14px; bottom: 18px; z-index: 55; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
-  background: var(--teal); color: var(--ink); border: var(--b); border-radius: 999px; padding: 10px 18px; box-shadow: var(--sh); }
-.plan-pill:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+/* Barra de «Mi plan», siempre abajo y de lado a lado */
+.plan-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: flex; gap: 8px; align-items: stretch;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: var(--white); border-top: var(--b); }
+.plan-bar button { font: inherit; color: var(--ink); cursor: pointer; border: var(--b2); border-radius: 16px; box-shadow: var(--sh);
+  transition: transform .08s ease, box-shadow .08s ease; }
+.plan-bar button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.pb-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; background: var(--teal); padding: 7px 12px; }
+.plan-bar.empty .pb-main { background: var(--yellow); }
+.pb-ico { font-size: 24px; line-height: 1; }
+.pb-txt { min-width: 0; display: grid; line-height: 1.2; }
+.pb-txt b { font-size: 16px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-sub { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-main::after { content: '›'; margin-left: auto; padding-left: 4px; font-size: 26px; font-weight: 900; line-height: 1; }
+.plan-bar .pb-all { flex: none; background: var(--white); padding: 4px 10px; font-weight: 800; font-size: 13px; display: grid; place-items: center;
+  gap: 1px; line-height: 1.1; }
+.pb-all-i { font-size: 20px; }
+@media (min-width: 700px) { .plan-bar { justify-content: center; } .pb-main { flex: 0 1 480px; } }
+body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .plan-dlg { max-width: 560px; padding: 18px 18px 22px; }
 .plan-kicker { margin: 0 0 6px; font-weight: 800; font-size: 14px; color: var(--ink-2); }
 .plan-name { width: 100%; font: inherit; font-size: 22px; font-weight: 900; border: 0; border-bottom: var(--b2); background: transparent; padding: 4px 0 6px; color: var(--ink); }
@@ -442,8 +457,7 @@ body.menu-open { overflow: hidden; }
 .plan-note input[type=date] { min-width: 0; }
 .plan-note input, .plan-note select { font: inherit; border: var(--b2); border-radius: 10px; padding: 6px 8px; background: var(--white); color: var(--ink); }
 .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; align-items: center; }
-body.has-plan .toast { bottom: 84px; }  /* que el aviso no tape el botón «Mi plan» */
-.pp-t { display: inline-block; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* que el aviso no tape la barra de «Mi plan» */
 .plans-h { margin: 0 44px 4px 0; font-size: 22px; font-weight: 900; }
 .plans-sub { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
 .plans-list { display: flex; flex-direction: column; gap: 10px; margin: 0 0 14px; }
