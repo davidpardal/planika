@@ -652,8 +652,8 @@
    },
    {
     "date": "2026-11-29",
-    "count": 34,
-    "error": ""
+    "count": 32,
+    "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
    }
   ],
   "galicia": [
@@ -1628,7 +1628,7 @@
    },
    {
     "date": "2026-11-29",
-    "count": 17,
+    "count": 18,
     "error": ""
    }
   ],
@@ -1942,8 +1942,8 @@
    }
   ]
  },
- "updated_at": "2026-11-29T16:29",
+ "updated_at": "2026-11-29T16:47",
  "alerts": [
-  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-11-28"
+  "Junta de Andalucía: hoy no ha respondido; se muestran los planes de la descarga del 2026-11-29"
  ]
 }
