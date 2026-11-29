@@ -591,7 +591,12 @@ class TestSeason(unittest.TestCase):
         self.assertNotIn("luces", secs)
         self.assertEqual(publish.season_year("2027-01-03"), 2026)
         evs.append(mk(10, "Encendido navideño", "2026-11-21", category="navidad"))
-        with tempfile.TemporaryDirectory() as tmp:
+        # La página se genera «el 18 de noviembre»: con la fecha real, los mercados del 26 y 28 ya habrían pasado
+        from datetime import date
+        from unittest import mock
+        d = date(2026, 11, 18)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(publish, "today", return_value=d), \
+                mock.patch.object(static, "today", return_value=d), mock.patch.object(seo, "today", return_value=d):
             build(tmp, evs)
             nav = read(tmp, "t", "navidad.html")
             self.assertIn('<section id="mercados">', nav)

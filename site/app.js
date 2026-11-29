@@ -109,10 +109,31 @@
     var from = state.from && state.from > TODAY ? state.from : TODAY;
     if (!e.sessions) return e.start;
     if (state.days.length) { var sd = firstSelDay(e); if (sd) return sd; }
-    for (var i = 0; i < e.sessions.length; i++) if (e.sessions[i] >= from) return e.sessions[i];
+    for (var i = 0; i < e.sessions.length; i++) if (e.sessions[i] >= from && !goneOn(e, e.sessions[i])) return e.sessions[i];
     return e.sessions[e.sessions.length - 1];
   }
   function isPermanent(e) { return e.subtype === 'Permanente'; }
+  // ---------- planes que ya han pasado
+  // Los datos se generan una vez al día: a las 19:00 un concierto de las 8:00 de hoy ya no se ofrece. Un plan de un
+  // solo día (o la sesión de hoy) deja de salir 1 hora después de empezar; ferias, mercados, fiestas, exposiciones
+  // y rutas, que se pueden coger empezadas, 4 horas después. Los que duran varios días siguen hasta el último.
+  var NOW_MIN = nowMin();
+  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  var OPEN_CATS = { expos: 1, gastro: 1, fiestas: 1, navidad: 1, naturaleza: 1, otros: 1 };
+  function startedAgo(e) {
+    var m = /^(\d{1,2})[:.](\d{2})/.exec(e.time || ''); if (!m) return false;
+    return NOW_MIN > (+m[1]) * 60 + (+m[2]) + (OPEN_CATS[e.category] ? 240 : 60);
+  }
+  function goneOn(e, d) { return d < TODAY || (d === TODAY && startedAgo(e)); }
+  function isOver(e) {
+    if (isPermanent(e)) return false;
+    if (e.sessions) return goneOn(e, e.sessions[e.sessions.length - 1]);
+    if (e.end < TODAY) return true;
+    return e.start === e.end && goneOn(e, e.start);
+  }
+  // Los que siguen en pie, para los contadores (se calcula al cargar)
+  var CUR = null;
+  function current() { return CUR || (CUR = EVENTS.filter(function (e) { return !isOver(e); })); }
   // Locales que publican sus dueños (escape rooms, parques de bolas…): abiertos todo el año, no «visitas»
   var ALL_YEAR = { ocio: 1, parques: 1, aventura: 1, bienestar: 1, experiencias: 1 };
   function whenText(e) {
@@ -174,12 +195,12 @@
   // ---------- filtros
   var provCountAll = null;
   function provCounts() {
-    if (!provCountAll) { provCountAll = {}; EVENTS.forEach(function (e) { if (e.province_code) provCountAll[e.province_code] = (provCountAll[e.province_code] || 0) + 1; }); }
+    if (!provCountAll) { provCountAll = {}; current().forEach(function (e) { if (e.province_code) provCountAll[e.province_code] = (provCountAll[e.province_code] || 0) + 1; }); }
     return provCountAll;
   }
   function populate() {
     var ccaas = {};
-    EVENTS.forEach(function (e) { if (e.ccaa) ccaas[e.ccaa] = (ccaas[e.ccaa] || 0) + 1; });
+    current().forEach(function (e) { if (e.ccaa) ccaas[e.ccaa] = (ccaas[e.ccaa] || 0) + 1; });
     var selC = $('ccaa');
     Object.keys(ccaas).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (c) {
       var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + ccaas[c] + ')'; selC.appendChild(o);
@@ -189,7 +210,7 @@
     fillWhere(ccaas);
     fillCities();
     var nCat = {}; var nFree = 0;
-    EVENTS.forEach(function (e) {
+    current().forEach(function (e) {
       nCat[e.category] = (nCat[e.category] || 0) + 1; if (e.xm && e.category !== 'navidad') nCat.navidad = (nCat.navidad || 0) + 1;
       if (e.free && !isPermanent(e)) nFree++;
     });
@@ -200,14 +221,14 @@
     });
     var chips = $('cats');
     DATA.categories.forEach(function (c) {
-      var n = EVENTS.filter(function (e) { return e.category === c.key || (c.key === 'navidad' && e.xm); }).length;
+      var n = current().filter(function (e) { return e.category === c.key || (c.key === 'navidad' && e.xm); }).length;
       if (!n) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (state.cats[c.key] ? ' on' : ''); b.dataset.cat = c.key;
       b.innerHTML = c.icon + ' ' + esc(tr(c.name)) + ' <small>' + n + '</small>';
       b.addEventListener('click', function () { state.cats[c.key] = !state.cats[c.key]; b.classList.toggle('on', !!state.cats[c.key]); refresh(); });
       chips.appendChild(b);
     });
-    $('meta').textContent = updatedText(DATA.updated_at) + ' · ' + tr('{n} planes del {a} al {b}', { n: num(EVENTS.length), a: fmtDay.format(fromIso(DATA.from)), b: fmtDay.format(fromIso(DATA.to)) });
+    $('meta').textContent = updatedText(DATA.updated_at) + ' · ' + tr('{n} planes del {a} al {b}', { n: num(current().length), a: fmtDay.format(fromIso(DATA.from)), b: fmtDay.format(fromIso(DATA.to)) });
     var pc = provCounts();
     $('seoLinks').innerHTML = DATA.provinces.filter(function (p) { return pc[p.code]; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'es'); })
       .map(function (p) { return '<a href="p/' + slug(p.name) + '.html">' + esc(p.name) + '</a>'; }).join(' · ') + '<br>' +
@@ -249,7 +270,7 @@
     });
     DATA.provinces.forEach(function (p) { if (pc[p.code]) list.push({ t: 'p', v: p.code, name: p.name, kind: tr('Provincia'), n: pc[p.code] }); });
     var cities = {};
-    EVENTS.forEach(function (e) {
+    current().forEach(function (e) {
       if (!e.city || !e.province_code) return;
       var k = e.province_code + '|' + norm(e.city);
       var c = cities[k] || (cities[k] = { n: 0, names: {}, prov: e.province_code });
@@ -289,7 +310,7 @@
   function showPlaces(text) {
     var ul = $('whereList'), m = matchPlaces(text);
     // Sin texto: «Toda España» y los lugares con más planes.
-    SUGG = m === null ? [{ t: 'all', name: tr('Toda España'), kind: tr('Sin filtro de lugar'), n: EVENTS.length }]
+    SUGG = m === null ? [{ t: 'all', name: tr('Toda España'), kind: tr('Sin filtro de lugar'), n: current().length }]
       .concat(PLACES.filter(function (p) { return p.t !== 'c'; }).slice(0, 8)) : m;
     ACTIVE = m && m.length ? 0 : -1;
     ul.innerHTML = SUGG.length ? SUGG.map(function (p, i) {
@@ -325,7 +346,7 @@
     var sel = $('city'); var counts = {}; var names = {};
     sel.innerHTML = '<option value="">' + tr('Todas') + '</option>';
     if (state.prov || state.ccaa) {
-      EVENTS.forEach(function (e) {
+      current().forEach(function (e) {
         if (!e.city || (state.prov && e.province_code !== state.prov) || (state.ccaa && e.ccaa !== state.ccaa)) return;
         var k = norm(e.city); counts[k] = (counts[k] || 0) + 1;
         names[k] = names[k] || {}; names[k][e.city] = (names[k][e.city] || 0) + 1;
@@ -360,6 +381,7 @@
     $('cats').querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', !!state.cats[b.dataset.cat]); });
     var n = advCount(); $('advN').hidden = !n; $('advN').textContent = n;
     $('clearAll').hidden = !anyFilter();
+    syncPrefs();
   }
   // Número de planes bien visible y, debajo, los filtros activos en palabras (en el móvil el panel queda arriba).
   function setCount(n, small, extra) {
@@ -399,7 +421,8 @@
   function anyCat() { for (var k in state.cats) if (state.cats[k]) return true; return false; }
   function onDay(e, d) {
     if (isPermanent(e)) return false;
-    return e.sessions ? e.sessions.indexOf(d) >= 0 : (e.start <= d && e.end >= d);
+    if (e.sessions) return e.sessions.indexOf(d) >= 0 && !(d === TODAY && startedAgo(e));
+    return e.start <= d && e.end >= d && !(d === TODAY && e.start === e.end && startedAgo(e));
   }
   // Primer día elegido en el calendario en que se puede ir al plan ('' si ninguno)
   function firstSelDay(e) {
@@ -416,12 +439,13 @@
     if (isPermanent(e)) return true;
     if (state.days.length) return !!firstSelDay(e);
     if (!state.from && !state.to) return true;
-    if (e.sessions) return e.sessions.some(function (d) { return (!state.from || d >= state.from) && (!state.to || d <= state.to); });
+    if (e.sessions) return e.sessions.some(function (d) { return (!state.from || d >= state.from) && (!state.to || d <= state.to) && !goneOn(e, d); });
     if (state.from && e.end < state.from) return false;
     if (state.to && e.start > state.to) return false;
     return true;
   }
   function matches(e, ignoreDates) {
+    if (isOver(e)) return false;
     if (state.ccaa && e.ccaa !== state.ccaa) return false;
     if (state.prov && e.province_code !== state.prov) return false;
     if (state.city && norm(e.city) !== CITY_KEY) return false;
@@ -483,7 +507,7 @@
     var d = dist(e);
     var sess = '';
     if (e.sessions) {
-      var up = e.sessions.filter(function (x) { return x >= TODAY; });
+      var up = e.sessions.filter(function (x) { return !goneOn(e, x); });
       sess = '<div class="sessions">' + tr('Fechas:') + ' ' + up.slice(0, 6).map(function (x) { return fmtShort.format(fromIso(x)); }).join(', ') + (up.length > 6 ? ' ' + tr('y {n} más', { n: up.length - 6 }) : '') + '</div>';
     }
     var fav = '<button type="button" class="fav corner' + (favSet.has(e.id) ? ' on' : '') + '" data-fav="' + e.id + '" title="' + tr('Guardar en favoritos') + '" aria-label="' + tr('Guardar en favoritos') + '">' + (favSet.has(e.id) ? '★' : '☆') + '</button>';
@@ -503,7 +527,7 @@
   function renderList() {
     var list = sorted(filtered());
     var el = $('list');
-    setCount(list.length, list.length !== EVENTS.length ? tr('de {n}', { n: num(EVENTS.length) }) : '', '');
+    setCount(list.length, list.length !== current().length ? tr('de {n}', { n: num(current().length) }) : '', '');
     if (!list.length) { el.innerHTML = '<div class="empty">' + tr('No hay planes con esos filtros. Prueba a ampliar las fechas o quitar algún filtro.') + '</div>'; $('more').hidden = true; return; }
     var page = list.slice(0, state.shown);
     need(page);
@@ -521,7 +545,7 @@
     var first = isoDate(m), last = isoDate(new Date(m.getFullYear(), m.getMonth() + 1, 0));
     list.forEach(function (e) {
       if (isPermanent(e)) return;
-      if (e.sessions) { e.sessions.forEach(function (d) { if (d >= first && d <= last) starts[d] = (starts[d] || 0) + 1; }); return; }
+      if (e.sessions) { e.sessions.forEach(function (d) { if (d >= first && d <= last && !(d === TODAY && startedAgo(e))) starts[d] = (starts[d] || 0) + 1; }); return; }
       if (e.end < first || e.start > last) return;
       if (e.start >= first) starts[e.start] = (starts[e.start] || 0) + 1;
       if (e.end !== e.start && spanDays(e) <= LONG_DAYS) {
@@ -545,7 +569,7 @@
     }
     $('calGrid').innerHTML = html;
     var n = filtered().length;  // con los días elegidos, el contador dice cuántos planes hay esos días
-    setCount(n, n !== EVENTS.length ? tr('de {n}', { n: num(EVENTS.length) }) : '', '');
+    setCount(n, n !== current().length ? tr('de {n}', { n: num(current().length) }) : '', '');
     renderDay();
   }
   // Panel bajo el calendario: los planes de los días elegidos, por día. Un plan que dura varios días o que tiene
@@ -1643,8 +1667,73 @@
   });
   savePlan();
 
+  // ---------- preferencias: el lugar, los tipos de plan y demás filtros con los que se abre la web
+  // Se guardan en el móvil (como favoritos y planes) con «☆ Guardar como mis preferencias» y se aplican al entrar
+  // sin filtros en la dirección; un enlace con filtros manda. Las fechas no se guardan: cada día son otras.
+  var PREF_KEYS = ['ccaa', 'prov', 'city', 'free', 'aud', 'tod', 'pmax'];
+  var URL_FILTERS = ['q', 'ccaa', 'prov', 'city', 'from', 'to', 'free', 'tickets', 'tod', 'aud', 'pmax', 'favs', 'cat', 'dias'];
+  function loadPrefs() {
+    try { var p = JSON.parse(localStorage.getItem('planika_prefs') || 'null'); return p && typeof p === 'object' && !Array.isArray(p) ? p : null; } catch (e) { return null; }
+  }
+  function storePrefs() {
+    try { if (prefs) localStorage.setItem('planika_prefs', JSON.stringify(prefs)); else localStorage.removeItem('planika_prefs'); } catch (e) { /* sin almacenamiento */ }
+  }
+  var prefs = loadPrefs();
+  function curPrefs() {
+    var p = {};
+    PREF_KEYS.forEach(function (k) { if (state[k]) p[k] = state[k]; });
+    var cats = Object.keys(state.cats).filter(function (k) { return state.cats[k]; }).sort(); if (cats.length) p.cats = cats;
+    return p;
+  }
+  function samePrefs(a, b) {
+    a = a || {}; b = b || {};
+    return PREF_KEYS.every(function (k) { return (a[k] || '') === (b[k] || ''); }) && (a.cats || []).join() === (b.cats || []).join();
+  }
+  function prefsLabel(p) {
+    var parts = [], where = p.city || (p.prov ? (PROV[p.prov] || {}).name : '') || p.ccaa;
+    if (where) parts.push(where);
+    (p.cats || []).forEach(function (k) { if (CATS[k]) parts.push(tr(CATS[k].name)); });
+    if (p.free) parts.push(tr('Gratis'));
+    if (p.aud === 'familiar') parts.push(tr('infantil y familiar')); else if (p.aud === 'adultos') parts.push(tr('para adultos'));
+    var tod = { manana: 'por la mañana', tarde: 'por la tarde', noche: 'por la noche' }[p.tod]; if (tod) parts.push(tr(tod));
+    if (p.pmax) parts.push(tr('hasta {n} €', { n: p.pmax }));
+    return parts.join(' · ');
+  }
+  function setPrefsState(p) {
+    PREF_KEYS.forEach(function (k) { state[k] = k === 'free' ? !!p[k] : String(p[k] || ''); });
+    state.cats = {}; (p.cats || []).forEach(function (k) { if (CATS[k]) state.cats[k] = true; });
+  }
+  function usePrefs() {
+    setPrefsState(prefs);
+    $('ccaa').value = state.ccaa; fillProvinces(); $('prov').value = state.prov; CITY_KEY = norm(state.city); fillCities(); syncWhere();
+    $('free').checked = state.free; $('aud').value = state.aud; $('tod').value = state.tod; $('pmax').value = state.pmax;
+    if (advCount()) $('adv').open = true;
+    refresh();
+  }
+  // Línea bajo el contador: guardar los filtros de ahora, volver a los guardados o quitarlos
+  function syncPrefs() {
+    var bar = $('prefsBar'); if (!bar) return;
+    var cur = curPrefs(), has = Object.keys(cur).length, h = '';
+    if (prefs && samePrefs(cur, prefs)) {
+      h = '<span>★ ' + tr('Tus preferencias') + '</span> <button type="button" class="linkbtn" data-prefs="del">' + tr('Quitar') + '</button>';
+    } else {
+      if (has) h = '<button type="button" class="linkbtn" data-prefs="save">☆ ' + tr(prefs ? 'Guardar estos filtros como preferencias' : 'Guardar como mis preferencias') + '</button>';
+      if (prefs) h += (h ? ' <span aria-hidden="true">·</span> ' : '') + '<button type="button" class="linkbtn" data-prefs="use">★ ' + tr('Volver a mis preferencias') + '</button>';
+    }
+    bar.innerHTML = h; bar.hidden = !h;
+  }
+  $('prefsBar').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-prefs]'); if (!b) return;
+    var a = b.dataset.prefs;
+    if (a === 'save') { prefs = curPrefs(); storePrefs(); toast(tr('Al entrar verás: {x}', { x: prefsLabel(prefs) })); track('prefs_save'); }
+    else if (a === 'del') { prefs = null; storePrefs(); toast(tr('Preferencias quitadas')); track('prefs_delete'); }
+    else if (a === 'use') { usePrefs(); track('prefs_use'); }
+    syncPrefs();
+  });
+
   // ---------- arranque
   var openId = readURL();
+  if (prefs && !URL_FILTERS.some(function (k) { return new URLSearchParams(location.search).has(k); })) setPrefsState(prefs);
   window.PLANIKA_D = applyChunk;
   (window.PLANIKA_Q || []).forEach(function (a) { applyChunk(a[0], a[1], a[2]); });
   window.PLANIKA_Q = [];
@@ -1656,4 +1745,12 @@
   if (openId) openModal(openId);
   planFromURL();
   livePull();  // planes compartidos en vivo: trae lo que hayan cambiado los demás
+  // Al volver a la pestaña (o a la app) horas después: fuera lo que ya ha pasado; si ha cambiado el día, se recarga
+  // (los filtros están en la dirección, así que se conservan).
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    if (isoDate(new Date()) !== TODAY) { location.reload(); return; }
+    var m = nowMin(); if (m - NOW_MIN < 10) return;
+    NOW_MIN = m; CUR = null; rerender();
+  });
 })();
