@@ -1710,26 +1710,41 @@
     if (advCount()) $('adv').open = true;
     refresh();
   }
-  // Línea bajo el contador: guardar los filtros de ahora, volver a los guardados o quitarlos
+  // Botón junto a «¿Buscas un plan?»: «☆ Guardar» los filtros de ahora o «★ Guardado» si son los guardados.
+  // Cuando hay más de una opción (volver a los guardados, cambiarlos, quitarlos) abre un menú pequeño.
   function syncPrefs() {
-    var bar = $('prefsBar'); if (!bar) return;
-    var cur = curPrefs(), has = Object.keys(cur).length, h = '';
-    if (prefs && samePrefs(cur, prefs)) {
-      h = '<span>★ ' + tr('Tus preferencias') + '</span> <button type="button" class="linkbtn" data-prefs="del">' + tr('Quitar') + '</button>';
-    } else {
-      if (has) h = '<button type="button" class="linkbtn" data-prefs="save">☆ ' + tr(prefs ? 'Guardar estos filtros como preferencias' : 'Guardar como mis preferencias') + '</button>';
-      if (prefs) h += (h ? ' <span aria-hidden="true">·</span> ' : '') + '<button type="button" class="linkbtn" data-prefs="use">★ ' + tr('Volver a mis preferencias') + '</button>';
-    }
-    bar.innerHTML = h; bar.hidden = !h;
+    var btn = $('prefsBtn'); if (!btn) return;
+    var on = !!prefs && samePrefs(curPrefs(), prefs);
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '★ ' + tr('Guardado') : '☆ ' + tr('Guardar');
+    btn.title = tr(on ? 'Tus preferencias' : 'Guardar como mis preferencias');
+    btn.setAttribute('aria-label', btn.title);
+    closePrefsMenu();
   }
-  $('prefsBar').addEventListener('click', function (ev) {
-    var b = ev.target.closest('[data-prefs]'); if (!b) return;
-    var a = b.dataset.prefs;
+  function closePrefsMenu() { var m = $('prefsMenu'); if (m && !m.hidden) { m.hidden = true; $('prefsBtn').setAttribute('aria-expanded', 'false'); } }
+  function prefsAct(a) {
     if (a === 'save') { prefs = curPrefs(); storePrefs(); toast(tr('Al entrar verás: {x}', { x: prefsLabel(prefs) })); track('prefs_save'); }
     else if (a === 'del') { prefs = null; storePrefs(); toast(tr('Preferencias quitadas')); track('prefs_delete'); }
     else if (a === 'use') { usePrefs(); track('prefs_use'); }
     syncPrefs();
+  }
+  $('prefsBtn').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var m = $('prefsMenu');
+    if (!m.hidden) { closePrefsMenu(); return; }
+    var has = Object.keys(curPrefs()).length, on = !!prefs && samePrefs(curPrefs(), prefs), items = [];
+    if (!prefs && has) { prefsAct('save'); return; }  // lo normal: un toque y guardado
+    if (!prefs) { toast(tr('Elige un lugar o un tipo de plan y guárdalo como tus preferencias')); return; }
+    if (!on) items.push(['use', '★ ' + tr('Volver a mis preferencias')]);
+    if (!on && has) items.push(['save', '☆ ' + tr('Guardar estos filtros como preferencias')]);
+    if (on) items.push(['del', '✕ ' + tr('Quitar mis preferencias')]);
+    m.innerHTML = '<p>' + esc(tr('Tus preferencias')) + ': <b>' + esc(prefsLabel(prefs)) + '</b></p>' +
+      items.map(function (x) { return '<button type="button" role="menuitem" data-prefs="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('');
+    m.hidden = false; this.setAttribute('aria-expanded', 'true');
   });
+  $('prefsMenu').addEventListener('click', function (ev) { var b = ev.target.closest('[data-prefs]'); if (b) prefsAct(b.dataset.prefs); });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('#prefsMenu')) closePrefsMenu(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePrefsMenu(); });
 
   // ---------- arranque
   var openId = readURL();
