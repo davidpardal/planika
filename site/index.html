@@ -210,7 +210,10 @@
 </footer>
 
 <div id="menu" class="menu" hidden></div>
-<button type="button" class="plan-pill" id="planPill" hidden><span aria-hidden="true">🗓</span> <span class="pp-t" id="planPillT">Mi plan</span> · <span id="planPillN">0</span></button>
+<nav class="plan-bar empty" id="planBar" aria-label="Mi plan">
+  <button type="button" class="pb-main" id="planPill"><span class="pb-ico" aria-hidden="true">🗓</span><span class="pb-txt"><b id="planPillT">Mi plan</b><span class="pb-sub" id="planPillS">Pulsa «＋ Mi plan» en lo que te guste</span></span></button>
+  <button type="button" class="pb-all" id="planBarAll" hidden><span class="pb-all-i" aria-hidden="true">🗂</span><span id="planBarAllT">Mis planes</span></button>
+</nav>
 <dialog id="planDlg" class="modal plan-dlg" aria-labelledby="planName">
   <button type="button" class="close" id="planClose" aria-label="Cerrar">✕</button>
   <div id="plansView" hidden>

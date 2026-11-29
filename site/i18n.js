@@ -2270,6 +2270,24 @@
 "Tria un lloc o un tipus de pla i desa'l com a les teves preferències",
 "Escolle un lugar ou un tipo de plan e gárdao como as túas preferencias",
 "Pick a place or a type of plan and save it as your preferences"
+],
+"Pulsa «＋ Mi plan» en lo que te guste": [
+"Sakatu «＋ Nire plana» gustatzen zaizunean",
+"Prem «＋ El meu pla» en el que t'agradi",
+"Preme «＋ O meu plan» no que che guste",
+"Tap «＋ My plan» on anything you like"
+],
+"1 plan guardado": [
+"Plan 1 gordeta",
+"1 pla desat",
+"1 plan gardado",
+"1 saved plan"
+],
+"{n} planes guardados": [
+"{n} plan gordeta",
+"{n} plans desats",
+"{n} plans gardados",
+"{n} saved plans"
 ]
 };
   /*END*/
