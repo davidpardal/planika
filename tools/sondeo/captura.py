@@ -586,7 +586,7 @@ def reel_web(browser):
     r.glide_to(wk, 330, 0.5, cap)
     r.tap(wk, cap, wait=900, hold=0.9)
     cap = "3 · Qué te apetece"
-    r.tap(page.locator('#what a[data-cat="infantil"]'), cap, wait=900, hold=1.0)
+    r.tap(page.locator('#what [data-free="1"]'), cap, wait=900, hold=1.0)
     cap = "4 · ☆ Guárdalo y se abre siempre así"
     r.glide_to(page.locator(".filters-head"), 110, 0.6, cap)
     r.tap(page.locator("#prefsBtn"), cap, wait=500, hold=1.8)
