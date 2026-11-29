@@ -654,13 +654,93 @@ def reel_hacerplan(browser):
     ctx.close()
 
 
+def reel_barra(browser):
+    """Novedad: la barra de «Mi plan», siempre abajo; «Mis planes» para cambiar de uno a otro."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "barra")
+    url = SITE + "?prov=48&city=Bilbao&dias=2026-12-05"
+    open_site(page, url)
+    r.shot(1.8, "intro")
+    cap = "1 · Abajo, siempre a mano: tu plan"
+    r.shot(1.6, cap)
+    cards = page.locator("#list article[data-id]")
+    cap = "2 · Pulsa «＋ Mi plan» y se llena"
+    for k in pick_cards(page)[:2]:
+        b = cards.nth(k).locator(".addplan")
+        r.glide_to(b, 470, 0.7, cap)
+        r.tap(b, cap, wait=600, hold=0.9)
+    cap = "3 · Tócala y abres tu plan"
+    r.tap(page.locator("#planPill"), cap, wait=900, hold=0.4)
+    r.tap(page.locator("#planName"), cap, wait=300, hold=0.2)
+    page.locator("#planName").fill("")
+    for chunk in ("Sábado ", "en ", "Bilbao"):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.shot(0.5, cap)
+    r.tap(page.locator("#planClose"), cap, wait=500, hold=0.9)
+    # Otro plan ya guardado, para enseñar «Mis planes» con más de uno (la página se recarga donde estaba)
+    y = page.evaluate("window.scrollY")
+    page.evaluate("""() => { const s = JSON.parse(localStorage.getItem('planika_plans'));
+      s.p.push({id: 'cena1', n: 'Cena del viernes', i: [], o: [{d: '2026-12-04', t: '21:30', x: 'Cena con la cuadrilla'}]});
+      localStorage.setItem('planika_plans', JSON.stringify(s)); }""")
+    open_site(page, url)
+    page.evaluate("y => window.scrollTo(0, y)", y)
+    page.wait_for_timeout(400)
+    cap = "4 · «Mis planes»: todos los tuyos"
+    r.shot(0.6, cap)
+    r.tap(page.locator("#planBarAll"), cap, wait=900, hold=1.5)
+    cap = "5 · Cambia de plan con un toque"
+    r.tap(page.locator('#plansList [data-open-plan="cena1"]'), cap, wait=900, hold=0.9)
+    r.tap(page.locator("#planClose"), cap, wait=500, hold=1.6)
+    ctx.close()
+
+
+def reel_prefs(browser):
+    """Novedad: guarda tus preferencias y Planika se abre con tu ciudad y lo que te gusta."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "prefs")
+    open_site(page)
+    r.shot(1.8, "intro")
+    where = page.locator("#where")
+    cap = "1 · Elige tu ciudad"
+    r.glide_to(where, 260, 0.6, cap)
+    r.tap(where, cap, wait=1100, hold=0.3)
+    for ch in "Bil":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.4, cap)
+    r.tap(page.locator("#whereList li[data-i]").first, cap, wait=1300, hold=0.6)
+    cap = "2 · Y lo que te gusta"
+    r.glide_to(page.locator(".filters-head"), 110, 0.6, cap)
+    r.tap(page.locator('#what a[data-cat="musica"]'), cap, wait=900, hold=0.9)
+    cap = "3 · Pulsa ☆ Guardar"
+    r.tap(page.locator("#prefsBtn"), cap, wait=500, hold=2.0)
+    cap = "4 · La próxima vez, ya está puesto"
+    open_site(page)
+    page.evaluate("document.querySelector('#what [data-cat=musica]').scrollIntoView({inline: 'center', block: 'nearest'})")
+    page.evaluate("window.scrollTo(0, document.querySelector('section.filters').offsetTop - 110)")
+    page.wait_for_timeout(300)
+    r.shot(1.8, cap)
+    cap = "5 · ¿Otro sitio? Vuelves en un toque"
+    r.tap(where, cap, wait=900, hold=0.3)
+    for ch in "Don":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.35, cap)
+    r.tap(page.locator("#whereList li[data-i]").first, cap, wait=1200, hold=0.6)
+    page.evaluate("window.scrollTo(0, document.querySelector('section.filters').offsetTop - 110)")
+    r.tap(page.locator("#prefsBtn"), cap, wait=500, hold=1.0)
+    r.tap(page.locator('#prefsMenu [data-prefs="use"]'), cap, wait=900, hold=1.6)
+    ctx.close()
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
