@@ -110,6 +110,7 @@
 "04|almeria|libreria picasso comics": {"checked": "2026-11-27", "lat": 36.839018, "lon": -2.461659, "nombre": "Picasso Comics", "ok": true, "osm": "node/7065851966", "q": "Librería Picasso Comics", "tipo": "shop=books"},
 "04|almeria|refugios de la guerra civil": {"checked": "2026-11-21", "lat": 36.841665, "lon": -2.464509, "nombre": "Refugios de la Guerra Civil Española de Almería", "ok": true, "osm": "node/8893291979", "q": "Refugios de la Guerra Civil", "tipo": "tourism=museum"},
 "04|almeria|sala de la filmoteca de andalucia en almeria": {"checked": "2026-11-27", "ok": false},
+"04|almeria|ud almeria stadium": {"checked": "2026-11-29", "lat": 36.840067, "lon": -2.435467, "nombre": "Power Horse Stadium", "ok": true, "osm": "way/27197903", "q": "stadium", "tipo": "leisure=stadium"},
 "04|almeria|yacimiento del barrio andalusi": {"checked": "2026-11-21", "ok": false},
 "06|merida|asamblea de extremadura": {"checked": "2026-11-21", "lat": 38.917487, "lon": -6.347723, "nombre": "Asamblea de Extremadura", "ok": true, "osm": "node/9664493321", "q": "Asamblea de Extremadura", "tipo": "office=government"},
 "06|merida|cementerio municipal": {"checked": "2026-11-21", "lat": 38.931112, "lon": -6.344959, "nombre": "Cementerio Municipal", "ok": true, "osm": "relation/2106842", "q": "Cementerio Municipal", "tipo": "landuse=cemetery"},
