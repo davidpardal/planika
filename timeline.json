@@ -1089,535 +1089,6 @@
 "tap": null
 },
 {
-"reel": "cerca",
-"img": "cerca/000.jpg",
-"dur": 1.6,
-"cap": "intro",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/001.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/002.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/003.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/004.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/005.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/006.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/007.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/008.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/009.jpg",
-"dur": 0.08333333333333333,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/010.jpg",
-"dur": 0.45,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": [
-195.0,
-322.1
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/011.jpg",
-"dur": 0.7,
-"cap": "1 · Abre «Búsqueda avanzada»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/012.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/013.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/014.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/015.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/016.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/017.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/018.jpg",
-"dur": 0.08333333333333333,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/019.jpg",
-"dur": 0.45,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": [
-79.6,
-380.1
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/020.jpg",
-"dur": 0.9,
-"cap": "2 · Activa «Cerca de mí»",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/021.jpg",
-"dur": 0.45,
-"cap": "3 · Elige a cuántos km",
-"tap": [
-195.0,
-428.6
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/022.jpg",
-"dur": 0.9,
-"cap": "3 · Elige a cuántos km",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/023.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/024.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/025.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/026.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/027.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/028.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/029.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/030.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/031.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/032.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/033.jpg",
-"dur": 0.6,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/034.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/035.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/036.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/037.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/038.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/039.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/040.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/041.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/042.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/043.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/044.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/045.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/046.jpg",
-"dur": 0.08333333333333333,
-"cap": "Ordenados por distancia",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/047.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/048.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/049.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/050.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/051.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/052.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/053.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/054.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/055.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/056.jpg",
-"dur": 0.45,
-"cap": "4 · O míralos en el mapa",
-"tap": [
-273.5,
-220.7
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/057.jpg",
-"dur": 0.6,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/058.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/059.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/060.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/061.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/062.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/063.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/064.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/065.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/066.jpg",
-"dur": 0.08333333333333333,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/067.jpg",
-"dur": 0.8,
-"cap": "4 · O míralos en el mapa",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/068.jpg",
-"dur": 0.45,
-"cap": "5 · Toca uno y mira el plan",
-"tap": [
-128.5,
-267.2
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/069.jpg",
-"dur": 1.0,
-"cap": "5 · Toca uno y mira el plan",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/070.jpg",
-"dur": 0.45,
-"cap": "5 · Toca uno y mira el plan",
-"tap": [
-87.3,
-234.3
-]
-},
-{
-"reel": "cerca",
-"img": "cerca/071.jpg",
-"dur": 1.8,
-"cap": "5 · Toca uno y mira el plan",
-"tap": null
-},
-{
-"reel": "cerca",
-"img": "cerca/072.jpg",
-"dur": 0.08333333333333333,
-"cap": "5 · Toca uno y mira el plan",
-"tap": null
-},
-{
 "reel": "dias",
 "img": "dias/000.jpg",
 "dur": 1.8,
@@ -10575,6 +10046,2175 @@
 "img": "bilbao/113.jpg",
 "dur": 1.8,
 "cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/001.jpg",
+"dur": 0.45,
+"cap": "1 · Abre el menú",
+"tap": [
+60.4,
+35.0
+]
+},
+{
+"reel": "cerca",
+"img": "cerca/002.jpg",
+"dur": 0.8,
+"cap": "1 · Abre el menú",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/003.jpg",
+"dur": 0.45,
+"cap": "2 · «Planes cerca de mí»",
+"tap": [
+172.2,
+437.8
+]
+},
+{
+"reel": "cerca",
+"img": "cerca/004.jpg",
+"dur": 0.6,
+"cap": "2 · «Planes cerca de mí»",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/008.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/009.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/010.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/011.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/012.jpg",
+"dur": 0.45,
+"cap": "3 · Elige la distancia",
+"tap": [
+195.0,
+399.6
+]
+},
+{
+"reel": "cerca",
+"img": "cerca/013.jpg",
+"dur": 0.2,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/014.jpg",
+"dur": 1.0,
+"cap": "3 · Elige la distancia",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/015.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/023.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/024.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/027.jpg",
+"dur": 0.5,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/031.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/032.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/033.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/034.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/035.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/036.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/037.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/038.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/039.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/040.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/041.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/042.jpg",
+"dur": 0.6,
+"cap": "4 · Los más cerca, primero",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/052.jpg",
+"dur": 0.45,
+"cap": "5 · O míralos en el mapa",
+"tap": [
+273.5,
+220.7
+]
+},
+{
+"reel": "cerca",
+"img": "cerca/053.jpg",
+"dur": 0.4,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/054.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/062.jpg",
+"dur": 1.2,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "cerca",
+"img": "cerca/063.jpg",
+"dur": 0.45,
+"cap": "5 · O míralos en el mapa",
+"tap": [
+193.0,
+125.7
+]
+},
+{
+"reel": "cerca",
+"img": "cerca/064.jpg",
+"dur": 1.6,
+"cap": "5 · O míralos en el mapa",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/008.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "buscar2",
+"img": "buscar2/009.jpg",
+"dur": 0.2,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/010.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/011.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/012.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/013.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/014.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/015.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/023.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/024.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/025.jpg",
+"dur": 0.9,
+"cap": "1 · Escribe un artista, una obra o un tema",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/031.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/032.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/033.jpg",
+"dur": 0.45,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "buscar2",
+"img": "buscar2/034.jpg",
+"dur": 0.3,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/035.jpg",
+"dur": 0.4,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/036.jpg",
+"dur": 0.4,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/037.jpg",
+"dur": 0.4,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/038.jpg",
+"dur": 0.45,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "buscar2",
+"img": "buscar2/039.jpg",
+"dur": 0.6,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/040.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/041.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/050.jpg",
+"dur": 0.8,
+"cap": "2 · Y quédate con los de tu ciudad",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/054.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/058.jpg",
+"dur": 0.45,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": [
+189.8,
+355.8
+]
+},
+{
+"reel": "buscar2",
+"img": "buscar2/059.jpg",
+"dur": 1.6,
+"cap": "3 · «＋ Calendario» y no se te olvida",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/060.jpg",
+"dur": 0.45,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": [
+153.4,
+250.7
+]
+},
+{
+"reel": "buscar2",
+"img": "buscar2/061.jpg",
+"dur": 1.2,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/063.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/064.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/073.jpg",
+"dur": 0.08333333333333333,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "buscar2",
+"img": "buscar2/074.jpg",
+"dur": 1.0,
+"cap": "4 · Tócalo y lo ves todo",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/008.jpg",
+"dur": 0.45,
+"cap": "1 · Elige tu ciudad",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/009.jpg",
+"dur": 0.3,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/010.jpg",
+"dur": 0.4,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/011.jpg",
+"dur": 0.4,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/012.jpg",
+"dur": 0.4,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/013.jpg",
+"dur": 0.45,
+"cap": "1 · Elige tu ciudad",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/014.jpg",
+"dur": 0.6,
+"cap": "1 · Elige tu ciudad",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/015.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/022.jpg",
+"dur": 0.45,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": [
+195.0,
+321.6
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/023.jpg",
+"dur": 0.6,
+"cap": "2 · Abre «Búsqueda avanzada»",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/024.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/030.jpg",
+"dur": 0.45,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": [
+195.0,
+321.6
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/031.jpg",
+"dur": 0.2,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/032.jpg",
+"dur": 0.9,
+"cap": "3 · ¿Mañana, tarde o noche?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/033.jpg",
+"dur": 0.45,
+"cap": "4 · ¿Con niños o solo adultos?",
+"tap": [
+195.0,
+406.6
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/034.jpg",
+"dur": 0.2,
+"cap": "4 · ¿Con niños o solo adultos?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/035.jpg",
+"dur": 0.9,
+"cap": "4 · ¿Con niños o solo adultos?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/036.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/037.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/038.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/039.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/040.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/041.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/042.jpg",
+"dur": 0.45,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": [
+195.0,
+352.6
+]
+},
+{
+"reel": "filtros",
+"img": "filtros/043.jpg",
+"dur": 0.2,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/044.jpg",
+"dur": 0.35,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/045.jpg",
+"dur": 0.35,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/046.jpg",
+"dur": 0.6,
+"cap": "5 · ¿Cuánto quieres gastar?",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/054.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/059.jpg",
+"dur": 1.0,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/063.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/064.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/073.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "filtros",
+"img": "filtros/074.jpg",
+"dur": 1.0,
+"cap": "6 · Y solo ves lo que encaja",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/008.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/009.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/010.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/011.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/012.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/013.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/014.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/015.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/018.jpg",
+"dur": 0.45,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": [
+341.0,
+442.2
+]
+},
+{
+"reel": "favoritos",
+"img": "favoritos/019.jpg",
+"dur": 0.6,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/023.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/024.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/028.jpg",
+"dur": 0.45,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": [
+341.0,
+442.1
+]
+},
+{
+"reel": "favoritos",
+"img": "favoritos/029.jpg",
+"dur": 0.6,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/031.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/032.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/033.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/034.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/035.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/036.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/037.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/038.jpg",
+"dur": 0.45,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": [
+341.0,
+442.5
+]
+},
+{
+"reel": "favoritos",
+"img": "favoritos/039.jpg",
+"dur": 0.6,
+"cap": "1 · Pulsa ☆ en lo que te guste",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/040.jpg",
+"dur": 0.45,
+"cap": "2 · Abre el menú",
+"tap": [
+60.4,
+35.0
+]
+},
+{
+"reel": "favoritos",
+"img": "favoritos/041.jpg",
+"dur": 1.2,
+"cap": "2 · Abre el menú",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/042.jpg",
+"dur": 0.45,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": [
+166.2,
+172.0
+]
+},
+{
+"reel": "favoritos",
+"img": "favoritos/043.jpg",
+"dur": 1.0,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/053.jpg",
+"dur": 1.0,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/054.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/063.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/064.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "favoritos",
+"img": "favoritos/068.jpg",
+"dur": 1.2,
+"cap": "3 · «Mis favoritos»: todos juntos",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/008.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/009.jpg",
+"dur": 0.5,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/010.jpg",
+"dur": 0.45,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": [
+123.4,
+402.1
+]
+},
+{
+"reel": "instalar",
+"img": "instalar/011.jpg",
+"dur": 1.0,
+"cap": "1 · Pulsa «Instala Planika en tu móvil»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/012.jpg",
+"dur": 1.6,
+"cap": "2 · Sigue los pasos: Compartir…",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/013.jpg",
+"dur": 2.0,
+"cap": "3 · …y «Añadir a pantalla de inicio»",
+"tap": null
+},
+{
+"reel": "instalar",
+"img": "instalar/014.jpg",
+"dur": 0.45,
+"cap": "4 · Y la abres como una app más",
+"tap": [
+344.0,
+185.8
+]
+},
+{
+"reel": "instalar",
+"img": "instalar/015.jpg",
+"dur": 1.4,
+"cap": "4 · Y la abres como una app más",
 "tap": null
 }
 ]
