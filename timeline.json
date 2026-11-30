@@ -7416,6 +7416,646 @@
 "dur": 1.8,
 "cap": "6 · Y compártelo con tu gente",
 "tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/008.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Segovia»",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/009.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/010.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/011.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/012.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/013.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/014.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Segovia»",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/015.jpg",
+"dur": 0.7,
+"cap": "1 · Escribe «Segovia»",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/023.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/024.jpg",
+"dur": 0.45,
+"cap": "2 · Abre el calendario",
+"tap": [
+161.4,
+320.7
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/025.jpg",
+"dur": 0.5,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/031.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/032.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/033.jpg",
+"dur": 0.45,
+"cap": "3 · Pasa a diciembre",
+"tap": [
+343.0,
+140.2
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/034.jpg",
+"dur": 1.3,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/035.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: 5 y 6",
+"tap": [
+292.1,
+282.7
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/036.jpg",
+"dur": 0.4,
+"cap": "4 · Pulsa el puente: 5 y 6",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/037.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: 5 y 6",
+"tap": [
+340.7,
+282.7
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/038.jpg",
+"dur": 0.8,
+"cap": "4 · Pulsa el puente: 5 y 6",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/039.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/040.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/041.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/051.jpg",
+"dur": 0.6,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/054.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/063.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/064.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/071.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": [
+274.8,
+647.2
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/072.jpg",
+"dur": 0.9,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/073.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": [
+172.1,
+102.1
+]
+},
+{
+"reel": "segovia",
+"img": "segovia/074.jpg",
+"dur": 1.2,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/075.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/076.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/077.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/078.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/079.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/080.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/081.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/082.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/083.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/084.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/085.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/086.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
+},
+{
+"reel": "segovia",
+"img": "segovia/087.jpg",
+"dur": 1.0,
+"cap": "6 · «＋ Mi plan» y ábrelo",
+"tap": null
 }
 ]
 }
