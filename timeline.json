@@ -8056,6 +8056,2526 @@
 "dur": 1.0,
 "cap": "6 · «＋ Mi plan» y ábrelo",
 "tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/008.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Madrid»",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/009.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/010.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/011.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/012.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/013.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/014.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Madrid»",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/015.jpg",
+"dur": 0.6,
+"cap": "1 · Escribe «Madrid»",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/023.jpg",
+"dur": 0.45,
+"cap": "2 · Abre el calendario",
+"tap": [
+161.4,
+320.7
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/024.jpg",
+"dur": 0.4,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/031.jpg",
+"dur": 0.45,
+"cap": "3 · Pasa a diciembre",
+"tap": [
+343.0,
+140.2
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/032.jpg",
+"dur": 1.0,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/033.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+292.1,
+282.7
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/034.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/035.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+340.7,
+282.7
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/036.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/037.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+49.3,
+340.7
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/038.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/039.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+97.9,
+340.7
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/040.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/041.jpg",
+"dur": 0.6,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/054.jpg",
+"dur": 0.5,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/063.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.3
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/064.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/073.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.0
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/074.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/075.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/076.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/077.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/078.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/079.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/080.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/081.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/082.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/083.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.9
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/084.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/085.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+147.1,
+663.6
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/086.jpg",
+"dur": 0.6,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/087.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+195.0,
+88.0
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/088.jpg",
+"dur": 0.2,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/089.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/090.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/091.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/092.jpg",
+"dur": 0.4,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/093.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/094.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/095.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/096.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/097.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/098.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/099.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/100.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/101.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/102.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/103.jpg",
+"dur": 1.0,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/104.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/105.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/106.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/107.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/108.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/109.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/110.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/111.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "madrid",
+"img": "madrid/112.jpg",
+"dur": 0.45,
+"cap": "8 · Y compártelo con tu gente",
+"tap": [
+252.6,
+607.0
+]
+},
+{
+"reel": "madrid",
+"img": "madrid/113.jpg",
+"dur": 1.8,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/008.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Barcelona»",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/009.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/010.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/011.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/012.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/013.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/014.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Barcelona»",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/015.jpg",
+"dur": 0.6,
+"cap": "1 · Escribe «Barcelona»",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/023.jpg",
+"dur": 0.45,
+"cap": "2 · Abre el calendario",
+"tap": [
+161.4,
+320.7
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/024.jpg",
+"dur": 0.4,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/031.jpg",
+"dur": 0.45,
+"cap": "3 · Pasa a diciembre",
+"tap": [
+343.0,
+140.2
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/032.jpg",
+"dur": 1.0,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/033.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+292.1,
+282.7
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/034.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/035.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+340.7,
+282.7
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/036.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/037.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+49.3,
+340.7
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/038.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/039.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+97.9,
+340.7
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/040.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/041.jpg",
+"dur": 0.6,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/054.jpg",
+"dur": 0.5,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/063.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.8
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/064.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/073.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.5
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/074.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/075.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/076.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/077.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/078.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/079.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/080.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/081.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/082.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/083.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.6
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/084.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/085.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+147.1,
+663.6
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/086.jpg",
+"dur": 0.6,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/087.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+195.0,
+88.0
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/088.jpg",
+"dur": 0.2,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/089.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/090.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/091.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/092.jpg",
+"dur": 0.4,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/093.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/094.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/095.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/096.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/097.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/098.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/099.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/100.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/101.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/102.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/103.jpg",
+"dur": 1.0,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/104.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/105.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/106.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/107.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/108.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/109.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/110.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/111.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "barcelona",
+"img": "barcelona/112.jpg",
+"dur": 0.45,
+"cap": "8 · Y compártelo con tu gente",
+"tap": [
+252.6,
+607.0
+]
+},
+{
+"reel": "barcelona",
+"img": "barcelona/113.jpg",
+"dur": 1.8,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/001.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/002.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/008.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Bilbao»",
+"tap": [
+195.0,
+282.6
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/009.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/010.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/011.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/012.jpg",
+"dur": 0.4,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/013.jpg",
+"dur": 0.3,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/014.jpg",
+"dur": 0.45,
+"cap": "1 · Escribe «Bilbao»",
+"tap": [
+195.0,
+109.1
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/015.jpg",
+"dur": 0.6,
+"cap": "1 · Escribe «Bilbao»",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/016.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/017.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/018.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/019.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/020.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/021.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/022.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/023.jpg",
+"dur": 0.45,
+"cap": "2 · Abre el calendario",
+"tap": [
+161.4,
+320.7
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/024.jpg",
+"dur": 0.4,
+"cap": "2 · Abre el calendario",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/025.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/026.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/031.jpg",
+"dur": 0.45,
+"cap": "3 · Pasa a diciembre",
+"tap": [
+343.0,
+140.2
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/032.jpg",
+"dur": 1.0,
+"cap": "3 · Pasa a diciembre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/033.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+292.1,
+282.7
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/034.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/035.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+340.7,
+282.7
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/036.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/037.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+49.3,
+340.7
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/038.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/039.jpg",
+"dur": 0.45,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": [
+97.9,
+340.7
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/040.jpg",
+"dur": 0.25,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/041.jpg",
+"dur": 0.6,
+"cap": "4 · Pulsa el puente: del 5 al 8",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/047.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/048.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/049.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/050.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/051.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/052.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/053.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/054.jpg",
+"dur": 0.5,
+"cap": "5 · Y salen sus planes",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/055.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/063.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+195.0,
+489.8
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/064.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/066.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/073.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+274.8,
+489.8
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/074.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/075.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/076.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/077.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/078.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/079.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/080.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/081.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/082.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/083.jpg",
+"dur": 0.45,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": [
+195.0,
+489.3
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/084.jpg",
+"dur": 0.6,
+"cap": "6 · «＋ Mi plan» en lo que te guste",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/085.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+147.1,
+663.6
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/086.jpg",
+"dur": 0.6,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/087.jpg",
+"dur": 0.45,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": [
+195.0,
+88.0
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/088.jpg",
+"dur": 0.2,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/089.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/090.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/091.jpg",
+"dur": 0.3,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/092.jpg",
+"dur": 0.4,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/093.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/094.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/095.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/096.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/097.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/098.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/099.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/100.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/101.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/102.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/103.jpg",
+"dur": 1.0,
+"cap": "7 · Ábrelo desde la barra y ponle nombre",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/104.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/105.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/106.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/107.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/108.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/109.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/110.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/111.jpg",
+"dur": 0.08333333333333333,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
+},
+{
+"reel": "bilbao",
+"img": "bilbao/112.jpg",
+"dur": 0.45,
+"cap": "8 · Y compártelo con tu gente",
+"tap": [
+252.6,
+607.0
+]
+},
+{
+"reel": "bilbao",
+"img": "bilbao/113.jpg",
+"dur": 1.8,
+"cap": "8 · Y compártelo con tu gente",
+"tap": null
 }
 ]
 }
