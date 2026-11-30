@@ -860,13 +860,214 @@ def reel_bilbao(browser):
     reel_ciudad(browser, "bilbao", "Bilbao")
 
 
+def pick_city(page, r, cap, city):
+    """Escribe las tres primeras letras de la ciudad y elige la ciudad (no la provincia) en la lista."""
+    import re as _re
+    where = page.locator("#where")
+    r.glide_to(where, 260, 0.6, cap)
+    r.tap(where, cap, wait=1100, hold=0.3)
+    for ch in city[:3]:
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.4, cap)
+    li = page.locator("#whereList li[data-i]").filter(has_text=_re.compile(r"^\s*%s\s+en\s" % _re.escape(city)))
+    if not li.count():
+        li = page.locator("#whereList li[data-i]")
+    r.tap(li.first, cap, wait=1300, hold=0.6)
+
+
+def first_card_below(page, y=140, sel="#list article[data-id]"):
+    cards = page.locator(sel)
+    for k in range(min(cards.count(), 40)):
+        b = cards.nth(k).bounding_box()
+        if b and b["y"] > y:
+            return cards.nth(k)
+    return cards.first
+
+
+def reel_cerca(browser):
+    """Planes cerca de ti: menú, «Planes cerca de mí», radio de 10 km, la lista por distancia y el mapa."""
+    ctx, page = new_page(browser, geo={"latitude": 43.2569, "longitude": -2.9236})  # Casco Viejo de Bilbao
+    r = Reel(page, "cerca")
+    open_site(page)
+    r.shot(1.8, "intro")
+    cap = "1 · Abre el menú"
+    r.tap(page.locator("#menuBtn"), cap, wait=700, hold=0.8)
+    cap = "2 · «Planes cerca de mí»"
+    r.tap(page.locator('#sidemenu [data-menu="near"]'), cap, wait=1800, hold=0.6)
+    cap = "3 · Elige la distancia"
+    if not page.evaluate("document.getElementById('adv').open"):
+        page.evaluate("document.getElementById('adv').open = true")
+    rad = page.locator("#radius")
+    r.glide_to(rad, 380, 0.6, cap)
+    r.tap(rad, cap, wait=300, hold=0.2)
+    rad.select_option("10")
+    page.wait_for_timeout(700)
+    r.shot(1.0, cap)
+    cap = "4 · Los más cerca, primero"
+    r.glide_to(page.locator("#count"), 70, 1.0, cap)
+    r.shot(0.5, cap)
+    r.glide(page.evaluate("window.scrollY") + 420, 1.2, cap)
+    r.shot(0.6, cap)
+    cap = "5 · O míralos en el mapa"
+    mv = page.locator('[data-view="map"]')
+    r.glide_to(mv, 200, 0.8, cap)
+    r.tap(mv, cap, wait=3500, hold=0.4)
+    r.glide_to(page.locator("#map"), 110, 0.7, cap)
+    page.wait_for_timeout(1500)
+    r.shot(1.2, cap)
+    mk = page.locator("#map .leaflet-marker-icon")
+    if mk.count():
+        r.tap(mk.first, cap, wait=1500, hold=1.6)
+    else:
+        r.shot(1.4, cap)
+    ctx.close()
+
+
+def reel_buscar2(browser):
+    """Busca lo que quieras: un artista, una obra o una sala; en tu ciudad; «＋ Calendario» y la ficha."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "buscar2")
+    open_site(page)
+    r.shot(1.8, "intro")
+    q = page.locator("#q")
+    cap = "1 · Escribe un artista, una obra o un tema"
+    r.glide_to(q, 260, 0.6, cap)
+    r.tap(q, cap, wait=500, hold=0.2)
+    for ch in "magia":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(260)
+        r.shot(0.3, cap)
+    page.wait_for_timeout(900)
+    r.shot(0.4, cap)
+    r.glide_to(page.locator("#count"), 200, 0.8, cap)
+    r.shot(0.9, cap)
+    cap = "2 · Y quédate con los de tu ciudad"
+    pick_city(page, r, cap, "Madrid")
+    r.glide_to(page.locator("#count"), 70, 0.9, cap)
+    r.shot(0.8, cap)
+    card = first_card_below(page, 140)
+    cap = "3 · «＋ Calendario» y no se te olvida"
+    r.glide_to(card, 150, 0.6, cap)
+    r.tap(card.locator(".addcal"), cap, wait=800, hold=1.6)
+    page.keyboard.press("Escape")
+    page.mouse.click(10, 10)
+    page.wait_for_timeout(400)
+    cap = "4 · Tócalo y lo ves todo"
+    r.tap(card.locator("h3 a"), cap, wait=2200, hold=1.2)
+    r.glide(page.evaluate("window.scrollY") + 380, 1.0, cap)
+    r.shot(1.0, cap)
+    ctx.close()
+
+
+def reel_filtros(browser):
+    """Afina tu búsqueda: búsqueda avanzada en Madrid; por la tarde, con niños y hasta 10 €."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "filtros")
+    open_site(page)
+    r.shot(1.8, "intro")
+    pick_city(page, r, "1 · Elige tu ciudad", "Madrid")
+    cap = "2 · Abre «Búsqueda avanzada»"
+    summ = page.locator("#adv > summary")
+    r.glide_to(summ, 300, 0.6, cap)
+    r.tap(summ, cap, wait=700, hold=0.6)
+    cap = "3 · ¿Mañana, tarde o noche?"
+    tod = page.locator("#tod")
+    r.glide_to(tod, 300, 0.5, cap)
+    r.tap(tod, cap, wait=300, hold=0.2)
+    tod.select_option("tarde")
+    page.wait_for_timeout(600)
+    r.shot(0.9, cap)
+    cap = "4 · ¿Con niños o solo adultos?"
+    aud = page.locator("#aud")
+    r.tap(aud, cap, wait=300, hold=0.2)
+    aud.select_option("familiar")
+    page.wait_for_timeout(600)
+    r.shot(0.9, cap)
+    cap = "5 · ¿Cuánto quieres gastar?"
+    pm = page.locator("#pmax")
+    r.glide_to(pm, 330, 0.5, cap)
+    r.tap(pm, cap, wait=300, hold=0.2)
+    for ch in "10":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(300)
+        r.shot(0.35, cap)
+    page.keyboard.press("Tab")
+    page.wait_for_timeout(700)
+    r.shot(0.6, cap)
+    cap = "6 · Y solo ves lo que encaja"
+    r.glide_to(page.locator("#count"), 70, 1.0, cap)
+    r.shot(1.0, cap)
+    r.glide(page.evaluate("window.scrollY") + 420, 1.2, cap)
+    r.shot(1.0, cap)
+    ctx.close()
+
+
+def reel_favoritos(browser):
+    """Tus favoritos: ☆ en varios planes, el menú y «Mis favoritos»."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "favoritos")
+    open_site(page, SITE + "?prov=48&city=Bilbao")
+    r.shot(1.8, "intro")
+    cap = "1 · Pulsa ☆ en lo que te guste"
+    r.glide_to(page.locator("#count"), 70, 0.8, cap)
+    done = 0
+    for k in range(12):
+        if done >= 3:
+            break
+        c = page.locator("#list article[data-id]").nth(k * 2)
+        f = c.locator(".fav")
+        if not f.count():
+            continue
+        r.glide_to(f, 420, 0.7, cap)
+        r.tap(f, cap, wait=500, hold=0.6)
+        done += 1
+    cap = "2 · Abre el menú"
+    r.tap(page.locator("#menuBtn"), cap, wait=700, hold=1.2)
+    cap = "3 · «Mis favoritos»: todos juntos"
+    r.tap(page.locator('#sidemenu [data-menu="favs"]'), cap, wait=1400, hold=1.0)
+    r.glide_to(page.locator("#count"), 70, 0.8, cap)
+    r.shot(1.0, cap)
+    r.glide(page.evaluate("window.scrollY") + 420, 1.2, cap)
+    r.shot(1.2, cap)
+    ctx.close()
+
+
+def reel_instalar(browser):
+    """Instala Planika en tu móvil (iPhone): el botón y los pasos de Safari."""
+    ctx = browser.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=2, is_mobile=True, has_touch=True,
+                              locale="es-ES", timezone_id="Europe/Madrid",
+                              user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1")
+    ctx.route("**/*", lambda q: q.abort() if any(h in q.request.url for h in ("googletagmanager", "google-analytics", "analytics.google")) else q.continue_())
+    ctx.add_init_script("try { localStorage.setItem('planika_analytics_consent', 'rejected'); } catch (e) {}")
+    page = ctx.new_page()
+    r = Reel(page, "instalar")
+    open_site(page)
+    r.shot(1.8, "intro")
+    cap = "1 · Pulsa «Instala Planika en tu móvil»"
+    b = page.locator("#installBtn")
+    r.glide_to(b, 380, 0.7, cap)
+    r.shot(0.5, cap)
+    r.tap(b, cap, wait=900, hold=1.0)
+    cap = "2 · Sigue los pasos: Compartir…"
+    r.shot(1.6, cap)
+    dlg = page.locator("#installHelp")
+    page.evaluate("el => el.scrollTop = el.scrollHeight", dlg.element_handle())
+    page.wait_for_timeout(400)
+    cap = "3 · …y «Añadir a pantalla de inicio»"
+    r.shot(2.0, cap)
+    cap = "4 · Y la abres como una app más"
+    r.tap(page.locator("#installHelpClose"), cap, wait=600, hold=1.4)
+    ctx.close()
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia, "madrid": reel_madrid, "barcelona": reel_barcelona, "bilbao": reel_bilbao}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia, "madrid": reel_madrid, "barcelona": reel_barcelona, "bilbao": reel_bilbao, "cerca": reel_cerca, "buscar2": reel_buscar2, "filtros": reel_filtros, "favoritos": reel_favoritos, "instalar": reel_instalar}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
