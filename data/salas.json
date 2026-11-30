@@ -126,7 +126,6 @@
 "06|merida|palacio de congresos": {"checked": "2026-11-21", "lat": 38.917865, "lon": -6.35836, "nombre": "Palacio de Congresos de Mérida", "ok": true, "osm": "way/171243384", "q": "Palacio de Congresos", "tipo": "building=public"},
 "06|merida|parador de merida": {"checked": "2026-11-21", "lat": 38.918882, "lon": -6.345091, "nombre": "Parador de Turismo de Mérida", "ok": true, "osm": "way/366710112", "q": "Parador de Mérida", "tipo": "tourism=hotel"},
 "06|merida|parque de las vii sillas": {"checked": "2026-11-21", "ok": false},
-"06|merida|parroquia de san jose": {"checked": "2026-11-30", "ok": false},
 "06|merida|pista polideportiva de la antigua": {"checked": "2026-11-21", "ok": false},
 "06|merida|plaza de espana": {"checked": "2026-11-21", "lat": 38.916384, "lon": -6.346494, "nombre": "Plaza de España", "ok": true, "osm": "way/770857608", "q": "Plaza de España", "tipo": "place=square"},
 "06|merida|plaza pizarro": {"checked": "2026-11-21", "lat": 38.913568, "lon": -6.341785, "nombre": "Plaza Pizarro", "ok": true, "osm": "way/552087928", "q": "Plaza Pizarro", "tipo": "leisure=park"},
