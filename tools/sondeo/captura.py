@@ -782,13 +782,91 @@ def reel_segovia(browser):
     ctx.close()
 
 
+def reel_ciudad(browser, key, city):
+    """Planes en <ciudad> en diciembre: lugar, calendario, el puente (5 al 8), «＋ Mi plan» en tres y abrir tu plan."""
+    import re as _re
+    ctx, page = new_page(browser)
+    r = Reel(page, key)
+    open_site(page)
+    r.shot(1.8, "intro")
+    where = page.locator("#where")
+    cap = "1 · Escribe «%s»" % city
+    r.glide_to(where, 260, 0.6, cap)
+    r.tap(where, cap, wait=1100, hold=0.3)
+    for ch in city[:3]:
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.4, cap)
+    r.shot(0.3, cap)
+    li = page.locator("#whereList li[data-i]").filter(has_text=_re.compile(r"^\s*%s\s+en\s" % _re.escape(city)))
+    if not li.count():
+        li = page.locator("#whereList li[data-i]")
+    r.tap(li.first, cap, wait=1300, hold=0.6)
+    cap = "2 · Abre el calendario"
+    cal = page.locator('[data-view="cal"]')
+    r.glide_to(cal, 300, 0.6, cap)
+    r.tap(cal, cap, wait=1000, hold=0.4)
+    cap = "3 · Pasa a diciembre"
+    r.glide_to(page.locator("#calendar .cal-head"), 120, 0.5, cap)
+    r.tap(page.locator("#nextM"), cap, wait=900, hold=1.0)
+    cap = "4 · Pulsa el puente: del 5 al 8"
+    for d in ("05", "06", "07", "08"):
+        r.tap(page.locator('#calGrid [data-day="2026-12-%s"]' % d), cap, wait=500, hold=0.25)
+    r.shot(0.6, cap)
+    cap = "5 · Y salen sus planes"
+    r.glide_to(page.locator("#dayPanel"), 120, 1.0, cap)
+    r.shot(0.5, cap)
+    cap = "6 · «＋ Mi plan» en lo que te guste"
+    cards = page.locator("#dayPanel article[data-id]")
+    done = 0
+    for i in range(min(cards.count(), 30)):
+        if done >= 3:
+            break
+        c = cards.nth(i)
+        if not c.locator(".addplan").count():
+            continue
+        if i and done and i % 2:  # salteados, para que se vean planes distintos
+            continue
+        b = c.locator(".addplan")
+        r.glide_to(b, 470, 0.7, cap)
+        r.tap(b, cap, wait=600, hold=0.6)
+        done += 1
+    cap = "7 · Ábrelo desde la barra y ponle nombre"
+    r.tap(page.locator("#planPill"), cap, wait=900, hold=0.6)
+    r.tap(page.locator("#planName"), cap, wait=300, hold=0.2)
+    page.locator("#planName").fill("")
+    for chunk in ("Puente ", "en ", city):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.shot(0.4, cap)
+    r.glide_in_to("#planDlg", page.locator("#planList"), 120, 0.9, cap)
+    r.shot(1.0, cap)
+    cap = "8 · Y compártelo con tu gente"
+    cp = page.locator("#planCopy")
+    r.glide_in_to("#planDlg", cp, 380, 0.7, cap)
+    r.tap(cp, cap, wait=500, hold=1.8)
+    ctx.close()
+
+
+def reel_madrid(browser):
+    reel_ciudad(browser, "madrid", "Madrid")
+
+
+def reel_barcelona(browser):
+    reel_ciudad(browser, "barcelona", "Barcelona")
+
+
+def reel_bilbao(browser):
+    reel_ciudad(browser, "bilbao", "Bilbao")
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia, "madrid": reel_madrid, "barcelona": reel_barcelona, "bilbao": reel_bilbao}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
