@@ -734,13 +734,61 @@ def reel_prefs(browser):
     ctx.close()
 
 
+def reel_segovia(browser):
+    """Buscar planes en Segovia en diciembre: lugar, calendario, el puente (5 y 6), «＋ Mi plan» y la ficha."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "segovia")
+    open_site(page)
+    r.shot(1.8, "intro")
+    where = page.locator("#where")
+    cap = "1 · Escribe «Segovia»"
+    r.glide_to(where, 260, 0.6, cap)
+    r.tap(where, cap, wait=1100, hold=0.3)
+    for ch in "Seg":
+        page.keyboard.type(ch)
+        page.wait_for_timeout(350)
+        r.shot(0.4, cap)
+    r.shot(0.4, cap)
+    r.tap(page.locator("#whereList li[data-i]").first, cap, wait=1300, hold=0.7)
+    cap = "2 · Abre el calendario"
+    cal = page.locator('[data-view="cal"]')
+    r.glide_to(cal, 300, 0.7, cap)
+    r.tap(cal, cap, wait=1000, hold=0.5)
+    cap = "3 · Pasa a diciembre"
+    r.glide_to(page.locator("#calendar .cal-head"), 120, 0.6, cap)
+    r.tap(page.locator("#nextM"), cap, wait=900, hold=1.3)
+    cap = "4 · Pulsa el puente: 5 y 6"
+    r.tap(page.locator('#calGrid [data-day="2026-12-05"]'), cap, wait=700, hold=0.4)
+    r.tap(page.locator('#calGrid [data-day="2026-12-06"]'), cap, wait=900, hold=0.8)
+    cap = "5 · Y salen sus planes"
+    panel = page.locator("#dayPanel")
+    r.glide_to(panel, 120, 1.0, cap)
+    r.shot(0.6, cap)
+    r.glide(page.evaluate("window.scrollY") + 360, 1.1, cap)
+    cards = page.locator("#dayPanel article[data-id]")
+    k = 0
+    for i in range(min(cards.count(), 12)):
+        b = cards.nth(i).bounding_box()
+        if b and b["y"] > 120:
+            k = i
+            break
+    card = cards.nth(k)
+    cap = "6 · «＋ Mi plan» y ábrelo"
+    r.glide_to(card, 150, 0.5, cap)
+    r.tap(card.locator(".addplan"), cap, wait=700, hold=0.9)
+    r.tap(card.locator("h3 a"), cap, wait=2200, hold=1.2)
+    r.glide(page.evaluate("window.scrollY") + 380, 1.0, cap)
+    r.shot(1.0, cap)
+    ctx.close()
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
