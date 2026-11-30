@@ -214,6 +214,12 @@ class TestEventPage(unittest.TestCase):
 
 class TestArchitecture(unittest.TestCase):
     def test_full_site_passes_seo_check(self):
+        # Fecha fija (sábado): los planes de la prueba son de «hoy» y la página de fin de semana necesita
+        # al menos 3 dentro de su ventana, así que sin esto fallaba de lunes a miércoles.
+        with _Day("2026-11-28"):
+            self._full_site_passes_seo_check()
+
+    def _full_site_passes_seo_check(self):
         # 130 planes en Bilbao (ciudad con página propia y listado paginado), gratis, finde y uno pobre.
         evs = [rich(i, free=(i % 3 == 0)) for i in range(130)] + [thin(1), rich(500, province_code="50", city="Zaragoza")]
         with tempfile.TemporaryDirectory() as tmp:
