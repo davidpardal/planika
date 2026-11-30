@@ -215,7 +215,10 @@ class TestEventPage(unittest.TestCase):
 class TestArchitecture(unittest.TestCase):
     def test_full_site_passes_seo_check(self):
         # 130 planes en Bilbao (ciudad con página propia y listado paginado), gratis, finde y uno pobre.
-        evs = [rich(i, free=(i % 3 == 0)) for i in range(130)] + [thin(1), rich(500, province_code="50", city="Zaragoza")]
+        # Uno de cada cuatro, el próximo fin de semana: si no, entre semana no habría atajo «Este fin de semana».
+        day = util.iso(publish.weekend_window(util.today())[0])
+        evs = [rich(i, free=(i % 3 == 0)) if i % 4 else dict(rich(i, free=(i % 3 == 0)), start=day, end=day)
+               for i in range(130)] + [thin(1), rich(500, province_code="50", city="Zaragoza")]
         with tempfile.TemporaryDirectory() as tmp:
             pages = build(tmp, evs)
             for p in ("c/bilbao.html", "p/bizkaia.html", "p/bizkaia-pagina-2.html", "p/bizkaia-gratis.html",
