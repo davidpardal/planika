@@ -2372,6 +2372,24 @@
 "«{p}» es pot tornar a editar",
 "«{p}» pódese volver editar",
 "«{p}» can be edited again"
+],
+"Al compartirlo, solo tú podrás cambiarlo": [
+"Partekatzean, zuk bakarrik aldatu ahal izango duzu",
+"Quan el comparteixis, només tu el podràs canviar",
+"Ao compartilo, só ti poderás cambialo",
+"Once shared, only you will be able to change it"
+],
+"Al compartirlo, quien tenga el enlace podrá cambiarlo": [
+"Partekatzean, esteka duenak aldatu ahal izango du",
+"Quan el comparteixis, qui tingui l'enllaç el podrà canviar",
+"Ao compartilo, quen teña a ligazón poderá cambialo",
+"Once shared, anyone with the link will be able to change it"
+],
+"Se compartirá bloqueado": [
+"Blokeatuta partekatuko da",
+"Es compartirà bloquejat",
+"Compartirase bloqueado",
+"Will be shared locked"
 ]
 };
   /*END*/
