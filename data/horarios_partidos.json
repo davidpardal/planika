@@ -1,77 +1,6 @@
 {
  "_info": "Fechas y horas oficiales de LaLiga EA Sports, comprobadas a mano. openfootball publica cada jornada en su domingo y sin hora; LaLiga fija día y hora unas semanas antes. Clave: 'local|visitante' con los nombres de openfootball (son únicos en la temporada). Se revisa cada lunes.",
  "laliga": {
-  "Levante UD|Elche CF": {
-   "date": "2026-11-23",
-   "time": "21:00",
-   "refs": [
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261021/fechas-horarios-partidos-jornada-13-laliga_18_020499599.html"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Levante UD|Real Racing Club de Santander": {
-   "date": "2026-11-27",
-   "time": "21:00",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Real Betis Balompié|Rayo Vallecano de Madrid": {
-   "date": "2026-11-28",
-   "time": "14:00",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Málaga CF|Athletic Club": {
-   "date": "2026-11-28",
-   "time": "16:15",
-   "refs": [
-    "https://www.movistarplus.es/deportes/futbol/la-liga-ea-sports/calendario"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Elche CF|Club Atlético de Madrid": {
-   "date": "2026-11-28",
-   "time": "18:30",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Real Madrid CF|Deportivo Alavés": {
-   "date": "2026-11-28",
-   "time": "21:00",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html",
-    "https://www.laliga.com/clubes/real-madrid/proximos-partidos"
-   ],
-   "checked": "2026-11-20"
-  },
-  "RC Deportivo La Coruña|FC Barcelona": {
-   "date": "2026-11-29",
-   "time": "16:15",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html"
-   ],
-   "checked": "2026-11-20"
-  },
-  "Real Sociedad de Fútbol|Sevilla FC": {
-   "date": "2026-11-29",
-   "time": "21:00",
-   "refs": [
-    "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
-    "https://www.eldesmarque.com/futbol/liga-1a-division/20261106/fechas-horarios-jornada-14-jornada-23-laliga_18_020644801.html"
-   ],
-   "checked": "2026-11-20"
-  },
   "RCD Espanyol de Barcelona|Getafe CF": {
    "date": "2026-11-30",
    "time": "21:00",
@@ -188,6 +117,102 @@
     "https://onefootball.com/en/news/laliga-confirms-official-kick-off-times-for-matchweek-15-43781500"
    ],
    "checked": "2026-11-20"
+  },
+  "Elche CF|Sevilla FC": {
+   "date": "2026-12-11",
+   "time": "21:00",
+   "refs": [
+    "https://www.laliga.com/noticias/horarios-de-la-decimosexta-jornada-de-laliga-ea-sports-2026-27",
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Levante UD|Deportivo Alavés": {
+   "date": "2026-12-12",
+   "time": "14:00",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Villarreal CF|Rayo Vallecano de Madrid": {
+   "date": "2026-12-12",
+   "time": "16:15",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Málaga CF|FC Barcelona": {
+   "date": "2026-12-12",
+   "time": "18:30",
+   "refs": [
+    "https://cronicaglobal.elespanol.com/culemania/primer-equipo/20261123/malaga-barca-jornada-liga-dia-hora-real-madrid-osasuna/1003742814435_0.html",
+    "https://www.infobae.com/espana/agencias/2026/11/23/malaga-barca-el-12-de-diciembre-a-las-1830h-y-rmadrid-osasuna-el-dia-13-a-las-2100h/",
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Real Betis Balompié|Real Racing Club de Santander": {
+   "date": "2026-12-12",
+   "time": "21:00",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Club Atlético de Madrid|Valencia CF": {
+   "date": "2026-12-13",
+   "time": "14:00",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "RC Deportivo La Coruña|Athletic Club": {
+   "date": "2026-12-13",
+   "time": "",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Real Sociedad de Fútbol|Getafe CF": {
+   "date": "2026-12-13",
+   "time": "",
+   "refs": [
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "Real Madrid CF|CA Osasuna": {
+   "date": "2026-12-13",
+   "time": "21:00",
+   "refs": [
+    "https://cronicaglobal.elespanol.com/culemania/primer-equipo/20261123/malaga-barca-jornada-liga-dia-hora-real-madrid-osasuna/1003742814435_0.html",
+    "https://www.infobae.com/espana/agencias/2026/11/23/malaga-barca-el-12-de-diciembre-a-las-1830h-y-rmadrid-osasuna-el-dia-13-a-las-2100h/",
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
+  },
+  "RCD Espanyol de Barcelona|RC Celta de Vigo": {
+   "date": "2026-12-14",
+   "time": "21:00",
+   "refs": [
+    "https://www.laliga.com/noticias/horarios-de-la-decimosexta-jornada-de-laliga-ea-sports-2026-27",
+    "https://www.eldesmarque.com/futbol/liga-1a-division/20261123/fechas-horarios-jornada-16-laliga-ea-sports_18_020784262.html",
+    "https://lagrada.org/espanyol-celta-lunes-horarios-jornada-16-laliga-2026-27/"
+   ],
+   "checked": "2026-11-30"
   }
  }
 }
