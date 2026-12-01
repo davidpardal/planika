@@ -103,6 +103,7 @@
 "03|alicante / alacant|rambla de mendez nunez": {"checked": "2026-11-26", "ok": false},
 "03|alicante / alacant|rambla explanada fondo de saco": {"checked": "2026-11-26", "ok": false},
 "04|almeria|aljibes arabes de jairan": {"checked": "2026-11-21", "lat": 36.841247, "lon": -2.46477, "nombre": "Aljibes Árabes Jairán s. XI", "ok": true, "osm": "way/166717717", "q": "aljibes arabes jairan", "tipo": "historic=archaeological_site"},
+"04|almeria|archivo historico provincial de almeria": {"checked": "2026-12-01", "ok": false},
 "04|almeria|auditorio municipal maestro padilla": {"checked": "2026-11-27", "lat": 36.823965, "lon": -2.444152, "nombre": "Auditorio Municipal Maestro Padilla", "ok": true, "osm": "way/39196431", "q": "Auditorio Municipal Maestro Padilla", "tipo": "amenity=theatre"},
 "04|almeria|biblioteca publica del estado biblioteca provincial de almeria francisco villaespesa": {"checked": "2026-11-27", "ok": false},
 "04|almeria|centro andaluz de la fotografia": {"checked": "2026-11-27", "lat": 36.836927, "lon": -2.467261, "nombre": "Centro Andaluz de la Fotografía", "ok": true, "osm": "way/653770548", "q": "Centro Andaluz de la Fotografía", "tipo": "tourism=museum"},
