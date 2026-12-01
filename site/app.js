@@ -1486,8 +1486,13 @@
       .then(function (r) { if (!r.ok) { var e = new Error('live ' + r.status); e.status = r.status; throw e; } return r.json(); });
   }
   function liveBody(p) { return { n: p.n, i: p.i, o: p.o }; }
+  // Huella de lo compartido. Sin el id de los planes propios: ese id lo añaden las cuentas (sync.js) y, si contara,
+  // todos los planes compartidos que ya existían parecerían cambiados y se volverían a subir (o, si están
+  // bloqueados, saldría «no se han guardado tus cambios» sin haber tocado nada).
   function liveHash(p) {
-    var s = JSON.stringify(liveBody(p)), h = 5381;
+    var b = liveBody(p);
+    b.o = (b.o || []).map(function (x) { var y = {}; Object.keys(x).forEach(function (k) { if (k !== 'id') y[k] = x[k]; }); return y; });
+    var s = JSON.stringify(b), h = 5381;
     for (var k = 0; k < s.length; k++) h = (h * 33 + s.charCodeAt(k)) | 0;
     return (h >>> 0).toString(36);
   }
@@ -1848,7 +1853,8 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePrefsMenu(); });
 
   // ---------- tu cuenta: copia en la nube de «Mis planes», favoritos y preferencias (sync.js)
-  // Cuenta anónima automática al guardar algo; con tu correo (enlace o código) la usas en otros móviles.
+  // La copia en la nube la activa cada persona (o entra con su correo): hasta entonces todo se queda en el navegador.
+  // Al activarla se crea una cuenta anónima; con tu correo (enlace o código) la usas en otros móviles.
   var fmtHour = dtf({ hour: '2-digit', minute: '2-digit' }), fmtWhen = dtf({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   var acctView = null;  // { hist: id del plan, rows: versiones } mientras se ven las versiones anteriores
   function cloudText(st) {
@@ -1858,7 +1864,7 @@
       case 'pending': return '☁️ ' + tr('Cambios pendientes de guardar');
       case 'offline': return '📴 ' + tr('Sin conexión: se guardará en la nube al volver');
       case 'error': return '⚠️ ' + tr('No se ha podido guardar en la nube. Se reintentará.');
-      case 'off': return '☁️ ' + tr('Copia en la nube desactivada');
+      case 'off': return '☁️ ' + tr('La copia en la nube no está disponible ahora');
       case 'relogin': return '⚠️ ' + tr('Vuelve a entrar con tu correo para sincronizar');
       default: return '📱 ' + tr('Tus planes se guardan en este navegador');
     }
@@ -1866,7 +1872,8 @@
   function cloudLine(st) {
     var c = $('cloudLine'); if (!c) return;
     c.hidden = !SYNC;
-    c.innerHTML = '<span>' + esc(cloudText(st)) + '</span><b>' + esc(st.email ? st.email : tr('Úsalos en otro móvil')) + ' ›</b>';
+    var txt = st.on ? cloudText(st) : '☁️ ' + tr('Guarda tus planes en la nube');  // sin activar: la invitación, no un estado
+    c.innerHTML = '<span>' + esc(txt) + '</span><b>' + esc(st.email ? st.email : tr('Úsalos en otro móvil')) + ' ›</b>';
     c.classList.toggle('warn', st.state === 'error' || st.state === 'relogin');
   }
   function renderAcct() {
@@ -1897,13 +1904,15 @@
       var pe = SYNC.pendingEmail();
       h += '<h3 class="acct-h">📲 ' + esc(tr('Tus planes en todos tus móviles')) + '</h3><p class="acct-txt">' +
         esc(st.anon ? tr('Ya tienes una copia en la nube ligada a este navegador. Añade tu correo para no perderla si cambias de móvil o borras los datos, y para usarla en otros dispositivos.')
-          : tr('Escribe tu correo y te mandamos un enlace y un código para entrar. Así tus planes, favoritos y preferencias te siguen a cualquier móvil.')) + '</p>';
+          : tr('Ahora tus planes, favoritos y preferencias solo están en este navegador. Activa la copia en la nube para no perderlos si cambias de móvil y, con tu correo, usarlos en otros.')) + '</p>';
+      if (!st.signed && !pe) h += '<button type="button" class="btn primary acct-on" data-acct="enable">☁️ ' + esc(tr('Activar la copia en la nube')) + '</button>' +
+        '<p class="acct-txt">' + esc(tr('¿Ya la tienes en otro móvil? Entra con tu correo:')) + '</p>';
       if (pe) h += '<form class="acct-form" id="acctCodeForm"><p>' + esc(tr('Te hemos enviado un correo a {e}. Abre el enlace en este dispositivo o escribe aquí el código:', { e: pe.email })) + '</p>' +
         '<input type="text" id="acctCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" aria-label="' + esc(tr('Código')) + '">' +
         '<button type="submit" class="btn primary">' + esc(tr('Entrar')) + '</button>' +
         '<button type="button" class="linklike" data-acct="other">' + esc(tr('Usar otro correo')) + '</button></form>';
       else h += '<form class="acct-form" id="acctMailForm"><input type="email" id="acctMail" autocomplete="email" required placeholder="tu@correo.com" aria-label="' + esc(tr('Tu correo')) + '">' +
-        '<button type="submit" class="btn primary">' + esc(tr('Enviar')) + '</button></form>';
+        '<button type="submit" class="btn' + (st.signed ? ' primary' : '') + '">' + esc(tr('Enviar')) + '</button></form>';
     }
     if ((st.trash || []).length) {
       h += '<h3 class="acct-h">🗑 ' + esc(tr('Papelera')) + '</h3><p class="acct-txt">' + esc(tr('Los planes que borras se guardan aquí 30 días.')) + '</p>' +
@@ -1963,7 +1972,14 @@
     var b = ev.target.closest('[data-acct]'); if (!b) return;
     var a = b.dataset.acct, st = SYNC.status();
     if (a === 'sync') SYNC.syncNow();
-    else if (a === 'enable') SYNC.enableCloud();
+    else if (a === 'enable') {
+      b.disabled = true;
+      SYNC.enableCloud().then(function () {
+        var s2 = SYNC.status();
+        if (s2.signed) { toast(tr('Copia en la nube activada')); track('acct_enable'); }
+        else { b.disabled = false; toast(tr(s2.state === 'offline' || s2.state === 'local' ? 'Necesitas conexión para activarla' : 'La copia en la nube no está disponible ahora. Tus planes siguen en este navegador.')); }
+      });
+    }
     else if (a === 'other') { try { localStorage.removeItem('planika_auth_mail'); } catch (e) { /* */ } renderAcct(); }
     else if (a === 'back') { acctView = null; renderAcct(); }
     else if (a === 'restore') {

@@ -1,9 +1,10 @@
 /* Planika: tu cuenta y la sincronización de «Mis planes», favoritos y preferencias entre dispositivos.
  *
  * - Todo se guarda primero en el navegador (como siempre) y después se sube a la nube (Supabase, en la UE).
- * - La cuenta es ANÓNIMA y se crea sola la primera vez que guardas algo: no pide nada. Para usar tus planes en otro
- *   móvil se le añade un correo; entras con el enlace que llega o con el código de 6 cifras (este sirve también en la
- *   app de la pantalla de inicio del iPhone, que no abre los enlaces del correo).
+ * - La copia en la nube la activa cada persona: hasta que pulsa «Activar la copia en la nube» o entra con su correo
+ *   no se crea ninguna cuenta ni sale nada del navegador. Al activarla se crea una cuenta ANÓNIMA (no pide nada).
+ *   Para usar tus planes en otro móvil se le añade un correo; entras con el enlace que llega o con el código de 6
+ *   cifras (este sirve también en la app de la pantalla de inicio del iPhone, que no abre los enlaces del correo).
  * - Cada plan lleva versión. El servidor solo guarda si partes de su última versión; si no, devuelve lo que hay y aquí
  *   se juntan los cambios (fusión a tres bandas). Si los dos cambian lo mismo se queda lo de este dispositivo, y lo
  *   otro sigue en las versiones anteriores del plan: nunca se pierde nada en silencio.
@@ -17,7 +18,7 @@
   'use strict';
   var API = root.PLANIKA_SUPABASE_URL || 'https://rqjrrdtdscvcimwzrwxj.supabase.co';
   var KEY = root.PLANIKA_SUPABASE_KEY || 'sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF';  // clave pública (RLS)
-  var LS_AUTH = 'planika_auth', LS_SYNC = 'planika_sync', LS_MAIL = 'planika_auth_mail';
+  var LS_AUTH = 'planika_auth', LS_SYNC = 'planika_sync', LS_MAIL = 'planika_auth_mail', LS_ON = 'planika_cloud';
   var ls = (function () { try { return root.localStorage; } catch (e) { return null; } })();
 
   // ---------------------------------------------------------------- utilidades puras
@@ -110,13 +111,15 @@
   var st = load(LS_SYNC, null);
   function freshState(uid) { return { uid: uid || null, plans: {}, del: {}, fav: { add: {}, rem: {} }, favSeeded: false, prefsDirty: false, prefsAt: null, trash: [], last: 0, off: 0 }; }
   if (!st || typeof st !== 'object' || !st.plans) st = freshState(auth && auth.uid);
+  var on = !!load(LS_ON, false);  // la persona ha activado la copia en la nube (o ha entrado con su correo)
+  function setOn(v) { on = !!v; save(LS_ON, on ? 1 : null); }
   function keep() { save(LS_SYNC, st); }
   function keepAuth() { save(LS_AUTH, auth); }
 
   var H = null;  // ganchos de app.js
   var status = { state: 'local', busy: false, error: '', last: 0 };
   var timer = null, busy = false, again = false, listeners = [];
-  function emit() { status.email = auth && !auth.anon ? auth.email : ''; status.anon = !!(auth && auth.anon); status.signed = !!auth;
+  function emit() { status.email = auth && !auth.anon ? auth.email : ''; status.anon = !!(auth && auth.anon); status.signed = !!auth; status.on = on || !!auth;
     status.last = st.last; status.trash = st.trash || []; status.pending = pending();
     listeners.forEach(function (fn) { try { fn(status); } catch (e) { /* */ } }); }
   function setState(s, err) { status.state = s; status.error = err || ''; emit(); }
@@ -163,7 +166,6 @@
 
   // ---------------------------------------------------------------- qué hay pendiente
   function localPlans() { return H ? H.getPlans() : []; }
-  function hasData() { return localPlans().some(function (p) { return !isEmpty(p); }) || (H && H.getFavs().length) || !!(H && H.getPrefs()); }
   function dirtyPlans() {
     return localPlans().filter(function (p) { var b = st.plans[p.id]; return !isEmpty(p) && (!b || !same(body(p), b.d)); });
   }
@@ -176,8 +178,8 @@
   function ensureSession() {
     if (auth) return Promise.resolve(auth);
     if (st.lost) return Promise.resolve(null);
+    if (!on) return Promise.resolve(null);  // sin activar la copia en la nube no se crea nada
     if (st.off && st.off > Date.now()) return Promise.resolve(null);
-    if (!hasData()) return Promise.resolve(null);  // no se crea nada hasta que guardas algo
     return http('POST', '/auth/v1/signup', { data: {} }).then(function (s) {
       adopt(s); bindAccount(auth.uid); return auth;
     }, function (e) {
@@ -203,11 +205,12 @@
   // force: traer también lo de otros dispositivos aunque aquí no haya nada pendiente
   function run(force) {
     if (!H) return Promise.resolve();
+    if (!auth && !on && !st.lost) { if (status.state !== 'local') setState('local'); return Promise.resolve(); }  // copia en la nube sin activar: nada sale de aquí
     if (!force && auth && !st.lost && !pending() && Date.now() - st.last < 30000) return Promise.resolve();  // nada que subir
     if (busy) { again = true; return Promise.resolve(); }
     if (root.navigator && navigator.onLine === false) { setState(auth ? 'offline' : 'local'); return Promise.resolve(); }
     busy = true; status.busy = true;
-    if (auth || hasData()) setState('syncing');
+    setState('syncing');
     return ensureSession().then(function (a) {
       if (!a) return null;
       return rpc('my_sync').then(apply);
@@ -352,7 +355,7 @@
   function enter(s) {
     if (!s || !s.access_token) return Promise.reject(new Error('sesión'));
     var prev = auth;
-    adopt(s);
+    adopt(s); setOn(true);
     if (!prev || prev.uid !== auth.uid) {
       var orphan = prev && prev.anon ? { rt: prev.rt } : null;
       bindAccount(auth.uid);
@@ -396,11 +399,11 @@
   // ---------------------------------------------------------------- cerrar sesión y borrar cuenta
   function signOut() {
     var t = auth && auth.at;
-    var end = function () { auth = null; keepAuth(); st = freshState(null); keep(); save(LS_MAIL, null); H.setPlans([], { wiped: true }); H.setFavs([]); H.setPrefs(null); setState('local'); };
+    var end = function () { auth = null; keepAuth(); setOn(false); st = freshState(null); keep(); save(LS_MAIL, null); H.setPlans([], { wiped: true }); H.setFavs([]); H.setPrefs(null); setState('local'); };
     return (t ? http('POST', '/auth/v1/logout?scope=local', {}, t).catch(function () {}) : Promise.resolve()).then(end);
   }
   function deleteAccount() {
-    return rpc('delete_my_account', {}).then(function () { auth = null; keepAuth(); st = freshState(null); st.off = Date.now() + 365 * 864e5; keep(); H.setPlans([], { wiped: true }); H.setFavs([]); H.setPrefs(null); setState('local'); });
+    return rpc('delete_my_account', {}).then(function () { auth = null; keepAuth(); setOn(false); st = freshState(null); keep(); H.setPlans([], { wiped: true }); H.setFavs([]); H.setPrefs(null); setState('local'); });
   }
 
   // ---------------------------------------------------------------- lo que usa app.js
@@ -410,12 +413,14 @@
       if (root.addEventListener) {
         root.addEventListener('online', function () { schedule(500, true); });
         root.addEventListener('offline', function () { setState(auth ? 'offline' : 'local'); });
-        document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - st.last > 30000) schedule(300, true); });
-        setInterval(function () { if (auth && !document.hidden) run(true); }, 90000);
+        // Lo de otros dispositivos se trae al volver a la web (pestaña o app), no cada pocos segundos
+        var back = function () { if (auth && Date.now() - st.last > 60000) schedule(300, true); };
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) back(); });
+        root.addEventListener('focus', back);
       }
       var link = null;
       if (LINK && LINK.at) { link = { type: LINK.type, promise: fromLink() }; link.promise.catch(function (e) { setState('error', e.message); }); }
-      else { if (LINK && LINK.error) link = { error: LINK.error }; schedule(auth ? 800 : 4000, true); }
+      else { if (LINK && LINK.error) link = { error: LINK.error }; if (auth || st.lost) schedule(800, true); }
       emit();
       return link;
     },
@@ -423,8 +428,8 @@
     removed: function (id) { if (st.plans[id]) { st.del[id] = 1; keep(); } schedule(); },
     fav: function (id, on) { if (on) { st.fav.add[id] = 1; delete st.fav.rem[id]; } else { st.fav.rem[id] = 1; delete st.fav.add[id]; } keep(); schedule(); },
     prefs: function () { st.prefsDirty = true; keep(); schedule(); },
-    // Tras «Borrar mi cuenta» no se crea otra sola: hasta que lo pidas aquí o entres con tu correo
-    enableCloud: function () { st.off = 0; keep(); return run(true); },
+    // «Activar la copia en la nube»: crea la cuenta anónima y sube lo de este navegador
+    enableCloud: function () { setOn(true); st.off = 0; keep(); clearTimeout(timer); return run(true); },
     syncNow: function () { clearTimeout(timer); return run(true); },
     askEmail: askEmail, verifyCode: verifyCode, pendingEmail: pendingEmail,
     history: planHistory, restore: restore, signOut: signOut, deleteAccount: deleteAccount,

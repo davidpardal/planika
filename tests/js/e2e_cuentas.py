@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(tempfile.gettempdir(), "planika-e2e")
 os.makedirs(OUT, exist_ok=True)
-fails, errors = [], []
+fails, errors, cloud = [], [], []
 
 
 def check(ok, label):
@@ -86,6 +86,8 @@ def main():
                 ctx.add_init_script("window.PLANIKA_SUPABASE_URL = %s; try { localStorage.setItem('planika_analytics_consent', 'rejected'); } catch (e) {}" % json.dumps(mock_url))
                 def route(r, tag=tag):
                     u = r.request.url
+                    if u.startswith(mock_url):
+                        cloud.append((tag, u))
                     if "supabase.co" in u:
                         errors.append("[%s] petición al Supabase real bloqueada: %s" % (tag, u))
                         return r.abort()
@@ -119,21 +121,25 @@ def main():
                 pg.fill("#acctCode", mail(email)["code"]); pg.click("#acctCodeForm button[type=submit]")
                 pg.wait_for_selector(".acct-who", timeout=8000)
 
-            # ---------- móvil A: sin cuenta todavía; al guardar el primer plan se crea la anónima
+            # ---------- móvil A: guarda un plan y un favorito; sin activar la copia en la nube no sale nada
             a = phone("A")
-            a.wait_for_timeout(4500)
-            check(state(a) == "local" and a.evaluate("!PlanikaSync.status().signed"), "sin guardar nada no se crea cuenta (estado %s)" % state(a))
-            a.locator(".addplan").first.tap()
-            check(wait_state(a, "synced"), "primer plan guardado en la nube (cuenta anónima automática)")
-            check(a.evaluate("PlanikaSync.status().anon") is True, "la cuenta es anónima")
-            a.locator(".fav").first.tap(); a.wait_for_timeout(1800)
+            a.locator(".addplan").first.tap(); a.wait_for_timeout(300)
+            a.locator(".fav").first.tap(); a.wait_for_timeout(2500)
+            check(state(a) == "local" and a.evaluate("!PlanikaSync.status().signed"), "guardar no crea cuenta (estado %s)" % state(a))
+            check(not [c for c in cloud if c[0] == "A"], "ninguna petición a Supabase sin activarla (%d)" % len([c for c in cloud if c[0] == "A"]))
+            a.evaluate("document.querySelectorAll('dialog[open]').forEach(d => d.close())")
             a.click("#planPill"); a.wait_for_timeout(300)
             a.click("#planBack"); a.wait_for_timeout(300)
             line = a.inner_text("#cloudLine")
-            check("Guardado en la nube" in line, "«Mis planes» enseña el estado: %r" % line)
+            check("Guarda tus planes en la nube" in line, "«Mis planes» invita a activarla: %r" % line)
             a.screenshot(path=os.path.join(OUT, "cuenta-1-mis-planes.png"))
-            a.click("#cloudLine"); a.wait_for_selector("#acctMail")
-            a.screenshot(path=os.path.join(OUT, "cuenta-2-anonima.png"))
+            a.click("#cloudLine"); a.wait_for_selector('[data-acct="enable"]')
+            a.screenshot(path=os.path.join(OUT, "cuenta-2-activar.png"))
+            a.click('[data-acct="enable"]')
+            check(wait_state(a, "synced"), "al activarla, el plan sube a la nube")
+            check(a.evaluate("PlanikaSync.status().anon") is True, "la cuenta es anónima")
+            a.wait_for_selector("#acctMail")
+            a.screenshot(path=os.path.join(OUT, "cuenta-2b-anonima.png"))
             a.fill("#acctMail", "ana@ejemplo.com"); a.click("#acctMailForm button[type=submit]"); a.wait_for_selector("#acctCode")
             a.screenshot(path=os.path.join(OUT, "cuenta-3-codigo.png"))
             a.fill("#acctCode", mail("ana@ejemplo.com")["code"]); a.click("#acctCodeForm button[type=submit]")

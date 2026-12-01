@@ -2744,6 +2744,48 @@
 "Fes-los servir en un altre mòbil",
 "Úsaos noutro móbil",
 "Use them on another phone"
+],
+"La copia en la nube no está disponible ahora": [
+"Hodeiko kopia ez dago erabilgarri orain",
+"La còpia al núvol no està disponible ara",
+"A copia na nube non está dispoñible agora",
+"Cloud backup isn't available right now"
+],
+"La copia en la nube no está disponible ahora. Tus planes siguen en este navegador.": [
+"Hodeiko kopia ez dago erabilgarri orain. Zure planak nabigatzaile honetan jarraitzen dute.",
+"La còpia al núvol no està disponible ara. Els teus plans continuen en aquest navegador.",
+"A copia na nube non está dispoñible agora. Os teus plans seguen neste navegador.",
+"Cloud backup isn't available right now. Your plans are still in this browser."
+],
+"Guarda tus planes en la nube": [
+"Gorde zure planak hodeian",
+"Desa els teus plans al núvol",
+"Garda os teus plans na nube",
+"Save your plans to the cloud"
+],
+"Ahora tus planes, favoritos y preferencias solo están en este navegador. Activa la copia en la nube para no perderlos si cambias de móvil y, con tu correo, usarlos en otros.": [
+"Orain zure planak, gogokoak eta hobespenak nabigatzaile honetan bakarrik daude. Aktibatu hodeiko kopia mugikorrez aldatzen baduzu ez galtzeko eta, zure posta elektronikoarekin, beste batzuetan erabiltzeko.",
+"Ara els teus plans, preferits i preferències només són en aquest navegador. Activa la còpia al núvol per no perdre'ls si canvies de mòbil i, amb el teu correu, fer-los servir en altres.",
+"Agora os teus plans, favoritos e preferencias só están neste navegador. Activa a copia na nube para non perdelos se cambias de móbil e, co teu correo, usalos noutros.",
+"Right now your plans, favourites and preferences are only in this browser. Turn on cloud backup so you don't lose them if you change phones and, with your email, use them on other devices."
+],
+"¿Ya la tienes en otro móvil? Entra con tu correo:": [
+"Beste mugikor batean baduzu jada? Sartu zure posta elektronikoarekin:",
+"Ja la tens en un altre mòbil? Entra amb el teu correu:",
+"Xa a tes noutro móbil? Entra co teu correo:",
+"Already using it on another phone? Sign in with your email:"
+],
+"Copia en la nube activada": [
+"Hodeiko kopia aktibatuta",
+"Còpia al núvol activada",
+"Copia na nube activada",
+"Cloud backup turned on"
+],
+"Necesitas conexión para activarla": [
+"Konexioa behar duzu aktibatzeko",
+"Necessites connexió per activar-la",
+"Necesitas conexión para activala",
+"You need a connection to turn it on"
 ]
 };
   /*END*/

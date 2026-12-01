@@ -1,9 +1,14 @@
 # Cuentas y copia en la nube
 
-«Mis planes», los favoritos y las preferencias se guardan primero en el navegador (como siempre) y, desde que guardas
-algo, también en la nube, con una **cuenta anónima** que se crea sola. Para usarlos en otro móvil, en «Tu cuenta»
-(menú «Mi Planika» o la línea ☁️ de «Mis planes») se añade un correo: llega un enlace y un código de 6 cifras. El
-código sirve también en la app de la pantalla de inicio del iPhone, que no abre los enlaces del correo.
+«Mis planes», los favoritos y las preferencias se guardan en el navegador (como siempre). La **copia en la nube la
+activa cada persona** en «Tu cuenta» (menú «Mi Planika» o la línea ☁️ de «Mis planes»): con «Activar la copia en la
+nube» se crea una **cuenta anónima** y se sube lo de ese navegador; también se activa al entrar con un correo. Hasta
+entonces no se crea ninguna cuenta ni sale nada del navegador (la clave `planika_cloud` recuerda que está activada).
+Para usarlos en otro móvil se añade un correo: llega un enlace y un código de 6 cifras. El código sirve también en la
+app de la pantalla de inicio del iPhone, que no abre los enlaces del correo.
+
+Lo de otros dispositivos se trae al abrir la web y al volver a ella (pestaña o app), no con un sondeo periódico, y
+`my_sync` apunta la última conexión como mucho una vez al día.
 
 | Pieza | Qué hace |
 |---|---|
@@ -17,7 +22,7 @@ código sirve también en la app de la pantalla de inicio del iPhone, que no abr
   lo que hay y el navegador junta los cambios (por actividad y por plan propio). Si los dos dispositivos cambian lo
   mismo, se queda lo de este y lo otro sigue en las versiones anteriores; si los dos cambian el mismo plan propio,
   se guardan los dos.
-- **Versiones:** cada cambio guardado crea una versión (las 20 últimas por plan; mínimo 30 días). Restaurar crea otra.
+- **Versiones:** cada cambio guardado crea una versión (las 20 últimas por plan; las de más de 30 días se limpian, salvo las 3 últimas). Restaurar crea otra.
 - **Papelera:** borrar un plan lo deja 30 días en «Tu cuenta → Papelera».
 - **Sin conexión:** los cambios esperan en el navegador y se suben al volver.
 - **Limpiezas (pg_cron):** la de «altas sin confirmar» ya **no** toca las cuentas anónimas; las anónimas sin uso en

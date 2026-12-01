@@ -38,12 +38,16 @@ test('sin nada guardado no se crea ninguna cuenta', async () => {
   m.close();
 });
 
-test('primer guardado: cuenta anónima automática y todo sube (planes, favoritos, preferencias)', async () => {
+test('sin activar la copia en la nube no sale nada; al activarla, cuenta anónima y todo sube (planes, favoritos, preferencias)', async () => {
   const m = await createMock(); const a = device(m.url);
   a.app.plans = [plan('p1', 'Sábado', [['ev1', '2026-12-05']], [{ d: '2026-12-05', t: '14:00', x: 'Comer' }])];
   a.app.favs = ['ev9']; a.app.prefs = { prov: '01' };
-  a.S.touch(); await a.sync();
-  assert.equal(a.S.status().state, 'synced'); assert.equal(a.S.status().anon, true);
+  a.S.touch(); a.S.fav('ev9', true); a.S.prefs(); await a.sync();
+  assert.equal(m.S.calls.length, 0, 'guardar no crea cuenta ni llama al servidor'); assert.equal(a.S.status().state, 'local');
+  assert.equal(a.S.status().on, false);
+  await a.S.enableCloud();
+  assert.equal(a.S.status().state, 'synced'); assert.equal(a.S.status().anon, true); assert.equal(a.S.status().on, true);
+  assert.equal(a.store.planika_cloud, '1', 'se recuerda que está activada');
   const uid = Object.keys(m.S.users)[0];
   assert.equal(m.S.plans[uid + '|p1'].data.n, 'Sábado');
   assert.ok(m.S.plans[uid + '|p1'].data.o[0].id, 'los planes propios llevan id');
@@ -55,14 +59,14 @@ test('primer guardado: cuenta anónima automática y todo sube (planes, favorito
 test('añadir correo a la cuenta anónima (código) y entrar desde otro móvil: mismos datos, sin perder los del nuevo', async () => {
   const m = await createMock(); const a = device(m.url, 'iPhone'), b = device(m.url, 'Android');
   a.app.plans = [plan('p1', 'Puente', [['ev1', '2026-12-06']])]; a.app.favs = ['ev1'];
-  await a.sync();
+  await a.S.enableCloud();
   const uidA = a.S._.auth().uid;
   assert.equal(await a.S.askEmail('ana@ejemplo.com'), 'email_change');
   await a.S.verifyCode(m.S.mail['ana@ejemplo.com'].code);
   assert.equal(a.S.status().email, 'ana@ejemplo.com'); assert.equal(a.S._.auth().uid, uidA, 'la misma cuenta, ahora con correo');
   // el móvil nuevo ya tenía algo suyo (y su propia cuenta anónima)
   b.app.plans = [plan('p2', 'Cena', [['ev2', '2026-12-07']])]; b.app.favs = ['ev2'];
-  await b.sync();
+  await b.S.enableCloud();
   const uidBanon = b.S._.auth().uid;
   assert.equal(await b.S.askEmail('Ana@Ejemplo.com '), 'email', 'ese correo ya tiene cuenta: se entra en ella');
   await b.S.verifyCode(m.S.mail['ana@ejemplo.com'].code);
@@ -77,7 +81,7 @@ test('añadir correo a la cuenta anónima (código) y entrar desde otro móvil: 
 
 test('vuelta desde el enlace del correo (#access_token=…)', async () => {
   const m = await createMock(); const a = device(m.url);
-  a.app.plans = [plan('p1', 'X', [['e', '2026-12-05']])]; await a.sync();
+  a.app.plans = [plan('p1', 'X', [['e', '2026-12-05']])]; await a.S.enableCloud();
   await a.S.askEmail('leo@ejemplo.com');
   // el enlace abre la web con la sesión en el #: se simula una pestaña nueva del mismo navegador
   const r = await fetch(m.url + '/auth/v1/verify', { method: 'POST', headers: { apikey: 'k' }, body: JSON.stringify({ type: 'email_change', email: 'leo@ejemplo.com', token: m.S.mail['leo@ejemplo.com'].code }) }).then((x) => x.json());
@@ -97,7 +101,7 @@ test('vuelta desde el enlace del correo (#access_token=…)', async () => {
 test('cambios a la vez en dos dispositivos sin conexión: se juntan sin perder nada', async () => {
   const m = await createMock(); const a = device(m.url), b = device(m.url);
   a.app.plans = [plan('p1', 'Navidad', [['ev1', '2026-12-05']], [{ id: 'n1', d: '2026-12-05', t: '14:00', x: 'Comida' }])];
-  await a.sync(); await a.S.askEmail('eva@ejemplo.com'); await a.S.verifyCode(m.S.mail['eva@ejemplo.com'].code);
+  await a.S.enableCloud(); await a.S.askEmail('eva@ejemplo.com'); await a.S.verifyCode(m.S.mail['eva@ejemplo.com'].code);
   await b.S.askEmail('eva@ejemplo.com'); await b.S.verifyCode(m.S.mail['eva@ejemplo.com'].code);
   assert.equal(b.app.plans.length, 1);
   a.offline(true); b.offline(true);
@@ -119,7 +123,7 @@ test('cambios a la vez en dos dispositivos sin conexión: se juntan sin perder n
 test('borrar en un dispositivo → papelera en todos; recuperar y restaurar versiones', async () => {
   const m = await createMock(); const a = device(m.url), b = device(m.url);
   a.app.plans = [plan('p1', 'Ruta', [['ev1', '2026-12-05'], ['ev2', '2026-12-05']])];
-  await a.sync(); await a.S.askEmail('max@ejemplo.com'); await a.S.verifyCode(m.S.mail['max@ejemplo.com'].code);
+  await a.S.enableCloud(); await a.S.askEmail('max@ejemplo.com'); await a.S.verifyCode(m.S.mail['max@ejemplo.com'].code);
   await b.S.askEmail('max@ejemplo.com'); await b.S.verifyCode(m.S.mail['max@ejemplo.com'].code);
   a.app.plans[0].i = []; a.S.touch(); await a.sync();             // quita todo por error…
   a.app.plans = []; a.S.removed('p1'); await a.sync();             // …y lo borra
@@ -139,7 +143,7 @@ test('borrar en un dispositivo → papelera en todos; recuperar y restaurar vers
 
 test('error del servidor: no se pierde nada y se reintenta', async () => {
   const m = await createMock(); const a = device(m.url);
-  a.app.plans = [plan('p1', 'A', [['e', '2026-12-05']])]; await a.sync();
+  a.app.plans = [plan('p1', 'A', [['e', '2026-12-05']])]; await a.S.enableCloud();
   a.app.plans[0].n = 'B'; a.S.touch(); m.S.failNext = 1;
   await a.sync();
   assert.equal(a.S.status().state, 'error'); assert.equal(a.S.status().pending, 1);
@@ -153,6 +157,8 @@ test('si las cuentas anónimas están desactivadas, todo sigue en el navegador c
   const m = await createMock({ anonymous: false }); const a = device(m.url);
   a.app.plans = [plan('p1', 'A', [['e', '2026-12-05']])];
   await a.sync();
+  assert.equal(m.S.calls.length, 0, 'sin activarla no se intenta nada');
+  await a.S.enableCloud();
   assert.equal(a.S.status().state, 'off'); assert.equal(a.app.plans.length, 1);
   await a.sync();
   assert.equal(m.S.calls.filter((c) => c.includes('signup')).length, 1, 'no insiste en cada guardado');
@@ -161,7 +167,7 @@ test('si las cuentas anónimas están desactivadas, todo sigue en el navegador c
 
 test('favoritos y preferencias viajan entre dispositivos (también al quitar)', async () => {
   const m = await createMock(); const a = device(m.url), b = device(m.url);
-  a.app.favs = ['e1', 'e2']; a.app.prefs = { prov: '48' }; a.S.touch(); await a.sync();
+  a.app.favs = ['e1', 'e2']; a.app.prefs = { prov: '48' }; a.S.touch(); await a.S.enableCloud();
   await a.S.askEmail('sol@ejemplo.com'); await a.S.verifyCode(m.S.mail['sol@ejemplo.com'].code);
   await b.S.askEmail('sol@ejemplo.com'); await b.S.verifyCode(m.S.mail['sol@ejemplo.com'].code);
   assert.deepEqual(b.app.favs.sort(), ['e1', 'e2']); assert.deepEqual(b.app.prefs, { prov: '48' });
@@ -173,10 +179,10 @@ test('favoritos y preferencias viajan entre dispositivos (también al quitar)', 
 
 test('cerrar sesión deja este dispositivo limpio; borrar la cuenta borra los datos del servidor', async () => {
   const m = await createMock(); const a = device(m.url);
-  a.app.plans = [plan('p1', 'A', [['e', '2026-12-05']])]; await a.sync();
+  a.app.plans = [plan('p1', 'A', [['e', '2026-12-05']])]; await a.S.enableCloud();
   await a.S.askEmail('noa@ejemplo.com'); await a.S.verifyCode(m.S.mail['noa@ejemplo.com'].code);
   await a.S.signOut();
-  assert.equal(a.app.plans.length, 0); assert.equal(a.S.status().signed, false);
+  assert.equal(a.app.plans.length, 0); assert.equal(a.S.status().signed, false); assert.equal(a.S.status().on, false, 'cerrar sesión desactiva la copia aquí');
   assert.equal(Object.keys(m.S.plans).length, 1, 'en la nube sigue todo');
   await a.S.askEmail('noa@ejemplo.com'); await a.S.verifyCode(m.S.mail['noa@ejemplo.com'].code);
   assert.equal(a.app.plans.length, 1, 'al volver a entrar, vuelve');
@@ -184,6 +190,16 @@ test('cerrar sesión deja este dispositivo limpio; borrar la cuenta borra los da
   assert.equal(Object.keys(m.S.plans).length, 0); assert.equal(Object.keys(m.S.users).length, 0);
   a.app.plans = [plan('p9', 'Nuevo', [['e', '2026-12-05']])]; await a.sync();
   assert.equal(Object.keys(m.S.users).length, 0, 'tras borrar la cuenta no se crea otra sola');
+  m.close();
+});
+
+test('entrar con el correo sin haber activado nada: la copia queda activada', async () => {
+  const m = await createMock(); const a = device(m.url);
+  a.app.plans = [plan('p1', 'Puente', [['ev1', '2026-12-06']])];
+  assert.equal(await a.S.askEmail('iker@ejemplo.com'), 'email');
+  await a.S.verifyCode(m.S.mail['iker@ejemplo.com'].code);
+  assert.equal(a.S.status().on, true); assert.equal(a.S.status().email, 'iker@ejemplo.com');
+  assert.equal(Object.values(m.S.plans)[0].data.n, 'Puente', 'lo de este navegador sube a la cuenta');
   m.close();
 });
 

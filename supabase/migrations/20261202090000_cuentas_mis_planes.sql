@@ -1,12 +1,14 @@
 -- Cuentas de Planika: «Mis planes», favoritos y preferencias en la nube, en todos tus dispositivos.
 --
 -- Cómo funciona:
--- - La web crea una cuenta ANÓNIMA (Supabase Auth) la primera vez que guardas algo (un plan, un favorito o tus
---   preferencias). No pide nada. Para usarla en otro móvil se le añade un correo (enlace mágico o código).
+-- - La copia en la nube la activa cada persona («Activar la copia en la nube» o entrar con su correo). Al activarla,
+--   la web crea una cuenta ANÓNIMA (Supabase Auth): no pide nada. Para usarla en otro móvil se le añade un correo
+--   (enlace mágico o código). Sin activarla, nada sale del navegador.
 -- - Todo se guarda primero en el navegador y se sube después: funciona sin conexión.
 -- - Cada plan lleva versión. Guardar exige la versión de la que partías (control optimista): si otro dispositivo
 --   guardó antes, el servidor no pisa nada y devuelve lo que hay para que el navegador junte los cambios.
--- - Cada versión guardada se conserva (las 20 últimas por plan y, como mínimo, 30 días) y se puede restaurar.
+-- - Se conservan las 20 últimas versiones de cada plan (las de más de 30 días se limpian, salvo las 3 últimas) y se
+--   pueden restaurar.
 -- - Borrar un plan lo manda a la papelera: se puede recuperar durante 30 días.
 -- - Seguridad por fila: cada persona solo ve lo suyo. Se escribe solo con las funciones de abajo.
 
@@ -88,8 +90,10 @@ begin
   if v_uid is null then
     raise exception 'Hace falta una sesión' using errcode = '42501';
   end if;
+  -- última conexión: como mucho una escritura al día por persona (no en cada sincronización)
   insert into public.profiles (user_id, last_seen) values (v_uid, now())
-    on conflict (user_id) do update set last_seen = now();
+    on conflict (user_id) do update set last_seen = now()
+    where public.profiles.last_seen is null or public.profiles.last_seen < now() - interval '1 day';
   return jsonb_build_object(
     'plans', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'data', p.data, 'version', p.version,
                                                            'deleted_at', p.deleted_at, 'updated_at', p.updated_at))

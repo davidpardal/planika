@@ -77,6 +77,17 @@ r = await as(A, `select public.my_sync() s`);
 assert.deepEqual(r[0].s.prefs, { prov: '01', cats: ['musica'] }); assert.equal(r[0].s.favorites.length, 3);
 await assert.rejects(as(A, `select public.my_prefs_save('[1]'::jsonb)`), /no válidas/);
 console.log('✓ favoritos y preferencias');
+// última conexión: como mucho una escritura al día (no en cada sincronización)
+await db.exec(`update public.profiles set last_seen = now() - interval '2 hours' where user_id = '${A}'`);
+let seen = (await db.query(`select last_seen from public.profiles where user_id = '${A}'`)).rows[0].last_seen;
+await as(A, `select public.my_sync()`);
+r = (await db.query(`select last_seen from public.profiles where user_id = '${A}'`)).rows;
+assert.equal(+r[0].last_seen, +seen, 'menos de un día: no se vuelve a escribir');
+await db.exec(`update public.profiles set last_seen = now() - interval '2 days' where user_id = '${A}'`);
+await as(A, `select public.my_sync()`);
+r = (await db.query(`select last_seen > now() - interval '1 minute' as fresh from public.profiles where user_id = '${A}'`)).rows;
+assert.equal(r[0].fresh, true, 'más de un día: se actualiza');
+console.log('✓ última conexión, una vez al día');
 // versiones: solo las 20 últimas
 for (let v = 4; v < 30; v++) await as(A, `select * from public.user_plan_save('p1', $1::jsonb, ${v})`, [plan('v' + v)]);
 r = await as(A, `select count(*)::int n, min(plan_version) mn from public.user_plan_history('p1')`);

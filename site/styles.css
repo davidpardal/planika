@@ -549,6 +549,7 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .acct-state { margin: 0 0 12px; padding: 8px 12px; border: var(--b2); border-radius: var(--r-in); background: #e9fbf8; font-weight: 700; font-size: 14px; }
 .acct-h { margin: 18px 0 6px; font-size: 17px; }
 .acct-txt { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+.acct-on { margin: 2px 0 16px; }  /* «Activar la copia en la nube», separado de «¿Ya la tienes…?» */
 .acct-who { margin: 0 0 6px; font-size: 15px; overflow-wrap: anywhere; }
 .acct-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
 .acct-form p { flex: 1 0 100%; margin: 0; font-size: 14px; overflow-wrap: anywhere; }
