@@ -2288,6 +2288,90 @@
 "{n} plans desats",
 "{n} plans gardados",
 "{n} saved plans"
+],
+"Solo yo puedo cambiarlo": [
+"Nik bakarrik alda dezaket",
+"Només jo el puc canviar",
+"Só eu podo cambialo",
+"Only I can change it"
+],
+"Es un plan en vivo de solo lectura: guárdalo y verás los cambios de quien lo creó.": [
+"Irakurtzeko soilik den zuzeneko plana da: gorde eta sortzailearen aldaketak ikusiko dituzu.",
+"És un pla en directe només de lectura: desa'l i veuràs els canvis de qui l'ha creat.",
+"É un plan en vivo só de lectura: gárdao e verás os cambios de quen o creou.",
+"This is a read-only live plan: save it to see the creator's changes."
+],
+"Solo tú puedes cambiarlo: los demás lo ven y les llegan tus cambios.": [
+"Zuk bakarrik alda dezakezu: besteek ikusten dute eta zure aldaketak iristen zaizkie.",
+"Només tu el pots canviar: els altres el veuen i els arriben els teus canvis.",
+"Só ti podes cambialo: os demais véno e chéganlles os teus cambios.",
+"Only you can change it: others can see it and get your changes."
+],
+"Solo lectura: quien lo creó no permite cambios. Pulsa «Hacer mi copia» para tener tu versión.": [
+"Irakurtzeko soilik: sortzaileak ez du aldaketarik onartzen. Sakatu «Egin nire kopia» zure bertsioa izateko.",
+"Només lectura: qui l'ha creat no permet canvis. Prem «Fes la meva còpia» per tenir la teva versió.",
+"Só lectura: quen o creou non permite cambios. Preme «Facer a miña copia» para ter a túa versión.",
+"Read-only: the creator doesn't allow changes. Tap «Make my copy» to get your own version."
+],
+"Hacer mi copia": [
+"Egin nire kopia",
+"Fes la meva còpia",
+"Facer a miña copia",
+"Make my copy"
+],
+"Bloqueado": [
+"Blokeatuta",
+"Bloquejat",
+"Bloqueado",
+"Locked"
+],
+"Solo lectura": [
+"Irakurtzeko soilik",
+"Només lectura",
+"Só lectura",
+"Read-only"
+],
+"Bloqueado: solo tú puedes cambiarlo": [
+"Blokeatuta: zuk bakarrik alda dezakezu",
+"Bloquejat: només tu el pots canviar",
+"Bloqueado: só ti podes cambialo",
+"Locked: only you can change it"
+],
+"Desbloqueado: quien tenga el enlace puede cambiarlo": [
+"Desblokeatuta: esteka duenak alda dezake",
+"Desbloquejat: qui tingui l'enllaç el pot canviar",
+"Desbloqueado: quen teña a ligazón pode cambialo",
+"Unlocked: anyone with the link can change it"
+],
+"Solo quien creó el plan puede bloquearlo": [
+"Plana sortu zuenak bakarrik blokea dezake",
+"Només qui va crear el pla el pot bloquejar",
+"Só quen creou o plan pode bloquealo",
+"Only the plan's creator can lock it"
+],
+"No se ha podido cambiar. Prueba en un rato.": [
+"Ezin izan da aldatu. Saiatu geroago.",
+"No s'ha pogut canviar. Prova-ho d'aquí a una estona.",
+"Non se puido cambiar. Proba nun anaco.",
+"Couldn't change it. Try again in a while."
+],
+"«{p}» es de solo lectura: no se han guardado tus cambios": [
+"«{p}» irakurtzeko soilik da: ez dira zure aldaketak gorde",
+"«{p}» és només de lectura: no s'han desat els teus canvis",
+"«{p}» é só de lectura: non se gardaron os teus cambios",
+"«{p}» is read-only: your changes weren't saved"
+],
+"🔒 «{p}» ahora es de solo lectura": [
+"🔒 «{p}» orain irakurtzeko soilik da",
+"🔒 «{p}» ara és només de lectura",
+"🔒 «{p}» agora é só de lectura",
+"🔒 «{p}» is now read-only"
+],
+"«{p}» se puede volver a editar": [
+"«{p}» berriro edita daiteke",
+"«{p}» es pot tornar a editar",
+"«{p}» pódese volver editar",
+"«{p}» can be edited again"
 ]
 };
   /*END*/
