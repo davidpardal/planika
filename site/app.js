@@ -1040,7 +1040,15 @@
         .map(function (x) { return { d: x.d, t: /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', x: x.x.slice(0, 80) }; }).slice(0, 20)
     };
     // Plan compartido en vivo: id del servidor (va en el enlace), versión y huella de lo último sincronizado
-    if (typeof p.s === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.s)) { q.s = p.s; q.v = Math.max(0, parseInt(p.v, 10) || 0); q.h = String(p.h || '').slice(0, 16); }
+    if (typeof p.s === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.s)) {
+      q.s = p.s; q.v = Math.max(0, parseInt(p.v, 10) || 0); q.h = String(p.h || '').slice(0, 16);
+      // Bloqueo: k es la clave secreta de quien lo creó (solo en su móvil; el servidor guarda su huella), lk si está
+      // bloqueado, ow si ya tiene dueño y st si hay que traer la versión del servidor (cambios rechazados por bloqueo)
+      if (typeof p.k === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.k)) q.k = p.k;
+      if (p.lk) q.lk = true;
+      if (p.ow) q.ow = true;
+      if (p.st) q.st = true;
+    }
     return q;
   }
   function loadPlans() {
@@ -1071,6 +1079,8 @@
   // Un plan es «pasado» cuando ya pasaron todos sus días; no se borra nunca solo, va a «Pasados»
   function isPast(p) { var d = planDays(p); return !!d.length && d[d.length - 1] < TODAY; }
   function livePlans() { return store.p.filter(function (p) { return !isPast(p); }); }
+  // Un plan compartido bloqueado por quien lo creó solo se puede cambiar desde su móvil (el que tiene la clave)
+  function canEdit(p) { return !p || !(p.s && p.lk && !p.k); }
   function sortPlans(ps) {  // por el primer día; los vacíos, al final
     return ps.slice().sort(function (a, b) { var x = planDays(a)[0] || '9', y = planDays(b)[0] || '9'; return x < y ? -1 : x > y ? 1 : 0; });
   }
@@ -1126,7 +1136,7 @@
   // «＋ Mi plan»: con un solo plan (o ninguno) se añade directamente; con varios, se pregunta a cuál
   function togglePlan(id, thenOpen) {
     if (!byId(id)) return;
-    var live = livePlans();
+    var live = livePlans().filter(canEdit);
     if (live.length > 1) { openPick(id, thenOpen); return; }
     var p = live[0];
     if (!p) { if (!makeRoom()) return; p = addPlan(cleanPlan(null)); }
@@ -1155,7 +1165,7 @@
     if (ni) bits.push(ni === 1 ? tr('1 plan') : tr('{n} planes', { n: ni }));
     if (no) bits.push(no === 1 ? tr('1 plan propio') : tr('{n} planes propios', { n: no }));
     if (!ni && !no) bits.push(tr('Vacío'));
-    if (p.s) bits.push('👥 ' + tr('Compartido'));
+    if (p.s) bits.push(p.lk ? '🔒 ' + tr(p.k ? 'Bloqueado' : 'Solo lectura') : '👥 ' + tr('Compartido'));
     return bits.join(' · ');
   }
   function planRow(p, cls, attr, sub, on) {
@@ -1166,7 +1176,7 @@
     var e = BY_ID[id];
     if (!e) return;
     pickFor = id; pickThenOpen = !!thenOpen;
-    var live = sortPlans(livePlans());
+    var live = sortPlans(livePlans().filter(canEdit));
     if (plan && live.indexOf(plan) > 0) { live.splice(live.indexOf(plan), 1); live.unshift(plan); }
     $('pickEv').textContent = title(e);
     $('pickList').innerHTML = live.map(function (p, k) {
@@ -1275,13 +1285,21 @@
     return rows;
   }
   function renderPlan() {
-    var p = sharedPlan || plan, shared = !!sharedPlan;
+    var p = sharedPlan || plan, shared = !!sharedPlan, ro = shared || !canEdit(p);  // ro: solo lectura
     var rows = planRows(p), h = '', lastDay = '', prev = null, pop = 0;  // pop: los mismos 4 colores que las tarjetas, en orden
-    $('planName').value = p.n; $('planName').readOnly = shared;
+    $('planName').value = p.n; $('planName').readOnly = ro;
     $('planShared').hidden = !shared;
     $('planLive').hidden = !p.s;
-    $('planLive').textContent = '👥 ' + (shared ? tr('Es un plan en vivo: guárdalo y verás los cambios que hagan los demás.')
-      : tr('Plan compartido: quien tenga el enlace lo ve y lo edita, y los cambios les llegan a todos.'));
+    $('planLive').textContent = shared ? (p.lk ? '🔒 ' + tr('Es un plan en vivo de solo lectura: guárdalo y verás los cambios de quien lo creó.')
+        : '👥 ' + tr('Es un plan en vivo: guárdalo y verás los cambios que hagan los demás.'))
+      : p.lk && p.k ? '🔒 ' + tr('Solo tú puedes cambiarlo: los demás lo ven y les llegan tus cambios.')
+      : p.lk ? '🔒 ' + tr('Solo lectura: quien lo creó no permite cambios. Pulsa «Hacer mi copia» para tener tu versión.')
+      : '👥 ' + tr('Plan compartido: quien tenga el enlace lo ve y lo edita, y los cambios les llegan a todos.');
+    // Interruptor de bloqueo: para quien lo creó (o, en planes compartidos antes de esto, para el primero que lo use)
+    $('planLockWrap').hidden = shared || !p.s || !(p.k || !p.ow);
+    $('planLock').checked = !!p.lk;
+    $('planAdd').hidden = ro;
+    $('planDup').textContent = tr(ro && !shared ? 'Hacer mi copia' : 'Duplicar');
     if (!rows.length) {
       h = '<div class="empty">' + tr('Tu plan está vacío. Pulsa «＋ Mi plan» en cualquier plan de la lista o de su ficha, o apunta abajo un plan propio (comer, quedar…). Todo sale aquí, ordenado por hora.') + '</div>';
     }
@@ -1299,7 +1317,7 @@
         var gap = mins(r.t) - mins(prev.t);
         h += '<div class="plan-warn">⚠ ' + (gap <= 0 ? tr('Empieza a la vez que el anterior') : tr('Empieza solo {n} min después del anterior', { n: gap })) + '</div>';
       }
-      if (r.note != null && !shared && noteEdit && p.o[r.k] === noteEdit) {
+      if (r.note != null && !ro && noteEdit && p.o[r.k] === noteEdit) {
         // Editando: día, hora y nombre en su sitio; «Guardar» lo recoloca por hora
         h += '<form class="plan-item note editing" data-note-form="' + r.k + '">' +
           '<input type="date" class="ne-d" value="' + r.d + '" required aria-label="' + tr('Día') + '">' +
@@ -1309,27 +1327,27 @@
           '<button type="button" class="linklike" data-note-cancel>' + tr('Cancelar') + '</button></span></form>';
       } else if (r.note != null) {
         h += '<div class="plan-item note"><span class="tm">' + (r.t || '—') + '</span>' +
-          (shared ? '<div><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>'
+          (ro ? '<div><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>'
             : '<div class="ne-open" data-plan-edit="' + r.k + '"><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>' +
               '<button type="button" class="plan-ed" data-plan-edit="' + r.k + '" aria-label="' + tr('Editar plan propio') + '">✎</button>' +
               '<button type="button" class="plan-x" data-plan-note="' + r.k + '" aria-label="' + tr('Quitar plan propio') + '">✕</button>') + '</div>';
       } else if (!r.e) {
         h += '<div class="plan-item gone"><span class="tm">—</span><div><b>' + tr('Este plan ya no está en la agenda') + '</b><span>' + tr('Puede que se haya cancelado o que ya haya pasado') + '</span></div>' +
-          (shared ? '' : '<button type="button" class="plan-x" data-plan-del="' + r.id + '" aria-label="' + tr('Quitar') + '">✕</button>') + '</div>';
+          (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + r.id + '" aria-label="' + tr('Quitar') + '">✕</button>') + '</div>';
       } else {
         var e = r.e, where = [e.venue, e.city].filter(Boolean).join(' · ');
         var price = e.free ? tr('Gratis') : e.price;
         h += '<div class="plan-item pop' + (pop++ % 4) + '"><span class="tm">' + (r.t || tr('Todo el día')) + '</span><div><a href="' + esc(evFile(e)) + '"><b>' + esc(title(e)) + '</b></a>' +
           '<span>' + esc([where, price].filter(Boolean).join(' · ')) + '</span></div>' +
-          (shared ? '' : '<button type="button" class="plan-x" data-plan-del="' + e.id + '" aria-label="' + tr('Quitar del plan') + '">✕</button>') + '</div>';
+          (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + e.id + '" aria-label="' + tr('Quitar del plan') + '">✕</button>') + '</div>';
       }
       prev = r;
     });
     $('planList').innerHTML = h;
-    $('planNoteForm').hidden = shared;
+    $('planNoteForm').hidden = ro;
     $('planActions').hidden = shared;
     // Día del plan propio: los días del plan y «Otro día…» (calendario); con el plan vacío, directamente el calendario
-    var days = shared ? [] : planDays(), sel = $('planNoteDay'), want = sel.dataset.pref || sel.value;
+    var days = ro ? [] : planDays(), sel = $('planNoteDay'), want = sel.dataset.pref || sel.value;
     sel.dataset.pref = '';
     sel.innerHTML = days.map(function (d) { return '<option value="' + d + '">' + esc(fmtD(d).replace(',', '')) + '</option>'; }).join('') +
       '<option value="">' + esc(tr('Otro día…')) + '</option>';
@@ -1359,7 +1377,7 @@
     return lines.join('\n');
   }
   function liveEnsure(p) {
-    if (!p.s) { p.s = liveId(); p.v = 0; p.h = ''; persist(); track('plan_live_new'); if ($('planDlg').open && !sharedPlan) renderPlan(); }
+    if (!p.s) { p.s = liveId(); p.k = liveId(); p.ow = true; p.v = 0; p.h = ''; persist(); track('plan_live_new'); if ($('planDlg').open && !sharedPlan) renderPlan(); }
     livePush();  // se crea en el servidor mientras eliges con quién compartirlo
     return liveURL(p);
   }
@@ -1468,12 +1486,17 @@
     liveBusy = true;
     return Promise.all(todo.map(function (p) {
       var h = liveHash(p), body = liveBody(p);
-      var req = p.v ? liveCall('shared_plan_save', { p_id: p.s, p_plan: body }) : liveCall('shared_plan_create', { p_id: p.s, p_plan: body });
+      var req = p.v ? liveCall('shared_plan_save', { p_id: p.s, p_plan: body, p_key: p.k || null })
+        : liveCall('shared_plan_create', { p_id: p.s, p_plan: body, p_owner: p.k || null });
       return req.then(function (rows) {
         if (!rows.length) { p.v = 0; return; }  // ya no estaba en el servidor (6 meses sin cambios): se vuelve a crear con el mismo enlace
         p.v = rows[0].plan_version; p.h = h;
       }, function (e) {
         if (!p.v && e.status === 409) p.v = 1;  // ya se había creado (se perdió la respuesta): la próxima vez se guarda
+        if (e.status === 423) {  // lo han bloqueado: tus cambios no se guardan y se trae lo que hay en el servidor
+          p.lk = true; p.st = true; p.h = liveHash(p);  // el aviso sale al traer la versión buena (livePull)
+          setTimeout(livePull, 300);
+        }
       });
     })).then(function () { liveBusy = false; persist(); if (store.p.some(function (p) { return liveDirty(p) && p.v; })) liveSoon(); });
   }
@@ -1484,19 +1507,25 @@
     return livePush().then(function () {
       return liveCall('shared_plan_get', { p_ids: mine.map(function (p) { return p.s; }) });
     }).then(function (rows) {
-      var changed = [];
+      var changed = [], locks = [], rejected = [];
       rows.forEach(function (r) {
         var p = store.p.filter(function (x) { return x.s === r.plan_id; })[0];
-        if (!p || liveDirty(p) || r.plan_version <= p.v) return;  // con cambios tuyos sin subir, se queda lo tuyo
+        if (!p) return;
+        if (r.plan_locked != null && !!p.lk !== !!r.plan_locked) { p.lk = !!r.plan_locked; if (!p.k) locks.push(p); }
+        if (r.plan_owned != null) p.ow = !!r.plan_owned;
+        if (!p.st && (liveDirty(p) || r.plan_version <= p.v)) return;  // con cambios tuyos sin subir, se queda lo tuyo
         var q = cleanPlan(r.plan), ids = p.i.map(function (x) { return x[0]; });
-        p.n = q.n; p.i = q.i; p.o = q.o; p.v = r.plan_version; p.h = liveHash(p);
+        if (p.st) rejected.push(p);
+        p.n = q.n; p.i = q.i; p.o = q.o; p.v = r.plan_version; p.h = liveHash(p); delete p.st;
         ids.concat(p.i.map(function (x) { return x[0]; })).forEach(syncPlanBtns);
         changed.push(p);
       });
-      if (!changed.length) return;
+      if (!changed.length && !locks.length) return;
       savePlan();
       if ($('planDlg').open && !sharedPlan) redraw();
-      toast(tr('«{p}» se ha actualizado', { p: planTitle(changed[0]) }));
+      if (rejected.length) toast(tr('«{p}» es de solo lectura: no se han guardado tus cambios', { p: planTitle(rejected[0]) }));
+      else if (locks.length) toast(tr(locks[0].lk ? '🔒 «{p}» ahora es de solo lectura' : '«{p}» se puede volver a editar', { p: planTitle(locks[0]) }));
+      else toast(tr('«{p}» se ha actualizado', { p: planTitle(changed[0]) }));
     }).catch(function () { /* sin conexión: se intentará más tarde */ });
   }
   function livePullSoon() { if (Date.now() - lastPull > 5000) livePull(); }
@@ -1507,6 +1536,8 @@
       if (!rows.length) { toast(tr('Ese plan compartido ya no existe')); return; }
       var q = cleanPlan(rows[0].plan);
       q.s = s; q.v = rows[0].plan_version; q.h = liveHash(q);
+      if (rows[0].plan_locked) q.lk = true;
+      if (rows[0].plan_owned) q.ow = true;
       sharedPlan = q; showMode('one'); renderPlan();
       track('plan_live_open');
     }).catch(function () { toast(tr('No se ha podido cargar el plan compartido. Prueba en un rato.')); });
@@ -1596,7 +1627,27 @@
   $('planClose').addEventListener('click', function () { $('planDlg').close(); });
   $('planDlg').addEventListener('click', function (ev) { if (ev.target === $('planDlg')) $('planDlg').close(); });
   $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; savePlan(); });
-  $('planName').addEventListener('input', function () { if (!sharedPlan && plan) { plan.n = this.value.slice(0, 60); savePlan(); } });
+  $('planName').addEventListener('input', function () { if (!sharedPlan && plan && canEdit(plan)) { plan.n = this.value.slice(0, 60); savePlan(); } });
+  // «Solo yo puedo cambiarlo»: bloquea o desbloquea el plan compartido (hace falta la clave guardada al compartirlo)
+  $('planLock').addEventListener('change', function () {
+    var p = plan, want = this.checked, box = this;
+    if (!p || !p.s) return;
+    var key = p.k || liveId();
+    box.disabled = true;
+    livePush().then(function () {
+      return liveCall('shared_plan_lock', { p_id: p.s, p_key: key, p_locked: want });
+    }).then(function (rows) {
+      p.k = key; p.ow = true; p.lk = !!(rows[0] && rows[0].plan_locked);
+      if (rows[0] && !liveDirty(p)) { p.v = rows[0].plan_version; p.h = liveHash(p); }
+      savePlan(); renderPlan();
+      toast(p.lk ? '🔒 ' + tr('Bloqueado: solo tú puedes cambiarlo') : tr('Desbloqueado: quien tenga el enlace puede cambiarlo'));
+      track(p.lk ? 'plan_lock' : 'plan_unlock');
+    }, function (e) {
+      box.checked = !want;
+      if (e.status === 403) { p.ow = true; savePlan(); renderPlan(); toast(tr('Solo quien creó el plan puede bloquearlo')); }
+      else toast(tr('No se ha podido cambiar. Prueba en un rato.'));
+    }).then(function () { box.disabled = false; });
+  });
   $('planList').addEventListener('click', function (ev) {
     var d = ev.target.closest('[data-plan-del]');
     if (d) { var id = d.dataset.planDel; plan.i = plan.i.filter(function (x) { return x[0] !== id; }); savePlan(); syncPlanBtns(id); renderPlan(); return; }
@@ -1644,7 +1695,7 @@
     if (!plan || !makeRoom()) return;
     var p = cleanPlan(JSON.parse(JSON.stringify(plan)));
     p.id = newId(); p.n = tr('{p} (copia)', { p: plan.n || tr('Mi plan') }).slice(0, 60);
-    delete p.s; delete p.v; delete p.h;
+    delete p.s; delete p.v; delete p.h; delete p.k; delete p.lk; delete p.ow; delete p.st;
     addPlan(p); p.i.forEach(function (x) { syncPlanBtns(x[0]); });
     track('plan_dup');
     openPlanId(p.id, true);

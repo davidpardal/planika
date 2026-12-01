@@ -519,3 +519,8 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .tt-h.none { background: var(--white); font-weight: 700; font-size: 11px; min-width: 0; color: var(--ink-2); }
 .tt-w { font-size: 14.5px; line-height: 1.4; }
 .tt-w a { color: inherit; }
+
+/* Planes compartidos: «Solo yo puedo cambiarlo» */
+.plan-lock { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; padding: 8px 12px; border: var(--b2); border-radius: 12px;
+  background: var(--white); font-weight: 800; font-size: 15px; cursor: pointer; width: fit-content; max-width: 100%; }
+.plan-lock input { width: 22px; height: 22px; accent-color: var(--ink); margin: 0; }

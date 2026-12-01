@@ -68,7 +68,7 @@ class TestPages(unittest.TestCase):
         self.assertIn('id="planNoteDate"', INDEX)
         self.assertNotIn("＋ Nota", INDEX)
         self.assertNotIn("tr('Nota", APP)
-        self.assertIn("$('planNoteForm').hidden = shared;", APP)  # también con el plan vacío
+        self.assertIn("$('planNoteForm').hidden = ro;", APP)  # también con el plan vacío (oculto solo si es de solo lectura)
         for s in ("Plan propio", "Editar plan propio", "Quitar plan propio", "Otro día…", "Guardar", "Cancelar"):
             self.assertIn(s, K)
 
