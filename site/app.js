@@ -1045,10 +1045,11 @@
       // Bloqueo: k es la clave secreta de quien lo creó (solo en su móvil; el servidor guarda su huella), lk si está
       // bloqueado, ow si ya tiene dueño y st si hay que traer la versión del servidor (cambios rechazados por bloqueo)
       if (typeof p.k === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.k)) q.k = p.k;
-      if (p.lk) q.lk = true;
       if (p.ow) q.ow = true;
       if (p.st) q.st = true;
+      if (p.lq) q.lq = true;  // bloqueo elegido antes de compartir, aún sin confirmar en el servidor
     }
+    if (p.lk) q.lk = true;  // sin compartir: se aplicará al compartirlo
     return q;
   }
   function loadPlans() {
@@ -1166,6 +1167,7 @@
     if (no) bits.push(no === 1 ? tr('1 plan propio') : tr('{n} planes propios', { n: no }));
     if (!ni && !no) bits.push(tr('Vacío'));
     if (p.s) bits.push(p.lk ? '🔒 ' + tr(p.k ? 'Bloqueado' : 'Solo lectura') : '👥 ' + tr('Compartido'));
+    else if (p.lk) bits.push('🔒 ' + tr('Se compartirá bloqueado'));
     return bits.join(' · ');
   }
   function planRow(p, cls, attr, sub, on) {
@@ -1296,7 +1298,7 @@
       : p.lk ? '🔒 ' + tr('Solo lectura: quien lo creó no permite cambios. Pulsa «Hacer mi copia» para tener tu versión.')
       : '👥 ' + tr('Plan compartido: quien tenga el enlace lo ve y lo edita, y los cambios les llegan a todos.');
     // Interruptor de bloqueo: para quien lo creó (o, en planes compartidos antes de esto, para el primero que lo use)
-    $('planLockWrap').hidden = shared || !p.s || !(p.k || !p.ow);
+    $('planLockWrap').hidden = shared || (p.s && !p.k && p.ow);  // tuyo (o sin compartir); no en los de otros
     $('planLock').checked = !!p.lk;
     $('planAdd').hidden = ro;
     $('planDup').textContent = tr(ro && !shared ? 'Hacer mi copia' : 'Duplicar');
@@ -1377,7 +1379,7 @@
     return lines.join('\n');
   }
   function liveEnsure(p) {
-    if (!p.s) { p.s = liveId(); p.k = liveId(); p.ow = true; p.v = 0; p.h = ''; persist(); track('plan_live_new'); if ($('planDlg').open && !sharedPlan) renderPlan(); }
+    if (!p.s) { p.s = liveId(); p.k = liveId(); p.ow = true; if (p.lk) p.lq = true; p.v = 0; p.h = ''; persist(); track('plan_live_new'); if ($('planDlg').open && !sharedPlan) renderPlan(); }
     livePush();  // se crea en el servidor mientras eliges con quién compartirlo
     return liveURL(p);
   }
@@ -1480,12 +1482,13 @@
   function liveDirty(p) { return !!p.s && (!p.v || p.h !== liveHash(p)); }
   function liveSoon() { clearTimeout(liveT); if (store.p.some(liveDirty)) liveT = setTimeout(livePush, 1200); }
   function livePush() {
-    var todo = store.p.filter(liveDirty);
+    var todo = store.p.filter(function (p) { return liveDirty(p) || (p.s && p.lq); });
     if (!todo.length) return Promise.resolve();
     if (liveBusy) { liveSoon(); return Promise.resolve(); }
     liveBusy = true;
     return Promise.all(todo.map(function (p) {
       var h = liveHash(p), body = liveBody(p);
+      if (!liveDirty(p)) return liveLockPending(p);
       var req = p.v ? liveCall('shared_plan_save', { p_id: p.s, p_plan: body, p_key: p.k || null })
         : liveCall('shared_plan_create', { p_id: p.s, p_plan: body, p_owner: p.k || null });
       return req.then(function (rows) {
@@ -1497,8 +1500,16 @@
           p.lk = true; p.st = true; p.h = liveHash(p);  // el aviso sale al traer la versión buena (livePull)
           setTimeout(livePull, 300);
         }
-      });
+      }).then(function () { return liveLockPending(p); });
     })).then(function () { liveBusy = false; persist(); if (store.p.some(function (p) { return liveDirty(p) && p.v; })) liveSoon(); });
+  }
+  // Bloqueo elegido antes de compartir: se manda en cuanto el plan existe en el servidor (y se reintenta si falla)
+  function liveLockPending(p) {
+    if (!p.lq || !p.v || !p.k) return Promise.resolve();
+    return liveCall('shared_plan_lock', { p_id: p.s, p_key: p.k, p_locked: !!p.lk }).then(function (rows) {
+      delete p.lq;
+      if (rows[0] && !liveDirty(p)) { p.v = rows[0].plan_version; p.h = liveHash(p); }
+    }, function () { /* sin conexión: se intentará más tarde */ });
   }
   function livePull() {
     var mine = store.p.filter(function (p) { return p.s && p.v; }).slice(0, 20);
@@ -1631,7 +1642,13 @@
   // «Solo yo puedo cambiarlo»: bloquea o desbloquea el plan compartido (hace falta la clave guardada al compartirlo)
   $('planLock').addEventListener('change', function () {
     var p = plan, want = this.checked, box = this;
-    if (!p || !p.s) return;
+    if (!p) return;
+    if (!p.s) {  // aún sin compartir: se aplica al compartirlo
+      p.lk = want; if (!want) delete p.lk; savePlan(); renderPlan();
+      toast(want ? '🔒 ' + tr('Al compartirlo, solo tú podrás cambiarlo') : tr('Al compartirlo, quien tenga el enlace podrá cambiarlo'));
+      track(want ? 'plan_lock_pre' : 'plan_unlock_pre');
+      return;
+    }
     var key = p.k || liveId();
     box.disabled = true;
     livePush().then(function () {

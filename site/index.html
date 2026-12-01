@@ -234,7 +234,6 @@
   <p class="plan-app-hint" id="planAppHint" hidden><span>📲 ¿Usas Planika desde la pantalla de inicio? Copia este enlace y pégalo allí, en «Mis planes».</span> <button type="button" class="btn" id="planAppCopy">🔗 Copiar enlace</button></p>
   <input type="text" id="planName" class="plan-name" maxlength="60" placeholder="Ponle nombre: Sábado en Bilbao" aria-label="Nombre del plan">
   <p class="plan-live" id="planLive" hidden></p>
-  <label class="plan-lock" id="planLockWrap" hidden><input type="checkbox" id="planLock"> <span>🔒 <span>Solo yo puedo cambiarlo</span></span></label>
   <div class="plan-shared" id="planShared" hidden>Te han compartido este plan. <button type="button" class="btn primary" id="planSave">Guardar en Mis planes</button></div>
   <div id="planList" class="plan-list"></div>
   <form id="planNoteForm" class="plan-note" hidden>
@@ -244,6 +243,7 @@
     <input type="text" id="planNoteText" maxlength="80" placeholder="Plan propio: comer, quedar en el bar…" aria-label="Plan propio">
     <button type="submit" class="btn">＋ Plan propio</button>
   </form>
+  <label class="plan-lock" id="planLockWrap" hidden><input type="checkbox" id="planLock"> <span>🔒 <span>Solo yo puedo cambiarlo</span></span></label>
   <div class="plan-actions" id="planActions">
     <button type="button" class="btn primary" id="planShare">↗ Compartir (WhatsApp…)</button>
     <button type="button" class="btn" id="planIcs">📅 A mi calendario</button>
