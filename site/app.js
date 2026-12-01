@@ -36,6 +36,7 @@
   // days: días sueltos elegidos en el calendario ("2026-12-05"…), ordenados. Si hay alguno, es el filtro de fechas
   // de toda la web (lista, mapa, enlace) en lugar de from/to.
   var favSet = loadFavs();
+  var SYNC = window.PlanikaSync || null;  // cuenta y copia en la nube (sync.js); sin él, todo sigue solo en el navegador
 
   // ---------- utilidades
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -821,7 +822,7 @@
     if (b) { ev.stopPropagation(); var e = byId(b.dataset.id); if (e && !e._d) { need([e]); toast(tr('Cargando el plan… vuelve a pulsar en un momento')); return; } if (e) openMenu(b, e); return; }
     if (!ev.target.closest('#menu')) closeMenu();
     var f = ev.target.closest('[data-fav]');
-    if (f) { var id = f.dataset.fav; if (favSet.has(id)) favSet.delete(id); else favSet.add(id); saveFavs();
+    if (f) { var id = f.dataset.fav; if (favSet.has(id)) favSet.delete(id); else favSet.add(id); saveFavs(); if (SYNC) SYNC.fav(id, favSet.has(id));
       document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (x) { x.classList.toggle('on', favSet.has(id)); x.textContent = favSet.has(id) ? '★' : '☆'; });
       if (state.favs) refresh(); return; }
     var s = ev.target.closest('[data-share]');
@@ -1011,6 +1012,7 @@
     var act = a.dataset.menu;
     closeSide();
     if (act === 'plan') { openPlans(); track('menu_plan'); return; }
+    if (act === 'acct') { openAcct(); track('menu_acct'); return; }
     if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
     else if (act === 'near') { $('geoBtn').click(); }
@@ -1023,7 +1025,7 @@
   // Varios planes tuyos («Sábado en Bilbao», «Navidad con los primos»…). Cada uno lleva planes de la agenda (con el
   // día elegido) y planes propios (comer, quedar…: en los datos, «o»), ordenados por hora. Se guardan en el móvil (como los favoritos), sin cuentas ni
   // servidor, y cada uno viaja entero en su enlace para compartir (?miplan=…).
-  var MAX_PLANS = 20;
+  var MAX_PLANS = 50;
   var PLAN_Q = location.search;  // al arrancar, writeURL() reescribe la URL con los filtros: se guarda antes
   var store = loadPlans(), sharedPlan = null, planMode = 'one', pickFor = null, pickThenOpen = false;
   var noteEdit = null;  // el plan propio que se está editando (el objeto de plan.o)
@@ -1039,6 +1041,7 @@
       o: (Array.isArray(p.o) ? p.o : []).filter(function (x) { return x && ok(x.d) && typeof x.x === 'string'; })
         .map(function (x) {
           var t = /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', o = { d: x.d, t: t, x: x.x.slice(0, 80) };
+          if (typeof x.id === 'string' && /^[\w-]{1,16}$/.test(x.id)) o.id = x.id;  // id del plan propio (para juntar cambios entre dispositivos)
           if (t && /^\d{2}:\d{2}$/.test(x.f || '') && x.f !== t) o.f = x.f;  // hora de fin (opcional; solo si hay hora de inicio)
           return o;
         }).slice(0, 20)
@@ -1054,6 +1057,7 @@
       if (p.lq) q.lq = true;  // bloqueo elegido antes de compartir, aún sin confirmar en el servidor
     }
     if (p.lk) q.lk = true;  // sin compartir: se aplicará al compartirlo
+    if (SYNC) SYNC._.withNoteIds(q);  // planes propios antiguos sin id: uno estable, el mismo en todos los dispositivos
     return q;
   }
   function loadPlans() {
@@ -1098,7 +1102,8 @@
     return false;
   }
   function addPlan(p) { store.p.push(p); return p; }
-  function persist() { try { localStorage.setItem('planika_plans', JSON.stringify(store)); } catch (e) { /* sin almacenamiento */ } }
+  function persist() { try { localStorage.setItem('planika_plans', JSON.stringify(store)); } catch (e) { /* sin almacenamiento */ } if (SYNC && !cloudIn) SYNC.touch(); }
+  var cloudIn = false;  // aplicando lo que llega de la nube: no se vuelve a avisar a sync.js
   function savePlan() {
     prune();
     persist();
@@ -1307,6 +1312,7 @@
     $('planLock').checked = !!p.lk;
     $('planAdd').hidden = ro;
     $('planDup').textContent = tr(ro && !shared ? 'Hacer mi copia' : 'Duplicar');
+    $('planHist').hidden = shared || !SYNC || !SYNC.status().signed || !SYNC.synced(p.id);
     if (!rows.length) {
       h = '<div class="empty">' + tr('Tu plan está vacío. Pulsa «＋ Mi plan» en cualquier plan de la lista o de su ficha, o apunta abajo un plan propio (comer, quedar…). Todo sale aquí, ordenado por hora.') + '</div>';
     }
@@ -1697,7 +1703,7 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { f.querySelector('.ne-d').focus(); return; }
     var t = f.querySelector('.ne-t').value || '', fin = f.querySelector('.ne-f').value || '';
     if (fin && !t) { toast(tr('Pon también la hora de inicio')); f.querySelector('.ne-t').focus(); return; }
-    if (k >= 0) { plan.o[k] = { d: d, t: t, x: x.slice(0, 80) }; if (fin && fin !== t) plan.o[k].f = fin; }
+    if (k >= 0) { plan.o[k] = { id: plan.o[k].id || newId(), d: d, t: t, x: x.slice(0, 80) }; if (fin && fin !== t) plan.o[k].f = fin; }
     noteEdit = null;
     savePlan(); renderPlan();
     track('plan_note_edit');
@@ -1711,7 +1717,7 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { $('planNoteDate').hidden = false; $('planNoteDate').focus(); return; }
     var t = $('planNoteTime').value || '', fin = $('planNoteEnd').value || '';
     if (fin && !t) { toast(tr('Pon también la hora de inicio')); $('planNoteTime').focus(); return; }
-    var nt = { d: d, t: t, x: x.slice(0, 80) };
+    var nt = { id: newId(), d: d, t: t, x: x.slice(0, 80) };
     if (fin && fin !== t) nt.f = fin;
     plan.o.push(nt);
     $('planNoteText').value = ''; $('planNoteTime').value = ''; $('planNoteEnd').value = '';
@@ -1741,6 +1747,7 @@
     if (!p || ((planSize(p) || p.s) && !confirm(p.s ? tr('¿Borrar «{p}» de tu móvil? Quien tenga el enlace lo seguirá teniendo.', { p: planTitle(p) })
       : tr('¿Borrar el plan «{p}»?', { p: planTitle(p) })))) return;
     store.p = store.p.filter(function (x) { return x !== p; });
+    if (SYNC) SYNC.removed(p.id);  // a la papelera de tu cuenta (30 días)
     setActive(sortPlans(livePlans())[0] || null);
     if (state.planOnly) { state.planOnly = false; refresh(); }
     savePlan(); p.i.forEach(function (x) { syncPlanBtns(x[0]); });
@@ -1768,8 +1775,9 @@
   function loadPrefs() {
     try { var p = JSON.parse(localStorage.getItem('planika_prefs') || 'null'); return p && typeof p === 'object' && !Array.isArray(p) ? p : null; } catch (e) { return null; }
   }
-  function storePrefs() {
+  function storePrefs(fromCloud) {
     try { if (prefs) localStorage.setItem('planika_prefs', JSON.stringify(prefs)); else localStorage.removeItem('planika_prefs'); } catch (e) { /* sin almacenamiento */ }
+    if (SYNC && !fromCloud) SYNC.prefs();
   }
   var prefs = loadPrefs();
   function curPrefs() {
@@ -1839,6 +1847,144 @@
   document.addEventListener('click', function (ev) { if (!ev.target.closest('#prefsMenu')) closePrefsMenu(); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePrefsMenu(); });
 
+  // ---------- tu cuenta: copia en la nube de «Mis planes», favoritos y preferencias (sync.js)
+  // Cuenta anónima automática al guardar algo; con tu correo (enlace o código) la usas en otros móviles.
+  var fmtHour = dtf({ hour: '2-digit', minute: '2-digit' }), fmtWhen = dtf({ day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  var acctView = null;  // { hist: id del plan, rows: versiones } mientras se ven las versiones anteriores
+  function cloudText(st) {
+    switch (st.state) {
+      case 'syncing': return '☁️ ' + tr('Guardando en la nube…');
+      case 'synced': return '☁️ ' + (st.last ? tr('Guardado en la nube a las {h}', { h: fmtHour.format(new Date(st.last)) }) : tr('Guardado en la nube'));
+      case 'pending': return '☁️ ' + tr('Cambios pendientes de guardar');
+      case 'offline': return '📴 ' + tr('Sin conexión: se guardará en la nube al volver');
+      case 'error': return '⚠️ ' + tr('No se ha podido guardar en la nube. Se reintentará.');
+      case 'off': return '☁️ ' + tr('Copia en la nube desactivada');
+      case 'relogin': return '⚠️ ' + tr('Vuelve a entrar con tu correo para sincronizar');
+      default: return '📱 ' + tr('Tus planes se guardan en este navegador');
+    }
+  }
+  function cloudLine(st) {
+    var c = $('cloudLine'); if (!c) return;
+    c.hidden = !SYNC;
+    c.innerHTML = '<span>' + esc(cloudText(st)) + '</span><b>' + esc(st.email ? st.email : tr('Úsalos en otro móvil')) + ' ›</b>';
+    c.classList.toggle('warn', st.state === 'error' || st.state === 'relogin');
+  }
+  function renderAcct() {
+    if (!SYNC) return;
+    var st = SYNC.status(), box = $('acctBody'), a = document.activeElement;
+    if (a && box.contains(a) && a.tagName === 'INPUT') { var line = box.querySelector('.acct-state'); if (line) line.textContent = cloudText(st); return; }  // no borrar lo que escribes
+    var h = '<p class="acct-state">' + esc(cloudText(st)) + '</p>';
+    if (acctView && acctView.hist) {
+      var p = byPlanId(acctView.hist);
+      h = '<button type="button" class="plan-back" data-acct="back">‹ ' + esc(tr('Tu cuenta')) + '</button>' +
+        '<h3 class="acct-h">🕘 ' + esc(tr('Versiones anteriores de «{p}»', { p: p ? planTitle(p) : '' })) + '</h3>' +
+        '<p class="acct-txt">' + esc(tr('Restaurar crea una versión nueva: no se borra ninguna.')) + '</p>';
+      h += !acctView.rows ? '<p class="acct-txt">' + esc(tr('Cargando…')) + '</p>' : acctView.rows.map(function (v, k) {
+        return '<div class="acct-row"><span><b>' + esc(fmtWhen.format(new Date(v.saved_at))) + '</b> · ' + esc(v.n_items === 1 ? tr('1 plan') : tr('{n} planes', { n: v.n_items })) +
+          (v.deleted ? ' · ' + esc(tr('borrado')) : '') + '</span>' +
+          (k ? '<button type="button" class="btn" data-acct="hrestore" data-v="' + v.plan_version + '">' + esc(tr('Restaurar')) + '</button>' : '<em>' + esc(tr('Ahora')) + '</em>') + '</div>';
+      }).join('');
+      box.innerHTML = h; return;
+    }
+    if (st.email) {
+      h += '<p class="acct-who">' + esc(tr('Has entrado como')) + ' <b data-noi18n>' + esc(st.email) + '</b></p>' +
+        '<p class="acct-txt">' + esc(tr('Tus planes, favoritos y preferencias se guardan en tu cuenta. Entra con este correo en otro móvil o navegador y los tendrás allí.')) + '</p>' +
+        '<button type="button" class="btn" data-acct="sync">⟳ ' + esc(tr('Sincronizar ahora')) + '</button>';
+    } else if (st.state === 'off') {
+      h += '<p class="acct-txt">' + esc(tr('Tus planes solo se guardan en este navegador.')) + '</p>' +
+        '<button type="button" class="btn primary" data-acct="enable">☁️ ' + esc(tr('Activar la copia en la nube')) + '</button>';
+    } else {
+      var pe = SYNC.pendingEmail();
+      h += '<h3 class="acct-h">📲 ' + esc(tr('Tus planes en todos tus móviles')) + '</h3><p class="acct-txt">' +
+        esc(st.anon ? tr('Ya tienes una copia en la nube ligada a este navegador. Añade tu correo para no perderla si cambias de móvil o borras los datos, y para usarla en otros dispositivos.')
+          : tr('Escribe tu correo y te mandamos un enlace y un código para entrar. Así tus planes, favoritos y preferencias te siguen a cualquier móvil.')) + '</p>';
+      if (pe) h += '<form class="acct-form" id="acctCodeForm"><p>' + esc(tr('Te hemos enviado un correo a {e}. Abre el enlace en este dispositivo o escribe aquí el código:', { e: pe.email })) + '</p>' +
+        '<input type="text" id="acctCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" aria-label="' + esc(tr('Código')) + '">' +
+        '<button type="submit" class="btn primary">' + esc(tr('Entrar')) + '</button>' +
+        '<button type="button" class="linklike" data-acct="other">' + esc(tr('Usar otro correo')) + '</button></form>';
+      else h += '<form class="acct-form" id="acctMailForm"><input type="email" id="acctMail" autocomplete="email" required placeholder="tu@correo.com" aria-label="' + esc(tr('Tu correo')) + '">' +
+        '<button type="submit" class="btn primary">' + esc(tr('Enviar')) + '</button></form>';
+    }
+    if ((st.trash || []).length) {
+      h += '<h3 class="acct-h">🗑 ' + esc(tr('Papelera')) + '</h3><p class="acct-txt">' + esc(tr('Los planes que borras se guardan aquí 30 días.')) + '</p>' +
+        st.trash.map(function (t) {
+          return '<div class="acct-row"><span><b>' + esc(t.n || tr('Plan sin nombre')) + '</b> · ' + esc(t.size === 1 ? tr('1 plan') : tr('{n} planes', { n: t.size })) + '</span>' +
+            '<button type="button" class="btn" data-acct="restore" data-id="' + esc(t.id) + '" data-v="' + t.v + '">' + esc(tr('Recuperar')) + '</button></div>';
+        }).join('');
+    }
+    if (st.signed) h += '<p class="acct-end">' + (st.email ? '<button type="button" class="linklike" data-acct="signout">' + esc(tr('Cerrar sesión en este dispositivo')) + '</button> · ' : '') +
+      '<button type="button" class="linklike danger" data-acct="delete">' + esc(tr(st.email ? 'Borrar mi cuenta y mis datos' : 'Borrar mi copia en la nube')) + '</button></p>';
+    h += '<p class="acct-end"><a href="privacidad.html#cuenta">' + esc(tr('Cómo guardamos tus datos')) + '</a></p>';
+    box.innerHTML = h;
+  }
+  function openAcct() { acctView = null; renderAcct(); if (!$('acctDlg').open) $('acctDlg').showModal(); track('acct_open'); }
+  function openHist(id) {
+    acctView = { hist: id, rows: null }; renderAcct(); if (!$('acctDlg').open) $('acctDlg').showModal();
+    SYNC.history(id).then(function (rows) { if (acctView && acctView.hist === id) { acctView.rows = rows || []; renderAcct(); } },
+      function () { toast(tr('Necesitas conexión para ver las versiones anteriores')); });
+    track('plan_history');
+  }
+  function cloudPlans(list, info) {
+    var act = store.a, ids = {};
+    cloudIn = true;
+    store.p.concat(list).forEach(function (p) { p.i.forEach(function (x) { ids[x[0]] = 1; }); });
+    store.p = list.map(cleanPlan);
+    plan = byPlanId(act) || null; store.a = plan ? plan.id : '';
+    savePlan();
+    cloudIn = false;
+    Object.keys(ids).forEach(syncPlanBtns);
+    if ($('planDlg').open && !sharedPlan) { if (planMode === 'one' && !plan) openPlans(); else redraw(); }
+    if (info && info.merged) toast(tr('Se han juntado cambios hechos en otro dispositivo'));
+  }
+  function cloudFavs(list) {
+    favSet = new Set(list); saveFavs();
+    document.querySelectorAll('[data-fav]').forEach(function (x) { var on = favSet.has(x.dataset.fav); x.classList.toggle('on', on); x.textContent = on ? '★' : '☆'; });
+    if (state.favs) refresh();
+  }
+  function cloudPrefs(p) { prefs = p; storePrefs(true); syncPrefs(); }
+  $('acctClose').addEventListener('click', function () { $('acctDlg').close(); });
+  $('acctDlg').addEventListener('click', function (ev) { if (ev.target === $('acctDlg')) $('acctDlg').close(); });
+  $('cloudLine').addEventListener('click', openAcct);
+  $('planHist').addEventListener('click', function () { if (plan) openHist(plan.id); });
+  $('acctBody').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, btn = f.querySelector('[type=submit]');
+    if (f.id === 'acctMailForm') {
+      btn.disabled = true;
+      SYNC.askEmail($('acctMail').value).then(function () { renderAcct(); var c = $('acctCode'); if (c) c.focus(); track('acct_email'); },
+        function (e) { btn.disabled = false; toast(e.message === 'email' ? tr('Ese correo no parece válido') : tr('No se ha podido enviar el correo. Prueba en un rato.')); });
+    } else if (f.id === 'acctCodeForm') {
+      btn.disabled = true;
+      SYNC.verifyCode($('acctCode').value).then(function () { var c = $('acctCode'); if (c) c.blur(); renderAcct(); toast(tr('Ya está: tus planes están en tu cuenta')); track('acct_login'); },
+        function () { btn.disabled = false; toast(tr('Ese código no es correcto o ha caducado')); });
+    }
+  });
+  $('acctBody').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-acct]'); if (!b) return;
+    var a = b.dataset.acct, st = SYNC.status();
+    if (a === 'sync') SYNC.syncNow();
+    else if (a === 'enable') SYNC.enableCloud();
+    else if (a === 'other') { try { localStorage.removeItem('planika_auth_mail'); } catch (e) { /* */ } renderAcct(); }
+    else if (a === 'back') { acctView = null; renderAcct(); }
+    else if (a === 'restore') {
+      b.disabled = true;
+      SYNC.restore(b.dataset.id, +b.dataset.v).then(function () { toast(tr('Plan recuperado')); $('acctDlg').close(); openPlanId(b.dataset.id); track('plan_untrash'); },
+        function () { b.disabled = false; toast(tr('No se ha podido recuperar. Prueba en un rato.')); });
+    } else if (a === 'hrestore') {
+      var id = acctView.hist; b.disabled = true;
+      SYNC.restore(id, +b.dataset.v).then(function () { toast(tr('Versión restaurada')); acctView = null; $('acctDlg').close(); openPlanId(id); track('plan_restore'); },
+        function () { b.disabled = false; toast(tr('No se ha podido recuperar. Prueba en un rato.')); });
+    } else if (a === 'signout') {
+      if (!confirm(st.pending ? tr('Hay cambios que aún no se han guardado en la nube y se perderían. ¿Cerrar sesión igualmente?')
+        : tr('¿Cerrar sesión? Tus planes siguen en tu cuenta y se quitan de este dispositivo.'))) return;
+      SYNC.signOut().then(function () { renderAcct(); toast(tr('Sesión cerrada en este dispositivo')); track('acct_signout'); });
+    } else if (a === 'delete') {
+      if (!confirm(tr('¿Borrar tu cuenta? Se borran para siempre tus planes, favoritos y preferencias, en la nube y en este dispositivo.'))) return;
+      SYNC.deleteAccount().then(function () { renderAcct(); toast(tr('Cuenta borrada')); track('acct_delete'); },
+        function () { toast(tr('No se ha podido borrar. Prueba en un rato.')); });
+    }
+  });
+
   // ---------- arranque
   var openId = readURL();
   if (prefs && !URL_FILTERS.some(function (k) { return new URLSearchParams(location.search).has(k); })) setPrefsState(prefs);
@@ -1853,6 +1999,14 @@
   if (openId) openModal(openId);
   planFromURL();
   livePull();  // planes compartidos en vivo: trae lo que hayan cambiado los demás
+  if (SYNC) {
+    var link = SYNC.init({ getPlans: function () { return store.p; }, setPlans: cloudPlans,
+      getFavs: function () { return Array.from(favSet); }, setFavs: cloudFavs, getPrefs: function () { return prefs; }, setPrefs: cloudPrefs });
+    SYNC.on(function (st) { cloudLine(st); if ($('acctDlg').open) renderAcct(); });
+    if (link && link.promise) link.promise.then(function () { openAcct(); toast(tr('Ya está: tus planes están en tu cuenta')); track('acct_login_link'); },
+      function () { openAcct(); toast(tr('El enlace no es válido o ha caducado. Pide otro desde «Tu cuenta».')); });
+    else if (link && link.error) { openAcct(); toast(tr('El enlace no es válido o ha caducado. Pide otro desde «Tu cuenta».')); }
+  }
   // Al volver a la pestaña (o a la app) horas después: fuera lo que ya ha pasado; si ha cambiado el día, se recarga
   // (los filtros están en la dirección, así que se conservan).
   document.addEventListener('visibilitychange', function () {

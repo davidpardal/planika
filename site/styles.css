@@ -538,3 +538,24 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .plan-lock { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; padding: 8px 12px; border: var(--b2); border-radius: 12px;
   background: var(--white); font-weight: 800; font-size: 15px; cursor: pointer; width: fit-content; max-width: 100%; }
 .plan-lock input { width: 22px; height: 22px; accent-color: var(--ink); margin: 0; }
+
+/* ---------- tu cuenta: copia en la nube */
+.cloud-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; width: 100%; margin: 4px 0 14px;
+  padding: 10px 12px; border: var(--b2); border-radius: var(--r-in); background: #e9fbf8; box-shadow: var(--sh-sm); font: inherit; font-size: 14px;
+  color: var(--ink); text-align: left; cursor: pointer; }
+.cloud-line b { font-weight: 800; white-space: nowrap; }
+.cloud-line.warn { background: #ffe4ef; }
+.acct-dlg { max-width: 520px; }
+.acct-state { margin: 0 0 12px; padding: 8px 12px; border: var(--b2); border-radius: var(--r-in); background: #e9fbf8; font-weight: 700; font-size: 14px; }
+.acct-h { margin: 18px 0 6px; font-size: 17px; }
+.acct-txt { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+.acct-who { margin: 0 0 6px; font-size: 15px; overflow-wrap: anywhere; }
+.acct-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.acct-form p { flex: 1 0 100%; margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.acct-form input { flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; border: var(--b2); border-radius: 12px; background: var(--white); color: var(--ink); }
+.acct-form #acctCode { letter-spacing: .25em; font-weight: 800; flex: 0 1 160px; }
+.acct-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e2ec; font-size: 14px; }
+.acct-row span { min-width: 0; overflow-wrap: anywhere; }
+.acct-row em { font-style: normal; font-weight: 800; color: var(--ink-2); }
+.acct-end { margin: 16px 0 0; font-size: 13px; color: var(--ink-2); }
+.linklike.danger { color: #c4004f; }

@@ -11,7 +11,7 @@ import os
 from . import static
 
 SITE_URL = static.SITE_URL
-UPDATED = "26 de noviembre de 2026"
+UPDATED = "1 de diciembre de 2026"
 CONTACT_FALLBACK = "https://github.com/davidpardal/planika/issues"
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "legal.json")
 
@@ -69,7 +69,7 @@ def privacy_page(cfg=None):
     cfg = cfg if cfg is not None else load_config()
     body = """
 <h2>Resumen</h2>
-<p>Planika no tiene cuentas de usuario ni muestra publicidad. Google Analytics 4 (GA4) se utiliza únicamente si aceptas las cookies de analítica. Si las rechazas, GA4 no se carga. Puedes cambiar tu decisión desde el enlace «Configurar cookies» del pie de cada página.</p>
+<p>Planika no muestra publicidad. Para guardar «Mis planes», tus favoritos y tus preferencias en la nube y usarlos en varios dispositivos, crea una cuenta anónima al guardar algo; puedes añadirle tu correo o borrarla cuando quieras (ver «<a href="#cuenta">Tu cuenta y copia en la nube</a>»). Google Analytics 4 (GA4) se utiliza únicamente si aceptas las cookies de analítica. Si las rechazas, GA4 no se carga. Puedes cambiar tu decisión desde el enlace «Configurar cookies» del pie de cada página.</p>
 
 <h2>Responsable</h2>
 %(holder)s
@@ -77,8 +77,11 @@ def privacy_page(cfg=None):
 <h2>Qué datos se tratan y para qué</h2>
 <h3>Visitas (analítica)</h3>
 <p>Usamos Google Analytics 4 (Google Ireland Limited) para obtener estadísticas de uso, como páginas consultadas, interacciones, información técnica del navegador y datos aproximados de ubicación. GA4 puede utilizar cookies y tecnologías similares y transmitir datos a Google. La analítica permanece desactivada hasta que das tu consentimiento mediante el panel de privacidad. Base jurídica: consentimiento (art. 6.1.a del RGPD y normativa aplicable sobre almacenamiento o acceso a información en el dispositivo). Si rechazas, la etiqueta de GA4 no se carga. Puedes retirar o cambiar el consentimiento en cualquier momento con el enlace «Configurar cookies» del pie de cada página.</p>
-<h3>Favoritos</h3>
-<p>Cuando marcas un plan como favorito, Planika lo guarda en el almacenamiento local de tu navegador (clave <code>planika_favs</code>). Se queda en tu dispositivo, no se envía a ningún servidor y puedes borrarlo en cualquier momento limpiando los datos del sitio. Es un almacenamiento necesario para una función que tú pides, por lo que no requiere consentimiento.</p>
+<h3>Favoritos, «Mis planes» y preferencias en tu navegador</h3>
+<p>Cuando marcas un plan como favorito, creas un plan en «Mis planes» o guardas tus preferencias, Planika lo guarda primero en el almacenamiento local de tu navegador (claves <code>planika_favs</code>, <code>planika_plans</code> y <code>planika_prefs</code>). Puedes borrarlo en cualquier momento limpiando los datos del sitio. Es un almacenamiento necesario para una función que tú pides, por lo que no requiere consentimiento.</p>
+<h3 id="cuenta">Tu cuenta y copia en la nube</h3>
+<p>Para que no pierdas tus planes si cambias de móvil o borras los datos del navegador, la primera vez que guardas algo Planika crea una <strong>cuenta anónima</strong> (sin nombre ni correo) y guarda una copia de tus planes de «Mis planes» (nombre, planes de la agenda con su día, planes propios y su estado de compartido), tus favoritos y tus preferencias de búsqueda, junto con las versiones anteriores de cada plan (para que puedas recuperarlas) y el tipo de dispositivo desde el que se guardó (por ejemplo, «iPhone»). En tu navegador se guardan los datos de la sesión (claves <code>planika_auth</code> y <code>planika_sync</code>). Si quieres usar tus planes en otros dispositivos, puedes añadir tu <strong>correo</strong>: lo usamos solo para enviarte el enlace o el código para entrar, nunca para publicidad. Base jurídica: la prestación del servicio que pides (art. 6.1.b del RGPD).</p>
+<p>Los datos se guardan en Supabase, con servidores en la Unión Europea (Irlanda), que actúa como proveedor del servicio; los correos de acceso se envían mediante nuestro proveedor de correo. Cada persona solo puede ver y cambiar lo suyo. Conservación: mientras tengas la cuenta; las versiones anteriores, 30 días (como mínimo, las 20 últimas de cada plan); los planes que borras, 30 días en la papelera; las cuentas anónimas sin usar durante 12 meses se borran con todos sus datos. Puedes <strong>borrar tu cuenta y todos tus datos</strong> en cualquier momento desde «Tu cuenta» (menú «Mi Planika»), y cerrar sesión en un dispositivo sin borrar nada de la nube.</p>
 <h3>Ubicación («Cerca de mí»)</h3>
 <p>Solo si pulsas el botón, el navegador te pide permiso y Planika usa tu posición para ordenar los planes por distancia. El cálculo se hace en tu dispositivo: la posición no se envía ni se guarda.</p>
 <h3 id="organizadores">Formulario para organizadores</h3>
@@ -94,7 +97,7 @@ def privacy_page(cfg=None):
 <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de tus datos escribiendo a %(contact)s. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
 <h2>Cambios</h2>
-<p>Si cambia algo de lo anterior (por ejemplo, si se añaden cuentas de usuario o se activan servicios de pago), actualizaremos esta página y su fecha.</p>
+<p>Si cambia algo de lo anterior (por ejemplo, si se activan servicios de pago), actualizaremos esta página y su fecha.</p>
 """ % dict(holder=_holder(cfg), contact=_contact(cfg))
     return _PAGE % dict(title="Privacidad y cookies", file="privacidad.html", site=SITE_URL, analytics=static.BEACON,
                         desc="Qué datos trata Planika, cómo utiliza Google Analytics 4 con consentimiento y cómo ejercer tus derechos.",

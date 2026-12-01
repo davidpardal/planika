@@ -2414,6 +2414,336 @@
 "Posa també l'hora d'inici",
 "Pon tamén a hora de inicio",
 "Add the start time too"
+],
+"Tu cuenta": [
+"Zure kontua",
+"El teu compte",
+"A túa conta",
+"Your account"
+],
+"Tu cuenta y copia en la nube": [
+"Zure kontua eta hodeiko kopia",
+"El teu compte i còpia al núvol",
+"A túa conta e copia na nube",
+"Your account and cloud backup"
+],
+"Versiones anteriores": [
+"Aurreko bertsioak",
+"Versions anteriors",
+"Versións anteriores",
+"Previous versions"
+],
+"Activar la copia en la nube": [
+"Aktibatu hodeiko kopia",
+"Activa la còpia al núvol",
+"Activar a copia na nube",
+"Turn on cloud backup"
+],
+"Ahora": [
+"Orain",
+"Ara",
+"Agora",
+"Now"
+],
+"Borrar mi copia en la nube": [
+"Ezabatu nire hodeiko kopia",
+"Esborra la meva còpia al núvol",
+"Borrar a miña copia na nube",
+"Delete my cloud backup"
+],
+"Borrar mi cuenta y mis datos": [
+"Ezabatu nire kontua eta datuak",
+"Esborra el meu compte i les meves dades",
+"Borrar a miña conta e os meus datos",
+"Delete my account and data"
+],
+"Cambios pendientes de guardar": [
+"Gordetzeko dauden aldaketak",
+"Canvis pendents de desar",
+"Cambios pendentes de gardar",
+"Changes waiting to be saved"
+],
+"Cargando…": [
+"Kargatzen…",
+"Carregant…",
+"Cargando…",
+"Loading…"
+],
+"Cerrar sesión en este dispositivo": [
+"Itxi saioa gailu honetan",
+"Tanca la sessió en aquest dispositiu",
+"Pechar sesión neste dispositivo",
+"Sign out on this device"
+],
+"Copia en la nube desactivada": [
+"Hodeiko kopia desaktibatuta",
+"Còpia al núvol desactivada",
+"Copia na nube desactivada",
+"Cloud backup is off"
+],
+"Cuenta borrada": [
+"Kontua ezabatu da",
+"Compte esborrat",
+"Conta borrada",
+"Account deleted"
+],
+"Cómo guardamos tus datos": [
+"Nola gordetzen ditugun zure datuak",
+"Com desem les teves dades",
+"Como gardamos os teus datos",
+"How we store your data"
+],
+"El enlace no es válido o ha caducado. Pide otro desde «Tu cuenta».": [
+"Esteka ez da baliozkoa edo iraungi egin da. Eskatu beste bat «Zure kontua» atalean.",
+"L'enllaç no és vàlid o ha caducat. Demana'n un altre des de «El teu compte».",
+"A ligazón non é válida ou caducou. Pide outra desde «A túa conta».",
+"The link isn't valid or has expired. Ask for a new one from «Your account»."
+],
+"Entrar": [
+"Sartu",
+"Entra",
+"Entrar",
+"Sign in"
+],
+"Enviar": [
+"Bidali",
+"Envia",
+"Enviar",
+"Send"
+],
+"Escribe tu correo y te mandamos un enlace y un código para entrar. Así tus planes, favoritos y preferencias te siguen a cualquier móvil.": [
+"Idatzi zure posta elektronikoa eta sartzeko esteka eta kode bat bidaliko dizugu. Horrela, zure planak, gogokoak eta hobespenak edozein mugikorretan izango dituzu.",
+"Escriu el teu correu i t'enviarem un enllaç i un codi per entrar. Així els teus plans, preferits i preferències et segueixen a qualsevol mòbil.",
+"Escribe o teu correo e mandámosche unha ligazón e un código para entrar. Así os teus plans, favoritos e preferencias acompáñante en calquera móbil.",
+"Enter your email and we'll send you a link and a code to sign in. Your plans, favourites and preferences will follow you to any phone."
+],
+"Ese correo no parece válido": [
+"Posta elektroniko hori ez dirudi baliozkoa",
+"Aquest correu no sembla vàlid",
+"Ese correo non parece válido",
+"That email doesn't look valid"
+],
+"Ese código no es correcto o ha caducado": [
+"Kode hori ez da zuzena edo iraungi egin da",
+"Aquest codi no és correcte o ha caducat",
+"Ese código non é correcto ou caducou",
+"That code is wrong or has expired"
+],
+"Guardado en la nube": [
+"Hodeian gordeta",
+"Desat al núvol",
+"Gardado na nube",
+"Saved in the cloud"
+],
+"Guardado en la nube a las {h}": [
+"Hodeian gordeta ({h})",
+"Desat al núvol a les {h}",
+"Gardado na nube ás {h}",
+"Saved in the cloud at {h}"
+],
+"Guardando en la nube…": [
+"Hodeian gordetzen…",
+"Desant al núvol…",
+"Gardando na nube…",
+"Saving to the cloud…"
+],
+"Has entrado como": [
+"Honela sartu zara:",
+"Has entrat com a",
+"Entraches como",
+"Signed in as"
+],
+"Hay cambios que aún no se han guardado en la nube y se perderían. ¿Cerrar sesión igualmente?": [
+"Oraindik hodeian gorde ez diren aldaketak daude eta galdu egingo lirateke. Saioa itxi hala ere?",
+"Hi ha canvis que encara no s'han desat al núvol i es perdrien. Vols tancar la sessió igualment?",
+"Hai cambios que aínda non se gardaron na nube e perderíanse. Pechar sesión igualmente?",
+"Some changes haven't been saved to the cloud yet and would be lost. Sign out anyway?"
+],
+"Los planes que borras se guardan aquí 30 días.": [
+"Ezabatzen dituzun planak 30 egunez gordetzen dira hemen.",
+"Els plans que esborres es guarden aquí 30 dies.",
+"Os plans que borras gárdanse aquí 30 días.",
+"Plans you delete are kept here for 30 days."
+],
+"Necesitas conexión para ver las versiones anteriores": [
+"Konexioa behar duzu aurreko bertsioak ikusteko",
+"Necessites connexió per veure les versions anteriors",
+"Necesitas conexión para ver as versións anteriores",
+"You need a connection to see previous versions"
+],
+"No se ha podido borrar. Prueba en un rato.": [
+"Ezin izan da ezabatu. Saiatu berriro geroago.",
+"No s'ha pogut esborrar. Torna-ho a provar d'aquí a una estona.",
+"Non se puido borrar. Proba nun anaco.",
+"Couldn't delete it. Try again in a while."
+],
+"No se ha podido enviar el correo. Prueba en un rato.": [
+"Ezin izan da mezua bidali. Saiatu berriro geroago.",
+"No s'ha pogut enviar el correu. Torna-ho a provar d'aquí a una estona.",
+"Non se puido enviar o correo. Proba nun anaco.",
+"Couldn't send the email. Try again in a while."
+],
+"No se ha podido guardar en la nube. Se reintentará.": [
+"Ezin izan da hodeian gorde. Berriro saiatuko da.",
+"No s'ha pogut desar al núvol. Es tornarà a provar.",
+"Non se puido gardar na nube. Volverase intentar.",
+"Couldn't save to the cloud. It will try again."
+],
+"No se ha podido recuperar. Prueba en un rato.": [
+"Ezin izan da berreskuratu. Saiatu berriro geroago.",
+"No s'ha pogut recuperar. Torna-ho a provar d'aquí a una estona.",
+"Non se puido recuperar. Proba nun anaco.",
+"Couldn't restore it. Try again in a while."
+],
+"Papelera": [
+"Zakarrontzia",
+"Paperera",
+"Papeleira",
+"Bin"
+],
+"Plan recuperado": [
+"Plana berreskuratu da",
+"Pla recuperat",
+"Plan recuperado",
+"Plan restored"
+],
+"Recuperar": [
+"Berreskuratu",
+"Recupera",
+"Recuperar",
+"Restore"
+],
+"Restaurar": [
+"Leheneratu",
+"Restaura",
+"Restaurar",
+"Restore"
+],
+"Restaurar crea una versión nueva: no se borra ninguna.": [
+"Leheneratzean bertsio berri bat sortzen da: ez da bat ere ezabatzen.",
+"Restaurar crea una versió nova: no se n'esborra cap.",
+"Restaurar crea unha versión nova: non se borra ningunha.",
+"Restoring creates a new version: none are deleted."
+],
+"Se han juntado cambios hechos en otro dispositivo": [
+"Beste gailu batean egindako aldaketak batu dira",
+"S'han ajuntat canvis fets en un altre dispositiu",
+"Xuntáronse cambios feitos noutro dispositivo",
+"Changes made on another device have been merged"
+],
+"Sesión cerrada en este dispositivo": [
+"Saioa itxi da gailu honetan",
+"Sessió tancada en aquest dispositiu",
+"Sesión pechada neste dispositivo",
+"Signed out on this device"
+],
+"Sin conexión: se guardará en la nube al volver": [
+"Konexiorik gabe: hodeian gordeko da konexioa itzultzean",
+"Sense connexió: es desarà al núvol quan torni",
+"Sen conexión: gardarase na nube ao volver",
+"Offline: it will be saved to the cloud when you're back online"
+],
+"Sincronizar ahora": [
+"Sinkronizatu orain",
+"Sincronitza ara",
+"Sincronizar agora",
+"Sync now"
+],
+"Te hemos enviado un correo a {e}. Abre el enlace en este dispositivo o escribe aquí el código:": [
+"Mezu bat bidali dizugu helbide honetara: {e}. Ireki esteka gailu honetan edo idatzi kodea hemen:",
+"T'hem enviat un correu a {e}. Obre l'enllaç en aquest dispositiu o escriu aquí el codi:",
+"Enviámosche un correo a {e}. Abre a ligazón neste dispositivo ou escribe aquí o código:",
+"We've sent an email to {e}. Open the link on this device or enter the code here:"
+],
+"Tu correo": [
+"Zure posta elektronikoa",
+"El teu correu",
+"O teu correo",
+"Your email"
+],
+"Tus planes en todos tus móviles": [
+"Zure planak zure mugikor guztietan",
+"Els teus plans a tots els teus mòbils",
+"Os teus plans en todos os teus móbiles",
+"Your plans on all your phones"
+],
+"Tus planes se guardan en este navegador": [
+"Zure planak nabigatzaile honetan gordetzen dira",
+"Els teus plans es desen en aquest navegador",
+"Os teus plans gárdanse neste navegador",
+"Your plans are saved in this browser"
+],
+"Tus planes solo se guardan en este navegador.": [
+"Zure planak nabigatzaile honetan bakarrik gordetzen dira.",
+"Els teus plans només es desen en aquest navegador.",
+"Os teus plans só se gardan neste navegador.",
+"Your plans are only saved in this browser."
+],
+"Tus planes, favoritos y preferencias se guardan en tu cuenta. Entra con este correo en otro móvil o navegador y los tendrás allí.": [
+"Zure planak, gogokoak eta hobespenak zure kontuan gordetzen dira. Sartu posta elektroniko honekin beste mugikor edo nabigatzaile batean eta han izango dituzu.",
+"Els teus plans, preferits i preferències es desen al teu compte. Entra amb aquest correu en un altre mòbil o navegador i els tindràs allà.",
+"Os teus plans, favoritos e preferencias gárdanse na túa conta. Entra con este correo noutro móbil ou navegador e terás todo alí.",
+"Your plans, favourites and preferences are saved in your account. Sign in with this email on another phone or browser and you'll have them there."
+],
+"Usar otro correo": [
+"Erabili beste posta elektroniko bat",
+"Fes servir un altre correu",
+"Usar outro correo",
+"Use another email"
+],
+"Versiones anteriores de «{p}»": [
+"«{p}» planaren aurreko bertsioak",
+"Versions anteriors de «{p}»",
+"Versións anteriores de «{p}»",
+"Previous versions of «{p}»"
+],
+"Versión restaurada": [
+"Bertsioa leheneratu da",
+"Versió restaurada",
+"Versión restaurada",
+"Version restored"
+],
+"Vuelve a entrar con tu correo para sincronizar": [
+"Sartu berriro zure posta elektronikoarekin sinkronizatzeko",
+"Torna a entrar amb el teu correu per sincronitzar",
+"Volve entrar co teu correo para sincronizar",
+"Sign in again with your email to sync"
+],
+"Ya está: tus planes están en tu cuenta": [
+"Eginda: zure planak zure kontuan daude",
+"Fet: els teus plans són al teu compte",
+"Feito: os teus plans están na túa conta",
+"Done: your plans are in your account"
+],
+"Ya tienes una copia en la nube ligada a este navegador. Añade tu correo para no perderla si cambias de móvil o borras los datos, y para usarla en otros dispositivos.": [
+"Nabigatzaile honi lotutako hodeiko kopia bat duzu jada. Gehitu zure posta elektronikoa mugikorrez aldatzen baduzu edo datuak ezabatzen badituzu ez galtzeko, eta beste gailu batzuetan erabiltzeko.",
+"Ja tens una còpia al núvol lligada a aquest navegador. Afegeix el teu correu per no perdre-la si canvies de mòbil o esborres les dades, i per fer-la servir en altres dispositius.",
+"Xa tes unha copia na nube ligada a este navegador. Engade o teu correo para non perdela se cambias de móbil ou borras os datos, e para usala noutros dispositivos.",
+"You already have a cloud backup tied to this browser. Add your email so you don't lose it if you change phones or clear your data, and to use it on other devices."
+],
+"borrado": [
+"ezabatuta",
+"esborrat",
+"borrado",
+"deleted"
+],
+"¿Borrar tu cuenta? Se borran para siempre tus planes, favoritos y preferencias, en la nube y en este dispositivo.": [
+"Zure kontua ezabatu? Zure planak, gogokoak eta hobespenak betiko ezabatuko dira, hodeian eta gailu honetan.",
+"Vols esborrar el teu compte? S'esborraran per sempre els teus plans, preferits i preferències, al núvol i en aquest dispositiu.",
+"Borrar a túa conta? Bórranse para sempre os teus plans, favoritos e preferencias, na nube e neste dispositivo.",
+"Delete your account? Your plans, favourites and preferences will be deleted for good, in the cloud and on this device."
+],
+"¿Cerrar sesión? Tus planes siguen en tu cuenta y se quitan de este dispositivo.": [
+"Saioa itxi? Zure planak zure kontuan jarraituko dute eta gailu honetatik kenduko dira.",
+"Vols tancar la sessió? Els teus plans continuen al teu compte i es treuen d'aquest dispositiu.",
+"Pechar sesión? Os teus plans seguen na túa conta e quítanse deste dispositivo.",
+"Sign out? Your plans stay in your account and are removed from this device."
+],
+"Úsalos en otro móvil": [
+"Erabili beste mugikor batean",
+"Fes-los servir en un altre mòbil",
+"Úsaos noutro móbil",
+"Use them on another phone"
 ]
 };
   /*END*/
