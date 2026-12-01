@@ -357,6 +357,21 @@ a.chip.on { color: var(--white); }
   .brand h1 { font-size: 30px; }
   .ig-brand { padding: 7px 10px 7px 7px; font-size: 13px; }
 }
+/* Móvil: cabecera compacta para que «¿Buscas un plan?» se vea sin bajar. La imagen pasa a una banda con el
+   rótulo PLANIKA, la descripción a dos líneas y el botón de instalar a uno pequeño. En el ordenador no cambia. */
+@media (max-width: 899px) {
+  .hero { padding: 64px 0 0; }  /* debajo de «Menú» e «Idioma», que van fijos arriba */
+  .hero-grid { gap: 10px; }
+  .hero-img { height: 112px; object-fit: cover; object-position: 50% 50%; box-shadow: var(--sh); }
+  .brand .logo { width: 36px; height: 36px; }
+  .brand h1 { font-size: 30px; }
+  .tagline { margin: 8px 0 6px; font-size: 15px; box-shadow: 3px 3px 0 var(--ink); }
+  .lead { font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { margin-top: 6px; font-size: 12px; }
+  .install { margin-top: 8px; }
+  .install .btn { min-height: 36px; font-size: 14px; padding: 5px 12px; }
+  .install-note { display: none; }
+}
 /* App instalable */
 .install { margin: 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .install .btn { min-height: 44px; }
