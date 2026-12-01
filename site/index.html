@@ -239,7 +239,8 @@
   <form id="planNoteForm" class="plan-note" hidden>
     <select id="planNoteDay" aria-label="Día del plan propio"></select>
     <input type="date" id="planNoteDate" aria-label="Otro día" hidden>
-    <input type="time" id="planNoteTime" aria-label="Hora del plan propio">
+    <span class="pn-times"><label class="pn-t"><span>Desde</span><input type="time" id="planNoteTime" aria-label="Hora del plan propio"></label>
+    <label class="pn-t"><span>Hasta</span><input type="time" id="planNoteEnd" aria-label="Hora de fin del plan propio"></label></span>
     <input type="text" id="planNoteText" maxlength="80" placeholder="Plan propio: comer, quedar en el bar…" aria-label="Plan propio">
     <button type="submit" class="btn">＋ Plan propio</button>
   </form>

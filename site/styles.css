@@ -447,12 +447,20 @@ body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .plan-item .ne-open { cursor: pointer; flex: 1; }  /* tocar tu plan propio lo abre para editar */
 .plan-item.note.editing { flex-wrap: wrap; gap: 6px; transform: none; }
 .plan-item.editing input { font: inherit; border: var(--b2); border-radius: 10px; padding: 6px 8px; background: var(--white); color: var(--ink); }
-.plan-item.editing .ne-d, .plan-item.editing .ne-t { flex: 1 1 120px; min-width: 0; }
+.plan-item.editing .ne-d { flex: 1 1 100%; min-width: 0; }
+.pn-times, .plan-item.editing .pn-times { display: flex; gap: 8px; flex: 1 1 230px; min-width: 0; }  /* «Desde» y «Hasta» siempre juntos en la misma fila */
+.plan-item.editing .pn-times { flex-basis: 100%; }
+/* Etiqueta pequeña encima de cada hora: así el campo usa todo el ancho */
+.plan-item.editing .ne-tl, .plan-note .pn-t { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.plan-item.editing .ne-tl > span, .plan-note .pn-t > span { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.2; padding-left: 2px; }
+.plan-item.editing .ne-tl input, .plan-note .pn-t input { width: 100%; min-width: 0; }
+.plan-item.editing .ne-x { min-width: 0; }
+.plan-item .tm small { display: block; font-size: 12px; font-weight: 700; color: #6b5600; white-space: nowrap; }  /* hora de fin del plan propio */
 .plan-item.editing .ne-x { flex: 1 1 100%; font-weight: 700; }
 .plan-item.editing .ne-b { display: flex; gap: 14px; align-items: center; color: var(--ink); font-size: 15px; }
 .plan-walk { font-size: 13px; color: var(--ink-2); padding: 6px 0 6px 64px; }
 .plan-warn { font-size: 13px; font-weight: 700; color: #a3361f; padding: 0 0 6px 64px; }
-.plan-note { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.plan-note { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; align-items: flex-end; }
 .plan-note input[type=text] { flex: 1 1 180px; }
 .plan-note input[type=date] { min-width: 0; }
 .plan-note input, .plan-note select { font: inherit; border: var(--b2); border-radius: 10px; padding: 6px 8px; background: var(--white); color: var(--ink); }

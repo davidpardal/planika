@@ -2390,6 +2390,30 @@
 "Es compartirà bloquejat",
 "Compartirase bloqueado",
 "Will be shared locked"
+],
+"Hora de fin": [
+"Amaiera-ordua",
+"Hora de fi",
+"Hora de fin",
+"End time"
+],
+"Hora de fin del plan propio": [
+"Plan propioaren amaiera-ordua",
+"Hora de fi del pla propi",
+"Hora de fin do plan propio",
+"Own plan end time"
+],
+"Empieza antes de que acabe el anterior ({h})": [
+"Aurrekoa amaitu baino lehen hasten da ({h})",
+"Comença abans que acabi l'anterior ({h})",
+"Comeza antes de que remate o anterior ({h})",
+"Starts before the previous one ends ({h})"
+],
+"Pon también la hora de inicio": [
+"Jarri hasiera-ordua ere",
+"Posa també l'hora d'inici",
+"Pon tamén a hora de inicio",
+"Add the start time too"
 ]
 };
   /*END*/

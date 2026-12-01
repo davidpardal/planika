@@ -1037,7 +1037,11 @@
       n: String(p.n || '').slice(0, 60),
       i: (Array.isArray(p.i) ? p.i : []).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && ok(x[1]); }).slice(0, 40),
       o: (Array.isArray(p.o) ? p.o : []).filter(function (x) { return x && ok(x.d) && typeof x.x === 'string'; })
-        .map(function (x) { return { d: x.d, t: /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', x: x.x.slice(0, 80) }; }).slice(0, 20)
+        .map(function (x) {
+          var t = /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', o = { d: x.d, t: t, x: x.x.slice(0, 80) };
+          if (t && /^\d{2}:\d{2}$/.test(x.f || '') && x.f !== t) o.f = x.f;  // hora de fin (opcional; solo si hay hora de inicio)
+          return o;
+        }).slice(0, 20)
     };
     // Plan compartido en vivo: id del servidor (va en el enlace), versión y huella de lo último sincronizado
     if (typeof p.s === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.s)) {
@@ -1278,11 +1282,12 @@
     return !approxPoint(a) && !approxPoint(b);
   }
   function mins(t) { return t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null; }
+  function noteSpan(r) { return r.t ? r.t + (r.f ? '–' + r.f : '') : ''; }  // «14:00–16:00» o «14:00»
   // Filas del plan por día: planes y notas, por hora (lo que no tiene hora va primero, «todo el día»)
   function planRows(p) {
     var rows = [];
     p.i.forEach(function (x) { var e = BY_ID[x[0]]; rows.push({ d: x[1], t: e ? e.time : '', e: e, id: x[0] }); });
-    p.o.forEach(function (x, k) { rows.push({ d: x.d, t: x.t, note: x.x, k: k }); });
+    p.o.forEach(function (x, k) { rows.push({ d: x.d, t: x.t, f: x.f || '', note: x.x, k: k }); });
     rows.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : (a.t || '') < (b.t || '') ? -1 : (a.t || '') > (b.t || '') ? 1 : 0; });
     return rows;
   }
@@ -1315,6 +1320,12 @@
         h += '<div class="plan-walk">' + (k < 0.15 ? (prev.e.venue && prev.e.venue === r.e.venue ? '📍 ' + tr('En el mismo sitio') : '🚶 ' + tr('Al lado: 1 o 2 min a pie')) : walk <= 40 ? '🚶 ' + tr('unos {n} min a pie', { n: Math.max(1, walk) }) : '🚌 ' + tr('a {n} km: mejor en transporte', { n: k < 10 ? k.toFixed(1) : Math.round(k) })) + '</div>';
       }
       // Aviso de solape entre planes de la agenda (no con las notas): menos de hora y media entre uno y otro
+      // Si el anterior es un plan propio con hora de fin, avisa si el siguiente empieza antes de que acabe
+      var pEnd = prev && prev.note != null && prev.f ? mins(prev.f) : null;
+      if (pEnd != null && pEnd <= mins(prev.t)) pEnd += 1440;  // acaba al día siguiente
+      if (pEnd != null && mins(r.t) != null && mins(r.t) < pEnd) {
+        h += '<div class="plan-warn">⚠ ' + tr('Empieza antes de que acabe el anterior ({h})', { h: prev.f }) + '</div>';
+      } else
       if (prev && prev.e && r.e && mins(r.t) != null && mins(prev.t) != null && mins(r.t) - mins(prev.t) < 90) {
         var gap = mins(r.t) - mins(prev.t);
         h += '<div class="plan-warn">⚠ ' + (gap <= 0 ? tr('Empieza a la vez que el anterior') : tr('Empieza solo {n} min después del anterior', { n: gap })) + '</div>';
@@ -1323,12 +1334,13 @@
         // Editando: día, hora y nombre en su sitio; «Guardar» lo recoloca por hora
         h += '<form class="plan-item note editing" data-note-form="' + r.k + '">' +
           '<input type="date" class="ne-d" value="' + r.d + '" required aria-label="' + tr('Día') + '">' +
-          '<input type="time" class="ne-t" value="' + (r.t || '') + '" aria-label="' + tr('Hora') + '">' +
+          '<span class="pn-times"><label class="ne-tl"><span>' + tr('Desde') + '</span><input type="time" class="ne-t" value="' + (r.t || '') + '" aria-label="' + tr('Hora') + '"></label>' +
+          '<label class="ne-tl"><span>' + tr('Hasta') + '</span><input type="time" class="ne-f" value="' + (r.f || '') + '" aria-label="' + tr('Hora de fin') + '"></label></span>' +
           '<input type="text" class="ne-x" maxlength="80" value="' + esc(r.note) + '" required aria-label="' + tr('Plan propio') + '">' +
           '<span class="ne-b"><button type="submit" class="btn primary">' + tr('Guardar') + '</button>' +
           '<button type="button" class="linklike" data-note-cancel>' + tr('Cancelar') + '</button></span></form>';
       } else if (r.note != null) {
-        h += '<div class="plan-item note"><span class="tm">' + (r.t || '—') + '</span>' +
+        h += '<div class="plan-item note"><span class="tm">' + (r.t ? r.t + (r.f ? '<small>– ' + r.f + '</small>' : '') : '—') + '</span>' +
           (ro ? '<div><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>'
             : '<div class="ne-open" data-plan-edit="' + r.k + '"><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>' +
               '<button type="button" class="plan-ed" data-plan-edit="' + r.k + '" aria-label="' + tr('Editar plan propio') + '">✎</button>' +
@@ -1374,7 +1386,7 @@
     planRows(p).forEach(function (r) {
       if (r.d !== last) { lines.push('', cap(fmtDayName.format(fromIso(r.d)))); last = r.d; }
       var what = r.note != null ? r.note : r.e ? title(r.e) + (r.e.venue || r.e.city ? ' (' + (r.e.venue || r.e.city) + ')' : '') : tr('Plan que ya no está');
-      lines.push('· ' + (r.t || tr('Todo el día')) + ' ' + what);
+      lines.push('· ' + ((r.note != null ? noteSpan(r) : r.t) || tr('Todo el día')) + ' ' + what);
     });
     return lines.join('\n');
   }
@@ -1393,9 +1405,9 @@
   function noteTimes(r) {
     var d = r.d.replace(/-/g, '');
     if (!r.t) return { allDay: true, start: d, end: addDays(r.d, 1).replace(/-/g, '') };
-    var hh = +r.t.slice(0, 2) + 1, endDay = r.d;
-    if (hh >= 24) { hh -= 24; endDay = addDays(r.d, 1); }
-    return { allDay: false, start: d + 'T' + r.t.replace(':', '') + '00', end: endDay.replace(/-/g, '') + 'T' + pad(hh) + r.t.slice(3) + '00' };
+    var end = r.f || pad((+r.t.slice(0, 2) + 1) % 24) + r.t.slice(2), endDay = r.d;  // sin hora de fin: una hora
+    if (mins(end) <= mins(r.t)) endDay = addDays(r.d, 1);  // acaba pasada la medianoche
+    return { allDay: false, start: d + 'T' + r.t.replace(':', '') + '00', end: endDay.replace(/-/g, '') + 'T' + end.replace(':', '') + '00' };
   }
   function planEvent(r) { return Object.assign({}, r.e, { start: r.d, end: r.d, sessions: null, subtype: '' }); }  // el día elegido en el plan
   function noteDetails() { return tr('Plan propio') + (plan.n ? ' · «' + plan.n + '»' : '') + ' · Planika'; }
@@ -1444,7 +1456,8 @@
         last = r.d;
         var url = r.e ? links(planEvent(r)).google : gcalNote(r);
         var what = r.e ? title(r.e) : r.note;
-        return head + '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener" data-gcal="1">＋ ' + (r.t ? r.t + ' · ' : '') + esc(what) + '</a>';
+        var when = r.e ? r.t : noteSpan(r);
+        return head + '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener" data-gcal="1">＋ ' + (when ? when + ' · ' : '') + esc(what) + '</a>';
       }).join('') + '</div></div>';
     box.innerHTML = mobile ? ics + gcal : gcal + ics;
     box.hidden = false;
@@ -1682,7 +1695,9 @@
     var k = plan.o.indexOf(noteEdit), x = f.querySelector('.ne-x').value.trim(), d = f.querySelector('.ne-d').value;
     if (!x) { f.querySelector('.ne-x').focus(); return; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { f.querySelector('.ne-d').focus(); return; }
-    if (k >= 0) plan.o[k] = { d: d, t: f.querySelector('.ne-t').value || '', x: x.slice(0, 80) };
+    var t = f.querySelector('.ne-t').value || '', fin = f.querySelector('.ne-f').value || '';
+    if (fin && !t) { toast(tr('Pon también la hora de inicio')); f.querySelector('.ne-t').focus(); return; }
+    if (k >= 0) { plan.o[k] = { d: d, t: t, x: x.slice(0, 80) }; if (fin && fin !== t) plan.o[k].f = fin; }
     noteEdit = null;
     savePlan(); renderPlan();
     track('plan_note_edit');
@@ -1694,8 +1709,12 @@
     if (!x) { $('planNoteText').focus(); return; }
     var d = $('planNoteDay').value || $('planNoteDate').value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { $('planNoteDate').hidden = false; $('planNoteDate').focus(); return; }
-    plan.o.push({ d: d, t: $('planNoteTime').value || '', x: x.slice(0, 80) });
-    $('planNoteText').value = ''; $('planNoteTime').value = '';
+    var t = $('planNoteTime').value || '', fin = $('planNoteEnd').value || '';
+    if (fin && !t) { toast(tr('Pon también la hora de inicio')); $('planNoteTime').focus(); return; }
+    var nt = { d: d, t: t, x: x.slice(0, 80) };
+    if (fin && fin !== t) nt.f = fin;
+    plan.o.push(nt);
+    $('planNoteText').value = ''; $('planNoteTime').value = ''; $('planNoteEnd').value = '';
     $('planNoteDay').dataset.pref = d;  // el siguiente, por defecto el mismo día
     savePlan(); renderPlan();
   });
