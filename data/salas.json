@@ -122,6 +122,7 @@
 "06|merida|escuela de arte y superior de diseno de merida": {"checked": "2026-11-25", "ok": false},
 "06|merida|huerta de otero": {"checked": "2026-11-21", "ok": false},
 "06|merida|iglesia de las concepcionistas": {"checked": "2026-12-01", "ok": false},
+"06|merida|iglesia de santa clara coleccion visigoda": {"checked": "2026-12-01", "lat": 38.917109, "lon": -6.346852, "nombre": "Iglesia de Santa Clara", "ok": true, "osm": "way/219155036", "q": "Iglesia de Santa Clara", "tipo": "building=yes"},
 "06|merida|la forja sede asociacion acero": {"checked": "2026-11-26", "ok": false},
 "06|merida|liceo de merida": {"checked": "2026-11-23", "ok": false},
 "06|merida|museo nacional de arte romano": {"checked": "2026-11-23", "lat": 38.917243, "lon": -6.339839, "nombre": "Museo Nacional de Arte Romano", "ok": true, "osm": "way/37858770", "q": "Museo Nacional de Arte Romano", "tipo": "tourism=museum"},
