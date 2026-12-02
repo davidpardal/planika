@@ -199,8 +199,13 @@ def main():
             check(pg.input_value("form.editing .ne-x") == "Cena con amigos y postre", "editando un plan propio, abrir «Cambiar de día» no borra lo escrito")
             pg.click("[data-ag-go='%s']" % d0); pg.wait_for_timeout(300)
             check(pg.input_value("form.editing .ne-x") == "Cena con amigos y postre", "ir a otro día desde el resumen tampoco")
+            pg.fill("form.editing .ne-t", "20:30"); pg.fill("form.editing .ne-f", "22:00")  # y cambiar las horas
             pg.click("form.editing button[type=submit]"); pg.wait_for_timeout(300)
-            check(any(o["id"] == "o3" and o["x"] == "Cena con amigos y postre" for o in stored(pg)["o"]), "y se guarda al pulsar «Guardar»")
+            check(any(o["id"] == "o3" and o["x"] == "Cena con amigos y postre" and o["t"] == "20:30" and o.get("f") == "22:00" for o in stored(pg)["o"]),
+                  "y se guarda al pulsar «Guardar», con las horas nuevas")
+            tue = pg.locator(".ag-head#ag-%s .ag-sum" % d3).inner_text()
+            check(tue == "2 planes (1 propio) · De 18:00 a 22:00 (4 h)" and "2 h 30 min hasta el siguiente" in pg.locator(".ag-day").nth(3).inner_text(),
+                  "cambiar las horas recalcula el día: %r" % tue)
 
             # ---------- 6. Al recargar, todo sigue igual
             before = stored(pg)
