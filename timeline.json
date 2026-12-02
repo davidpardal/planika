@@ -12216,6 +12216,1477 @@
 "dur": 1.4,
 "cap": "4 · Y la abres como una app más",
 "tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/001.jpg",
+"dur": 0.45,
+"cap": "1 · Abre tu plan",
+"tap": [
+147.1,
+663.6
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/002.jpg",
+"dur": 1.0,
+"cap": "1 · Abre tu plan",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/003.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/004.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/005.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/006.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/007.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/008.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/009.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/010.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/011.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/012.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/013.jpg",
+"dur": 0.45,
+"cap": "2 · Apunta tu plan propio",
+"tap": [
+195.0,
+485.4
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/014.jpg",
+"dur": 0.2,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/015.jpg",
+"dur": 0.3,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/016.jpg",
+"dur": 0.3,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/017.jpg",
+"dur": 0.3,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/018.jpg",
+"dur": 0.4,
+"cap": "2 · Apunta tu plan propio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/019.jpg",
+"dur": 0.45,
+"cap": "3 · Desde…",
+"tap": [
+114.0,
+439.4
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/020.jpg",
+"dur": 0.2,
+"cap": "3 · Desde…",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/021.jpg",
+"dur": 0.8,
+"cap": "3 · Desde…",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/022.jpg",
+"dur": 0.45,
+"cap": "4 · …y hasta",
+"tap": [
+276.0,
+439.4
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/023.jpg",
+"dur": 0.2,
+"cap": "4 · …y hasta",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/024.jpg",
+"dur": 1.0,
+"cap": "4 · …y hasta",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/025.jpg",
+"dur": 0.45,
+"cap": "4 · …y hasta",
+"tap": [
+96.6,
+530.9
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/026.jpg",
+"dur": 0.3,
+"cap": "4 · …y hasta",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/027.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/028.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/029.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/030.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/031.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/032.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/033.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/034.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/035.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/036.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/037.jpg",
+"dur": 1.8,
+"cap": "5 · De 14:00 a 16:30, en su sitio",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/038.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/039.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/040.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/041.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/042.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/043.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/044.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/045.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/046.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/047.jpg",
+"dur": 0.45,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": [
+195.0,
+504.9
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/048.jpg",
+"dur": 0.2,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/049.jpg",
+"dur": 0.3,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/050.jpg",
+"dur": 0.3,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/051.jpg",
+"dur": 0.45,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": [
+114.0,
+458.9
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/052.jpg",
+"dur": 0.2,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/053.jpg",
+"dur": 0.6,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/054.jpg",
+"dur": 0.45,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": [
+96.6,
+550.4
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/055.jpg",
+"dur": 0.3,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/056.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/057.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/058.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/059.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/060.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/061.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/062.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/063.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/064.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/065.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/066.jpg",
+"dur": 2.0,
+"cap": "6 · Si algo se pisa, te avisa",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/067.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/068.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/069.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/070.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/071.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/072.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/073.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/074.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/075.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/076.jpg",
+"dur": 0.45,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": [
+111.4,
+559.9
+]
+},
+{
+"reel": "horafin",
+"img": "horafin/077.jpg",
+"dur": 0.4,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/078.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/079.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/080.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/081.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/082.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/083.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/084.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/085.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/086.jpg",
+"dur": 0.08333333333333333,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "horafin",
+"img": "horafin/087.jpg",
+"dur": 2.0,
+"cap": "7 · Y al calendario, con su hora de fin",
+"tap": null
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a001.jpg",
+"dur": 0.45,
+"cap": "1 · Abre tu plan",
+"tap": [
+147.1,
+663.6
+],
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a002.jpg",
+"dur": 1.0,
+"cap": "1 · Abre tu plan",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a003.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a004.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a005.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a006.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a007.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a008.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a009.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a010.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a011.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a012.jpg",
+"dur": 0.08333333333333333,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a013.jpg",
+"dur": 0.45,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": [
+159.9,
+456.1
+],
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a014.jpg",
+"dur": 1.6,
+"cap": "2 · Marca «Solo yo puedo cambiarlo»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a015.jpg",
+"dur": 0.45,
+"cap": "3 · Comparte el enlace",
+"tap": [
+252.6,
+606.9
+],
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a016.jpg",
+"dur": 0.8,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a017.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a018.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a019.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a020.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a021.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a022.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a023.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a024.jpg",
+"dur": 0.08333333333333333,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/a025.jpg",
+"dur": 1.6,
+"cap": "3 · Comparte el enlace",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b000.jpg",
+"dur": 1.6,
+"cap": "4 · Tu gente lo abre y lo guarda",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b001.jpg",
+"dur": 0.45,
+"cap": "4 · Tu gente lo abre y lo guarda",
+"tap": [
+136.6,
+278.0
+],
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b002.jpg",
+"dur": 0.6,
+"cap": "4 · Tu gente lo abre y lo guarda",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b003.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b004.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b005.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b006.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b007.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b008.jpg",
+"dur": 0.08333333333333333,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b009.jpg",
+"dur": 2.0,
+"cap": "5 · Lo ve todo, pero no lo cambia",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b010.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b011.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b012.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b013.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b014.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b015.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b016.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b017.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b018.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b019.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b020.jpg",
+"dur": 0.45,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": [
+232.4,
+603.0
+],
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b021.jpg",
+"dur": 0.4,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b022.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b023.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b024.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b025.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b026.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b027.jpg",
+"dur": 0.08333333333333333,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "bloqueo",
+"img": "bloqueo/b028.jpg",
+"dur": 1.8,
+"cap": "6 · ¿Quiere el suyo? «Hacer mi copia»",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/a000.jpg",
+"dur": 1.8,
+"cap": "intro",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a001.jpg",
+"dur": 0.45,
+"cap": "1 · Abre «Mis planes»",
+"tap": [
+327.0,
+663.6
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a002.jpg",
+"dur": 1.0,
+"cap": "1 · Abre «Mis planes»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a003.jpg",
+"dur": 0.45,
+"cap": "2 · Toca «Guarda tus planes en la nube»",
+"tap": [
+195.0,
+258.8
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a004.jpg",
+"dur": 1.4,
+"cap": "2 · Toca «Guarda tus planes en la nube»",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a005.jpg",
+"dur": 0.45,
+"cap": "3 · Actívala: un toque, sin contraseña",
+"tap": [
+145.0,
+396.5
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a006.jpg",
+"dur": 1.4,
+"cap": "3 · Actívala: un toque, sin contraseña",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a007.jpg",
+"dur": 0.45,
+"cap": "4 · Añade tu correo",
+"tap": [
+156.4,
+423.2
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a008.jpg",
+"dur": 0.2,
+"cap": "4 · Añade tu correo",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a009.jpg",
+"dur": 0.3,
+"cap": "4 · Añade tu correo",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a010.jpg",
+"dur": 0.3,
+"cap": "4 · Añade tu correo",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a011.jpg",
+"dur": 0.3,
+"cap": "4 · Añade tu correo",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a012.jpg",
+"dur": 0.45,
+"cap": "4 · Añade tu correo",
+"tap": [
+318.4,
+423.2
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a013.jpg",
+"dur": 0.8,
+"cap": "4 · Añade tu correo",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a014.jpg",
+"dur": 0.45,
+"cap": "5 · Escribe el código que te llega",
+"tap": [
+117.0,
+443.5
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a015.jpg",
+"dur": 0.2,
+"cap": "5 · Escribe el código que te llega",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a016.jpg",
+"dur": 0.35,
+"cap": "5 · Escribe el código que te llega",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a017.jpg",
+"dur": 0.35,
+"cap": "5 · Escribe el código que te llega",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a018.jpg",
+"dur": 0.45,
+"cap": "5 · Escribe el código que te llega",
+"tap": [
+239.0,
+443.5
+],
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/a019.jpg",
+"dur": 1.8,
+"cap": "5 · Escribe el código que te llega",
+"tap": null,
+"side": "a"
+},
+{
+"reel": "nube",
+"img": "nube/b000.jpg",
+"dur": 1.0,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b001.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+60.4,
+35.0
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b002.jpg",
+"dur": 0.4,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b003.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+172.2,
+348.8
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b004.jpg",
+"dur": 0.5,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b005.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+156.4,
+485.0
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b006.jpg",
+"dur": 0.2,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b007.jpg",
+"dur": 0.25,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b008.jpg",
+"dur": 0.25,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b009.jpg",
+"dur": 0.25,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b010.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+318.4,
+485.0
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b011.jpg",
+"dur": 0.5,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b012.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+117.0,
+461.2
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b013.jpg",
+"dur": 0.2,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b014.jpg",
+"dur": 0.4,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b015.jpg",
+"dur": 0.45,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": [
+239.0,
+461.2
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b016.jpg",
+"dur": 0.8,
+"cap": "6 · En otro móvil, entra con tu correo",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b017.jpg",
+"dur": 0.45,
+"cap": "7 · ¡Y ahí están tus planes!",
+"tap": [
+344.0,
+196.5
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b018.jpg",
+"dur": 0.6,
+"cap": "7 · ¡Y ahí están tus planes!",
+"tap": null,
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b019.jpg",
+"dur": 0.45,
+"cap": "7 · ¡Y ahí están tus planes!",
+"tap": [
+195.0,
+663.6
+],
+"side": "b"
+},
+{
+"reel": "nube",
+"img": "nube/b020.jpg",
+"dur": 2.4,
+"cap": "7 · ¡Y ahí están tus planes!",
+"tap": null,
+"side": "b"
 }
 ]
 }
