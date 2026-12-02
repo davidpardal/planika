@@ -5,7 +5,8 @@ import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 
 export function createMock(opts = {}) {
-  const S = { users: {}, tokens: {}, refresh: {}, plans: {}, versions: {}, favs: {}, prefs: {}, mail: {}, calls: [], anonymous: opts.anonymous !== false, failNext: 0 };
+  const S = { users: {}, tokens: {}, refresh: {}, plans: {}, versions: {}, favs: {}, prefs: {}, mail: {}, calls: [], anonymous: opts.anonymous !== false, failNext: 0, reject: [] };
+  // reject: respuestas de error para las próximas llamadas a user_plan_save, p. ej. [[422, 'plan no válido']]
   const now = () => new Date().toISOString();
   function session(u) {
     const at = 'at_' + randomUUID(), rt = 'rt_' + randomUUID();
@@ -94,7 +95,11 @@ export function createMock(opts = {}) {
         }
         if (p === '/auth/v1/logout') { delete S.tokens[auth]; return send(204); }
         const fn = p.match(/^\/rest\/v1\/rpc\/(\w+)$/);
-        if (fn && rpc[fn[1]]) { if (!uid || !S.users[uid]) return send(401, { message: 'JWT inválido' }); return send(200, rpc[fn[1]](uid, body)); }
+        if (fn && rpc[fn[1]]) {
+          if (!uid || !S.users[uid]) return send(401, { message: 'JWT inválido' });
+          if (fn[1] === 'user_plan_save' && S.reject.length) { const [c, msg] = S.reject.shift(); return send(c, { code: '22023', message: msg }); }
+          return send(200, rpc[fn[1]](uid, body));
+        }
         return send(404, { message: 'no existe ' + p });
       } catch (e) { if (Array.isArray(e)) return send(e[0], { message: e[1] }); return send(500, { message: String(e) }); }
     });
