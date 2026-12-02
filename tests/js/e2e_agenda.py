@@ -126,7 +126,7 @@ def main():
             check("6 planes" in chips[0][1] and "2 planes" in chips[1][1] and "1 plan" in chips[2][1], "resumen: cuántos planes cada día (%s)" % [c[1].replace("\n", " ") for c in chips])
             check(pg.locator(".ag-bar i").count() == 8, "resumen: una marca en la barra de 24 h por cada cosa con hora (8)")
             sums = pg.locator(".ag-sum").all_inner_texts()
-            check(sums == ["6 planes (1 propio) · Desde las 11:00; el último empieza a las 19:15",
+            check(sums == ["6 planes (1 propio) · Desde las 11:00; el último empieza a las 19:15 · 1 sin hora",
                            "2 planes (1 propio) · Desde las 10:30; el último empieza a las 18:00",
                            "1 plan (1 propio) · De 21:00 a 23:30 (2 h 30 min)"], "cabeceras: resumen de cada día: %s" % sums)
             check(pg.locator(".ag-day > .plan-item").count() == 9, "agenda: los 9 planes, ninguno se queda fuera")
@@ -204,7 +204,7 @@ def main():
             check(any(o["id"] == "o3" and o["x"] == "Cena con amigos y postre" and o["t"] == "20:30" and o.get("f") == "22:00" for o in stored(pg)["o"]),
                   "y se guarda al pulsar «Guardar», con las horas nuevas")
             tue = pg.locator(".ag-head#ag-%s .ag-sum" % d3).inner_text()
-            check(tue == "2 planes (1 propio) · De 18:00 a 22:00 (4 h)" and "2 h 30 min hasta el siguiente" in pg.locator(".ag-day").nth(3).inner_text(),
+            check(tue == "2 planes (1 propio) · Desde las 18:00; al menos hasta las 22:00" and "2 h 30 min hasta el siguiente" in pg.locator(".ag-day").nth(3).inner_text(),
                   "cambiar las horas recalcula el día: %r" % tue)
 
             # ---------- 6. Al recargar, todo sigue igual
@@ -214,6 +214,28 @@ def main():
             after = stored(pg)
             check(after == before, "recargar: el plan guardado no cambia")
             check(pg.locator(".ag-day > .plan-item").count() == len(after["i"]) + len(after["o"]) == 11, "recargar: salen los 11 planes")
+            pg.context.close()
+
+            # ---------- 6b. La hora de fin del día: solo si se sabe cuándo acaba todo lo que tiene hora
+            fin = dict(base, i=[[ids["concierto"], d0], [ids["cascanueces"], d1]],
+                       o=[{"id": "c1", "d": d0, "t": "18:30", "f": "23:30", "x": "Cena larga"},     # y un concierto a las 19:00
+                          {"id": "c2", "d": d1, "t": "10:00", "f": "20:00", "x": "Feria"},          # plan propio largo…
+                          {"id": "c3", "d": d1, "t": "12:00", "f": "12:30", "x": "Café"},           # …otro dentro…
+                          {"id": "c4", "d": d3, "t": "10:00", "f": "12:00", "x": "Recados"},        # día solo con planes
+                          {"id": "c5", "d": d3, "t": "17:00", "f": "19:00", "x": "Cine en casa"}])  # propios con «Hasta»
+            pg = phone("fin del día", {"planika_plans": {"a": "p1", "p": [fin]}})
+            go(pg); open_plan(pg)
+            sums = pg.locator(".ag-sum").all_inner_texts()
+            check(sums[0] == "2 planes (1 propio) · Desde las 18:30; al menos hasta las 23:30",
+                  "evento sin hora de fin después de un plan propio: no dice que el día acabe a las 23:30 (%r)" % sums[0])
+            check("De 18:30 a 23:30" not in text(pg, "#planList"), "…en ningún sitio")
+            check("Empieza antes de que acabe el anterior (23:30)" in pg.locator(".ag-day").nth(0).inner_text(), "…y avisa de que empieza antes de que acabe la cena")
+            check(sums[1] == "3 planes (2 propios) · Desde las 10:00; al menos hasta las 20:00", "plan propio largo y un evento dentro: %r" % sums[1])
+            sun = pg.locator(".ag-day").nth(1).inner_text()
+            check("Empieza antes de que acabe «Feria» (20:00)" in sun and "libres" not in sun,
+                  "el evento de las 18:00 cae dentro de «Feria» (10:00–20:00): aviso y ningún hueco libre inventado tras «Café»")
+            check(sums[2] == "2 planes (2 propios) · De 10:00 a 19:00 (9 h)" and "☕ 5 h libres" in pg.locator(".ag-day").nth(2).inner_text(),
+                  "día solo con planes propios con «Hasta»: hora de fin exacta y hueco exacto (%r)" % sums[2])
             pg.context.close()
 
             # ---------- 7. Límite de planes propios: o se copia todo o nada, con aviso

@@ -3008,6 +3008,30 @@
 "{n} min",
 "{n} min",
 "{n} min"
+],
+"Desde las {a}; al menos hasta las {b}": [
+"{a}etatik aurrera; gutxienez {b} arte",
+"Des de les {a}; com a mínim fins a les {b}",
+"Desde as {a}; polo menos ata as {b}",
+"From {a}; until at least {b}"
+],
+"1 sin hora": [
+"1 ordurik gabe",
+"1 sense hora",
+"1 sen hora",
+"1 with no time"
+],
+"{n} sin hora": [
+"{n} ordurik gabe",
+"{n} sense hora",
+"{n} sen hora",
+"{n} with no time"
+],
+"Empieza antes de que acabe «{p}» ({h})": [
+"«{p}» amaitu baino lehen hasten da ({h})",
+"Comença abans que acabi «{p}» ({h})",
+"Comeza antes de que remate «{p}» ({h})",
+"Starts before «{p}» ends ({h})"
 ]
 };
   /*END*/
