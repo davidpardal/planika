@@ -29,6 +29,19 @@ class TestCuentas(unittest.TestCase):
         self.assertNotRegex(js, r"service_role|sb_secret_")
         self.assertIn("PlanikaSync", read("site", "app.js"))
 
+    def test_plan_limits_match_everywhere(self):
+        """El tope de cada plan es el mismo en la web (avisa al llegar), en sync.js y en el servidor (_user_plan_valid)."""
+        app = re.search(r"PLAN_MAX = \{ i: (\d+), o: (\d+) \}", read("site", "app.js"))
+        sync = re.search(r"LIMIT = \{ i: (\d+), o: (\d+) \}", read("site", "sync.js"))
+        sql = read("supabase", "migrations", "20261202080246_cuentas_mis_planes.sql")
+        srv = (re.search(r"p->'i', '\[\]'::jsonb\)\) <= (\d+)", sql).group(1), re.search(r"p->'o', '\[\]'::jsonb\)\) <= (\d+)", sql).group(1))
+        self.assertTrue(app and sync)
+        self.assertEqual(app.groups(), sync.groups())
+        self.assertEqual(app.groups(), srv)
+        # y la web ya no deja pasar del tope: avisa
+        self.assertIn("p.i.length >= PLAN_MAX.i", read("site", "app.js"))
+        self.assertIn("plan.o.length >= PLAN_MAX.o", read("site", "app.js"))
+
     def test_migrations_keep_anonymous_users(self):
         sql = read("supabase", "migrations", "20261202080246_cuentas_mis_planes.sql")
         # la limpieza de «altas sin confirmar» no debe borrar a quien usa Planika sin correo
