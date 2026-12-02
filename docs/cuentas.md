@@ -19,6 +19,9 @@ que aceptó el servidor:
   propios), la fusión no recorta nada ni se sube. Cada lado conserva lo suyo y el estado pasa a `conflict` («no cabe:
   quita alguno»). En cuanto el plan cabe, se junta y se guarda.
 - Los errores de red siguen como antes (`offline`), igual que los del servidor (`error`, se reintenta).
+- Un plan que ya tiene más de 40 planes o 20 planes propios (guardado por versiones anteriores, o llegado de un
+  enlace) no se recorta: se guarda entero, la ventana del plan avisa de lo que sobra y no se envía a la nube (estado
+  `rejected`, tipo `over`) ni se comparte en vivo hasta que quepa. La web no deja añadir más a un plan lleno.
 
 | Pieza | Qué hace |
 |---|---|

@@ -1029,6 +1029,16 @@
   // Lo que cabe en cada plan (lo mismo que admite la nube: _user_plan_valid). Al llegar se avisa y no se añade más,
   // en vez de dejar pasar y recortarlo sin avisar al recargar (cleanPlan).
   var PLAN_MAX = { i: 40, o: 20 };
+  // Un plan que llega con más (guardado por versiones anteriores, o de un enlace) NO se recorta: se guarda entero, se
+  // avisa de lo que sobra y no se sube a la nube ni se comparte en vivo hasta que quepa. Solo se rechaza (sin tocar
+  // nada) un enlace absurdo, con más de PLAN_SANE de algo: eso no lo ha hecho la web.
+  var PLAN_SANE = 500;
+  function planOver(p) { return p && (p.i.length > PLAN_MAX.i || p.o.length > PLAN_MAX.o); }
+  function overText(p) {
+    return tr('Este plan tiene {a} planes y {b} planes propios, y caben como mucho {i} y {o}. No se ha borrado nada: quita lo que sobre para guardarlo en la nube, compartirlo y añadir más.',
+      { a: p.i.length, b: p.o.length, i: PLAN_MAX.i, o: PLAN_MAX.o });
+  }
+  function overBlock(p) { if (!planOver(p)) return false; toast('⚠️ ' + overText(p)); return true; }
   var PLAN_Q = location.search;  // al arrancar, writeURL() reescribe la URL con los filtros: se guarda antes
   var store = loadPlans(), sharedPlan = null, planMode = 'one', pickFor = null, pickThenOpen = false;
   var noteEdit = null;  // el plan propio que se está editando (el objeto de plan.o)
@@ -1040,14 +1050,14 @@
     var q = {
       id: typeof p.id === 'string' && /^[\w-]{1,24}$/.test(p.id) ? p.id : newId(),
       n: String(p.n || '').slice(0, 60),
-      i: (Array.isArray(p.i) ? p.i : []).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && ok(x[1]); }).slice(0, PLAN_MAX.i),
+      i: (Array.isArray(p.i) ? p.i : []).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && ok(x[1]); }),  // sin recortar: ver PLAN_MAX
       o: (Array.isArray(p.o) ? p.o : []).filter(function (x) { return x && ok(x.d) && typeof x.x === 'string'; })
         .map(function (x) {
           var t = /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', o = { d: x.d, t: t, x: x.x.slice(0, 80) };
           if (typeof x.id === 'string' && /^[\w-]{1,16}$/.test(x.id)) o.id = x.id;  // id del plan propio (para juntar cambios entre dispositivos)
           if (t && /^\d{2}:\d{2}$/.test(x.f || '') && x.f !== t) o.f = x.f;  // hora de fin (opcional; solo si hay hora de inicio)
           return o;
-        }).slice(0, PLAN_MAX.o)
+        })  // sin recortar: ver PLAN_MAX
     };
     // Plan compartido en vivo: id del servidor (va en el enlace), versión y huella de lo último sincronizado
     if (typeof p.s === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.s)) {
@@ -1073,7 +1083,7 @@
       old = cleanPlan(old);
       s = { a: old.id, p: old.i.length || old.o.length || old.n ? [old] : [] };
     }
-    var seen = {}, ps = s.p.map(cleanPlan).slice(0, MAX_PLANS);
+    var seen = {}, ps = s.p.map(cleanPlan);  // todos: MAX_PLANS solo limita crear planes nuevos (makeRoom)
     ps.forEach(function (p) { if (seen[p.id]) p.id = newId(); seen[p.id] = 1; });
     return { a: seen[s.a] ? s.a : ps[0] ? ps[0].id : '', p: ps };
   }
@@ -1147,7 +1157,7 @@
   }
   function addTo(p, id) {
     if (!BY_ID[id] || has(p, id)) return false;
-    if (p.i.length >= PLAN_MAX.i) { toast(tr('«{p}» ya tiene {n} planes: crea otro plan para seguir', { p: planTitle(p), n: PLAN_MAX.i })); return false; }
+    if (p.i.length >= PLAN_MAX.i) { if (!overBlock(p)) toast(tr('«{p}» ya tiene {n} planes: crea otro plan para seguir', { p: planTitle(p), n: PLAN_MAX.i })); return false; }
     p.i.push([id, pickDay(BY_ID[id], p)]); return true;
   }
   // «＋ Mi plan»: con un solo plan (o ninguno) se añade directamente; con varios, se pregunta a cuál
@@ -1309,6 +1319,8 @@
     $('planName').value = p.n; $('planName').readOnly = ro;
     $('planShared').hidden = !shared;
     $('planLive').hidden = !p.s;
+    $('planOver').hidden = !planOver(p);
+    if (planOver(p)) $('planOver').textContent = '⚠️ ' + overText(p);
     $('planLive').textContent = shared ? (p.lk ? '🔒 ' + tr('Es un plan en vivo de solo lectura: guárdalo y verás los cambios de quien lo creó.')
         : '👥 ' + tr('Es un plan en vivo: guárdalo y verás los cambios que hagan los demás.'))
       : p.lk && p.k ? '🔒 ' + tr('Solo tú puedes cambiarlo: los demás lo ven y les llegan tus cambios.')
@@ -1409,6 +1421,7 @@
     return liveURL(p);
   }
   function sharePlan() {
+    if (overBlock(plan)) return;
     var url = liveEnsure(plan), text = planText(plan);
     track('plan_share');
     if (navigator.share) { navigator.share({ title: plan.n || tr('Mi plan'), text: text, url: url }).catch(function () {}); return; }
@@ -1513,7 +1526,7 @@
   function liveDirty(p) { return !!p.s && (!p.v || p.h !== liveHash(p)); }
   function liveSoon() { clearTimeout(liveT); if (store.p.some(liveDirty)) liveT = setTimeout(livePush, 1200); }
   function livePush() {
-    var todo = store.p.filter(function (p) { return liveDirty(p) || (p.s && p.lq); });
+    var todo = store.p.filter(function (p) { return (liveDirty(p) || (p.s && p.lq)) && !planOver(p); });
     if (!todo.length) return Promise.resolve();
     if (liveBusy) { liveSoon(); return Promise.resolve(); }
     liveBusy = true;
@@ -1532,7 +1545,7 @@
           setTimeout(livePull, 300);
         }
       }).then(function () { return liveLockPending(p); });
-    })).then(function () { liveBusy = false; persist(); if (store.p.some(function (p) { return liveDirty(p) && p.v; })) liveSoon(); });
+    })).then(function () { liveBusy = false; persist(); if (store.p.some(function (p) { return liveDirty(p) && p.v && !planOver(p); })) liveSoon(); });
   }
   // Bloqueo elegido antes de compartir: se manda en cuanto el plan existe en el servidor (y se reintenta si falla)
   function liveLockPending(p) {
@@ -1592,7 +1605,10 @@
   function openSharedPlan(b64) {
     try {
       var b = b64.replace(/-/g, '+').replace(/_/g, '/');
-      var q = cleanPlan(JSON.parse(decodeURIComponent(escape(atob(b))))), mine = samePlan(q);
+      var raw = JSON.parse(decodeURIComponent(escape(atob(b))));
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw) || (raw.i && !Array.isArray(raw.i)) || (raw.o && !Array.isArray(raw.o))) throw new Error('plan');
+      if ((raw.i || []).length > PLAN_SANE || (raw.o || []).length > PLAN_SANE) throw new Error('plan');
+      var q = cleanPlan(raw), mine = samePlan(q);
       if (mine) openPlanId(mine.id);
       else { sharedPlan = q; showMode('one'); renderPlan(); }
       track('plan_shared_open');
@@ -1725,7 +1741,7 @@
     ev.preventDefault();
     var x = $('planNoteText').value.trim();
     if (!x) { $('planNoteText').focus(); return; }
-    if (plan.o.length >= PLAN_MAX.o) { toast(tr('«{p}» ya tiene {n} planes propios: crea otro plan para seguir', { p: planTitle(plan), n: PLAN_MAX.o })); return; }
+    if (plan.o.length >= PLAN_MAX.o) { if (!overBlock(plan)) toast(tr('«{p}» ya tiene {n} planes propios: crea otro plan para seguir', { p: planTitle(plan), n: PLAN_MAX.o })); return; }
     var d = $('planNoteDay').value || $('planNoteDate').value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { $('planNoteDate').hidden = false; $('planNoteDate').focus(); return; }
     var t = $('planNoteTime').value || '', fin = $('planNoteEnd').value || '';
@@ -1738,7 +1754,7 @@
     savePlan(); renderPlan();
   });
   $('planShare').addEventListener('click', sharePlan);
-  $('planCopy').addEventListener('click', function () { copy(liveEnsure(plan), tr('Enlace de tu plan copiado')); });
+  $('planCopy').addEventListener('click', function () { if (!overBlock(plan)) copy(liveEnsure(plan), tr('Enlace de tu plan copiado')); });
   $('planIcs').addEventListener('click', function () { if (!$('planCal').hidden) { $('planCal').hidden = true; return; } renderPlanCal(); track('plan_cal_open'); });
   $('planAdd').addEventListener('click', function () { $('planDlg').close(); setView('list'); window.scrollTo({ top: $('list').offsetTop - 80, behavior: 'smooth' }); });
   $('planMap').addEventListener('click', function () {
@@ -1873,7 +1889,9 @@
       case 'offline': return '📴 ' + tr('Sin conexión: se guardará en la nube al volver');
       case 'error': return '⚠️ ' + tr('No se ha podido guardar en la nube. Se reintentará.');
       // Un plan que la nube no acepta, o que no cabe al juntar los cambios de dos dispositivos: sigue pendiente aquí
-      case 'rejected': return '⚠️ ' + tr('«{p}» no se ha podido guardar en la nube. Tus cambios siguen en este dispositivo.', { p: problemTitle(st) });
+      case 'rejected': return '⚠️ ' + (st.problem && st.problem.kind === 'over'
+        ? tr('«{p}» tiene más de lo que cabe en la nube (como mucho {i} planes y {o} planes propios): quita lo que sobre y se guardará.', { p: problemTitle(st), i: SYNC._.LIMIT.i, o: SYNC._.LIMIT.o })
+        : tr('«{p}» no se ha podido guardar en la nube. Tus cambios siguen en este dispositivo.', { p: problemTitle(st) }));
       case 'conflict': return '⚠️ ' + tr('«{p}» no cabe al juntar los cambios de tus dispositivos: como mucho {i} planes y {o} planes propios. Quita alguno y se guardará.',
         { p: problemTitle(st), i: SYNC._.LIMIT.i, o: SYNC._.LIMIT.o });
       case 'off': return '☁️ ' + tr('La copia en la nube no está disponible ahora');

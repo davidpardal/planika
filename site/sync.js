@@ -113,7 +113,7 @@
   function save(k, v) { try { if (v == null) ls.removeItem(k); else ls.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
   var auth = load(LS_AUTH, null);  // { at, rt, exp, uid, email, anon }
   var st = load(LS_SYNC, null);
-  // bad: planes que no se han podido guardar en la última vuelta ({ id: { kind: 'rejected'|'limit', code, msg } })
+  // bad: planes que no se han podido guardar en la última vuelta ({ id: { kind: 'rejected'|'limit'|'over', code, msg } })
   function freshState(uid) { return { uid: uid || null, plans: {}, del: {}, bad: {}, fav: { add: {}, rem: {} }, favSeeded: false, prefsDirty: false, prefsAt: null, trash: [], last: 0, off: 0 }; }
   if (!st || typeof st !== 'object' || !st.plans) st = freshState(auth && auth.uid);
   if (!st.bad || typeof st.bad !== 'object') st.bad = {};
@@ -316,6 +316,11 @@
     var more = false;
     return jobs.reduce(function (pr, j) {
       return pr.then(function () {
+        // Lo que no cabe en la nube ni se envía (el servidor lo rechazaría): se queda aquí, pendiente y con su aviso
+        if (!j.del && ((j.data.i || []).length > LIMIT.i || (j.data.o || []).length > LIMIT.o)) {
+          st.bad[j.id] = { kind: 'over', i: (j.data.i || []).length, o: (j.data.o || []).length, msg: 'too_big' };
+          return;
+        }
         return rpc('user_plan_save', { p_id: j.id, p_data: j.data, p_base: j.base, p_deleted: !!j.del, p_device: device() }).then(function (rows) {
           var x = rows && rows[0]; if (!x) return;
           if (x.ok) { st.plans[j.id] = { v: x.plan_version, d: x.plan_data, x: !!x.plan_deleted_at }; if (j.del) delete st.del[j.id]; delete st.bad[j.id]; }

@@ -2810,6 +2810,18 @@
 "«{p}» ja té {n} plans propis: crea un altre pla per continuar",
 "«{p}» xa ten {n} plans propios: crea outro plan para seguir",
 "“{p}” already has {n} own plans: create another plan to keep going"
+],
+"Este plan tiene {a} planes y {b} planes propios, y caben como mucho {i} y {o}. No se ha borrado nada: quita lo que sobre para guardarlo en la nube, compartirlo y añadir más.": [
+"Plan honek {a} plan eta {b} plan propio ditu, eta gehienez {i} eta {o} sartzen dira. Ez da ezer ezabatu: kendu soberan dagoena hodeian gordetzeko, partekatzeko eta gehiago gehitzeko.",
+"Aquest pla té {a} plans i {b} plans propis, i n'hi caben com a màxim {i} i {o}. No s'ha esborrat res: treu el que sobri per desar-lo al núvol, compartir-lo i afegir-ne més.",
+"Este plan ten {a} plans e {b} plans propios, e caben como moito {i} e {o}. Non se borrou nada: quita o que sobre para gardalo na nube, compartilo e engadir máis.",
+"This plan has {a} plans and {b} own plans, and at most {i} and {o} fit. Nothing has been deleted: remove what's left over to save it to the cloud, share it and add more."
+],
+"«{p}» tiene más de lo que cabe en la nube (como mucho {i} planes y {o} planes propios): quita lo que sobre y se guardará.": [
+"«{p}»-k hodeian sartzen dena baino gehiago du (gehienez {i} plan eta {o} plan propio): kendu soberan dagoena eta gordeko da.",
+"«{p}» té més del que cap al núvol (com a màxim {i} plans i {o} plans propis): treu el que sobri i es desarà.",
+"«{p}» ten máis do que cabe na nube (como moito {i} plans e {o} plans propios): quita o que sobre e gardarase.",
+"“{p}” has more than fits in the cloud (at most {i} plans and {o} own plans): remove what's left over and it will be saved."
 ]
 };
   /*END*/
