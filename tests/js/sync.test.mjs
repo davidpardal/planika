@@ -375,3 +375,21 @@ test('estado guardado por la versión anterior (baseline rechazado con «bad»):
   assert.equal(Object.values(m.S.plans)[0].data.n, 'B', 'ahora sí llega a la nube');
   m.close();
 });
+
+test('plan local con más de lo que cabe en la nube: ni se envía ni se recorta ni se da por guardado; el resto, sí', async () => {
+  const m = await createMock(); const a = device(m.url);
+  const big = plan('big', 'Grande', range(0, 41).map((k) => ev(k)), range(0, 21).map((k) => note(k)));
+  a.app.plans = [big, plan('ok', 'Cabe justo', range(0, 40).map((k) => ev(k)), range(0, 20).map((k) => note(k)))];
+  await a.S.enableCloud();
+  const saves = m.S.calls.filter((c) => c.endsWith('/user_plan_save')).length;
+  assert.equal(saves, 1, 'solo se envía el que cabe');
+  assert.ok(Object.values(m.S.plans).some((p) => p.id === 'ok') && !Object.values(m.S.plans).some((p) => p.id === 'big'));
+  assert.equal(a.S.status().state, 'rejected'); assert.equal(a.S.status().problem.kind, 'over'); assert.equal(a.S.status().problem.id, 'big');
+  assert.equal(a.S.status().pending, 1);
+  assert.equal(a.app.plans[0].i.length, 41); assert.equal(a.app.plans[0].o.length, 21);
+  a.app.plans[0].i.pop(); a.app.plans[0].o.pop(); a.S.touch(); await a.sync();   // quita lo que sobra
+  assert.equal(a.S.status().state, 'synced'); assert.equal(a.S.status().problem, null);
+  const srv = Object.values(m.S.plans).find((p) => p.id === 'big').data;
+  assert.equal(srv.i.length, 40); assert.equal(srv.o.length, 20);
+  m.close();
+});
