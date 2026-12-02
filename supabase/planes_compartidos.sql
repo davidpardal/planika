@@ -1,3 +1,5 @@
+-- ⚠️ Histórico. La fuente de verdad es supabase/migrations/ (idéntica a lo desplegado): la versión actual de estas
+-- funciones está en 20261201150654_shared_plans_lock.sql (bloqueo por clave del creador: p_owner, p_key, shared_plan_lock).
 -- Planes compartidos en vivo de «Mis planes» (proyecto Supabase de Planika, región eu-west-1).
 -- Aplicado con las migraciones «planes_compartidos_en_vivo» y «planes_compartidos_id_del_movil» (25/11/2026).
 --

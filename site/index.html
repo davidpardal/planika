@@ -46,6 +46,7 @@
   <details class="sm-acc hot" open>
     <summary><span aria-hidden="true">♥</span> Mi Planika</summary>
     <a href="./" data-menu="plan"><span aria-hidden="true">✚</span> Mis planes <span class="pill" id="menuPlanCount"></span></a>
+    <a href="./" data-menu="acct"><span aria-hidden="true">☁️</span> Tu cuenta y copia en la nube</a>
     <a href="./?view=cal" data-menu="cal"><span aria-hidden="true">▦</span> Calendario: elige tus días</a>
     <a href="./?view=map" data-menu="map"><span aria-hidden="true">◎</span> Mapa de planes</a>
     <a href="./" data-menu="near"><span aria-hidden="true">➤</span> Planes cerca de mí</a>
@@ -219,6 +220,7 @@
   <div id="plansView" hidden>
     <h2 class="plans-h" id="plansTitle">🗓 Mis planes</h2>
     <p class="plans-sub">Crea varios planes y comparte cada uno con quien vaya.</p>
+    <button type="button" class="cloud-line" id="cloudLine" hidden></button>
     <div id="plansList" class="plans-list"></div>
     <button type="button" class="btn primary plans-new" id="plansNew">＋ Nuevo plan</button>
     <button type="button" class="btn plans-paste" id="plansPaste">📋 Pegar un enlace de Planika</button>
@@ -251,6 +253,7 @@
     <button type="button" class="btn" id="planAdd">＋ Añadir planes</button>
     <button type="button" class="btn" id="planMap">◎ Ver en el mapa</button>
     <button type="button" class="btn" id="planCopy">🔗 Copiar enlace</button>
+    <button type="button" class="linklike" id="planHist" hidden>🕘 Versiones anteriores</button>
     <button type="button" class="linklike" id="planDup">Duplicar</button>
     <button type="button" class="linklike" id="planDel">Borrar plan</button>
   </div>
@@ -263,6 +266,11 @@
   <p class="pick-ev" id="pickEv" data-noi18n></p>
   <div id="pickList" class="plans-list"></div>
   <button type="button" class="btn primary plans-new" id="pickNew">＋ Nuevo plan con este</button>
+</dialog>
+<dialog id="acctDlg" class="modal plan-dlg acct-dlg" aria-labelledby="acctTitle">
+  <button type="button" class="close" id="acctClose" aria-label="Cerrar">✕</button>
+  <h2 class="plans-h" id="acctTitle">☁️ Tu cuenta</h2>
+  <div id="acctBody" aria-live="polite"></div>
 </dialog>
 <dialog id="modal" class="modal"><button type="button" class="close" id="modalClose" aria-label="Cerrar">✕</button><div id="modalBody"></div></dialog>
 <div id="toast" class="toast" hidden></div>
@@ -277,6 +285,7 @@
 <script defer src="i18n.js?v=06c5574a07"></script>
 <script defer src="data/core.js?v=8687e254bf"></script>
 <script defer src="data/d/0.js?v=947e654dfc"></script>
+<script defer src="sync.js"></script>
 <script defer src="app.js?v=07e565a615"></script>
 </body>
 </html>
