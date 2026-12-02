@@ -1061,13 +1061,224 @@ def reel_instalar(browser):
     ctx.close()
 
 
+# ---------------------------------------------------------------- novedades del 1 y 2 de diciembre
+DIA = "2026-12-05"  # sábado del puente
+
+
+def seed_plans(page, plans, active):
+    page.evaluate("a => localStorage.setItem('planika_plans', JSON.stringify({ a: a[1], p: a[0] }))", [plans, active])
+
+
+def day_ids(page, n=2, gap=200):
+    cards = page.locator("#list article[data-id]")
+    return [cards.nth(k).get_attribute("data-id") for k in pick_cards(page, n=n, gap=gap)]
+
+
+def reel_horafin(browser):
+    """Novedad: hora de fin en los planes propios, aviso si el siguiente se pisa y al calendario con su fin."""
+    ctx, page = new_page(browser)
+    r = Reel(page, "horafin")
+    url = SITE + "?prov=48&city=Bilbao&dias=" + DIA
+    open_site(page, url)
+    ids = day_ids(page)
+    seed_plans(page, [{"id": "sabado", "n": "Sábado en Bilbao", "i": [[x, DIA] for x in ids], "o": []}], "sabado")
+    open_site(page, url)
+    r.shot(1.8, "intro")
+    dlg = "#planDlg"
+    form, text, t, e = (page.locator(x) for x in ("#planNoteForm", "#planNoteText", "#planNoteTime", "#planNoteEnd"))
+    send = page.locator("#planNoteForm button[type=submit]")
+    cap = "1 · Abre tu plan"
+    r.tap(page.locator("#planPill"), cap, wait=900, hold=1.0)
+    cap = "2 · Apunta tu plan propio"
+    r.glide_in_to(dlg, form, 380, 0.9, cap)
+    r.tap(text, cap, wait=250, hold=0.2)
+    for chunk in ("Comer ", "en el ", "txoko"):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.shot(0.4, cap)
+    cap = "3 · Desde…"
+    r.tap(t, cap, wait=200, hold=0.2)
+    t.fill("14:00")
+    r.shot(0.8, cap)
+    cap = "4 · …y hasta"
+    r.tap(e, cap, wait=200, hold=0.2)
+    e.fill("16:30")
+    r.shot(1.0, cap)
+    r.tap(send, cap, wait=700, hold=0.3)
+    cap = "5 · De 14:00 a 16:30, en su sitio"
+    r.glide_in_to(dlg, page.locator("#planList .plan-item.note", has_text="txoko"), 230, 0.9, cap)
+    r.shot(1.8, cap)
+    cap = "6 · Si algo se pisa, te avisa"
+    r.glide_in_to(dlg, form, 380, 0.8, cap)
+    r.tap(text, cap, wait=250, hold=0.2)
+    for chunk in ("Café con ", "la cuadrilla"):
+        page.keyboard.type(chunk, delay=40)
+        r.shot(0.3, cap)
+    r.tap(t, cap, wait=200, hold=0.2)
+    t.fill("16:00")
+    r.shot(0.6, cap)
+    r.tap(send, cap, wait=700, hold=0.3)
+    r.glide_in_to(dlg, page.locator("#planList .plan-warn", has_text="16:30").first, 250, 0.9, cap)
+    r.shot(2.0, cap)
+    cap = "7 · Y al calendario, con su hora de fin"
+    ics = page.locator("#planIcs")
+    r.glide_in_to(dlg, ics, 330, 0.8, cap)
+    r.tap(ics, cap, wait=800, hold=0.4)
+    r.glide_in_to(dlg, page.locator("#planCal a[data-gcal]", has_text="txoko"), 330, 0.8, cap)
+    r.shot(2.0, cap)
+    ctx.close()
+
+
+def reel_bloqueo(browser):
+    """Novedad: compartir un plan que solo tú puedes cambiar. Usa el Supabase real: el plan creado se borra después."""
+    ctx_a, a = new_page(browser)
+    ctx_b, b = new_page(browser)
+    A, B = Reel(a, "bloqueo", "a"), Reel(b, "bloqueo", "b")
+    url = SITE + "?prov=48&city=Bilbao&dias=" + DIA
+    open_site(a, url)
+    ids = day_ids(a)
+    seed_plans(a, [{"id": "cumple", "n": "Cumple de Ane", "i": [[x, DIA] for x in ids],
+                    "o": [{"d": DIA, "t": "18:00", "f": "20:00", "x": "Merienda y tarta en casa"}]}], "cumple")
+    open_site(a, url)
+    A.shot(1.8, "intro")
+    dlg = "#planDlg"
+    cap = "1 · Abre tu plan"
+    A.tap(a.locator("#planPill"), cap, wait=900, hold=1.0)
+    cap = "2 · Marca «Solo yo puedo cambiarlo»"
+    lock = a.locator("#planLockWrap")
+    A.glide_in_to(dlg, lock, 360, 0.9, cap)
+    A.tap(lock, cap, wait=700, hold=1.6)
+    cap = "3 · Comparte el enlace"
+    A.tap(a.locator("#planCopy"), cap, wait=900, hold=0.8)
+    a.wait_for_function("() => { var p = JSON.parse(localStorage.getItem('planika_plans')).p[0]; return p.s && p.v >= 1; }", timeout=20000)
+    sid = a.evaluate("() => JSON.parse(localStorage.getItem('planika_plans')).p[0].s")
+    print("BLOQUEO_ID=" + sid, flush=True)
+    A.glide_in(dlg, 0, 0.7, cap)
+    A.shot(1.6, cap)
+    cap = "4 · Tu gente lo abre y lo guarda"
+    b.goto(SITE + "?plan=" + sid, wait_until="domcontentloaded", timeout=60000)
+    b.wait_for_function("document.querySelector('#planDlg').open && !document.querySelector('#planShared').hidden", timeout=60000)
+    b.wait_for_timeout(1500)
+    B.shot(1.6, cap)
+    B.tap(b.locator("#planSave"), cap, wait=1200, hold=0.6)
+    cap = "5 · Lo ve todo, pero no lo cambia"
+    B.glide_in(dlg, 0, 0.5, cap)
+    B.shot(2.0, cap)
+    cap = "6 · ¿Quiere el suyo? «Hacer mi copia»"
+    dup = b.locator("#planDup")
+    B.glide_in_to(dlg, dup, 420, 0.9, cap)
+    B.tap(dup, cap, wait=1000, hold=0.4)
+    B.glide_in(dlg, 0, 0.5, cap)
+    B.shot(1.8, cap)
+    ctx_a.close()
+    ctx_b.close()
+
+
+def start_mock():
+    """Supabase simulado (tests/js/mock_supabase.mjs) para el reel de la nube: ni cuentas ni correos de verdad."""
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    proc = subprocess.Popen(["node", os.path.join(here, "run_mock.mjs")], stdout=subprocess.PIPE, text=True)
+    return proc, proc.stdout.readline().strip()
+
+
+def route_to_mock(ctx, mock):
+    """Las llamadas de la web a Supabase van al simulado (la página sigue en la web real)."""
+    import urllib.error
+    import urllib.request
+    from urllib.parse import urlsplit
+
+    def handle(route):
+        req = route.request
+        u = urlsplit(req.url)
+        keep = ("content-type", "apikey", "authorization", "prefer", "x-client-info")
+        rq = urllib.request.Request(mock + u.path + ("?" + u.query if u.query else ""), data=req.post_data_buffer,
+                                    method=req.method, headers={k: v for k, v in req.headers.items() if k.lower() in keep})
+        try:
+            with urllib.request.urlopen(rq, timeout=15) as resp:
+                status, body, hdrs = resp.status, resp.read(), dict(resp.headers)
+        except urllib.error.HTTPError as err:
+            status, body, hdrs = err.code, err.read(), dict(err.headers)
+        hdrs = {k: v for k, v in hdrs.items() if k.lower() == "content-type" or k.lower().startswith("access-control")}
+        route.fulfill(status=status, headers=hdrs, body=body)
+    ctx.route("https://rqjrrdtdscvcimwzrwxj.supabase.co/**", handle)
+
+
+def mock_code(mock, email):
+    import urllib.request
+    with urllib.request.urlopen(mock + "/__mail?e=" + email, timeout=10) as r:
+        return json.loads(r.read())["code"]
+
+
+def reel_nube(browser):
+    """Novedad: tus planes en la nube y en todos tus móviles (activar, correo y código, entrar en otro móvil)."""
+    proc, mock = start_mock()
+    try:
+        ctx_a, a = new_page(browser)
+        ctx_b, b = new_page(browser)
+        route_to_mock(ctx_a, mock)
+        route_to_mock(ctx_b, mock)
+        A, B = Reel(a, "nube", "a"), Reel(b, "nube", "b")
+        url = SITE + "?prov=48&city=Bilbao&dias=" + DIA
+        open_site(a, url)
+        ids = day_ids(a)
+        seed_plans(a, [{"id": "sabado", "n": "Sábado en Bilbao", "i": [[x, DIA] for x in ids], "o": []},
+                       {"id": "cena", "n": "Cena del viernes", "i": [], "o": [{"d": "2026-12-04", "t": "21:30", "f": "23:30", "x": "Cena con la cuadrilla"}]}], "sabado")
+        open_site(a, url)
+        A.shot(1.8, "intro")
+        cap = "1 · Abre «Mis planes»"
+        A.tap(a.locator("#planBarAll"), cap, wait=900, hold=1.0)
+        cap = "2 · Toca «Guarda tus planes en la nube»"
+        A.tap(a.locator("#cloudLine"), cap, wait=900, hold=1.4)
+        cap = "3 · Actívala: un toque, sin contraseña"
+        A.tap(a.locator('#acctBody [data-acct="enable"]'), cap, wait=1500, hold=1.4)
+        cap = "4 · Añade tu correo"
+        mail = a.locator("#acctMail")
+        A.tap(mail, cap, wait=250, hold=0.2)
+        for chunk in ("ane", "@ejemplo", ".com"):
+            a.keyboard.type(chunk, delay=40)
+            A.shot(0.3, cap)
+        A.tap(a.locator("#acctMailForm button[type=submit]"), cap, wait=1200, hold=0.8)
+        cap = "5 · Escribe el código que te llega"
+        code = mock_code(mock, "ane@ejemplo.com")
+        A.tap(a.locator("#acctCode"), cap, wait=200, hold=0.2)
+        for chunk in (code[:3], code[3:]):
+            a.keyboard.type(chunk, delay=60)
+            A.shot(0.35, cap)
+        A.tap(a.locator("#acctCodeForm button[type=submit]"), cap, wait=1500, hold=1.8)
+        cap = "6 · En otro móvil, entra con tu correo"
+        open_site(b, url)
+        B.shot(1.0, cap)
+        B.tap(b.locator("#menuBtn"), cap, wait=600, hold=0.4)
+        B.tap(b.locator('[data-menu="acct"]'), cap, wait=900, hold=0.5)
+        mail = b.locator("#acctMail")
+        B.tap(mail, cap, wait=250, hold=0.2)
+        for chunk in ("ane", "@ejemplo", ".com"):
+            b.keyboard.type(chunk, delay=40)
+            B.shot(0.25, cap)
+        B.tap(b.locator("#acctMailForm button[type=submit]"), cap, wait=1200, hold=0.5)
+        code = mock_code(mock, "ane@ejemplo.com")
+        B.tap(b.locator("#acctCode"), cap, wait=200, hold=0.2)
+        b.keyboard.type(code, delay=60)
+        B.shot(0.4, cap)
+        B.tap(b.locator("#acctCodeForm button[type=submit]"), cap, wait=1800, hold=0.8)
+        cap = "7 · ¡Y ahí están tus planes!"
+        B.tap(b.locator("#acctClose"), cap, wait=600, hold=0.6)
+        allp = b.locator("#planBarAll")
+        B.tap(allp if allp.is_visible() else b.locator("#planPill"), cap, wait=1000, hold=2.4)
+        ctx_a.close()
+        ctx_b.close()
+    finally:
+        proc.terminate()
+
+
 def main():
     import shutil
     os.makedirs(OUT, exist_ok=True)
     only = [x for x in os.environ.get("REELS", "buscar,guardar,cerca").split(",") if x]
     fns = {"buscar": reel_buscar, "guardar": reel_guardar, "cerca": reel_cerca, "dias": reel_dias,
            "miplan": reel_miplan, "misplanes": reel_misplanes, "idiomas": reel_idiomas, "envivo": reel_envivo,
-           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia, "madrid": reel_madrid, "barcelona": reel_barcelona, "bilbao": reel_bilbao, "cerca": reel_cerca, "buscar2": reel_buscar2, "filtros": reel_filtros, "favoritos": reel_favoritos, "instalar": reel_instalar}
+           "propio": reel_propio, "editar": reel_editar, "web": reel_web, "hacerplan": reel_hacerplan, "barra": reel_barra, "prefs": reel_prefs, "segovia": reel_segovia, "madrid": reel_madrid, "barcelona": reel_barcelona, "bilbao": reel_bilbao, "cerca": reel_cerca, "buscar2": reel_buscar2, "filtros": reel_filtros, "favoritos": reel_favoritos, "instalar": reel_instalar, "horafin": reel_horafin, "bloqueo": reel_bloqueo, "nube": reel_nube}
     old = []
     try:  # se conservan las capturas de los reels que no se repiten
         with open(os.path.join(OUT, "timeline.json"), encoding="utf-8") as fh:
