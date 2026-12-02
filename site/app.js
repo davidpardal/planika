@@ -1328,8 +1328,10 @@
     var a = mins(r.t), b = mins(r.f);
     return b <= a ? b + 1440 : b;
   }
-  // Lo que va entre dos filas seguidas del mismo día: el paseo, un aviso y el hueco (o lo que falta para el siguiente)
-  function between(prev, r) {
+  // Lo que va entre dos filas seguidas del mismo día: el paseo, un aviso y el hueco (o lo que falta para el siguiente).
+  // run: de lo anterior en el día, el plan propio con «Hasta» que acaba más tarde ({m: minuto de fin, r: su fila}); un
+  // plan propio largo sigue ocupando aunque entre medias haya otros
+  function between(prev, r, run) {
     var o = { walk: '', warn: '', gap: '', free: false }, walk = null;
     if (prev.e && r.e && walkable(prev.e, r.e)) {
       var k = km(prev.e, r.e) * 1.3;
@@ -1337,28 +1339,31 @@
       o.walk = k < 0.15 ? (prev.e.venue && prev.e.venue === r.e.venue ? '📍 ' + tr('En el mismo sitio') : '🚶 ' + tr('Al lado: 1 o 2 min a pie'))
         : walk <= 40 ? '🚶 ' + tr('unos {n} min a pie', { n: Math.max(1, walk) }) : '🚌 ' + tr('a {n} km: mejor en transporte', { n: k < 10 ? k.toFixed(1) : Math.round(k) });
     }
-    var a = mins(prev.t), b = mins(r.t), end = endMin(prev);
-    // Avisos: el anterior (plan propio) aún no ha acabado; o dos planes de la agenda con menos de hora y media entre
+    var a = mins(prev.t), b = mins(r.t), end = run ? run.m : null;
+    // Avisos: un plan propio anterior aún no ha acabado; o dos planes de la agenda con menos de hora y media entre
     // uno y otro, y si a pie no da tiempo ni a llegar, se dice
-    if (end != null && b != null && b < end) o.warn = tr('Empieza antes de que acabe el anterior ({h})', { h: prev.f });
+    if (end != null && b != null && b < end) {
+      o.warn = run.r === prev ? tr('Empieza antes de que acabe el anterior ({h})', { h: prev.f }) : tr('Empieza antes de que acabe «{p}» ({h})', { p: run.r.note, h: run.r.f });
+    }
     else if (prev.e && r.e && a != null && b != null && b - a < 90) {
       o.warn = b - a <= 0 ? tr('Empieza a la vez que el anterior')
         : walk != null && walk <= 40 && walk >= b - a ? tr('No da tiempo a llegar a pie: {n} min entre uno y otro y unos {w} min andando', { n: b - a, w: walk })
         : tr('Empieza solo {n} min después del anterior', { n: b - a });
     }
     if (!o.warn && b != null) {
-      if (end != null) { if (b > end) { o.gap = '☕ ' + tr('{d} libres', { d: fmtDur(b - end) }); o.free = true; } }
+      if (endMin(prev) != null) { if (b > end) { o.gap = '☕ ' + tr('{d} libres', { d: fmtDur(b - end) }); o.free = true; } }
       else if (a != null && b > a) o.gap = '⏳ ' + tr('{d} hasta el siguiente', { d: fmtDur(b - a) });
     }
     return o;
   }
   // Resumen de un día: cuántos, de qué hora a qué hora (solo lo que se sabe) y las marcas de la barra de 24 h
   function daySum(rows) {
-    var s = { n: rows.length, own: 0, first: null, last: null, end: null, marks: [] };
+    var s = { n: rows.length, own: 0, first: null, last: null, end: null, open: 0, untimed: 0, marks: [] };
     rows.forEach(function (r) {
       if (r.note != null) s.own += 1;
       var a = mins(r.t), b = endMin(r);
-      if (a == null) return;
+      if (a == null) { s.untimed += 1; return; }
+      if (b == null) s.open += 1;  // con hora de inicio pero sin fin conocido: puede alargar el día
       if (s.first == null || a < s.first) s.first = a;
       if (s.last == null || a > s.last) s.last = a;
       if (b != null && (s.end == null || b > s.end)) s.end = b;
@@ -1370,11 +1375,16 @@
     return (s.n === 1 ? tr('1 plan') : tr('{n} planes', { n: s.n })) +
       (s.own ? ' (' + (s.own === 1 ? tr('1 propio') : tr('{n} propios', { n: s.own })) + ')' : '');
   }
+  // La hora a la que acaba el día solo se da si se sabe cuándo acaba todo lo que tiene hora. Un plan de la agenda (nunca
+  // trae hora de fin) o un plan propio sin «Hasta» pueden alargarlo, también si empiezan antes de que acabe un plan
+  // propio: entonces, como mucho, «al menos hasta» la última hora de fin conocida. Lo que no tiene hora se cuenta aparte.
   function daySpan(s) {
     if (s.first == null) return tr('Sin hora: todo el día');
-    if (s.end != null && s.end >= s.last) return tr('De {a} a {b}', { a: hhmm(s.first), b: hhmm(s.end) }) + ' (' + fmtDur(s.end - s.first) + ')';
-    if (s.first === s.last) return tr('A las {a}', { a: hhmm(s.first) });
-    return tr('Desde las {a}; el último empieza a las {b}', { a: hhmm(s.first), b: hhmm(s.last) });
+    var a = hhmm(s.first), t = !s.open ? tr('De {a} a {b}', { a: a, b: hhmm(s.end) }) + ' (' + fmtDur(s.end - s.first) + ')'
+      : s.end != null && s.end > s.last ? tr('Desde las {a}; al menos hasta las {b}', { a: a, b: hhmm(s.end) })
+      : s.first === s.last ? tr('A las {a}', { a: a })
+      : tr('Desde las {a}; el último empieza a las {b}', { a: a, b: hhmm(s.last) });
+    return s.untimed ? t + ' · ' + (s.untimed === 1 ? tr('1 sin hora') : tr('{n} sin hora', { n: s.untimed })) : t;
   }
   function dayBar(s) {  // barra de 24 h: una marca donde empieza cada cosa y un tramo si se sabe cuándo acaba
     return '<span class="ag-bar" aria-hidden="true">' + s.marks.map(function (m) {
@@ -1474,7 +1484,13 @@
     rows.forEach(function (r) { if (!byDay[r.d]) { byDay[r.d] = { d: r.d, rows: [] }; days.push(byDay[r.d]); } byDay[r.d].rows.push(r); });
     days.forEach(function (x) {
       x.s = daySum(x.rows); x.warn = 0;
-      x.btw = x.rows.map(function (r, k) { var b = k ? between(x.rows[k - 1], r) : null; if (b && b.warn) x.warn += 1; return b; });
+      var run = null;
+      x.btw = x.rows.map(function (r, k) {
+        var b = k ? between(x.rows[k - 1], r, run) : null, e = endMin(r);
+        if (b && b.warn) x.warn += 1;
+        if (e != null && (!run || e > run.m)) run = { m: e, r: r };
+        return b;
+      });
     });
     h += weekStrip(days, ro);
     // Solo cuando hace falta: si en algún día sale «… hasta el siguiente» (no se sabe cuándo acaba el anterior)
