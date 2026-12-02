@@ -20,6 +20,9 @@
   var KEY = root.PLANIKA_SUPABASE_KEY || 'sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF';  // clave pública (RLS)
   var LS_AUTH = 'planika_auth', LS_SYNC = 'planika_sync', LS_MAIL = 'planika_auth_mail', LS_ON = 'planika_cloud';
   var ls = (function () { try { return root.localStorage; } catch (e) { return null; } })();
+  // Lo que admite cada plan en la nube (_user_plan_valid en supabase/migrations/…_cuentas_mis_planes.sql)
+  var LIMIT = { i: 40, o: 20 };
+  var REJECTED = { 400: 1, 413: 1, 422: 1 };  // el servidor no acepta ese plan (validación, tamaño, tope)
 
   // ---------------------------------------------------------------- utilidades puras
   function stable(x) {
@@ -50,7 +53,8 @@
   function isEmpty(p) { return !(p.i && p.i.length) && !(p.o && p.o.length) && !String(p.n || '').trim(); }
 
   // Fusión a tres bandas de un plan. base: lo último sincronizado; mine: lo de este dispositivo; theirs: lo de la nube.
-  // Devuelve { plan, conflicts }: conflicts cuenta lo que cambió en los dos lados de forma distinta (se queda «mine»).
+  // Devuelve { plan, conflicts, over }: conflicts cuenta lo que cambió en los dos lados de forma distinta (se queda
+  // «mine»); over ({ i, o }) avisa de que la unión pasa de lo que admite la nube. No se recorta nada: quien llama decide.
   function pick(b, m, t, out, key) {
     if (same(m, b)) { out.v = t; return; }
     if (same(t, b) || same(m, t)) { out.v = m; return; }
@@ -99,9 +103,9 @@
       if (same(t, b) || same(m, t)) { out.o.push(m); return; }
       out.o.push(m); var c2 = clone(t); c2.id = id + 'b'; out.o.push(c2); acc.c += 1;
     });
-    out.i = out.i.slice(0, 40); out.o = out.o.slice(0, 20);
     out.id = mine.id || theirs.id;
-    return { plan: out, conflicts: acc.c };
+    var over = out.i.length > LIMIT.i || out.o.length > LIMIT.o ? { i: out.i.length, o: out.o.length } : null;
+    return { plan: out, conflicts: acc.c, over: over };
   }
 
   // ---------------------------------------------------------------- estado guardado
@@ -109,8 +113,13 @@
   function save(k, v) { try { if (v == null) ls.removeItem(k); else ls.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
   var auth = load(LS_AUTH, null);  // { at, rt, exp, uid, email, anon }
   var st = load(LS_SYNC, null);
-  function freshState(uid) { return { uid: uid || null, plans: {}, del: {}, fav: { add: {}, rem: {} }, favSeeded: false, prefsDirty: false, prefsAt: null, trash: [], last: 0, off: 0 }; }
+  // bad: planes que no se han podido guardar en la última vuelta ({ id: { kind: 'rejected'|'limit', code, msg } })
+  function freshState(uid) { return { uid: uid || null, plans: {}, del: {}, bad: {}, fav: { add: {}, rem: {} }, favSeeded: false, prefsDirty: false, prefsAt: null, trash: [], last: 0, off: 0 }; }
   if (!st || typeof st !== 'object' || !st.plans) st = freshState(auth && auth.uid);
+  if (!st.bad || typeof st.bad !== 'object') st.bad = {};
+  // Estado guardado por versiones anteriores: un baseline con «bad» era un plan RECHAZADO que se apuntó como si la nube
+  // lo tuviera. Se quita, para que vuelva a contar como pendiente (sin baseline se junta con lo de la nube sin perder nada).
+  Object.keys(st.plans).forEach(function (id) { if (st.plans[id] && st.plans[id].bad) delete st.plans[id]; });
   var on = !!load(LS_ON, false);  // la persona ha activado la copia en la nube (o ha entrado con su correo)
   function setOn(v) { on = !!v; save(LS_ON, on ? 1 : null); }
   function keep() { save(LS_SYNC, st); }
@@ -120,7 +129,7 @@
   var status = { state: 'local', busy: false, error: '', last: 0 };
   var timer = null, busy = false, again = false, listeners = [];
   function emit() { status.email = auth && !auth.anon ? auth.email : ''; status.anon = !!(auth && auth.anon); status.signed = !!auth; status.on = on || !!auth;
-    status.last = st.last; status.trash = st.trash || []; status.pending = pending();
+    status.last = st.last; status.trash = st.trash || []; status.pending = pending(); status.problem = problem();
     listeners.forEach(function (fn) { try { fn(status); } catch (e) { /* */ } }); }
   function setState(s, err) { status.state = s; status.error = err || ''; emit(); }
 
@@ -173,6 +182,12 @@
     if (!H) return 0;
     return dirtyPlans().length + Object.keys(st.del).length + Object.keys(st.fav.add).length + Object.keys(st.fav.rem).length + (st.prefsDirty ? 1 : 0);
   }
+  // El primer plan que no se ha podido guardar (para enseñarlo), o null
+  function problem() {
+    var id = Object.keys(st.bad || {})[0]; if (!id) return null;
+    var b = st.bad[id], p = localPlans().filter(function (x) { return x.id === id; })[0];
+    return { id: id, kind: b.kind, code: b.code || 0, msg: b.msg || '', name: p ? String(p.n || '') : '', i: b.i, o: b.o };
+  }
 
   // ---------------------------------------------------------------- sincronizar
   function ensureSession() {
@@ -218,7 +233,13 @@
       busy = false; status.busy = false;
       if (st.lost) setState('relogin');
       else if (!auth) setState(st.off > Date.now() ? 'off' : 'local');
-      else { st.last = Date.now(); keep(); setState('synced'); }
+      else {
+        st.last = Date.now(); keep();
+        // Solo «guardado» si la nube lo tiene todo: con planes rechazados o que no caben, o con algo aún por subir, no
+        var pb = problem();
+        if (pb) setState(pb.kind === 'limit' ? 'conflict' : 'rejected', pb.msg);
+        else setState(pending() ? 'pending' : 'synced');
+      }
       if (again) { again = false; schedule(300, true); }
       return cleanupOrphan().then(function () { return did; });
     }, function (e) {
@@ -235,6 +256,7 @@
     var local = localPlans().map(clone), byId = {};
     local.forEach(function (p) { byId[p.id] = p; });
     st.trash = [];
+    st.bad = {};  // se vuelve a intentar todo lo pendiente; lo que siga sin entrar se anota otra vez
     (r.plans || []).forEach(function (sp) {
       server[sp.id] = sp;
       var b = st.plans[sp.id], l = byId[sp.id];
@@ -261,6 +283,12 @@
       if (b && same(mine, b.d)) { byId[sp.id] = clone(sp.data); st.plans[sp.id] = { v: sp.version, d: sp.data }; changed = true; return; }
       if (same(mine, sp.data)) { st.plans[sp.id] = { v: sp.version, d: sp.data }; return; }
       var m = mergePlan(b ? b.d : null, mine, sp.data);
+      if (m.over) {
+        // La unión no cabe en la nube: no se recorta ni se sube. Aquí se queda lo de este dispositivo y en la nube lo que
+        // hay; el baseline no cambia, así que sigue pendiente hasta que el plan quepa (quitando algo) y se junte.
+        st.bad[sp.id] = { kind: 'limit', msg: 'too_big', i: m.over.i, o: m.over.o };
+        return;
+      }
       merged += m.conflicts ? 1 : 0;
       byId[sp.id] = m.plan; changed = true;
       jobs.push({ id: sp.id, data: m.plan, base: sp.version });
@@ -290,12 +318,14 @@
       return pr.then(function () {
         return rpc('user_plan_save', { p_id: j.id, p_data: j.data, p_base: j.base, p_deleted: !!j.del, p_device: device() }).then(function (rows) {
           var x = rows && rows[0]; if (!x) return;
-          if (x.ok) { st.plans[j.id] = { v: x.plan_version, d: x.plan_data, x: !!x.plan_deleted_at }; if (j.del) delete st.del[j.id]; }
+          if (x.ok) { st.plans[j.id] = { v: x.plan_version, d: x.plan_data, x: !!x.plan_deleted_at }; if (j.del) delete st.del[j.id]; delete st.bad[j.id]; }
           else more = true;  // alguien guardó entre medias: en la próxima vuelta se fusiona
         }, function (e) {
-          // plan que el servidor no acepta (demasiado grande, tope de planes…): no se reintenta hasta que cambie
-          if (e.status === 400 || e.status === 422) st.plans[j.id] = { v: j.base, d: j.data, bad: e.message };
-          else throw e;
+          // Plan que el servidor no acepta (validación, tamaño, tope de planes…). El baseline NO cambia: sigue siendo lo
+          // último que aceptó la nube, así que el cambio sigue pendiente, no se da por guardado y se reintenta en la
+          // próxima vuelta (o al tocar «Sincronizar ahora»). Lo de este dispositivo no se toca.
+          if (REJECTED[e.status]) st.bad[j.id] = { kind: 'rejected', code: e.status, msg: e.message || '' };
+          else throw e;  // red o servidor: la vuelta entera falla y se reintenta (como antes)
         });
       });
     }, Promise.resolve()).then(function () { return more; });
@@ -436,7 +466,7 @@
     synced: function (id) { return !!st.plans[id]; },
     status: function () { return status; },
     on: function (fn) { listeners.push(fn); fn(status); },
-    _: { mergePlan: mergePlan, body: body, withNoteIds: withNoteIds, noteId: noteId, same: same, stable: stable, isEmpty: isEmpty, state: function () { return st; }, auth: function () { return auth; } }
+    _: { mergePlan: mergePlan, body: body, withNoteIds: withNoteIds, noteId: noteId, same: same, stable: stable, isEmpty: isEmpty, LIMIT: LIMIT, state: function () { return st; }, auth: function () { return auth; } }
   };
   root.PlanikaSync = api;
   if (typeof module === 'object' && module.exports) module.exports = api;

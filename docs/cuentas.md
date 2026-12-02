@@ -10,6 +10,16 @@ app de la pantalla de inicio del iPhone, que no abre los enlaces del correo.
 Lo de otros dispositivos se trae al abrir la web y al volver a ella (pestaña o app), no con un sondeo periódico, y
 `my_sync` apunta la última conexión como mucho una vez al día.
 
+**Nada se da por guardado si la nube no lo tiene.** El «baseline» de cada plan (`planika_sync`) es siempre lo último
+que aceptó el servidor:
+
+- Si el servidor rechaza un plan (HTTP 400, 413 o 422), el baseline no cambia: el cambio sigue pendiente, el estado
+  pasa a `rejected` («no se ha podido guardar en la nube») y se reintenta en cada vuelta.
+- Si al juntar los cambios de dos dispositivos el plan pasaría de lo que admite la nube (40 planes y 20 planes
+  propios), la fusión no recorta nada ni se sube. Cada lado conserva lo suyo y el estado pasa a `conflict` («no cabe:
+  quita alguno»). En cuanto el plan cabe, se junta y se guarda.
+- Los errores de red siguen como antes (`offline`), igual que los del servidor (`error`, se reintenta).
+
 | Pieza | Qué hace |
 |---|---|
 | `site/sync.js` | Sesión (anónima o con correo), sincronización local primero, fusión de cambios, papelera y versiones |

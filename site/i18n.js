@@ -2786,6 +2786,18 @@
 "Necessites connexió per activar-la",
 "Necesitas conexión para activala",
 "You need a connection to turn it on"
+],
+"«{p}» no se ha podido guardar en la nube. Tus cambios siguen en este dispositivo.": [
+"Ezin izan da «{p}» hodeian gorde. Zure aldaketak gailu honetan jarraitzen dute.",
+"No s'ha pogut desar «{p}» al núvol. Els teus canvis continuen en aquest dispositiu.",
+"Non se puido gardar «{p}» na nube. Os teus cambios seguen neste dispositivo.",
+"“{p}” couldn't be saved to the cloud. Your changes are still on this device."
+],
+"«{p}» no cabe al juntar los cambios de tus dispositivos: como mucho {i} planes y {o} planes propios. Quita alguno y se guardará.": [
+"«{p}» ez da sartzen zure gailuetako aldaketak batzean: gehienez {i} plan eta {o} plan propio. Kendu batzuk eta gordeko da.",
+"«{p}» no hi cap en ajuntar els canvis dels teus dispositius: com a màxim {i} plans i {o} plans propis. Treu-ne algun i es desarà.",
+"«{p}» non cabe ao xuntar os cambios dos teus dispositivos: como moito {i} plans e {o} plans propios. Quita algún e gardarase.",
+"“{p}” doesn't fit when combining the changes from your devices: at most {i} plans and {o} own plans. Remove some and it will be saved."
 ]
 };
   /*END*/

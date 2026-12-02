@@ -1864,17 +1864,22 @@
       case 'pending': return '☁️ ' + tr('Cambios pendientes de guardar');
       case 'offline': return '📴 ' + tr('Sin conexión: se guardará en la nube al volver');
       case 'error': return '⚠️ ' + tr('No se ha podido guardar en la nube. Se reintentará.');
+      // Un plan que la nube no acepta, o que no cabe al juntar los cambios de dos dispositivos: sigue pendiente aquí
+      case 'rejected': return '⚠️ ' + tr('«{p}» no se ha podido guardar en la nube. Tus cambios siguen en este dispositivo.', { p: problemTitle(st) });
+      case 'conflict': return '⚠️ ' + tr('«{p}» no cabe al juntar los cambios de tus dispositivos: como mucho {i} planes y {o} planes propios. Quita alguno y se guardará.',
+        { p: problemTitle(st), i: SYNC._.LIMIT.i, o: SYNC._.LIMIT.o });
       case 'off': return '☁️ ' + tr('La copia en la nube no está disponible ahora');
       case 'relogin': return '⚠️ ' + tr('Vuelve a entrar con tu correo para sincronizar');
       default: return '📱 ' + tr('Tus planes se guardan en este navegador');
     }
   }
+  function problemTitle(st) { var p = st.problem && byPlanId(st.problem.id); return p ? planTitle(p) : tr('Mi plan'); }
   function cloudLine(st) {
     var c = $('cloudLine'); if (!c) return;
     c.hidden = !SYNC;
     var txt = st.on ? cloudText(st) : '☁️ ' + tr('Guarda tus planes en la nube');  // sin activar: la invitación, no un estado
     c.innerHTML = '<span>' + esc(txt) + '</span><b>' + esc(st.email ? st.email : tr('Úsalos en otro móvil')) + ' ›</b>';
-    c.classList.toggle('warn', st.state === 'error' || st.state === 'relogin');
+    c.classList.toggle('warn', /^(error|relogin|rejected|conflict)$/.test(st.state));
   }
   function renderAcct() {
     if (!SYNC) return;
