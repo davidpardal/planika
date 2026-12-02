@@ -117,6 +117,7 @@
 "04|almeria|sala de la filmoteca de andalucia en almeria": {"checked": "2026-11-27", "ok": false},
 "04|almeria|ud almeria stadium": {"checked": "2026-11-29", "lat": 36.840067, "lon": -2.435467, "nombre": "Power Horse Stadium", "ok": true, "osm": "way/27197903", "q": "stadium", "tipo": "leisure=stadium"},
 "04|almeria|yacimiento del barrio andalusi": {"checked": "2026-11-21", "ok": false},
+"05|avila|estadio municipal adolfo suarez": {"checked": "2026-12-02", "lat": 40.64623, "lon": -4.700985, "nombre": "Estadio Municipal Adolfo Suárez", "ok": true, "osm": "relation/5382556", "q": "Estadio Municipal Adolfo Suárez", "tipo": "leisure=stadium"},
 "06|merida|asamblea de extremadura": {"checked": "2026-11-21", "lat": 38.917487, "lon": -6.347723, "nombre": "Asamblea de Extremadura", "ok": true, "osm": "node/9664493321", "q": "Asamblea de Extremadura", "tipo": "office=government"},
 "06|merida|cementerio municipal": {"checked": "2026-11-21", "lat": 38.931112, "lon": -6.344959, "nombre": "Cementerio Municipal", "ok": true, "osm": "relation/2106842", "q": "Cementerio Municipal", "tipo": "landuse=cemetery"},
 "06|merida|centro cultural alcazaba": {"checked": "2026-11-21", "lat": 38.915468, "lon": -6.345154, "nombre": "Centro Cultural Alcazaba", "ok": true, "osm": "way/734139254", "q": "Centro Cultural Alcazaba", "tipo": "building=public"},
