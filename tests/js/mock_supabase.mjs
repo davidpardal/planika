@@ -71,6 +71,7 @@ export function createMock(opts = {}) {
       S.calls.push(req.method + ' ' + url.pathname);
       if (S.failNext > 0) { S.failNext -= 1; return send(503, { message: 'Servicio no disponible (simulado)' }); }
       if (url.pathname === '/__mail') return send(200, S.mail[url.searchParams.get('e')] || null);  // solo pruebas: el «correo» enviado
+      if (url.pathname === '/__plans') return send(200, Object.values(S.plans).map((p) => ({ id: p.id, data: p.data, version: p.version })));  // solo pruebas: lo guardado
       if (!req.headers.apikey) return send(401, { message: 'sin apikey' });
       const p = url.pathname, uid = S.tokens[auth];
       try {

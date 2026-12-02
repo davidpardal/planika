@@ -2822,6 +2822,192 @@
 "«{p}» té més del que cap al núvol (com a màxim {i} plans i {o} plans propis): treu el que sobri i es desarà.",
 "«{p}» ten máis do que cabe na nube (como moito {i} plans e {o} plans propios): quita o que sobre e gardarase.",
 "“{p}” has more than fits in the cloud (at most {i} plans and {o} own plans): remove what's left over and it will be saved."
+],
+"1 propio": [
+"1 propio",
+"1 propi",
+"1 propio",
+"1 own"
+],
+"{n} propios": [
+"{n} propio",
+"{n} propis",
+"{n} propios",
+"{n} own"
+],
+"A las {a}": [
+"{a}etan",
+"A les {a}",
+"Ás {a}",
+"At {a}"
+],
+"Cambiar": [
+"Aldatu",
+"Canvia",
+"Cambiar",
+"Change"
+],
+"Cambiar a otro día": [
+"Beste egun batera aldatu",
+"Canvia a un altre dia",
+"Cambiar a outro día",
+"Move to another day"
+],
+"Cambiar de día": [
+"Eguna aldatu",
+"Canvia de dia",
+"Cambiar de día",
+"Change day"
+],
+"Copiado 1 plan propio al {d}": [
+"Plan propio 1 kopiatu da: {d}",
+"S'ha copiat 1 pla propi al {d}",
+"Copiouse 1 plan propio ao {d}",
+"1 own plan copied to {d}"
+],
+"Copiados {n} planes propios al {d}": [
+"{n} plan propio kopiatu dira: {d}",
+"S'han copiat {n} plans propis al {d}",
+"Copiáronse {n} plans propios ao {d}",
+"{n} own plans copied to {d}"
+],
+"Copiar": [
+"Kopiatu",
+"Copia",
+"Copiar",
+"Copy"
+],
+"Copiar tu plan propio de este día al": [
+"Egun honetako zure plan propioa kopiatu egun honetara:",
+"Copia el teu pla propi d'aquest dia al",
+"Copiar o teu plan propio deste día ao",
+"Copy your own plan from this day to"
+],
+"Copiar tus {n} planes propios de este día al": [
+"Egun honetako zure {n} plan propioak kopiatu egun honetara:",
+"Copia els teus {n} plans propis d'aquest dia al",
+"Copiar os teus {n} plans propios deste día ao",
+"Copy your {n} own plans from this day to"
+],
+"De {a} a {b}": [
+"{a}etatik {b}etara",
+"De {a} a {b}",
+"De {a} a {b}",
+"From {a} to {b}"
+],
+"Del {a} al {b}": [
+"{a} - {b}",
+"Del {a} al {b}",
+"Do {a} ao {b}",
+"From {a} to {b}"
+],
+"Desde las {a}; el último empieza a las {b}": [
+"{a}etatik aurrera; azkena {b}etan hasten da",
+"Des de les {a}; l'últim comença a les {b}",
+"Desde as {a}; o último comeza ás {b}",
+"From {a}; the last one starts at {b}"
+],
+"Duplicar día": [
+"Eguna bikoiztu",
+"Duplica el dia",
+"Duplicar día",
+"Duplicate day"
+],
+"Días del plan": [
+"Planaren egunak",
+"Dies del pla",
+"Días do plan",
+"Days of the plan"
+],
+"Elige otro día": [
+"Aukeratu beste egun bat",
+"Tria un altre dia",
+"Escolle outro día",
+"Choose another day"
+],
+"Ese día no hay «{t}»": [
+"Egun horretan ez dago «{t}»",
+"Aquest dia no hi ha «{t}»",
+"Ese día non hai «{t}»",
+"«{t}» isn't on that day"
+],
+"Hay avisos": [
+"Oharrak daude",
+"Hi ha avisos",
+"Hai avisos",
+"There are warnings"
+],
+"Libre": [
+"Libre",
+"Lliure",
+"Libre",
+"Free"
+],
+"Los planes de la agenda no se copian: cada uno va una vez en cada plan.": [
+"Agendako planak ez dira kopiatzen: bakoitza behin doa plan bakoitzean.",
+"Els plans de l'agenda no es copien: cadascun va una vegada a cada pla.",
+"Os plans da axenda non se copian: cada un vai unha vez en cada plan.",
+"Plans from the listings aren't copied: each one goes once per plan."
+],
+"Los planes de la agenda solo traen la hora de inicio: no sabemos cuánto duran. Los huecos libres exactos salen tras tus planes propios con «Hasta».": [
+"Agendako planek hasiera-ordua baino ez dute: ez dakigu zenbat irauten duten. Tarte libre zehatzak «Noiz arte» duten zure plan propioen ondoren agertzen dira.",
+"Els plans de l'agenda només porten l'hora d'inici: no sabem quant duren. Els buits lliures exactes surten després dels teus plans propis amb «Fins a».",
+"Os plans da axenda só traen a hora de inicio: non sabemos canto duran. Os ocos libres exactos saen tras os teus plans propios con «Ata».",
+"Plans from the listings only have a start time: we don't know how long they last. Exact free gaps show after your own plans with «To»."
+],
+"No caben: «{p}» tendría {n} planes propios y el máximo es {m}. No se ha copiado nada.": [
+"Ez dira sartzen: «{p}» planak {n} plan propio izango lituzke eta gehienez {m} dira. Ez da ezer kopiatu.",
+"No hi caben: «{p}» tindria {n} plans propis i el màxim és {m}. No s'ha copiat res.",
+"Non caben: «{p}» tería {n} plans propios e o máximo é {m}. Non se copiou nada.",
+"They don't fit: «{p}» would have {n} own plans and the maximum is {m}. Nothing was copied."
+],
+"No da tiempo a llegar a pie: {n} min entre uno y otro y unos {w} min andando": [
+"Ez dago oinez iristeko denborarik: {n} min batetik bestera eta oinez {w} min inguru",
+"No dona temps d'arribar a peu: {n} min entre l'un i l'altre i uns {w} min caminant",
+"Non dá tempo a chegar a pé: {n} min entre un e outro e uns {w} min camiñando",
+"No time to get there on foot: {n} min between them and about a {w} min walk"
+],
+"Pasado al {d}": [
+"Hona aldatuta: {d}",
+"Passat al {d}",
+"Pasado ao {d}",
+"Moved to {d}"
+],
+"Sin hora: todo el día": [
+"Ordurik gabe: egun osoa",
+"Sense hora: tot el dia",
+"Sen hora: todo o día",
+"No time: all day"
+],
+"{d} hasta el siguiente": [
+"{d} hurrengora arte",
+"{d} fins al següent",
+"{d} ata o seguinte",
+"{d} until the next one"
+],
+"{d} libres": [
+"{d} libre",
+"{d} lliures",
+"{d} libres",
+"{d} free"
+],
+"{n} días libres": [
+"{n} egun libre",
+"{n} dies lliures",
+"{n} días libres",
+"{n} free days"
+],
+"{n} h": [
+"{n} h",
+"{n} h",
+"{n} h",
+"{n} h"
+],
+"{n} min": [
+"{n} min",
+"{n} min",
+"{n} min",
+"{n} min"
 ]
 };
   /*END*/

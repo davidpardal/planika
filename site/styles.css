@@ -481,6 +481,48 @@ body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 .plan-item.editing .ne-b { display: flex; gap: 14px; align-items: center; color: var(--ink); font-size: 15px; }
 .plan-walk { font-size: 13px; color: var(--ink-2); padding: 6px 0 6px 64px; }
 .plan-warn { font-size: 13px; font-weight: 700; color: #a3361f; padding: 0 0 6px 64px; }
+/* Agenda visual de Mi Plan: resumen de los días (fichas, fijo arriba al bajar) y una línea de tiempo por día */
+.ag-week { position: sticky; top: -18px; z-index: 3; display: flex; gap: 8px; overflow-x: auto; margin: 10px -18px 0; padding: 8px 18px 10px;
+  background: var(--white); border-bottom: var(--b2); scrollbar-width: none; overscroll-behavior-x: contain; }
+.ag-week::-webkit-scrollbar { display: none; }
+.ag-chip { flex: 0 0 auto; width: 98px; display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 6px 9px 8px; font: inherit; color: var(--ink);
+  text-align: left; background: var(--white); border: var(--b2); border-radius: 12px; box-shadow: var(--sh-sm); cursor: pointer; }
+.ag-chip:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.ag-cd { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.ag-cn { font-size: 14px; font-weight: 900; white-space: nowrap; }
+.ag-w { font-style: normal; color: #a3361f; }
+.ag-chip.free { width: auto; min-width: 74px; background: transparent; border-style: dashed; box-shadow: none; color: var(--ink-2); }
+span.ag-chip.free { cursor: default; }
+.ag-chip:disabled { cursor: default; }
+.ag-bar { position: relative; display: block; height: 8px; margin-top: 5px; border-radius: 4px; background: #ece8f2; overflow: hidden; }  /* 24 h */
+.ag-bar i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--ink); }
+.ag-bar i.own { background: #d9a800; }
+.ag-bar i.seg { min-width: 3px; }
+.ag-info { margin: 10px 0 0; font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+.ag-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin: 18px 0 10px; scroll-margin-top: 100px; }
+.ag-head .plan-day { flex: 1 1 auto; margin: 0; }
+.ag-sum { order: 3; flex: 1 1 100%; margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.ag-dupb { font-size: 13px; color: var(--ink-2); }
+.ag-mvb { margin-top: 4px; font-size: 13px; color: var(--ink); cursor: pointer; }
+.ag-day { position: relative; padding-left: 20px; }
+.ag-day::before { content: ""; position: absolute; left: 6px; top: 12px; bottom: 16px; width: 3px; border-radius: 2px; background: var(--ink); }  /* la línea del día */
+.ag-day > .plan-item { position: relative; margin: 0 0 8px; }
+.ag-day > .plan-item::before { content: ""; position: absolute; left: -23px; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--c, var(--white)); border: 2px solid var(--ink); }
+.ag-day > .plan-item.note::before { left: -22px; border-radius: 3px; background: var(--yellow); }  /* tus planes propios: cuadrado amarillo */
+.ag-day > .plan-item.gone::before { background: #d6d1de; }
+.ag-day > .plan-walk { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 0 0 8px 4px; }
+.ag-day > .plan-warn { padding: 0 0 8px 4px; }
+.ag-gap.free { position: relative; color: #1f6b45; font-weight: 700; }
+.ag-gap.free::before { content: ""; position: absolute; left: -14px; top: -8px; bottom: 0; width: 3px; background: repeating-linear-gradient(var(--white) 0 4px, transparent 4px 8px); }  /* tramo libre: línea a trazos */
+.ag-move, .ag-dup { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin: 0 0 10px; padding: 10px 12px; font-size: 14px;
+  background: var(--page); border: 2px dashed var(--ink); border-radius: 12px; }
+.ag-move label, .ag-dup label { display: flex; flex-direction: column; gap: 3px; flex: 1 1 100%; min-width: 0; font-weight: 700; }
+.ag-move label > span, .ag-dup label > span { font-size: 13px; color: var(--ink-2); }
+.ag-to { width: 100%; min-width: 0; min-height: 40px; font: inherit; border: var(--b2); border-radius: 10px; padding: 6px 8px; background: var(--white); color: var(--ink); }
+input.ag-to { -webkit-appearance: none; appearance: none; display: block; line-height: 1.2; text-align: left; }
+input.ag-to::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.ag-move small, .ag-dup small { flex: 1 1 100%; font-size: 12px; color: var(--ink-2); }
+.ag-move .ne-b, .ag-dup .ne-b { display: flex; gap: 14px; align-items: center; }
 .plan-note { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; align-items: flex-end; }
 .plan-note input[type=text] { flex: 1 1 180px; }
 .plan-note input[type=date] { min-width: 0; }
