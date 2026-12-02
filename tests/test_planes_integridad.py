@@ -1,9 +1,9 @@
 """Ningún camino de «Mis planes» recorta un plan sin avisar: importar (?miplan=), datos de versiones anteriores, enlaces
 rotos, duplicar, planes en vivo, recuperar de la papelera, la copia en la nube y el aviso en los 5 idiomas.
 
-Lanza tests/js/e2e_planes.py (Chromium con Playwright, la web real y el Supabase simulado). Se salta si no hay
-Playwright con Chromium o Node: en la CI de update.yml las pruebas corren antes de instalar Playwright, así que allí se
-salta y hay que lanzarla a mano (python3 tests/js/e2e_planes.py).
+Lanza tests/js/e2e_planes.py (Chromium con Playwright, la web real y el Supabase simulado). Corre en cada PR
+(.github/workflows/pruebas.yml, con PLANIKA_REQUIRE_BROWSER=1: ahí, sin navegador, falla en vez de saltarse). En la
+actualización diaria (update.yml) no hay Playwright y se salta; a mano: python3 tests/js/e2e_planes.py.
 """
 import importlib.util
 import os
@@ -28,8 +28,11 @@ def chromium_ok():
 
 
 class TestPlanesIntegridad(unittest.TestCase):
-    @unittest.skipUnless(chromium_ok(), "sin Playwright con Chromium o sin Node")
     def test_no_plan_is_truncated_without_warning(self):
+        if not chromium_ok():
+            if os.environ.get("PLANIKA_REQUIRE_BROWSER"):
+                self.fail("PLANIKA_REQUIRE_BROWSER: hace falta Playwright con Chromium y Node")
+            self.skipTest("sin Playwright con Chromium o sin Node")
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "js", "e2e_planes.py")],
                            capture_output=True, text=True, timeout=900)
         self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
