@@ -1,0 +1,45 @@
+name: Pruebas del PR
+
+# Todas las pruebas, también las de navegador (Chromium), en cada PR hacia main: si un cambio rompe «Mis planes» o las
+# cuentas, el PR sale en rojo antes de fusionarlo. No publica nada ni toca Supabase (usa el Supabase simulado).
+# La actualización diaria (update.yml) no las lanza: solo trae eventos y no debe quedarse sin publicar por esto.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar dependencias, Playwright y Chromium
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      # Incluye sync.test.mjs (Node) y la prueba de Chromium de tests/js/e2e_planes.py (ya no se salta)
+      - name: Pruebas (Python, Node y Chromium)
+        env:
+          PLANIKA_REQUIRE_BROWSER: "1"   # la prueba de Chromium no se puede saltar aquí
+        run: python3 -m unittest discover -s tests -v
+      - name: Cuentas en la nube, dos móviles (Chromium)
+        run: python3 tests/js/e2e_cuentas.py /tmp/e2e-cuentas
+      - name: Migraciones de Supabase en un Postgres en memoria (PGlite)
+        run: |
+          cd tests/js && npm install --no-save --silent @electric-sql/pglite
+          node sql_check.mjs
