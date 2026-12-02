@@ -2798,6 +2798,18 @@
 "«{p}» no hi cap en ajuntar els canvis dels teus dispositius: com a màxim {i} plans i {o} plans propis. Treu-ne algun i es desarà.",
 "«{p}» non cabe ao xuntar os cambios dos teus dispositivos: como moito {i} plans e {o} plans propios. Quita algún e gardarase.",
 "“{p}” doesn't fit when combining the changes from your devices: at most {i} plans and {o} own plans. Remove some and it will be saved."
+],
+"«{p}» ya tiene {n} planes: crea otro plan para seguir": [
+"«{p}»-k {n} plan ditu jada: sortu beste plan bat jarraitzeko",
+"«{p}» ja té {n} plans: crea un altre pla per continuar",
+"«{p}» xa ten {n} plans: crea outro plan para seguir",
+"“{p}” already has {n} plans: create another plan to keep going"
+],
+"«{p}» ya tiene {n} planes propios: crea otro plan para seguir": [
+"«{p}»-k {n} plan propio ditu jada: sortu beste plan bat jarraitzeko",
+"«{p}» ja té {n} plans propis: crea un altre pla per continuar",
+"«{p}» xa ten {n} plans propios: crea outro plan para seguir",
+"“{p}” already has {n} own plans: create another plan to keep going"
 ]
 };
   /*END*/

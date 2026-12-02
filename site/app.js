@@ -1026,6 +1026,9 @@
   // día elegido) y planes propios (comer, quedar…: en los datos, «o»), ordenados por hora. Se guardan en el móvil (como los favoritos), sin cuentas ni
   // servidor, y cada uno viaja entero en su enlace para compartir (?miplan=…).
   var MAX_PLANS = 50;
+  // Lo que cabe en cada plan (lo mismo que admite la nube: _user_plan_valid). Al llegar se avisa y no se añade más,
+  // en vez de dejar pasar y recortarlo sin avisar al recargar (cleanPlan).
+  var PLAN_MAX = { i: 40, o: 20 };
   var PLAN_Q = location.search;  // al arrancar, writeURL() reescribe la URL con los filtros: se guarda antes
   var store = loadPlans(), sharedPlan = null, planMode = 'one', pickFor = null, pickThenOpen = false;
   var noteEdit = null;  // el plan propio que se está editando (el objeto de plan.o)
@@ -1037,14 +1040,14 @@
     var q = {
       id: typeof p.id === 'string' && /^[\w-]{1,24}$/.test(p.id) ? p.id : newId(),
       n: String(p.n || '').slice(0, 60),
-      i: (Array.isArray(p.i) ? p.i : []).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && ok(x[1]); }).slice(0, 40),
+      i: (Array.isArray(p.i) ? p.i : []).filter(function (x) { return Array.isArray(x) && typeof x[0] === 'string' && ok(x[1]); }).slice(0, PLAN_MAX.i),
       o: (Array.isArray(p.o) ? p.o : []).filter(function (x) { return x && ok(x.d) && typeof x.x === 'string'; })
         .map(function (x) {
           var t = /^\d{2}:\d{2}$/.test(x.t || '') ? x.t : '', o = { d: x.d, t: t, x: x.x.slice(0, 80) };
           if (typeof x.id === 'string' && /^[\w-]{1,16}$/.test(x.id)) o.id = x.id;  // id del plan propio (para juntar cambios entre dispositivos)
           if (t && /^\d{2}:\d{2}$/.test(x.f || '') && x.f !== t) o.f = x.f;  // hora de fin (opcional; solo si hay hora de inicio)
           return o;
-        }).slice(0, 20)
+        }).slice(0, PLAN_MAX.o)
     };
     // Plan compartido en vivo: id del servidor (va en el enlace), versión y huella de lo último sincronizado
     if (typeof p.s === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.s)) {
@@ -1142,7 +1145,11 @@
     if (e.sessions) return nextSession(e);
     return e.start > TODAY ? e.start : TODAY;
   }
-  function addTo(p, id) { if (BY_ID[id] && !has(p, id)) p.i.push([id, pickDay(BY_ID[id], p)]); }
+  function addTo(p, id) {
+    if (!BY_ID[id] || has(p, id)) return false;
+    if (p.i.length >= PLAN_MAX.i) { toast(tr('«{p}» ya tiene {n} planes: crea otro plan para seguir', { p: planTitle(p), n: PLAN_MAX.i })); return false; }
+    p.i.push([id, pickDay(BY_ID[id], p)]); return true;
+  }
   // «＋ Mi plan»: con un solo plan (o ninguno) se añade directamente; con varios, se pregunta a cuál
   function togglePlan(id, thenOpen) {
     if (!byId(id)) return;
@@ -1160,7 +1167,7 @@
       p.i = p.i.filter(function (x) { return x[0] !== id; });
       toast(many ? tr('Quitado de «{p}»', { p: planTitle(p) }) : tr('Quitado de tu plan'));
     } else {
-      addTo(p, id);
+      if (!addTo(p, id)) return;  // lleno: ya ha avisado
       var d = fmtD(p.i[p.i.length - 1][1]).replace(',', '');
       toast(many ? tr('Añadido a «{p}» ({d})', { p: planTitle(p), d: d }) : tr('Añadido a tu plan ({d})', { d: d }));
       track('plan_add');
@@ -1653,7 +1660,7 @@
     if (live.length > 1) { openPick(id, true); return; }
     var p = live[0];
     if (!p) { if (!makeRoom()) return; p = addPlan(cleanPlan(null)); }
-    if (!has(p, id)) { setActive(p); addTo(p, id); savePlan(); syncPlanBtns(id); track('plan_add'); }
+    if (!has(p, id)) { setActive(p); if (addTo(p, id)) { savePlan(); syncPlanBtns(id); track('plan_add'); } }
     openPlanId(p.id);
   }
   $('planPill').addEventListener('click', openPlan);
@@ -1718,6 +1725,7 @@
     ev.preventDefault();
     var x = $('planNoteText').value.trim();
     if (!x) { $('planNoteText').focus(); return; }
+    if (plan.o.length >= PLAN_MAX.o) { toast(tr('«{p}» ya tiene {n} planes propios: crea otro plan para seguir', { p: planTitle(plan), n: PLAN_MAX.o })); return; }
     var d = $('planNoteDay').value || $('planNoteDate').value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { $('planNoteDate').hidden = false; $('planNoteDate').focus(); return; }
     var t = $('planNoteTime').value || '', fin = $('planNoteEnd').value || '';
