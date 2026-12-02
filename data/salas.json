@@ -152,6 +152,7 @@
 "07|palma de mallorca|trui teatre": {"checked": "2026-11-21", "lat": 39.583195, "lon": 2.619277, "nombre": "Trui Teatre", "ok": true, "osm": "way/87987547", "q": "Trui Teatre", "tipo": "amenity=theatre"},
 "08|badalona|palau municipal d esports de badalona": {"checked": "2026-11-30", "lat": 41.442495, "lon": 2.231986, "nombre": "Palau Municipal d'Esports de Badalona", "ok": true, "osm": "way/236210974", "q": "Palau Municipal d'Esports de Badalona", "tipo": "leisure=stadium"},
 "08|barcelona|camp municipal de futbol nou sardenya": {"checked": "2026-11-25", "lat": 41.411773, "lon": 2.161538, "nombre": "Camp Municipal de Futbol Nou Sardenya - Europa", "ok": true, "osm": "way/34287259", "q": "camp futbol sardenya", "tipo": "leisure=stadium"},
+"08|barcelona|camp municipal narcis sala": {"checked": "2026-12-02", "lat": 41.428813, "lon": 2.193041, "nombre": "Camp Municipal Narcís Sala", "ok": true, "osm": "relation/7425935", "q": "Camp Municipal Narcís Sala", "tipo": "leisure=sports_centre"},
 "08|barcelona|chobani stadyumu": {"checked": "2026-11-21", "ok": false},
 "08|barcelona|palau blaugrana": {"checked": "2026-11-21", "lat": 41.380032, "lon": 2.120089, "nombre": "Palau Blaugrana", "ok": true, "osm": "way/45330589", "q": "Palau Blaugrana", "tipo": "leisure=sports_centre"},
 "08|fogars de montclus|punt d acollida del centre d informacio de fogars de montclus": {"checked": "2026-11-21", "ok": false},
