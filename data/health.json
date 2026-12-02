@@ -190,7 +190,7 @@
    },
    {
     "date": "2026-12-02",
-    "count": 4804,
+    "count": 5075,
     "error": ""
    }
   ],
@@ -287,7 +287,7 @@
    },
    {
     "date": "2026-12-02",
-    "count": 3401,
+    "count": 3425,
     "error": ""
    }
   ],
@@ -384,7 +384,7 @@
    },
    {
     "date": "2026-12-02",
-    "count": 1182,
+    "count": 1189,
     "error": ""
    }
   ],
@@ -2347,8 +2347,8 @@
    }
   ]
  },
- "updated_at": "2026-12-02T09:16",
+ "updated_at": "2026-12-02T10:02",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-01"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-02"
  ]
 }
