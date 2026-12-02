@@ -1042,6 +1042,7 @@
   var PLAN_Q = location.search;  // al arrancar, writeURL() reescribe la URL con los filtros: se guarda antes
   var store = loadPlans(), sharedPlan = null, planMode = 'one', pickFor = null, pickThenOpen = false;
   var noteEdit = null;  // el plan propio que se está editando (el objeto de plan.o)
+  var dayEdit = null, dayDup = null;  // agenda: el plan de la agenda al que se le cambia el día (id) y el día que se duplica
   var plan = byPlanId(store.a);  // el plan activo: el último que abriste o al que añadiste algo
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function cleanPlan(p) {
@@ -1088,7 +1089,7 @@
     return { a: seen[s.a] ? s.a : ps[0] ? ps[0].id : '', p: ps };
   }
   function byPlanId(id) { return store.p.filter(function (p) { return p.id === id; })[0] || null; }
-  function setActive(p) { plan = p; store.a = p ? p.id : ''; noteEdit = null; }
+  function setActive(p) { plan = p; store.a = p ? p.id : ''; noteEdit = null; dayEdit = null; dayDup = null; }
   function planSize(p) { return p.i.length + p.o.length; }
   function planTitle(p) { return p.n || tr('Plan sin nombre'); }
   function planDays(p) {
@@ -1313,9 +1314,142 @@
     rows.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : (a.t || '') < (b.t || '') ? -1 : (a.t || '') > (b.t || '') ? 1 : 0; });
     return rows;
   }
+  // ---------- agenda del plan: resumen de los días arriba y, en cada día, una línea de tiempo
+  // Solo con datos reales. Los planes de la agenda traen hora de inicio pero nunca la de fin, así que su duración no se
+  // supone: los huecos libres exactos salen tras un plan propio con «Hasta» y, si no, se dice cuánto falta para que
+  // empiece el siguiente. Todo se calcula al pintar: el formato del plan (i, o) no cambia y nada se guarda aparte.
+  function hhmm(m) { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function fmtDur(m) {
+    var h = Math.floor(m / 60), n = m % 60;
+    return h ? tr('{n} h', { n: h }) + (n ? ' ' + tr('{n} min', { n: n }) : '') : tr('{n} min', { n: n });
+  }
+  function endMin(r) {  // fin de un plan propio con «Hasta» (pasada la medianoche, +24 h); null si no se sabe
+    if (r.note == null || !r.f || !r.t) return null;
+    var a = mins(r.t), b = mins(r.f);
+    return b <= a ? b + 1440 : b;
+  }
+  // Lo que va entre dos filas seguidas del mismo día: el paseo, un aviso y el hueco (o lo que falta para el siguiente)
+  function between(prev, r) {
+    var o = { walk: '', warn: '', gap: '', free: false }, walk = null;
+    if (prev.e && r.e && walkable(prev.e, r.e)) {
+      var k = km(prev.e, r.e) * 1.3;
+      walk = k < 0.15 ? 0 : Math.round(k / 4.8 * 60);
+      o.walk = k < 0.15 ? (prev.e.venue && prev.e.venue === r.e.venue ? '📍 ' + tr('En el mismo sitio') : '🚶 ' + tr('Al lado: 1 o 2 min a pie'))
+        : walk <= 40 ? '🚶 ' + tr('unos {n} min a pie', { n: Math.max(1, walk) }) : '🚌 ' + tr('a {n} km: mejor en transporte', { n: k < 10 ? k.toFixed(1) : Math.round(k) });
+    }
+    var a = mins(prev.t), b = mins(r.t), end = endMin(prev);
+    // Avisos: el anterior (plan propio) aún no ha acabado; o dos planes de la agenda con menos de hora y media entre
+    // uno y otro, y si a pie no da tiempo ni a llegar, se dice
+    if (end != null && b != null && b < end) o.warn = tr('Empieza antes de que acabe el anterior ({h})', { h: prev.f });
+    else if (prev.e && r.e && a != null && b != null && b - a < 90) {
+      o.warn = b - a <= 0 ? tr('Empieza a la vez que el anterior')
+        : walk != null && walk <= 40 && walk >= b - a ? tr('No da tiempo a llegar a pie: {n} min entre uno y otro y unos {w} min andando', { n: b - a, w: walk })
+        : tr('Empieza solo {n} min después del anterior', { n: b - a });
+    }
+    if (!o.warn && b != null) {
+      if (end != null) { if (b > end) { o.gap = '☕ ' + tr('{d} libres', { d: fmtDur(b - end) }); o.free = true; } }
+      else if (a != null && b > a) o.gap = '⏳ ' + tr('{d} hasta el siguiente', { d: fmtDur(b - a) });
+    }
+    return o;
+  }
+  // Resumen de un día: cuántos, de qué hora a qué hora (solo lo que se sabe) y las marcas de la barra de 24 h
+  function daySum(rows) {
+    var s = { n: rows.length, own: 0, first: null, last: null, end: null, marks: [] };
+    rows.forEach(function (r) {
+      if (r.note != null) s.own += 1;
+      var a = mins(r.t), b = endMin(r);
+      if (a == null) return;
+      if (s.first == null || a < s.first) s.first = a;
+      if (s.last == null || a > s.last) s.last = a;
+      if (b != null && (s.end == null || b > s.end)) s.end = b;
+      s.marks.push({ a: a, b: b, own: r.note != null });
+    });
+    return s;
+  }
+  function dayCount(s) {
+    return (s.n === 1 ? tr('1 plan') : tr('{n} planes', { n: s.n })) +
+      (s.own ? ' (' + (s.own === 1 ? tr('1 propio') : tr('{n} propios', { n: s.own })) + ')' : '');
+  }
+  function daySpan(s) {
+    if (s.first == null) return tr('Sin hora: todo el día');
+    if (s.end != null && s.end >= s.last) return tr('De {a} a {b}', { a: hhmm(s.first), b: hhmm(s.end) }) + ' (' + fmtDur(s.end - s.first) + ')';
+    if (s.first === s.last) return tr('A las {a}', { a: hhmm(s.first) });
+    return tr('Desde las {a}; el último empieza a las {b}', { a: hhmm(s.first), b: hhmm(s.last) });
+  }
+  function dayBar(s) {  // barra de 24 h: una marca donde empieza cada cosa y un tramo si se sabe cuándo acaba
+    return '<span class="ag-bar" aria-hidden="true">' + s.marks.map(function (m) {
+      var l = 'left:' + (m.a / 14.4).toFixed(1) + '%';
+      return '<i class="' + (m.own ? 'own' : 'ev') + (m.b != null ? ' seg" style="' + l + ';width:' + ((Math.min(m.b, 1440) - m.a) / 14.4).toFixed(1) + '%"' : '" style="' + l + '"') + '></i>';
+    }).join('') + '</span>';
+  }
+  function dayShort(d) { return fmtD(d).replace(',', ''); }
+  // Resumen de los días (con 2 o más): cada día con cuántos planes, la barra y si hay avisos; los días sin nada, «libre»
+  // (3 o más seguidos, en una sola ficha). Tocar un día lleva a él; tocar un día libre, a apuntar algo ese día.
+  function weekStrip(days, ro) {
+    if (days.length < 2) return '';
+    var by = {}, out = [], free = [], d = days[0].d, last = days[days.length - 1].d;
+    days.forEach(function (x) { by[x.d] = x; });
+    function flush() {
+      if (free.length > 2) out.push('<span class="ag-chip free"><span class="ag-cd">' + esc(dayShort(free[0])) + ' – ' + esc(dayShort(free[free.length - 1])) + '</span><span class="ag-cn">' + esc(tr('{n} días libres', { n: free.length })) + '</span></span>');
+      else free.forEach(function (f) { out.push('<button type="button" class="ag-chip free" data-ag-free="' + f + '"' + (ro ? ' disabled' : '') + '><span class="ag-cd">' + esc(dayShort(f)) + '</span><span class="ag-cn">' + esc(tr('Libre')) + '</span></button>'); });
+      free = [];
+    }
+    for (; d <= last; d = addDays(d, 1)) {
+      if (!by[d]) { free.push(d); continue; }
+      flush();
+      var x = by[d];
+      out.push('<button type="button" class="ag-chip" data-ag-go="' + d + '"><span class="ag-cd">' + esc(dayShort(d)) +
+        (x.warn ? ' <i class="ag-w" role="img" aria-label="' + esc(tr('Hay avisos')) + '">⚠</i>' : '') + '</span>' +
+        '<span class="ag-cn">' + esc(x.s.n === 1 ? tr('1 plan') : tr('{n} planes', { n: x.s.n })) + '</span>' + dayBar(x.s) + '</button>');
+    }
+    flush();
+    return '<nav class="ag-week" aria-label="' + esc(tr('Días del plan')) + '">' + out.join('') + '</nav>';
+  }
+  // Cambiar de día un plan de la agenda que tiene más de una fecha: solo a días en que de verdad hay
+  function canGo(e, d) { return d >= TODAY && (isPermanent(e) ? d <= e.end : onDay(e, d)); }
+  function moreDays(e, cur) {
+    if (e.sessions) return e.sessions.some(function (d) { return d !== cur && canGo(e, d); });
+    var from = e.start > TODAY ? e.start : TODAY;
+    return e.end > from || (from !== cur && canGo(e, from));
+  }
+  function moveForm(e, cur) {
+    var ses = e.sessions ? e.sessions.filter(function (d) { return d === cur || canGo(e, d); }) : null, from = e.start > TODAY ? e.start : TODAY;
+    return '<form class="ag-move" data-ag-move-form="' + esc(e.id) + '" data-draft="move:' + esc(e.id) + '"><label><span>' + tr('Cambiar a otro día') + '</span>' +
+      (ses ? '<select class="ag-to">' + ses.map(function (d) { return '<option value="' + d + '"' + (d === cur ? ' selected' : '') + '>' + esc(dayShort(d)) + '</option>'; }).join('') + '</select>'
+        : '<input type="date" class="ag-to" value="' + cur + '" min="' + from + '" max="' + e.end + '" required>') + '</label>' +
+      (ses ? '' : '<small>' + esc(tr('Del {a} al {b}', { a: dayShort(from), b: dayShort(e.end) })) + '</small>') +
+      '<span class="ne-b"><button type="submit" class="btn primary">' + tr('Cambiar') + '</button>' +
+      '<button type="button" class="linklike" data-ag-move-cancel>' + tr('Cancelar') + '</button></span></form>';
+  }
+  // Duplicar un día: copia tus planes propios a otra fecha (los de la agenda van una vez por plan, no se repiten)
+  function dupForm(x) {
+    return '<form class="ag-dup" data-ag-dup-form="' + x.d + '" data-draft="dup:' + x.d + '"><label><span>' + esc(x.s.own === 1 ? tr('Copiar tu plan propio de este día al') : tr('Copiar tus {n} planes propios de este día al', { n: x.s.own })) + '</span>' +
+      '<input type="date" class="ag-to" value="' + addDays(x.d, 1) + '" required></label>' +
+      (x.s.n > x.s.own ? '<small>' + tr('Los planes de la agenda no se copian: cada uno va una vez en cada plan.') + '</small>' : '') +
+      '<span class="ne-b"><button type="submit" class="btn primary">' + tr('Copiar') + '</button>' +
+      '<button type="button" class="linklike" data-ag-dup-cancel>' + tr('Cancelar') + '</button></span></form>';
+  }
+  // Lo que estás escribiendo en un formulario abierto de la lista (editar un plan propio, cambiar de día, duplicar un
+  // día) se conserva aunque la lista se vuelva a pintar: al tocar otro botón o al llegar un cambio de la nube o de otro móvil
+  function listDrafts() {
+    var d = {};
+    $('planList').querySelectorAll('form[data-draft]').forEach(function (f) {
+      d[f.dataset.draft] = [].map.call(f.querySelectorAll('input, select'), function (i) { return i.value; });
+    });
+    return d;
+  }
+  function restoreDrafts(d) {
+    $('planList').querySelectorAll('form[data-draft]').forEach(function (f) {
+      var v = d[f.dataset.draft];
+      if (v) f.querySelectorAll('input, select').forEach(function (i, k) { if (v[k] != null) i.value = v[k]; });
+    });
+  }
   function renderPlan() {
-    var p = sharedPlan || plan, shared = !!sharedPlan, ro = shared || !canEdit(p);  // ro: solo lectura
-    var rows = planRows(p), h = '', lastDay = '', prev = null, pop = 0;  // pop: los mismos 4 colores que las tarjetas, en orden
+    var drafts = listDrafts(), p = sharedPlan || plan, shared = !!sharedPlan, ro = shared || !canEdit(p);  // ro: solo lectura
+    var rows = planRows(p), h = '', pop = 0;  // pop: los mismos 4 colores que las tarjetas, en orden
+    // Si llegan cambios de la nube mientras editas un plan propio, los objetos del plan son nuevos: se sigue editando el
+    // mismo (por su id) en vez de cerrar el formulario y perder lo escrito
+    if (noteEdit && !shared && p.o.indexOf(noteEdit) < 0) noteEdit = (noteEdit.id && p.o.filter(function (o) { return o.id === noteEdit.id; })[0]) || null;
     $('planName').value = p.n; $('planName').readOnly = ro;
     $('planShared').hidden = !shared;
     $('planLive').hidden = !p.s;
@@ -1335,54 +1469,59 @@
     if (!rows.length) {
       h = '<div class="empty">' + tr('Tu plan está vacío. Pulsa «＋ Mi plan» en cualquier plan de la lista o de su ficha, o apunta abajo un plan propio (comer, quedar…). Todo sale aquí, ordenado por hora.') + '</div>';
     }
-    rows.forEach(function (r) {
-      if (r.d !== lastDay) {
-        h += '<h3 class="plan-day">' + esc(cap(fmtDayName.format(fromIso(r.d)))) + '</h3>';
-        lastDay = r.d; prev = null;
-      }
-      if (prev && prev.e && r.e && walkable(prev.e, r.e)) {
-        var k = km(prev.e, r.e) * 1.3, walk = Math.round(k / 4.8 * 60);
-        h += '<div class="plan-walk">' + (k < 0.15 ? (prev.e.venue && prev.e.venue === r.e.venue ? '📍 ' + tr('En el mismo sitio') : '🚶 ' + tr('Al lado: 1 o 2 min a pie')) : walk <= 40 ? '🚶 ' + tr('unos {n} min a pie', { n: Math.max(1, walk) }) : '🚌 ' + tr('a {n} km: mejor en transporte', { n: k < 10 ? k.toFixed(1) : Math.round(k) })) + '</div>';
-      }
-      // Aviso de solape entre planes de la agenda (no con las notas): menos de hora y media entre uno y otro
-      // Si el anterior es un plan propio con hora de fin, avisa si el siguiente empieza antes de que acabe
-      var pEnd = prev && prev.note != null && prev.f ? mins(prev.f) : null;
-      if (pEnd != null && pEnd <= mins(prev.t)) pEnd += 1440;  // acaba al día siguiente
-      if (pEnd != null && mins(r.t) != null && mins(r.t) < pEnd) {
-        h += '<div class="plan-warn">⚠ ' + tr('Empieza antes de que acabe el anterior ({h})', { h: prev.f }) + '</div>';
-      } else
-      if (prev && prev.e && r.e && mins(r.t) != null && mins(prev.t) != null && mins(r.t) - mins(prev.t) < 90) {
-        var gap = mins(r.t) - mins(prev.t);
-        h += '<div class="plan-warn">⚠ ' + (gap <= 0 ? tr('Empieza a la vez que el anterior') : tr('Empieza solo {n} min después del anterior', { n: gap })) + '</div>';
-      }
-      if (r.note != null && !ro && noteEdit && p.o[r.k] === noteEdit) {
-        // Editando: día, hora y nombre en su sitio; «Guardar» lo recoloca por hora
-        h += '<form class="plan-item note editing" data-note-form="' + r.k + '">' +
-          '<input type="date" class="ne-d" value="' + r.d + '" required aria-label="' + tr('Día') + '">' +
-          '<span class="pn-times"><label class="ne-tl"><span>' + tr('Desde') + '</span><input type="time" class="ne-t" value="' + (r.t || '') + '" aria-label="' + tr('Hora') + '"></label>' +
-          '<label class="ne-tl"><span>' + tr('Hasta') + '</span><input type="time" class="ne-f" value="' + (r.f || '') + '" aria-label="' + tr('Hora de fin') + '"></label></span>' +
-          '<input type="text" class="ne-x" maxlength="80" value="' + esc(r.note) + '" required aria-label="' + tr('Plan propio') + '">' +
-          '<span class="ne-b"><button type="submit" class="btn primary">' + tr('Guardar') + '</button>' +
-          '<button type="button" class="linklike" data-note-cancel>' + tr('Cancelar') + '</button></span></form>';
-      } else if (r.note != null) {
-        h += '<div class="plan-item note"><span class="tm">' + (r.t ? r.t + (r.f ? '<small>– ' + r.f + '</small>' : '') : '—') + '</span>' +
-          (ro ? '<div><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>'
-            : '<div class="ne-open" data-plan-edit="' + r.k + '"><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + '</span></div>' +
-              '<button type="button" class="plan-ed" data-plan-edit="' + r.k + '" aria-label="' + tr('Editar plan propio') + '">✎</button>' +
-              '<button type="button" class="plan-x" data-plan-note="' + r.k + '" aria-label="' + tr('Quitar plan propio') + '">✕</button>') + '</div>';
-      } else if (!r.e) {
-        h += '<div class="plan-item gone"><span class="tm">—</span><div><b>' + tr('Este plan ya no está en la agenda') + '</b><span>' + tr('Puede que se haya cancelado o que ya haya pasado') + '</span></div>' +
-          (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + r.id + '" aria-label="' + tr('Quitar') + '">✕</button>') + '</div>';
-      } else {
-        var e = r.e, where = [e.venue, e.city].filter(Boolean).join(' · ');
-        var price = e.free ? tr('Gratis') : e.price;
-        h += '<div class="plan-item pop' + (pop++ % 4) + '"><span class="tm">' + (r.t || tr('Todo el día')) + '</span><div><a href="' + esc(evFile(e)) + '"><b>' + esc(title(e)) + '</b></a>' +
-          '<span>' + esc([where, price].filter(Boolean).join(' · ')) + '</span></div>' +
-          (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + e.id + '" aria-label="' + tr('Quitar del plan') + '">✕</button>') + '</div>';
-      }
-      prev = r;
+    // Agenda por días: cada día con su resumen y una línea de tiempo con lo que va entre una cosa y la siguiente
+    var days = [], byDay = {};
+    rows.forEach(function (r) { if (!byDay[r.d]) { byDay[r.d] = { d: r.d, rows: [] }; days.push(byDay[r.d]); } byDay[r.d].rows.push(r); });
+    days.forEach(function (x) {
+      x.s = daySum(x.rows); x.warn = 0;
+      x.btw = x.rows.map(function (r, k) { var b = k ? between(x.rows[k - 1], r) : null; if (b && b.warn) x.warn += 1; return b; });
+    });
+    h += weekStrip(days, ro);
+    // Solo cuando hace falta: si en algún día sale «… hasta el siguiente» (no se sabe cuándo acaba el anterior)
+    if (days.some(function (x) { return x.btw.some(function (b) { return b && b.gap && !b.free; }); })) h += '<p class="ag-info">ℹ️ ' + tr('Los planes de la agenda solo traen la hora de inicio: no sabemos cuánto duran. Los huecos libres exactos salen tras tus planes propios con «Hasta».') + '</p>';
+    days.forEach(function (x) {
+      h += '<div class="ag-head" id="ag-' + x.d + '"><h3 class="plan-day">' + esc(cap(fmtDayName.format(fromIso(x.d)))) + '</h3>' +
+        '<p class="ag-sum">' + esc(dayCount(x.s)) + ' · ' + esc(daySpan(x.s)) + '</p>' +
+        (ro || !x.s.own ? '' : '<button type="button" class="linklike ag-dupb" data-ag-dup="' + x.d + '" aria-expanded="' + (dayDup === x.d) + '">⧉ ' + tr('Duplicar día') + '</button>') + '</div>';
+      if (!ro && dayDup === x.d) h += dupForm(x);
+      h += '<div class="ag-day">';
+      x.rows.forEach(function (r, k) {
+        var b = x.btw[k];
+        if (b && (b.gap || b.walk)) h += '<div class="plan-walk ag-gap' + (b.free ? ' free' : '') + '">' + [b.gap, b.walk].filter(Boolean).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>';
+        if (b && b.warn) h += '<div class="plan-warn">⚠ ' + esc(b.warn) + '</div>';
+        if (r.note != null && !ro && noteEdit && p.o[r.k] === noteEdit) {
+          // Editando: día, hora y nombre en su sitio; «Guardar» lo recoloca por hora
+          h += '<form class="plan-item note editing" data-note-form="' + r.k + '" data-draft="note:' + esc(noteEdit.id || r.k) + '">' +
+            '<input type="date" class="ne-d" value="' + r.d + '" required aria-label="' + tr('Día') + '">' +
+            '<span class="pn-times"><label class="ne-tl"><span>' + tr('Desde') + '</span><input type="time" class="ne-t" value="' + (r.t || '') + '" aria-label="' + tr('Hora') + '"></label>' +
+            '<label class="ne-tl"><span>' + tr('Hasta') + '</span><input type="time" class="ne-f" value="' + (r.f || '') + '" aria-label="' + tr('Hora de fin') + '"></label></span>' +
+            '<input type="text" class="ne-x" maxlength="80" value="' + esc(r.note) + '" required aria-label="' + tr('Plan propio') + '">' +
+            '<span class="ne-b"><button type="submit" class="btn primary">' + tr('Guardar') + '</button>' +
+            '<button type="button" class="linklike" data-note-cancel>' + tr('Cancelar') + '</button></span></form>';
+        } else if (r.note != null) {
+          var dur = endMin(r) != null ? ' · ' + fmtDur(endMin(r) - mins(r.t)) : '';  // duración: solo si tiene «Hasta»
+          h += '<div class="plan-item note"><span class="tm">' + (r.t ? r.t + (r.f ? '<small>– ' + r.f + '</small>' : '') : '—') + '</span>' +
+            (ro ? '<div><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + dur + '</span></div>'
+              : '<div class="ne-open" data-plan-edit="' + r.k + '"><b>' + esc(r.note) + '</b><span>📌 ' + tr('Plan propio') + dur + '</span></div>' +
+                '<button type="button" class="plan-ed" data-plan-edit="' + r.k + '" aria-label="' + tr('Editar plan propio') + '">✎</button>' +
+                '<button type="button" class="plan-x" data-plan-note="' + r.k + '" aria-label="' + tr('Quitar plan propio') + '">✕</button>') + '</div>';
+        } else if (!r.e) {
+          h += '<div class="plan-item gone"><span class="tm">—</span><div><b>' + tr('Este plan ya no está en la agenda') + '</b><span>' + tr('Puede que se haya cancelado o que ya haya pasado') + '</span></div>' +
+            (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + r.id + '" aria-label="' + tr('Quitar') + '">✕</button>') + '</div>';
+        } else {
+          var e = r.e, where = [e.venue, e.city].filter(Boolean).join(' · ');
+          var price = e.free ? tr('Gratis') : e.price, mv = !ro && moreDays(e, r.d);
+          h += '<div class="plan-item pop' + (pop++ % 4) + '"><span class="tm">' + (r.t || tr('Todo el día')) + '</span><div><a href="' + esc(evFile(e)) + '"><b>' + esc(title(e)) + '</b></a>' +
+            '<span>' + esc([where, price].filter(Boolean).join(' · ')) + '</span>' +
+            (mv ? '<button type="button" class="linklike ag-mvb" data-ag-move="' + esc(e.id) + '" aria-expanded="' + (dayEdit === e.id) + '">' + tr('Cambiar de día') + '</button>' : '') + '</div>' +
+            (ro ? '' : '<button type="button" class="plan-x" data-plan-del="' + e.id + '" aria-label="' + tr('Quitar del plan') + '">✕</button>') + '</div>';
+          if (mv && dayEdit === e.id) h += moveForm(e, r.d);
+        }
+      });
+      h += '</div>';
     });
     $('planList').innerHTML = h;
+    restoreDrafts(drafts);
     $('planNoteForm').hidden = ro;
     $('planActions').hidden = shared;
     // Día del plan propio: los días del plan y «Otro día…» (calendario); con el plan vacío, directamente el calendario
@@ -1684,7 +1823,7 @@
   document.body.classList.add('has-bar');
   $('planClose').addEventListener('click', function () { $('planDlg').close(); });
   $('planDlg').addEventListener('click', function (ev) { if (ev.target === $('planDlg')) $('planDlg').close(); });
-  $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; savePlan(); });
+  $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; dayEdit = null; dayDup = null; savePlan(); });
   $('planName').addEventListener('input', function () { if (!sharedPlan && plan && canEdit(plan)) { plan.n = this.value.slice(0, 60); savePlan(); } });
   // «Solo yo puedo cambiarlo»: bloquea o desbloquea el plan compartido (hace falta la clave guardada al compartirlo)
   $('planLock').addEventListener('change', function () {
@@ -1719,10 +1858,27 @@
     if (n) { plan.o.splice(+n.dataset.planNote, 1); noteEdit = null; savePlan(); renderPlan(); return; }
     var ed = ev.target.closest('[data-plan-edit]');
     if (ed && !sharedPlan) { noteEdit = plan.o[+ed.dataset.planEdit] || null; renderPlan(); return; }
-    if (ev.target.closest('[data-note-cancel]')) { noteEdit = null; renderPlan(); }
+    if (ev.target.closest('[data-note-cancel]')) { noteEdit = null; renderPlan(); return; }
+    // Agenda: ir a un día desde el resumen; en un día libre, apuntar algo ese día
+    var go = ev.target.closest('[data-ag-go]');
+    if (go) { var hd = $('ag-' + go.dataset.agGo); if (hd) hd.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    var fr = ev.target.closest('[data-ag-free]');
+    if (fr) {
+      if (sharedPlan || !canEdit(plan)) return;
+      $('planNoteDate').value = fr.dataset.agFree; $('planNoteDay').value = ''; noteDayUI();
+      $('planNoteForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('planNoteText').focus({ preventScroll: true });
+      return;
+    }
+    var mv = ev.target.closest('[data-ag-move]');
+    if (mv && !sharedPlan) { dayEdit = dayEdit === mv.dataset.agMove ? null : mv.dataset.agMove; dayDup = null; renderPlan(); return; }
+    if (ev.target.closest('[data-ag-move-cancel]')) { dayEdit = null; renderPlan(); return; }
+    var du = ev.target.closest('[data-ag-dup]');
+    if (du && !sharedPlan) { dayDup = dayDup === du.dataset.agDup ? null : du.dataset.agDup; dayEdit = null; renderPlan(); return; }
+    if (ev.target.closest('[data-ag-dup-cancel]')) { dayDup = null; renderPlan(); }
   });
   // Guardar un plan propio editado: nombre, día y hora
   $('planList').addEventListener('submit', function (ev) {
+    if (agendaSubmit(ev)) return;
     var f = ev.target.closest('[data-note-form]');
     if (!f) return;
     ev.preventDefault();
@@ -1736,6 +1892,39 @@
     savePlan(); renderPlan();
     track('plan_note_edit');
   });
+  // Agenda: cambiar de día un plan de la agenda (solo a una fecha en que lo hay) y duplicar los planes propios de un día
+  function agendaSubmit(ev) {
+    var m = ev.target.closest('[data-ag-move-form]'), g = ev.target.closest('[data-ag-dup-form]');
+    if (!m && !g) return false;
+    ev.preventDefault();
+    if (sharedPlan || !plan || !canEdit(plan)) return true;
+    var f = m || g, to = f.querySelector('.ag-to').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(to)) { f.querySelector('.ag-to').focus(); return true; }
+    if (m) {
+      var id = m.dataset.agMoveForm, e = BY_ID[id], x = plan.i.filter(function (y) { return y[0] === id; })[0];
+      if (!e || !x) { dayEdit = null; renderPlan(); return true; }
+      if (to === x[1]) { dayEdit = null; renderPlan(); return true; }
+      if (!canGo(e, to)) { toast(tr('Ese día no hay «{t}»', { t: title(e) })); return true; }
+      x[1] = to; dayEdit = null;
+      savePlan(); renderPlan(); syncPlanBtns(id);
+      toast(tr('Pasado al {d}', { d: dayShort(to) }));
+      track('plan_move_day');
+      return true;
+    }
+    var from = g.dataset.agDupForm, src = plan.o.filter(function (o) { return o.d === from; });
+    if (to === from) { toast(tr('Elige otro día')); return true; }
+    if (overBlock(plan)) return true;
+    if (plan.o.length + src.length > PLAN_MAX.o) {  // o todos o ninguno: nunca se copia una parte sin avisar
+      toast(tr('No caben: «{p}» tendría {n} planes propios y el máximo es {m}. No se ha copiado nada.', { p: planTitle(plan), n: plan.o.length + src.length, m: PLAN_MAX.o }));
+      return true;
+    }
+    src.forEach(function (o) { var c = { id: newId(), d: to, t: o.t || '', x: o.x }; if (o.f && o.t) c.f = o.f; plan.o.push(c); });
+    dayDup = null;
+    savePlan(); renderPlan();
+    toast(src.length === 1 ? tr('Copiado 1 plan propio al {d}', { d: dayShort(to) }) : tr('Copiados {n} planes propios al {d}', { n: src.length, d: dayShort(to) }));
+    track('plan_dup_day');
+    return true;
+  }
   $('planNoteDay').addEventListener('change', noteDayUI);
   $('planNoteForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
