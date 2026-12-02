@@ -14,7 +14,7 @@ Lo de otros dispositivos se trae al abrir la web y al volver a ella (pestaña o 
 |---|---|
 | `site/sync.js` | Sesión (anónima o con correo), sincronización local primero, fusión de cambios, papelera y versiones |
 | `site/app.js` | «Tu cuenta», la línea de estado en «Mis planes», «Versiones anteriores» y los avisos a `sync.js` |
-| `supabase/migrations/20261202090000_cuentas_mis_planes.sql` | Tablas `user_plans` y `user_plan_versions`, `profiles.prefs`, funciones `my_sync`, `user_plan_save`, `user_plan_history`, `user_plan_restore`, `my_favorites_apply`, `my_prefs_save` y limpiezas programadas |
+| `supabase/migrations/20261202080246_cuentas_mis_planes.sql` | Tablas `user_plans` y `user_plan_versions`, `profiles.prefs`, funciones `my_sync`, `user_plan_save`, `user_plan_history`, `user_plan_restore`, `my_favorites_apply`, `my_prefs_save` y limpiezas programadas |
 
 ## Cómo se evita perder datos
 
@@ -46,7 +46,7 @@ En el panel del proyecto (cuenta planikaapp.com@gmail.com):
    [`docs/cuentas-correos.md`](cuentas-correos.md) para *Magic Link*, *Confirm signup* y *Change Email Address*.
 5. **Authentication → Rate Limits**: con SMTP propio, subir *emails per hour* (p. ej. 100). *Anonymous sign-ins*
    (30 por hora e IP por defecto) vale.
-6. **Migración:** aplicar `supabase/migrations/20261202090000_cuentas_mis_planes.sql`.
+6. **Migración:** `supabase/migrations/20261202080246_cuentas_mis_planes.sql` (aplicada el 2 de diciembre de 2026).
 
 Si las cuentas anónimas están desactivadas o la migración no está aplicada, la web sigue funcionando como antes:
 todo se queda en el navegador y la línea ☁️ lo dice.

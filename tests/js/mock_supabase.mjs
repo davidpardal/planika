@@ -1,5 +1,5 @@
 // Supabase simulado (Auth + las RPC de cuentas) para probar site/sync.js sin tocar el proyecto real.
-// Imita la semántica de supabase/migrations/20261202090000_cuentas_mis_planes.sql (que se prueba aparte en
+// Imita la semántica de supabase/migrations/20261202080246_cuentas_mis_planes.sql (que se prueba aparte en
 // tests/js/sql_check.mjs) y del Auth de Supabase (anónimos, enlace/código por correo, cambio de correo).
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';

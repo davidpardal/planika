@@ -30,7 +30,7 @@ class TestCuentas(unittest.TestCase):
         self.assertIn("PlanikaSync", read("site", "app.js"))
 
     def test_migrations_keep_anonymous_users(self):
-        sql = read("supabase", "migrations", "20261202090000_cuentas_mis_planes.sql")
+        sql = read("supabase", "migrations", "20261202080246_cuentas_mis_planes.sql")
         # la limpieza de «altas sin confirmar» no debe borrar a quien usa Planika sin correo
         self.assertRegex(sql, r"planika-limpiar-sin-confirmar[\s\S]*is_anonymous = false")
         self.assertIn("enable row level security", sql)
