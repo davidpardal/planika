@@ -1190,11 +1190,12 @@
     if (p.i.length >= PLAN_MAX.i) { if (!overBlock(p)) toast(tr('«{p}» ya tiene {n} planes: crea otro plan para seguir', { p: planTitle(p), n: PLAN_MAX.i })); return false; }
     p.i.push([id, pickDay(BY_ID[id], p)]); return true;
   }
-  // «＋ Mi plan»: con un solo plan (o ninguno) se añade directamente; con varios, se pregunta a cuál
+  // «＋ Mi plan»: si ya tienes algún plan, se pregunta a cuál (o a uno nuevo), aunque sea solo uno. Sin planes, o con
+  // solo el vacío y sin nombre que acabas de abrir con «＋ Nuevo plan», no hay nada que elegir: se añade directamente.
   function togglePlan(id, thenOpen) {
     if (!byId(id)) return;
     var live = livePlans().filter(canEdit);
-    if (live.length > 1) { openPick(id, thenOpen); return; }
+    if (live.some(function (p) { return planSize(p) || p.n.trim(); })) { openPick(id, thenOpen); return; }
     var p = live[0];
     if (!p) { if (!makeRoom()) return; p = addPlan(cleanPlan(null)); }
     toggleIn(p, id);
