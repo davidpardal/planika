@@ -302,7 +302,7 @@
    },
    {
     "date": "2026-12-03",
-    "count": 3455,
+    "count": 3486,
     "error": ""
    }
   ],
@@ -1016,7 +1016,7 @@
    },
    {
     "date": "2026-12-03",
-    "count": 32,
+    "count": 33,
     "error": ""
    }
   ],
@@ -1747,7 +1747,7 @@
    },
    {
     "date": "2026-12-03",
-    "count": 966,
+    "count": 967,
     "error": ""
    }
   ],
@@ -2482,7 +2482,7 @@
    }
   ]
  },
- "updated_at": "2026-12-03T04:54",
+ "updated_at": "2026-12-03T09:15",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-03"
  ]
