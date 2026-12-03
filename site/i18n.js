@@ -3032,6 +3032,18 @@
 "Comença abans que acabi «{p}» ({h})",
 "Comeza antes de que remate «{p}» ({h})",
 "Starts before «{p}» ends ({h})"
+],
+"Más fechas": [
+"Data gehiago",
+"Més dates",
+"Máis datas",
+"More dates"
+],
+"Menos fechas": [
+"Data gutxiago",
+"Menys dates",
+"Menos datas",
+"Fewer dates"
 ]
 };
   /*END*/

@@ -935,8 +935,17 @@
       state.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = '📍 ' + tr('Activado'); btn.classList.add('on'); refresh();
     }, function () { btn.textContent = '📍 ' + tr('Activar'); toast(tr('No se ha podido obtener tu ubicación')); }, { timeout: 10000, maximumAge: 300000 });
   });
+  // «＋» enseña o esconde 7 días, 30 días y Fechas…; al elegir una, se vuelve a recoger (la elegida sigue a la vista)
+  function quickOpen(open) {
+    var m = $('quickMore'), lbl = tr(open ? 'Menos fechas' : 'Más fechas');
+    $('quick').classList.toggle('open', open);
+    m.setAttribute('aria-expanded', open ? 'true' : 'false'); m.setAttribute('aria-label', lbl); m.title = lbl;
+    m.textContent = open ? '－' : '＋';
+  }
   $('quick').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
+    if (b.id === 'quickMore') { quickOpen(!$('quick').classList.contains('open')); return; }
+    quickOpen(false);
     if (b.dataset.range === 'dates') {
       if (state.days.length) { setView('cal'); window.scrollTo({ top: $('calendar').offsetTop - 80, behavior: 'smooth' }); return; }
       $('adv').open = true; $('from').focus(); return;
