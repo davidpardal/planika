@@ -129,9 +129,9 @@
   function hopCost(h) { return !h ? 99 : h.mode === 'unknown' ? 1.5 : h.mode === 'transit' ? 1.5 + h.km * 0.15 : h.mode === 'walk' ? h.min / 30 : 0; }
 
   // ---------- un día: secuencias de planes con hora (programación dinámica por hora de inicio) y huecos con los sin hora
+  function dayStart(day, o) { return o.now && o.now.day === day ? Math.max(600, Math.ceil((o.now.min + 20) / 15) * 15) : 600; }
   function composeDay(day, cands, o) {
-    var want = PACE[o.pace] || 3, start = 10 * 60;
-    if (o.now && o.now.day === day) start = Math.max(start, Math.ceil((o.now.min + 20) / 15) * 15);
+    var want = PACE[o.pace] || 3, start = dayStart(day, o);
     var fx = cands.filter(function (c) { return c.fixed; }).sort(function (a, b) { return b.s - a.s; });
     // los mejores de cada franja, para que haya de mañana, tarde y noche aunque una franja tenga muchos más
     var keep = {}, per = { manana: 0, tarde: 0, noche: 0 };
@@ -206,7 +206,7 @@
     var out = items.map(function (it, k) {
       var prev = items[k - 1], h = prev ? hop(prev.c, it.c, o) : null, a = it.t != null ? it.t : it.from;
       return { id: it.c.id, e: it.c.e, day: day, fixed: it.t != null, start: it.t, from: it.t == null ? it.from : null, opens: it.c.opens,
-        slot: slotOf(a), estEnd: a + it.c.dur, why: it.c.why.slice(), warn: it.c.warn, hop: h };
+        slot: slotOf(a), estEnd: a + it.c.dur, why: it.c.why.slice(), warn: it.c.warn, hop: h, cand: it.c };
     });
     var walk = 0, known = true;
     out.forEach(function (it) { if (it.hop) { if (it.hop.mode === 'walk') walk += it.hop.km; if (it.hop.mode === 'unknown') known = false; } });
@@ -239,7 +239,7 @@
    *   opts.avail(e, día), opts.approx(e): las reglas de la web (por defecto, las básicas)
    *   opts.max     opciones como mucho (3)
    */
-  function make(events, opts) {
+  function prep(opts) {
     var o = {
       who: WHO[opts.who] ? opts.who : 'pareja', pace: PACE[opts.pace] ? opts.pace : 'normal', free: !!opts.free,
       center: opts.center && opts.center.lat != null ? opts.center : null, radius: opts.radius || 5, cityKey: opts.cityKey || '', prov: opts.prov || '',
@@ -247,6 +247,10 @@
     };
     o.maxWalk = o.who === 'familia' || o.pace === 'tranquilo' ? 25 : 35;
     o.maxKm = o.who === 'familia' ? 6 : 10;
+    return o;
+  }
+  function make(events, opts) {
+    var o = prep(opts);
     var ds = (opts.days || []).slice(0, 3), max = opts.max || 3, first = null, count = { fixed: 0, open: 0 };
     if (!ds.length) return { options: [], count: count, few: true };
     // Primer día: varias opciones. Cada día siguiente, lo mejor que no repita lo de los anteriores de esa opción.
@@ -268,5 +272,88 @@
     return { options: options, count: count, few: !options.length || options[0].days[0].items.length < Math.min(2, want) };
   }
 
-  return { make: make, places: places, km: km, mins: mins, norm: norm, DUR: DUR, PACE: PACE, WHO: WHO, _hop: hop };
+  // ---------- cambiar una actividad de una propuesta
+  // Tipos de plan parecidos: si no hay otro de la misma categoría, mejor uno de su grupo
+  var GROUP = { musica: 'show', escena: 'show', cine: 'show', expos: 'cultura', charlas: 'cultura', infantil: 'peques', parques: 'peques',
+    gastro: 'fiesta', fiestas: 'fiesta', navidad: 'fiesta', otros: 'fiesta', naturaleza: 'fuera', deporte: 'fuera', aventura: 'fuera',
+    ocio: 'relax', bienestar: 'relax', experiencias: 'relax' };
+  // Rehace un día con estos planes (los mismos, en el orden que encajen): los de hora fija a su hora, los sin hora en
+  // los huecos; null si no caben todos sin pisarse. Es lo que se usa al cambiar uno: horarios, huecos y paseos nuevos.
+  function schedule(day, list, o) {
+    var fx = list.filter(function (c) { return c.fixed; }).sort(function (a, b) { return a.t - b.t; });
+    var fl = list.filter(function (c) { return !c.fixed; }), hops = [null], s = 0, cats = [];
+    for (var k = 0; k < fx.length; k++) {
+      s += fx[k].s; cats.push(fx[k].cat);
+      if (!k) continue;
+      var h = hop(fx[k - 1], fx[k], o);
+      if (!h || fx[k].t - (fx[k - 1].t + fx[k - 1].dur) - h.min < BUFFER) return null;
+      hops.push(h);
+    }
+    var r = fill(day, { seq: fx, hops: hops, s: s, cats: cats, slots: [] }, fl, list.length, dayStart(day, o), o);
+    return r.items.length === list.length && clashFree(r) ? r : null;
+  }
+  // Comprobación final: ninguno empieza antes de que acabe (≈) el anterior más el trayecto
+  function clashFree(d) {
+    for (var k = 1; k < d.items.length; k++) {
+      var a = d.items[k - 1], b = d.items[k], sb = b.start != null ? b.start : b.from;
+      if (sb < a.estEnd + (b.hop ? b.hop.min : 0)) return false;
+    }
+    return true;
+  }
+  /* alternatives(events, opts, dayPlan, index, extra) → { list: [{ id, e, same, item, day }], reason }
+   *   Otras actividades reales para el hueco de dayPlan.items[index], con los MISMOS criterios (opts, los de make):
+   *   localidad, día, compañía, ritmo y gratis. Primero las de la misma categoría, luego las parecidas; sin la que se
+   *   cambia ni nada que ya esté en la propuesta (extra.exclude: ids de todos sus días). Cada una trae el día ya
+   *   rehecho (horas, huecos y paseos) y comprobado sin solapes. No cambia dayPlan: lo cambia quien la elija.
+   *   reason: 'none' (no hay ninguna que encaje) o 'stale' (la propuesta no se puede rehacer).
+   */
+  function alternatives(events, opts, dayPlan, index, extra) {
+    extra = extra || {};
+    var o = prep(opts), max = extra.max || 5, old = dayPlan && dayPlan.items[index];
+    if (!old || !old.cand) return { list: [], reason: 'stale' };
+    var keep = dayPlan.items.filter(function (it, k) { return k !== index; }).map(function (it) { return it.cand; });
+    if (keep.some(function (c) { return !c; })) return { list: [], reason: 'stale' };
+    var ex = {}, titles = {};
+    (extra.exclude || []).forEach(function (id) { ex[id] = 1; });
+    dayPlan.items.forEach(function (it) { ex[it.id] = 1; titles[norm(it.e.title)] = 1; });
+    var rank = function (c) {
+      var same = c.cat === old.cand.cat ? 2 : GROUP[c.cat] && GROUP[c.cat] === GROUP[old.cand.cat] ? 1 : 0, near = 0;
+      if (old.cand.fixed && c.fixed) near = -Math.abs(c.t - old.cand.t) / 60;
+      else if (old.cand.fixed !== c.fixed) near = -1;
+      return same * 100 + near + c.s;
+    };
+    var cands = candidates(events, dayPlan.day, o).filter(function (c) { return !ex[c.id] && !titles[norm(c.e.title)]; })
+      .sort(function (a, b) { return rank(b) - rank(a); });
+    var list = [];
+    for (var k = 0; k < cands.length && k < 300 && list.length < max; k++) {
+      var c = cands[k], d = schedule(dayPlan.day, keep.concat([c]), o);
+      if (!d) continue;
+      var it = d.items.filter(function (x) { return x.id === c.id; })[0];
+      list.push({ id: c.id, e: c.e, same: c.cat === old.cand.cat ? 'cat' : GROUP[c.cat] && GROUP[c.cat] === GROUP[old.cand.cat] ? 'group' : '', item: it, day: d });
+    }
+    return { list: list, reason: list.length ? '' : 'none' };
+  }
+
+  // ---------- añadir una propuesta a un plan que ya existe: qué entra y qué no, sin tocar nada
+  /* addPreview(planItems, adds, rules) → { add, dup, bad, room, full }
+   *   planItems: lo que ya tiene el plan ([[id, día], …]); adds: lo de la propuesta ([[id, día], …]).
+   *   rules.max: lo que cabe (PLAN_MAX.i); rules.canGo(id, día): si ese plan sigue siendo posible ese día (la web).
+   *   dup: los que ya están en el plan (cada plan de la agenda va una vez por plan; se quedan en su día);
+   *   bad: los que ya no se pueden hacer ese día; full: no caben todos → no se añade ninguno (o todos o nada).
+   */
+  function addPreview(planItems, adds, rules) {
+    var inPlan = {}, seen = {}, add = [], dup = [], bad = [];
+    (planItems || []).forEach(function (x) { inPlan[x[0]] = x[1]; });
+    (adds || []).forEach(function (x) {
+      if (inPlan[x[0]] !== undefined) { dup.push({ id: x[0], day: x[1], cur: inPlan[x[0]] }); return; }
+      if (seen[x[0]]) { dup.push({ id: x[0], day: x[1], cur: seen[x[0]] }); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x[1] || '') || !rules.canGo(x[0], x[1])) { bad.push({ id: x[0], day: x[1] }); return; }
+      seen[x[0]] = x[1]; add.push([x[0], x[1]]);
+    });
+    var room = Math.max(0, rules.max - (planItems || []).length);
+    return { add: add, dup: dup, bad: bad, room: room, full: add.length > room };
+  }
+
+  return { make: make, alternatives: alternatives, addPreview: addPreview, clashFree: clashFree, places: places, km: km, mins: mins, norm: norm,
+    DUR: DUR, PACE: PACE, WHO: WHO, _hop: hop };
 });

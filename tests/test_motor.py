@@ -44,13 +44,34 @@ class TestMotor(unittest.TestCase):
                 self.assertRegex(fh.read(), r'src="motor\.js\?v=[0-9a-f]{10}"')
 
     def test_saves_a_normal_plan(self):
-        """Lo elegido se guarda con cleanPlan como cualquier plan: [[id, día]] y sin planes propios inventados."""
+        """Plan nuevo: se guarda con cleanPlan como cualquier plan ([[id, día]], sin planes propios inventados), sin
+        recortar nada y, si el navegador no lo guarda, se deshace."""
         app = read("site", "app.js")
-        save = re.search(r"function expSave\(\) \{(.*?)\n  \}", app, re.S).group(1)
-        self.assertIn("addPlan(cleanPlan({ n: name, i: items.slice(0, PLAN_MAX.i), o: [] }))", save)
-        self.assertIn("makeRoom()", save)
-        self.assertIn("items.push([it.id, d.day])", save)
-        self.assertNotIn("estEnd", save)  # las horas de fin estimadas no se guardan
+        fn = lambda name: re.search(r"function %s\([^)]*\) \{(.*?)\n  \}" % name, app, re.S).group(1)
+        self.assertIn("items.push([it.id, d.day])", fn("expItems"))
+        new = fn("expSaveNew")
+        self.assertIn("addPlan(cleanPlan({ n: name, i: items, o: [] }))", new)
+        self.assertIn("makeRoom()", new)
+        self.assertIn("items.length > PLAN_MAX.i", new)
+        self.assertNotIn(".slice(0, PLAN_MAX", new)  # nunca se recorta en silencio
+        self.assertIn("if (!savePlan()) {", new)
+        self.assertIn("store.p = store.p.filter(function (q) { return q !== p; })", new)
+        self.assertNotIn("estEnd", new)  # las horas de fin estimadas no se guardan
+
+    def test_add_to_existing_plan_only_appends(self):
+        """Plan que ya existe: solo se añaden planes de la agenda al final; nombre, planes propios y compartir no se
+        tocan; se vuelve a comprobar al confirmar; y si no se guarda, vuelve a como estaba."""
+        app = read("site", "app.js")
+        add = re.search(r"function expAddTo\(id\) \{(.*?)\n  \}", app, re.S).group(1)
+        self.assertIn("var pv = expPreview(p, op);", add)
+        self.assertIn("expPvKey(pv) !== exp.save.pv", add)
+        self.assertIn("planOver(p) || pv.full || !pv.add.length", add)
+        self.assertIn("p.i = before.concat(pv.add);", add)
+        self.assertIn("p.i = before; setActive(prev); savePlan();", add)
+        for bad in ("p.o =", "p.o.push", "p.n =", "p.s =", "p.lk", ".slice(0, PLAN_MAX"):
+            self.assertNotIn(bad, add, bad)
+        self.assertIn("function persist() {", app)
+        self.assertIn("return ok;", re.search(r"function savePlan\(\) \{(.*?)\n  \}", app, re.S).group(1))
 
     def test_entry_points_only_with_engine(self):
         index, app = read("site", "index.html"), read("site", "app.js")

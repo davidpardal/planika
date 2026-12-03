@@ -1147,11 +1147,17 @@
     return false;
   }
   function addPlan(p) { store.p.push(p); return p; }
-  function persist() { try { localStorage.setItem('planika_plans', JSON.stringify(store)); } catch (e) { /* sin almacenamiento */ } if (SYNC && !cloudIn) SYNC.touch(); }
+  // Devuelve si se ha podido guardar en el navegador (lleno, bloqueado…): quien lo necesite deshace su cambio
+  function persist() {
+    var ok = true;
+    try { localStorage.setItem('planika_plans', JSON.stringify(store)); } catch (e) { ok = false; /* sin almacenamiento */ }
+    if (SYNC && !cloudIn) SYNC.touch();
+    return ok;
+  }
   var cloudIn = false;  // aplicando lo que llega de la nube: no se vuelve a avisar a sync.js
   function savePlan() {
     prune();
-    persist();
+    var ok = persist();
     liveSoon();
     var full = store.p.filter(function (p) { return planSize(p) && !isPast(p); }).length, cur = plan && planSize(plan) && !isPast(plan) ? plan : null;
     // Barra fija abajo: el plan activo (nombre, día y cuántos) y «Mis planes» para ir a los demás
@@ -1163,6 +1169,7 @@
     $('planBarAllT').textContent = tr('Mis planes') + (full > 1 ? ' · ' + full : '');
     document.body.classList.toggle('has-plan', !!full);
     $('menuPlanCount').textContent = full ? String(full) : '';
+    return ok;
   }
   function has(p, id) { return p.i.some(function (x) { return x[0] === id; }); }
   function plansWith(id) { return store.p.filter(function (p) { return has(p, id); }).length; }
@@ -1321,7 +1328,7 @@
   // la nube ni en los enlaces). Las duraciones son estimaciones por tipo de plan («≈»): se enseñan y no se guardan.
   var MOTOR = window.PlanikaMotor || null;
   var EXP_KEY = 'planika_hazme';  // lo último que elegiste (dónde, con quién, ritmo, gratis), solo en este navegador
-  var exp = { where: '', when: '', date: '', who: 'pareja', pace: 'normal', free: false, res: null, k: 0, place: null };
+  var exp = { where: '', when: '', date: '', who: 'pareja', pace: 'normal', free: false, res: null, k: 0, place: null, o: null, swap: null, save: null };
   try {
     var expSaved = JSON.parse(localStorage.getItem(EXP_KEY) || 'null');
     if (expSaved) ['where', 'who', 'pace', 'free'].forEach(function (k) { if (expSaved[k] != null) exp[k] = expSaved[k]; });
@@ -1374,7 +1381,7 @@
     $('expWhere').value = exp.where = expDefaultWhere();
     if (!exp.when) exp.when = NOW_MIN < 17 * 60 ? 'hoy' : 'manana';
     expSyncForm();
-    $('expForm').hidden = false; $('expOut').hidden = true;
+    $('expForm').hidden = false; $('expOut').hidden = true; exp.swap = null; exp.save = null;
     if (!$('expDlg').open) $('expDlg').showModal();
     $('expDlg').scrollTop = 0;
     track('exp_open');
@@ -1406,7 +1413,7 @@
       exp.place = p; o.cityKey = p.cityKey; o.prov = p.prov; o.radius = 6;
       if (p.lat != null) o.center = { lat: p.lat, lon: p.lon };
     }
-    exp.res = MOTOR.make(current(), o); exp.k = 0; exp.ds = ds;
+    exp.res = MOTOR.make(current(), o); exp.k = 0; exp.ds = ds; exp.o = o; exp.swap = null; exp.save = null;
     try { localStorage.setItem(EXP_KEY, JSON.stringify({ where: exp.where, who: exp.who, pace: exp.pace, free: exp.free })); } catch (e) { /* sin almacenamiento */ }
     track('exp_make', { who: exp.who, pace: exp.pace, days: ds.length, options: exp.res.options.length, few: exp.res.few ? 1 : 0 });
     renderExp();
@@ -1429,42 +1436,89 @@
     if (d.walkKm >= 0.1) t += ' · ' + tr('{n} km a pie', { n: num(Math.round(d.walkKm * 10) / 10) });
     return t;
   }
+  // Lo que se está haciendo sobre la propuesta a la vista, sin tocarla hasta confirmar:
+  //   exp.swap = { d, k, list, reason, pick }: cambiar una actividad (alternativas y, al elegir una, la vista previa)
+  //   exp.save = { to, pv }: guardar (crear un plan nuevo o elegir uno tuyo y, en ese caso, el resumen antes de añadir)
+  function expOption() { return exp.res && exp.res.options[exp.k]; }
+  function expItems(op) {  // lo que se guardaría: [[id, día], …], el formato de «Mis planes»
+    var items = [];
+    op.days.forEach(function (d) { d.items.forEach(function (it) { items.push([it.id, d.day]); }); });
+    return items;
+  }
+  function expWhen(it) { return it.fixed ? hhmm(it.start) : expSlot(it.from); }
+  function expItem(it, k, extra) {
+    var e = it.e, c = CATS[e.category] || {}, price = e.free ? tr('Gratis') : e.price;
+    var when = it.fixed ? '<span class="tm">' + esc(it.start != null ? hhmm(it.start) : '') + '<small>≈ ' + esc(hhmm(it.estEnd)) + '</small></span>'
+      : '<span class="tm exp-flex">' + esc(expSlot(it.from)) + '</span>';
+    var why = it.why.map(function (w) { return EXP_WHY[w] ? '<i>' + EXP_WHY[w][0] + ' ' + esc(tr(EXP_WHY[w][1])) + '</i>' : ''; }).join('');
+    var warn = it.warn === 'checkday' ? tr('Está varios días en cartel: confirma que hay función ese día') : it.warn === 'checkhours' ? (it.opens != null ? tr('Sin hora fija (la agenda indica las {h}): mira su horario', { h: hhmm(it.opens) }) : tr('Sin hora fija: mira su horario antes de ir')) : '';
+    return '<div class="plan-item pop' + (k % 4) + (extra.isNew ? ' exp-new' : '') + '" data-exp-item="' + esc(e.id) + '">' + when + '<div>' +
+      (extra.isNew ? '<span class="exp-newtag">' + esc(tr('Nuevo')) + '</span>' : '') +
+      '<b><a href="#" data-exp-ev="' + esc(e.id) + '">' + esc(c.icon || '') + ' ' + esc(title(e)) + '</a></b>' +
+      '<span>' + esc([e.venue || e.city, e.venue && e.city ? e.city : '', price].filter(Boolean).join(' · ')) + '</span>' +
+      (why ? '<span class="exp-why">' + why + '</span>' : '') + (warn ? '<span class="exp-warn">' + esc(warn) + '</span>' : '') +
+      (extra.swap ? '<button type="button" class="linklike exp-swap" data-exp-swap="' + extra.swap + '">↻ ' + esc(tr('Cambiar actividad')) + '</button>' : '') +
+      '</div></div>';
+  }
+  function expAltsHtml(sw, old) {
+    var h = '<div class="exp-alts" role="group" aria-label="' + esc(tr('Cambiar actividad')) + '"><p class="exp-alts-h">↻ ' + esc(tr('Cambiar «{t}» por:', { t: title(old.e) })) + '</p>';
+    if (!sw.list.length) {
+      var crit = [expWhereName(), dayShort(sw.day), tr(EXP_WHO[exp.who] || ''), exp.free ? tr('solo gratis') : ''].filter(Boolean).join(', ');
+      h += '<p class="exp-few">' + esc(sw.reason === 'stale' ? tr('Esta propuesta ya no se puede rehacer: vuelve a armar el plan.')
+        : tr('No hay otra actividad que encaje en ese hueco con lo que has elegido ({c}) sin pisarse con las demás. Prueba «Otra opción» o cambia los criterios.', { c: crit })) + '</p>';
+    } else {
+      h += sw.list.map(function (a, j) {
+        var e = a.e, c = CATS[e.category] || {}, tag = a.same === 'cat' ? tr('Mismo tipo') : a.same === 'group' ? tr('Parecido') : tr('Otro tipo');
+        return '<button type="button" class="exp-alt-row" data-exp-alt="' + j + '"><span class="tm">' + esc(expWhen(a.item)) + '</span><span class="ea-t"><b>' +
+          esc(c.icon || '') + ' ' + esc(title(e)) + '</b><small>' + esc([e.venue || e.city, e.free ? tr('Gratis') : e.price].filter(Boolean).join(' · ')) + '</small>' +
+          '<i class="ea-tag">' + esc(tag) + '</i></span><span class="pr-go" aria-hidden="true">›</span></button>';
+      }).join('');
+    }
+    return h + '<button type="button" class="btn" data-exp="swapcancel">' + esc(tr('Cancelar')) + '</button></div>';
+  }
+  var EXP_WHO = { familia: 'En familia', pareja: 'En pareja', amigos: 'Con amigos', solo: 'Por mi cuenta' };
   function renderExp() {
-    var r = exp.res, op = r.options[exp.k], out = [];
-    out.push('<div class="exp-top"><button type="button" class="btn" data-exp="back">‹ ' + esc(tr('Cambiar')) + '</button>' +
-      (r.options.length > 1 ? '<button type="button" class="btn" data-exp="next">' + esc(tr('Otra opción')) + ' ›</button>' : '') + '</div>' +
-      (r.options.length > 1 ? '<p class="exp-n">' + esc(tr('Opción {a} de {b}', { a: exp.k + 1, b: r.options.length })) + '</p>' : ''));
+    if (exp.save) { renderExpSave(); return; }
+    var r = exp.res, op = expOption(), out = [], sw = exp.swap, busy = !!sw;
+    if (!busy) {
+      out.push('<div class="exp-top"><button type="button" class="btn" data-exp="back">‹ ' + esc(tr('Cambiar')) + '</button>' +
+        (r.options.length > 1 ? '<button type="button" class="btn" data-exp="next">' + esc(tr('Otra opción')) + ' ›</button>' : '') + '</div>' +
+        (r.options.length > 1 ? '<p class="exp-n">' + esc(tr('Opción {a} de {b}', { a: exp.k + 1, b: r.options.length })) + '</p>' : ''));
+    }
     if (!op) {
       out.push('<div class="empty exp-empty">' + esc(tr('No hemos encontrado planes que encajen en {x} para ese día con lo que has elegido.', { x: expWhereName() })) + '</div>');
     } else {
-      if (r.few) out.push('<p class="exp-few">' + esc(tr('Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.', { x: expWhereName() })) + '</p>');
-      op.days.forEach(function (d) {
+      if (r.few && !busy) out.push('<p class="exp-few">' + esc(tr('Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.', { x: expWhereName() })) + '</p>');
+      op.days.forEach(function (d, di) {
+        var mine = sw && sw.d === di, alt = mine && sw.pick != null ? sw.list[sw.pick] : null, dd = alt ? alt.day : d;
         out.push('<h3 class="plan-day">' + esc(fmtDayName.format(fromIso(d.day))) + ' · ' + esc(expWhereName()) + '</h3>');
         if (!d.items.length) { out.push('<p class="exp-few">' + esc(tr('Ese día no hay nada más que encaje sin repetir.')) + '</p>'); return; }
-        out.push('<p class="ag-sum">' + esc(expDaySum(d)) + '</p><div class="ag-day exp-day">');
-        d.items.forEach(function (it, k) {
-          var e = it.e, c = CATS[e.category] || {}, price = e.free ? tr('Gratis') : e.price;
+        if (alt) {
+          out.push('<div class="exp-prev" role="status"><p><b>' + esc(tr('Vista previa del cambio')) + '</b> · ' + esc(tr('«{a}» por «{b}». Horarios, huecos y paseos ya recalculados; aún no se ha cambiado nada.', { a: title(d.items[sw.k].e), b: title(alt.e) })) + '</p>' +
+            '<span class="ne-b"><button type="button" class="btn primary" data-exp="swapok">✓ ' + esc(tr('Confirmar cambio')) + '</button>' +
+            '<button type="button" class="btn" data-exp="swapother">' + esc(tr('Elegir otra')) + '</button>' +
+            '<button type="button" class="linklike" data-exp="swapcancel">' + esc(tr('Cancelar')) + '</button></span></div>');
+        }
+        out.push('<p class="ag-sum">' + esc(expDaySum(dd)) + '</p><div class="ag-day exp-day">');
+        dd.items.forEach(function (it, k) {
           if (it.hop) out.push('<div class="plan-walk">' + esc(expHop(it.hop)) + '</div>');
-          var when = it.fixed ? '<span class="tm">' + esc(it.start != null ? hhmm(it.start) : '') + '<small>≈ ' + esc(hhmm(it.estEnd)) + '</small></span>'
-            : '<span class="tm exp-flex">' + esc(expSlot(it.from)) + '</span>';
-          var why = it.why.map(function (w) { return EXP_WHY[w] ? '<i>' + EXP_WHY[w][0] + ' ' + esc(tr(EXP_WHY[w][1])) + '</i>' : ''; }).join('');
-          var warn = it.warn === 'checkday' ? tr('Está varios días en cartel: confirma que hay función ese día') : it.warn === 'checkhours' ? (it.opens != null ? tr('Sin hora fija (la agenda indica las {h}): mira su horario', { h: hhmm(it.opens) }) : tr('Sin hora fija: mira su horario antes de ir')) : '';
-          out.push('<div class="plan-item pop' + (k % 4) + '">' + when + '<div><b><a href="#" data-exp-ev="' + esc(e.id) + '">' + esc(c.icon || '') + ' ' + esc(title(e)) + '</a></b>' +
-            '<span>' + esc([e.venue || e.city, e.venue && e.city ? e.city : '', price].filter(Boolean).join(' · ')) + '</span>' +
-            (why ? '<span class="exp-why">' + why + '</span>' : '') + (warn ? '<span class="exp-warn">' + esc(warn) + '</span>' : '') + '</div></div>');
+          out.push(expItem(it, k, { isNew: !!alt && it.id === alt.id, swap: busy ? '' : di + ':' + k }));
+          if (mine && sw.pick == null && sw.k === k) out.push(expAltsHtml(sw, it));
         });
         out.push('</div>');
       });
-      out.push('<p class="exp-note">' + esc(tr('≈ Hora de fin estimada según el tipo de plan: la agenda solo trae la hora de inicio. Los paseos se calculan en línea recta desde la dirección de cada plan.')) + '</p>');
-      out.push('<button type="button" class="btn primary plans-new" data-exp="save">💾 ' + esc(tr('Guardar en Mis planes')) + '</button>');
+      if (!busy) {
+        out.push('<p class="exp-note">' + esc(tr('≈ Hora de fin estimada según el tipo de plan: la agenda solo trae la hora de inicio. Los paseos se calculan en línea recta desde la dirección de cada plan.')) + '</p>');
+        out.push('<button type="button" class="btn primary plans-new" data-exp="save">💾 ' + esc(tr('Guardar en Mis planes')) + '</button>');
+      }
     }
-    if (!op || r.few) {
-      var alt = expAlternatives();
-      if (alt.length) out.push('<p class="exp-alt">' + esc(tr('Prueba en:')) + ' ' + alt.map(function (p) { return '<button type="button" class="chip" data-exp-where="' + esc(p.key) + '">' + esc(p.city) + '</button>'; }).join(' ') + '</p>');
+    if (!busy && (!op || r.few)) {
+      var alts = expAlternatives();
+      if (alts.length) out.push('<p class="exp-alt">' + esc(tr('Prueba en:')) + ' ' + alts.map(function (p) { return '<button type="button" class="chip" data-exp-where="' + esc(p.key) + '">' + esc(p.city) + '</button>'; }).join(' ') + '</p>');
       if (exp.free) out.push('<p class="exp-alt"><button type="button" class="chip" data-exp="paid">' + esc(tr('Incluir planes de pago')) + '</button></p>');
     }
     $('expOut').innerHTML = out.join('');
-    $('expForm').hidden = true; $('expOut').hidden = false; $('expDlg').scrollTop = 0;
+    $('expForm').hidden = true; $('expOut').hidden = false;
   }
   // Si hay poco: localidades cercanas (a menos de 30 km) con más planes
   function expAlternatives() {
@@ -1472,34 +1526,161 @@
     if (!here || here.lat == null) return [];
     return expPlaces().filter(function (p) { return p.key !== here.key && p.lat != null && MOTOR.km(here, p) < 30; }).slice(0, 3);
   }
+  // ↻ Cambiar actividad: alternativas reales con los mismos criterios (los de expRun), sin repetir nada de la propuesta
+  function expSwapOpen(di, k) {
+    var op = expOption(), d = op && op.days[di];
+    if (!d || !d.items[k]) return;
+    var used = [];
+    op.days.forEach(function (x) { x.items.forEach(function (it) { used.push(it.id); }); });
+    var o = Object.assign({}, exp.o, { now: { day: TODAY, min: nowMin() } });
+    var r = MOTOR.alternatives(current(), o, d, k, { exclude: used, max: 5 });
+    exp.swap = { d: di, k: k, day: d.day, list: r.list, reason: r.reason, pick: null };
+    renderExp();
+    var el = $('expOut').querySelector('.exp-alts'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+    track('exp_swap_open', { n: r.list.length });
+  }
+  function expSwapOk() {
+    var sw = exp.swap, op = expOption(), alt = sw && sw.pick != null ? sw.list[sw.pick] : null;
+    if (!alt || !op) return;
+    if (!MOTOR.clashFree(alt.day)) { exp.swap.pick = null; renderExp(); toast(tr('Ese cambio ya no encaja: elige otra')); return; }
+    var days = op.days.slice(); days[sw.d] = alt.day;
+    op.days = days;  // solo aquí cambia la propuesta
+    exp.swap = null; renderExp();
+    toast(tr('Actividad cambiada'));
+    track('exp_swap', { same: alt.same || 'otro' });
+  }
   $('expOut').addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-exp-ev]');
     if (a) { ev.preventDefault(); openModal(a.dataset.expEv); return; }
     var w = ev.target.closest('[data-exp-where]');
     if (w) { exp.where = w.dataset.expWhere; $('expWhere').value = exp.where; expRun(); return; }
+    var sb = ev.target.closest('[data-exp-swap]');
+    if (sb) { var dk = sb.dataset.expSwap.split(':'); expSwapOpen(+dk[0], +dk[1]); return; }
+    var al = ev.target.closest('[data-exp-alt]');
+    if (al && exp.swap) { exp.swap.pick = +al.dataset.expAlt; renderExp(); $('expDlg').scrollTop = 0; return; }
+    var to = ev.target.closest('[data-exp-to]');
+    if (to && exp.save) { exp.save = { to: to.dataset.expTo }; renderExp(); $('expDlg').scrollTop = 0; return; }
     var b = ev.target.closest('[data-exp]'); if (!b) return;
     var act = b.dataset.exp;
-    if (act === 'back') { $('expForm').hidden = false; $('expOut').hidden = true; $('expDlg').scrollTop = 0; }
-    else if (act === 'next') { exp.k = (exp.k + 1) % exp.res.options.length; renderExp(); track('exp_other'); }
+    if (act === 'back') { exp.swap = null; exp.save = null; $('expForm').hidden = false; $('expOut').hidden = true; $('expDlg').scrollTop = 0; }
+    else if (act === 'next') { exp.swap = null; exp.k = (exp.k + 1) % exp.res.options.length; renderExp(); $('expDlg').scrollTop = 0; track('exp_other'); }
     else if (act === 'paid') { exp.free = false; $('expFree').checked = false; expRun(); }
-    else if (act === 'save') expSave();
+    else if (act === 'swapok') expSwapOk();
+    else if (act === 'swapother') { exp.swap.pick = null; renderExp(); }
+    else if (act === 'swapcancel') { exp.swap = null; renderExp(); }  // la propuesta, tal y como estaba
+    else if (act === 'save') expSaveStart();
+    else if (act === 'savenew') expSaveNew();
+    else if (act === 'saveback') { exp.save = { to: null }; renderExp(); }
+    else if (act === 'savecancel') { exp.save = null; renderExp(); }
+    else if (act === 'addok') expAddTo(exp.save && exp.save.to);
   });
   function expName(op) {
     var ds = op.days.map(function (d) { return d.day; }), where = expWhereName();
     var day = ds.length > 1 ? tr('Finde') : fmtWeekday.format(fromIso(ds[0]));
     return (day.charAt(0).toUpperCase() + day.slice(1) + ' ' + (exp.place ? tr('en {x}', { x: where }) : where)).slice(0, 60);
   }
-  function expSave() {
-    var op = exp.res && exp.res.options[exp.k];
-    if (!op || !makeRoom()) return;
-    var items = [];
-    op.days.forEach(function (d) { d.items.forEach(function (it) { items.push([it.id, d.day]); }); });
-    var name = expName(op), p = addPlan(cleanPlan({ n: name, i: items.slice(0, PLAN_MAX.i), o: [] }));
-    setActive(p); savePlan(); items.forEach(function (x) { syncPlanBtns(x[0]); });
+  // 💾 Guardar: un plan nuevo, o uno de los tuyos (los vigentes que puedes cambiar, como en «¿A qué plan lo añades?»)
+  function expTargets() { return sortPlans(livePlans().filter(function (p) { return canEdit(p) && (planSize(p) || p.n.trim()); })); }
+  function expSaveStart() {
+    if (!expOption()) return;
+    exp.swap = null;
+    if (!expTargets().length) { expSaveNew(); return; }  // sin planes a los que añadir: no hay nada que elegir
+    exp.save = { to: null }; renderExp(); $('expDlg').scrollTop = 0;
+  }
+  function expPreview(p, op) {
+    return MOTOR.addPreview(p.i, expItems(op), { max: PLAN_MAX.i, canGo: function (id, d) { return !!BY_ID[id] && canGo(BY_ID[id], d); } });
+  }
+  function expPvKey(pv) { return JSON.stringify([pv.add, pv.dup, pv.bad, pv.full]); }
+  function expRowsHtml(rows, note) {
+    return '<ul class="exp-sum">' + rows.map(function (x) {
+      var e = BY_ID[x.id || x[0]], d = x.day || x[1];
+      return '<li><b>' + esc(dayShort(d)) + '</b> · ' + esc(e ? title(e) : tr('Plan que ya no está en la agenda')) + (note ? ' <small>' + esc(note(x)) + '</small>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function renderExpSave() {
+    var op = expOption(), out = [], sv = exp.save;
+    if (!op) { exp.save = null; renderExp(); return; }
+    if (!sv.to) {
+      out.push('<h3 class="plan-day">' + esc(tr('¿Dónde lo guardas?')) + '</h3>');
+      out.push('<button type="button" class="btn primary plans-new" data-exp="savenew">＋ ' + esc(tr('Crear un plan nuevo: «{p}»', { p: expName(op) })) + '</button>');
+      out.push('<p class="plans-sub">' + esc(tr('O añádelo a uno de tus planes (lo que ya tiene se queda como está):')) + '</p><div class="plans-list">' +
+        expTargets().map(function (p) { return planRow(p, 'exp-to', 'data-exp-to', planMeta(p)); }).join('') + '</div>');
+      out.push('<button type="button" class="btn" data-exp="savecancel">‹ ' + esc(tr('Volver a la propuesta')) + '</button>');
+    } else {
+      var p = byPlanId(sv.to);
+      if (!p || !canEdit(p)) {
+        out.push('<p class="exp-few">' + esc(tr('Ese plan ya no está o no se puede cambiar.')) + '</p><button type="button" class="btn" data-exp="saveback">‹ ' + esc(tr('Elegir otro plan')) + '</button>');
+      } else {
+        var pv = expPreview(p, op), why = '';
+        sv.pv = expPvKey(pv);
+        out.push('<h3 class="plan-day">' + esc(tr('Añadir a «{p}»', { p: planTitle(p) })) + '</h3>');
+        if (pv.add.length) out.push('<p class="exp-sumh">' + esc(pv.add.length === 1 ? tr('Se añadirá 1 plan:') : tr('Se añadirán {n} planes:', { n: pv.add.length })) + '</p>' + expRowsHtml(pv.add));
+        if (pv.dup.length) out.push('<p class="exp-sumh">' + esc(tr('Ya estaban en el plan (no se duplican):')) + '</p>' + expRowsHtml(pv.dup, function (x) {
+          return x.cur !== x.day ? tr('está el {d} y se queda ese día', { d: dayShort(x.cur) }) : tr('mismo día');
+        }));
+        if (pv.bad.length) out.push('<p class="exp-sumh">' + esc(tr('No se añaden porque ya no se pueden hacer ese día:')) + '</p>' + expRowsHtml(pv.bad));
+        var ni = p.i.length, no = p.o.length;
+        out.push('<p class="exp-keep">' + esc(tr('«{p}» conserva lo que tiene: {a} y {b}, con sus horas y notas.', { p: planTitle(p),
+          a: ni === 1 ? tr('1 plan') : tr('{n} planes', { n: ni }), b: no === 1 ? tr('1 plan propio') : tr('{n} planes propios', { n: no }) })) + '</p>');
+        if (planOver(p)) why = overText(p);
+        else if (pv.full) why = tr('No caben: «{p}» tendría {n} planes y el máximo es {m}. No se añadiría nada: crea un plan nuevo o quita alguno.', { p: planTitle(p), n: p.i.length + pv.add.length, m: PLAN_MAX.i });
+        else if (!pv.add.length) why = tr('No hay nada nuevo que añadir a «{p}».', { p: planTitle(p) });
+        if (why) out.push('<p class="exp-few" role="alert">' + esc(why) + '</p>');
+        out.push('<span class="ne-b exp-sumb"><button type="button" class="btn primary" data-exp="addok"' + (why ? ' disabled' : '') + '>' +
+          esc(pv.add.length === 1 ? tr('Añadir 1 a «{p}»', { p: planTitle(p) }) : tr('Añadir {n} a «{p}»', { n: pv.add.length, p: planTitle(p) })) + '</button>' +
+          '<button type="button" class="btn" data-exp="saveback">‹ ' + esc(tr('Elegir otro plan')) + '</button>' +
+          '<button type="button" class="linklike" data-exp="savecancel">' + esc(tr('Cancelar')) + '</button></span>');
+      }
+    }
+    $('expOut').innerHTML = out.join('');
+    $('expForm').hidden = true; $('expOut').hidden = false;
+  }
+  function expDone(p, msg, ids) {
+    ids.forEach(function (id) { syncPlanBtns(id); });
+    exp.save = null;
     $('expDlg').close();
     openPlanId(p.id);
-    toast(tr('Guardado en «{p}»', { p: name }));
+    toast(msg);
+  }
+  function expSaveNew() {
+    var op = expOption();
+    if (!op || !makeRoom()) return;
+    var items = expItems(op), prev = plan;
+    if (items.length > PLAN_MAX.i) { toast(tr('No caben: el plan tendría {n} planes y el máximo es {m}.', { n: items.length, m: PLAN_MAX.i })); return; }  // no se recorta nunca
+    var name = expName(op), p = addPlan(cleanPlan({ n: name, i: items, o: [] }));
+    setActive(p);
+    if (!savePlan()) {  // no se ha podido guardar en el navegador: como si no se hubiera creado
+      store.p = store.p.filter(function (q) { return q !== p; }); setActive(prev); savePlan();
+      toast(tr('No se ha podido guardar en este dispositivo: no se ha creado el plan.'));
+      return;
+    }
+    expDone(p, tr('Guardado en «{p}»', { p: name }), items.map(function (x) { return x[0]; }));
     track('exp_save', { who: exp.who, pace: exp.pace, n: items.length, option: exp.k + 1 });
+  }
+  // Añadir a un plan que ya existe: se vuelve a comprobar todo al confirmar (puede haber cambiado desde otro móvil) y
+  // solo se AÑADEN planes de la agenda al final: lo que tenía (planes, planes propios, nombre, compartir) no se toca.
+  function expAddTo(id) {
+    var op = expOption(), p = byPlanId(id);
+    if (!op || !p || !canEdit(p)) { exp.save = { to: null }; renderExp(); toast(tr('Ese plan ya no está o no se puede cambiar.')); return; }
+    var pv = expPreview(p, op);
+    if (expPvKey(pv) !== exp.save.pv) { renderExp(); toast(tr('El plan ha cambiado mientras tanto: revisa el resumen.')); return; }
+    if (planOver(p) || pv.full || !pv.add.length) { renderExp(); return; }
+    var before = p.i, prev = plan, ok = false;
+    try {
+      p.i = before.concat(pv.add);
+      setActive(p);
+      ok = savePlan();
+    } catch (e) { ok = false; }
+    if (!ok) {  // nada a medias: el plan vuelve a como estaba
+      p.i = before; setActive(prev); savePlan();
+      renderExp();
+      toast(tr('No se ha podido guardar en este dispositivo: «{p}» se queda como estaba.', { p: planTitle(p) }));
+      return;
+    }
+    var msg = pv.add.length === 1 ? tr('Añadido 1 plan a «{p}»', { p: planTitle(p) }) : tr('Añadidos {n} planes a «{p}»', { n: pv.add.length, p: planTitle(p) });
+    if (pv.dup.length) msg += ' · ' + (pv.dup.length === 1 ? tr('1 ya estaba') : tr('{n} ya estaban', { n: pv.dup.length }));
+    expDone(p, msg, pv.add.map(function (x) { return x[0]; }));
+    track('exp_add', { n: pv.add.length, dup: pv.dup.length, bad: pv.bad.length });
   }
   if (MOTOR) {
     document.querySelectorAll('.sm-hazme').forEach(function (a) { a.hidden = false; });
