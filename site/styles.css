@@ -259,7 +259,9 @@ h1, h2 { letter-spacing: -.02em; }
 #near select { border: var(--b2); border-radius: 999px; background: var(--white); box-shadow: var(--sh); font: inherit; font-weight: 700; padding: 6px 10px; min-height: 40px; color: var(--ink); }
 #geoBtn.on { background: var(--teal); }
 .mapview { background: var(--white); border: var(--b); border-radius: var(--r); padding: 14px; margin-bottom: 22px; box-shadow: var(--sh-lg); }
-.map { height: 520px; border: var(--b2); border-radius: var(--r-in); overflow: hidden; background: #e9f6f4; }
+/* Leaflet usa z-index 400–1000 en sus capas y botones: sin un contexto propio se pintaban encima del menú lateral (80),
+   del velo (70), del botón Menú (60) y de la barra «Mi plan» (55). Así todo el mapa queda dentro de su caja. */
+.map { height: 520px; border: var(--b2); border-radius: var(--r-in); overflow: hidden; background: #e9f6f4; position: relative; z-index: 0; isolation: isolate; }
 @media (max-width: 640px) { .map { height: 380px; } }
 .subh { display: inline-block; margin: 16px 0 10px; font-size: 15px; font-weight: 800; background: var(--white); border: var(--b); border-radius: 999px; padding: 3px 14px; box-shadow: var(--sh); }
 .coverage { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 18px; font-size: 13.5px; font-weight: 600; }
