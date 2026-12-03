@@ -32,7 +32,11 @@ jobs:
         run: |
           pip install -r requirements.txt playwright
           python -m playwright install --with-deps chromium
-      # Incluye sync.test.mjs (Node) y la prueba de Chromium de tests/js/e2e_planes.py (ya no se salta)
+      # Leaflet (lo que la web baja de cdnjs) para la prueba del mapa, y PGlite para las migraciones: en una sola
+      # instalación, porque otra «npm install --no-save» después quitaría lo de la anterior
+      - name: Leaflet y PGlite para las pruebas
+        run: cd tests/js && npm install --no-save --silent @electric-sql/pglite leaflet@1.9.4 leaflet.markercluster@1.5.3
+      # Incluye sync.test.mjs (Node) y las pruebas de Chromium de tests/js/ (e2e_planes, e2e_agenda, e2e_mapa…; no se saltan)
       - name: Pruebas (Python, Node y Chromium)
         env:
           PLANIKA_REQUIRE_BROWSER: "1"   # la prueba de Chromium no se puede saltar aquí
@@ -40,6 +44,4 @@ jobs:
       - name: Cuentas en la nube, dos móviles (Chromium)
         run: python3 tests/js/e2e_cuentas.py /tmp/e2e-cuentas
       - name: Migraciones de Supabase en un Postgres en memoria (PGlite)
-        run: |
-          cd tests/js && npm install --no-save --silent @electric-sql/pglite
-          node sql_check.mjs
+        run: cd tests/js && node sql_check.mjs
