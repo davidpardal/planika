@@ -1,0 +1,101 @@
+{
+  "about": "Eventos enviados por sus organizadores desde planikaapp.com/promociona-tu-evento.html y aprobados al fusionar el PR diario. Ver planes/src_organizadores.py.",
+  "events": [
+    {
+      "id": "org-fd7c492b",
+      "title": "Formación intensiva de ThetaHealing® | Online en español",
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "city": "Ronda",
+      "province": "Málaga",
+      "venue": "Online en directo por Zoom (sin sede presencial)",
+      "description": "Formación 100 % online en directo por Zoom, en español, con Thábata Emo, instructora oficial de ThetaHealing® certificada por Vianna Stibal. La organización está en Ronda (Málaga); no hay sede presencial y puedes participar desde cualquier país. Las fechas de esta ficha, 15–17 de enero de 2027, son las del primer encuentro de fin de semana. La formación completa consta de seis encuentros de enero a junio. También puedes empezar entre semana el 19 de enero o combinar las dos modalidades. Horarios de Madrid: fines de semana, 9:15–14:15 o 17:00–22:30; entre semana, 9:30–13:30. Consulta el calendario completo en la web oficial. ThetaHealing® es una práctica de desarrollo personal y espiritual que combina meditación guiada y preguntas de indagación para explorar creencias y patrones. Aprenderás a practicarla paso a paso, en tu propio proceso o como herramienta de acompañamiento. Temario: ADN Básico (meditación Theta, creencias y sentimientos); ADN Avanzado (miedo, culpa y patrones); Indagación Profunda (preguntas para explorar el origen de una creencia); El Creador y Tú (intuición y autopercepción); Manifestación y Abundancia (creencias sobre dinero, éxito y oportunidades); El Juego de la Vida (autoimagen, pertenencia y presión del entorno). Incluye los seis cursos, libros, manuales y certificación oficial del Instituto THInK. Precio de la formación completa: 1.750 € hasta el 10 de diciembre de 2026; habitual, 2.850 €. Información e inscripción en la web oficial. WhatsApp: +34 650 448 916.",
+      "category": "charlas",
+      "free": false,
+      "url": "https://www.cursosthetahealing.com/onlineterapeuta",
+      "tickets_url": "https://www.cursosthetahealing.com/onlineterapeuta",
+      "organizer": "Thábata Emo",
+      "plan": "gratis",
+      "destacado": false,
+      "refs": [
+        "https://www.cursosthetahealing.com/onlineterapeuta"
+      ],
+      "sent": "2026-11-29",
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "org-aab5cc2e",
+      "title": "Torneo Kill Team",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "time": "10:00",
+      "city": "Zamora",
+      "province": "Zamora",
+      "venue": "Rolhammer Zamora",
+      "address": "Calle Libertad 30",
+      "description": "Torneo de Kill Team, juego de miniaturas de Warhammer, a 3 rondas y con 16 plazas. Una jornada de juego para aficionados en el centro de Zamora, con inicio a las 10:00 en Rolhammer Zamora. Inscripción: 12 €. Para apuntarse hay que escribir a rolhammerzamora@gmail.com.",
+      "category": "otros",
+      "price": "12 €",
+      "free": false,
+      "url": "https://www.instagram.com/rolhammerzamora/",
+      "organizer": "Rolhammer Zamora",
+      "plan": "gratis",
+      "destacado": false,
+      "refs": [
+        "https://www.instagram.com/rolhammerzamora/"
+      ],
+      "sent": "2026-12-01",
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "org-1efb7aee",
+      "title": "El Viaje Chamánico, la puerta a otras realidades",
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "time": "10:00",
+      "city": "Fene",
+      "province": "A Coruña",
+      "venue": "Sisiva Yoga Estudio",
+      "address": "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd2e75bd60865b13:0xd75b3d3816afb249?sa=X&ved=1t:8290&ictx=111",
+      "description": "El Viaje Chamánico es el curso de iniciación a la práctica del chamanismo y constituye el primer paso dentro del itinerario de formación en chamanismo del Instituto de Estudios Chamánicos. A través de esta formación se aprende la técnica fundamental del trabajo chamánico: el viaje chamánico, una práctica ancestral que permite acceder a estados ampliados de conciencia y explorar la realidad espiritual de forma directa. Una práctica ancestral que constituye la base sobre la que se desarrolla el resto del aprendizaje dentro del Instituto.Objetivos · Aprender a realizar el viaje chamánico. · Explorar los distintos mundos espirituales. · Descubrir y contactar con tu Animal de Poder y tu Maestro/a. · Iniciarse en técnicas de Adivinación. · Aprender a restaurar tu Poder personal y traer curación.",
+      "category": "otros",
+      "price": "195€",
+      "free": false,
+      "url": "https://estudioschamanicos.com/eventos/el-viaje-chamanico-lugo-ene27/",
+      "image": "https://www.youtube.com/watch?v=VLT8LzBVrtw",
+      "organizer": "Eva Molares, docente del Instituto de Estudios Chamánicos para Galicia",
+      "plan": "gratis",
+      "destacado": false,
+      "refs": [
+        "https://estudioschamanicos.com/eventos/el-viaje-chamanico-lugo-ene27/"
+      ],
+      "sent": "2026-12-01",
+      "checked": "2026-12-03"
+    },
+    {
+      "id": "org-3745d79a",
+      "title": "Orgasmos 2, la comedia en Logroño",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "time": "21:00",
+      "city": "Logroño",
+      "province": "La Rioja",
+      "venue": "Sala Gonzalo de Berceo",
+      "address": "Calle Calvo Sotelo nº 11, 26003 Logroño",
+      "description": "Tras el éxito de “Orgasmos, la comedia”, con más de 400.000 espectadores, más de 5 años de éxito en Madrid y Barcelona y una exitosa gira nacional, llega “ORGASMOS 2, LA COMEDIA” a Sabadell. Más comedia, más humor, nuevas escenas, nuevos gags, nuevas risas… ¡y muchos más orgasmos! “Orgasmos 2, la comedia” es una divertida comedia sobre la convivencia en pareja y sus diferencias. El amor, el sexo, la rutina, las manías, las discusiones y todas esas situaciones cotidianas en las que, seguro, os sentiréis identificados. Una comedia con grandes dosis de ironía, sarcasmo, amor y mucho humor, que nos invita a reírnos de las relaciones de pareja y de todo aquello que nos une… ¡o no!",
+      "category": "escena",
+      "price": "15",
+      "free": false,
+      "url": "https://www.entradas.com/event/orgasmos-2-la-comedia-sala-gonzalo-de-berceo-22372192/?affiliate=ADE&utm_source=google&utm_medium=cpc&utm_campaign=ar_comedy&utm_agid=200496536086&utm_term=orgasmos%202%20logroño&creative=830424986292&device=c&placement=&gad_source=1&gad_campaignid=21025687388&gbraid=0AAAAAD9RfYcudi3UTzTKRBveFYfvitzll&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIprBGHlq-wTG_VN8DP5QpYDCbLn4YxX8_hD",
+      "tickets_url": "https://www.entradas.com/event/orgasmos-2-la-comedia-sala-gonzalo-de-berceo-22372192/?affiliate=ADE&utm_source=google&utm_medium=cpc&utm_campaign=ar_comedy&utm_agid=200496536086&utm_term=orgasmos%202%20logroño&creative=830424986292&device=c&placement=&gad_source=1&gad_campaignid=21025687388&gbraid=0AAAAAD9RfYcudi3UTzTKRBveFYfvitzll&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIprBGHlq-wTG_VN8DP5QpYDCbLn4YxX8_hD",
+      "organizer": "Productora 23",
+      "plan": "gratis",
+      "destacado": false,
+      "refs": [
+        "https://www.entradas.com/event/orgasmos-2-la-comedia-sala-gonzalo-de-berceo-22372192/?affiliate=ADE&utm_source=google&utm_medium=cpc&utm_campaign=ar_comedy&utm_agid=200496536086&utm_term=orgasmos%202%20logroño&creative=830424986292&device=c&placement=&gad_source=1&gad_campaignid=21025687388&gbraid=0AAAAAD9RfYcudi3UTzTKRBveFYfvitzll&gclid=Cj0KCQiA_bnYBhDcARIsANd3ZIprBGHlq-wTG_VN8DP5QpYDCbLn4YxX8_hD"
+      ],
+      "sent": "2026-12-01",
+      "checked": "2026-12-03"
+    }
+  ]
+}
