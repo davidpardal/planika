@@ -426,13 +426,24 @@
     return e.start <= d && e.end >= d && !(d === TODAY && e.start === e.end && startedAgo(e));
   }
   // Primer día elegido en el calendario en que se puede ir al plan ('' si ninguno)
-  function firstSelDay(e) {
-    for (var i = 0; i < state.days.length; i++) if (onDay(e, state.days[i])) return state.days[i];
+  function firstSelDay(e, days) {
+    days = days || state.days;
+    for (var i = 0; i < days.length; i++) if (onDay(e, days[i])) return days[i];
     return '';
   }
+  // Días que marca el calendario (y cuyos planes salen debajo): los elegidos a mano o, si no hay, los de un rango corto
+  // de fechas («Hoy», «Fin de semana», «7 días» o Desde/Hasta de hasta 8 días). Desde hoy: los pasados no se eligen.
+  var RANGE_DAYS_MAX = 8;
+  function selDays() {
+    if (state.days.length) return state.days;
+    if (!state.to) return [];
+    var out = [], d = state.from > TODAY ? state.from : TODAY;
+    for (; d <= state.to; d = addDays(d, 1)) { out.push(d); if (out.length > RANGE_DAYS_MAX) return []; }
+    return out;
+  }
   // «sáb 5 dic, mar 8 dic y 2 más»
-  function daysLabel(max) {
-    var d = state.days, shown = d.slice(0, max).map(function (x) { return fmtD(x).replace(',', ''); });
+  function daysLabel(max, list) {
+    var d = list || state.days, shown = d.slice(0, max).map(function (x) { return fmtD(x).replace(',', ''); });
     return shown.join(', ') + (d.length > max ? ' ' + tr('y {n} más', { n: d.length - max }) : '');
   }
   function inDates(e) {
@@ -556,12 +567,12 @@
       }
     });
     var html = ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
-    var dow = (m.getDay() + 6) % 7;
+    var dow = (m.getDay() + 6) % 7, sd = selDays();
     var cur = new Date(m); cur.setDate(cur.getDate() - dow);
     for (var i = 0; i < 42; i++) {
       var ds = isoDate(cur); var out = cur.getMonth() !== m.getMonth();
       var s = starts[ds] || 0, o = ongoing[ds] || 0;
-      var sel = state.days.indexOf(ds) >= 0, past = ds < TODAY;
+      var sel = sd.indexOf(ds) >= 0, past = ds < TODAY;
       html += '<button type="button" class="day' + (out ? ' out' : '') + (past ? ' past' : '') + (s || o ? ' has' : '') + (ds === TODAY ? ' today' : '') + (sel ? ' sel' : '') + '" data-day="' + ds + '"' +
         (out || past ? ' tabindex="-1"' : ' aria-pressed="' + sel + '"') + '>' +
         '<span class="n">' + cur.getDate() + '</span>' + (s ? '<span class="starts">' + s + '</span>' : '') + (o ? '<span class="ongoing">+' + o + ' ' + tr('en curso') + '</span>' : '') + '</button>';
@@ -577,20 +588,20 @@
   // sesiones en varios de ellos sale una sola vez (en el primero).
   function renderDay() {
     var p = $('dayPanel');
-    var days = state.days;
+    var days = selDays();
     if (!days.length) { p.hidden = true; return; }
     var one = days.length === 1, limit = one ? 120 : 40;
-    var list = filtered(true).filter(function (e) { return !!firstSelDay(e); });
+    var list = filtered(true).filter(function (e) { return !!firstSelDay(e, days); });
     var byDay = {}, on = [], longOnes = 0;
     list.forEach(function (e) {
-      var d = firstSelDay(e);
+      var d = firstSelDay(e, days);
       if (e.sessions || e.start === d) (byDay[d] = byDay[d] || []).push(e);
       else if (spanDays(e) <= LONG_DAYS) on.push(e);
       else longOnes++;
     });
     on.sort(function (a, b) { return a.end < b.end ? -1 : 1; });
     var total = list.length - longOnes;
-    var h = '<h3>' + (one ? cap(fmtLong.format(fromIso(days[0]))) : tr('{n} días elegidos: {x}', { n: days.length, x: esc(daysLabel(6)) })) + ' · ' +
+    var h = '<h3>' + (one ? cap(fmtLong.format(fromIso(days[0]))) : tr('{n} días elegidos: {x}', { n: days.length, x: esc(daysLabel(6, days)) })) + ' · ' +
       num(total) + ' ' + tr(total === 1 ? 'plan' : 'planes') + '</h3>' +
       '<div class="day-actions"><button type="button" class="btn primary" data-goview="list">' + tr('Ver en la lista') + '</button>' +
       '<button type="button" class="btn" data-goview="map">' + tr('Ver en el mapa') + '</button>' +
@@ -617,15 +628,23 @@
     if (extra) h += '<p class="hint">' + tr('Además, {x}.', { x: extra }) + ' <button type="button" class="linklike" data-goview="list">' + tr('Verlos en la lista') + '</button></p>';
     p.innerHTML = h; p.hidden = false;
   }
-  // Toque en un día del calendario: lo añade o lo quita de los elegidos (días sueltos, no hace falta que sean seguidos)
+  // Toque en un día del calendario: lo añade o lo quita de los elegidos (días sueltos, no hace falta que sean seguidos).
+  // Con «Hoy», «Fin de semana»… ya marcados, se parte de esos días: tocar otro lo suma y tocar uno marcado lo quita.
   function toggleDay(d) {
+    var from = !state.days.length && selDays().length;
+    if (from) state.days = selDays().slice();
     var i = state.days.indexOf(d);
     if (i >= 0) state.days.splice(i, 1); else { state.days.push(d); state.days.sort(); }
-    if (state.days.length) { state.from = ''; state.to = ''; $('from').value = ''; $('to').value = ''; }
-    syncQuick();
+    if (state.days.length || from) { state.from = ''; state.to = ''; $('from').value = ''; $('to').value = ''; }
+    syncQuick(); allIfNone();
     refresh();
   }
   function clearDays() { state.days = []; syncQuick(); }
+  // Sin días ni fechas, la barra rápida marca «Todo»
+  function allIfNone() {
+    if (state.days.length || state.from || state.to) return;
+    clearQuick(); $('quick').querySelector('[data-range="all"]').classList.add('on');
+  }
   // Botón «Fechas…» de la barra rápida: con días elegidos dice «3 días» y queda marcado
   function syncQuick() {
     var b = $('quick').querySelector('[data-range="dates"]');
@@ -833,7 +852,7 @@
     if (o) { ev.preventDefault(); openModal(o.dataset.open); return; }
     var gv = ev.target.closest('[data-goview]');
     if (gv) { var to = gv.dataset.goview === 'map' ? 'mapView' : 'list'; setView(gv.dataset.goview); window.scrollTo({ top: $(to).offsetTop - 80, behavior: 'smooth' }); return; }
-    if (ev.target.closest('[data-cleardays]')) { clearDays(); refresh(); return; }
+    if (ev.target.closest('[data-cleardays]')) { if (state.days.length) { clearDays(); allIfNone(); refresh(); } else setRange('all'); return; }
     var d = ev.target.closest('.day');
     if (d && !d.classList.contains('out') && !d.classList.contains('past')) toggleDay(d.dataset.day);
   });
@@ -862,6 +881,7 @@
       from = dow >= 4 ? TODAY : sat; to = sun;
     } else to = addDays(TODAY, +key);
     state.from = from; state.to = to; $('from').value = from; $('to').value = to;
+    if (from && state.view === 'cal') state.month = fromIso(from);  // que se vean los días marcados
     refresh();
   }
   var qt;
