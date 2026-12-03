@@ -184,3 +184,111 @@ test('lugares: localidades con su centro, sin contar las coordenadas aproximadas
   assert.deepEqual([p[0].lat, p[0].lon], [43.26, -2.93]);
   assert.equal(p[1].city, 'Getxo');
 });
+
+// ---------- v1.1: cambiar una actividad de una propuesta
+const ids = (d) => d.items.map((x) => x.id);
+const snap = (d) => JSON.stringify(d.items.map((x) => [x.id, x.start, x.from, x.estEnd, x.hop]));
+
+test('cambiar una actividad: otra real, de la misma categoría primero, con el día rehecho y sin solapes', () => {
+  const es = [ev({ title: 'Teatro A', category: 'escena', time: '12:00', ...at(0) }), ev({ title: 'Concierto', category: 'musica', time: '17:00', ...at(300) }),
+    ev({ title: 'Cine', category: 'cine', time: '20:30', ...at(600) }), ev({ title: 'Teatro B', category: 'escena', time: '11:30', ...at(900) }),
+    ev({ title: 'Charla', category: 'charlas', time: '12:15', ...at(100) })];
+  const opts = { days: [DAY], who: 'pareja', pace: 'normal', ...base };
+  const d = make(es, opts).options[0].days[0];
+  assert.deepEqual(d.items.map((x) => x.e.title), ['Teatro A', 'Concierto', 'Cine']);
+  const r = M.alternatives(es, opts, d, 0, { exclude: ids(d) });
+  assert.equal(r.reason, '');
+  assert.equal(r.list[0].e.title, 'Teatro B', 'misma categoría (escena) antes que otra');
+  assert.equal(r.list[0].same, 'cat');
+  for (const a of r.list) {
+    assert.ok(!ids(a.day).includes(d.items[0].id), 'sin la que se cambia');
+    assert.ok(ids(a.day).includes(d.items[1].id) && ids(a.day).includes(d.items[2].id), 'las demás siguen');
+    assert.equal(a.day.items.length, 3, 'mismo ritmo');
+    assert.ok(M.clashFree(a.day));
+    assertNoClash(a.day.items);
+  }
+  // recalculado: «Teatro B» (11:30, 900 m) va primero y el paseo al concierto es otro
+  const nd = r.list[0].day;
+  assert.equal(nd.items[0].start, 690);
+  assert.equal(nd.first, 690);
+  assert.notDeepEqual(nd.items[1].hop, d.items[1].hop);
+  assert.equal(nd.items[1].hop.mode, 'walk');
+});
+
+test('cambiar una actividad: lo que se ponga en su sitio se recoloca (sin hora) y los paseos se recalculan', () => {
+  const es = [ev({ title: 'Expo cerca', category: 'expos', start: '2026-12-01', end: '2026-12-31', ...at(100) }),
+    ev({ title: 'Expo lejos', category: 'expos', start: '2026-12-01', end: '2026-12-31', time: '11:00', ...at(2400) }),
+    ev({ title: 'Teatro', category: 'escena', time: '18:00', ...at(0) }), ev({ title: 'Concierto', category: 'musica', time: '21:00', ...at(200) })];
+  const opts = { days: [DAY], who: 'pareja', pace: 'normal', ...base };
+  const d = make(es, opts).options[0].days[0];
+  assert.equal(d.items[0].e.title, 'Expo cerca');
+  const r = M.alternatives(es, opts, d, 0, { exclude: ids(d) });
+  const a = r.list.find((x) => x.e.title === 'Expo lejos');
+  assert.ok(a, 'la otra exposición es alternativa');
+  assert.equal(a.day.items[0].e.title, 'Expo lejos');
+  assert.ok(a.day.items[0].from >= 660, 'no antes de la hora que da la agenda');
+  assert.ok(a.day.items[1].hop.min > d.items[1].hop.min, 'más lejos: paseo más largo (' + a.day.items[1].hop.min + ' > ' + d.items[1].hop.min + ')');
+  assertNoClash(a.day.items);
+});
+
+test('cambiar una actividad: sin alternativas que encajen, lo dice («none») y no inventa nada', () => {
+  const es = [ev({ title: 'Teatro', category: 'escena', time: '12:00', ...at(0) }), ev({ title: 'Concierto', time: '18:00', ...at(100) }),
+    ev({ title: 'Se pisa con el teatro', category: 'charlas', time: '13:00', ...at(50) }), ev({ title: 'Lejísimos', category: 'musica', time: '20:00', ...at(40000) })];
+  const opts = { days: [DAY], who: 'pareja', pace: 'tranquilo', ...base };
+  const d = make(es, opts).options[0].days[0];
+  assert.deepEqual(d.items.map((x) => x.e.title), ['Teatro', 'Concierto']);
+  const r = M.alternatives(es, opts, d, 1, { exclude: ids(d) });
+  assert.deepEqual(r.list, []);
+  assert.equal(r.reason, 'none');
+});
+
+test('cambiar una actividad: no repite nada de la propuesta (otros días ni mismo título) y mantiene los criterios', () => {
+  const es = [ev({ title: 'Teatro', category: 'escena', time: '12:00', ...at(0) }), ev({ title: 'Concierto', time: '19:00', ...at(100) }),
+    ev({ title: 'Del domingo', category: 'escena', time: '12:30', ...at(50) }), ev({ title: 'Teatro', category: 'escena', time: '11:00', ...at(60) }),
+    ev({ title: 'De pago', category: 'escena', time: '11:15', ...at(70) }), ev({ title: 'Gratis', category: 'escena', time: '11:45', free: true, ...at(80) }),
+    ev({ title: 'Infantil', category: 'infantil', time: '11:30', free: true, ...at(90) })];
+  es[0].free = true; es[1].free = true;
+  const opts = { days: [DAY], who: 'pareja', pace: 'tranquilo', free: true, ...base };
+  const d = make(es, opts).options[0].days[0];
+  assert.deepEqual(d.items.map((x) => x.e.title), ['Teatro', 'Concierto']);
+  const r = M.alternatives(es, opts, d, 0, { exclude: [...ids(d), es[2].id] });
+  const t = r.list.map((x) => x.e.title);
+  assert.deepEqual(t, ['Gratis'], 'ni la del otro día, ni el mismo título, ni de pago (solo gratis), ni infantil (en pareja): ' + t);
+});
+
+test('cambiar una actividad: no toca la propuesta original (se cambia solo al confirmar, fuera del motor)', () => {
+  const es = [ev({ title: 'A', category: 'escena', time: '12:00', ...at(0) }), ev({ title: 'B', time: '17:00', ...at(100) }),
+    ev({ title: 'C', category: 'cine', time: '20:30', ...at(200) }), ev({ title: 'D', category: 'escena', time: '11:00', ...at(300) })];
+  const opts = { days: [DAY], who: 'pareja', pace: 'normal', ...base };
+  const r0 = make(es, opts), d = r0.options[0].days[0], before = snap(d), all = JSON.stringify(r0.options.map((o) => o.days.map(snap)));
+  for (let k = 0; k < d.items.length; k++) M.alternatives(es, opts, d, k, { exclude: ids(d) });
+  assert.equal(snap(d), before);
+  assert.equal(JSON.stringify(r0.options.map((o) => o.days.map(snap))), all);
+  // una propuesta que no se puede rehacer (sin los datos del motor) lo dice
+  const stale = { day: DAY, items: d.items.map((x) => Object.assign({}, x, { cand: undefined })) };
+  assert.equal(M.alternatives(es, opts, stale, 0, {}).reason, 'stale');
+});
+
+// ---------- v1.1: añadir una propuesta a un plan que ya existe (qué entra, sin tocar nada)
+test('añadir a un plan: lo nuevo entra; lo que ya estaba (cualquier día) no se duplica; lo imposible no entra', () => {
+  const plan = [['a', DAY], ['b', SUN]];
+  const ok = { a: 1, b: 1, c: 1, d: 1, e: 1 };
+  const pv = M.addPreview(plan, [['a', DAY], ['b', DAY], ['c', DAY], ['d', '2020-01-01'], ['c', SUN], ['e', SUN]],
+    { max: 40, canGo: (id, d) => !!ok[id] && d >= '2026-12-01' });
+  assert.deepEqual(pv.add, [['c', DAY], ['e', SUN]]);
+  assert.deepEqual(pv.dup.map((x) => [x.id, x.day, x.cur]), [['a', DAY, DAY], ['b', DAY, SUN], ['c', SUN, DAY]]);
+  assert.deepEqual(pv.bad, [{ id: 'd', day: '2020-01-01' }]);
+  assert.equal(pv.room, 38);
+  assert.equal(pv.full, false);
+  assert.deepEqual(plan, [['a', DAY], ['b', SUN]], 'no toca el plan');
+});
+
+test('añadir a un plan: si no caben todos, no entra ninguno (o todos o nada)', () => {
+  const plan = Array.from({ length: 38 }, (_, k) => ['x' + k, DAY]);
+  const pv = M.addPreview(plan, [['n1', DAY], ['n2', DAY], ['n3', DAY]], { max: 40, canGo: () => true });
+  assert.equal(pv.room, 2);
+  assert.equal(pv.full, true);
+  assert.equal(M.addPreview(plan, [['n1', DAY], ['n2', DAY]], { max: 40, canGo: () => true }).full, false);
+  // un plan que ya pasa del máximo (de versiones anteriores): sin sitio
+  assert.equal(M.addPreview(Array.from({ length: 41 }, (_, k) => ['y' + k, DAY]), [['n1', DAY]], { max: 40, canGo: () => true }).room, 0);
+});

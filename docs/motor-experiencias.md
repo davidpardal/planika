@@ -136,10 +136,43 @@ Eliges **dónde, cuándo, con quién y a qué ritmo**. Planika arma el día, o e
 - **Sin comidas ni descansos.** No hay datos de restaurantes. El hueco de mediodía se deja libre y no se inventa una «comida».
 - **Transporte público:** solo se da la distancia; los tiempos no se calculan.
 
-## 6. Siguientes pasos
+## 6. Versión 1.1: cambiar una actividad y añadir a un plan que ya existe
 
-1. **Cambiar un plan** de la propuesta por otro parecido («otro a esta hora»), sin rehacer el resto.
-2. **Añadir a un plan que ya tienes** (con la ventana «¿A qué plan lo añades?») además de crear uno nuevo.
-3. **Duración y horario por fuente**, donde la fuente los dé (museos, cines), para afinar el fin y los días de cierre.
-4. **Páginas de temporada con su «Hazme un plan»** (Navidad, puentes), con `?hazme=1` y el día ya elegido.
-5. **Medir** con `exp_make`/`exp_save` qué se guarda, y ajustar las puntuaciones con datos reales de uso.
+**↻ Cambiar actividad.** Está en cada actividad de la propuesta.
+
+- `PlanikaMotor.alternatives()` busca otras actividades reales con los mismos criterios de la propuesta: localidad, día, compañía, ritmo y gratis.
+- Ordena primero las de la misma categoría, después las de su grupo (espectáculos, cultura, peques, fiesta, aire libre, relax) y por último el resto. Entre iguales, las de hora más parecida.
+- Excluye la actividad que se cambia y todo lo que ya está en la propuesta (también lo de otros días y los títulos repetidos).
+- Para cada alternativa rehace el día con `schedule()`:
+  - las de hora fija van a su hora;
+  - las que no tienen hora se recolocan en los huecos;
+  - los paseos se recalculan;
+  - `clashFree()` comprueba que nada se pise.
+- La propuesta no se toca hasta pulsar «Confirmar cambio». Antes hay una vista previa con la nueva marcada. «Cancelar» la deja como estaba.
+- Si no hay ninguna que encaje, lo dice y repite los criterios.
+
+**Guardar en un plan que ya existe.** «Guardar» deja crear un plan nuevo o elegir uno de tus planes vigentes que se puedan cambiar.
+
+- Antes de añadir, `PlanikaMotor.addPreview()` enseña un resumen:
+  - lo que se añade;
+  - lo que ya estaba (no se duplica y se queda en su día);
+  - lo que ya no se puede hacer ese día (`canGo`), que no se añade;
+  - lo que el plan conserva.
+- Si no cabe todo en `PLAN_MAX.i` (40), no se añade nada: o todos o ninguno, como al duplicar un día.
+- Si el plan ya pasa del máximo, se avisa con el texto de siempre (`overText`).
+- Al confirmar se vuelve a comprobar todo, porque el plan puede haber cambiado desde otro móvil. Solo se añaden planes de la agenda al final de `p.i`: los planes propios (`p.o`), el nombre y el estado compartido no se tocan.
+- Se guarda con el `savePlan()` de siempre: navegador, `SYNC.touch()` y `liveSoon()`.
+- `persist()`/`savePlan()` ahora devuelven si el navegador ha guardado. Si no (memoria llena o bloqueada), el plan vuelve a como estaba y se avisa.
+
+**Validación con datos reales** (`node tools/motor/validar.js`):
+- 665 actividades de 30 localidades;
+- el 85,0 % tiene alternativas (4,4 de media; el 55,6 % de la misma categoría);
+- 0 solapes, 0 repetidas, 0 actividades perdidas y 0 propuestas cambiadas sin confirmar;
+- 26 ms como máximo.
+
+## 7. Siguientes pasos
+
+1. ~~Cambiar un plan de la propuesta~~ y ~~añadir a un plan que ya tienes~~: hechos en la versión 1.1.
+2. **Duración y horario por fuente**, donde la fuente los dé (museos, cines), para afinar el fin y los días de cierre.
+3. **Páginas de temporada con su «Hazme un plan»** (Navidad, puentes), con `?hazme=1` y el día ya elegido.
+4. **Medir** con `exp_make`/`exp_save` qué se guarda, y ajustar las puntuaciones con datos reales de uso.

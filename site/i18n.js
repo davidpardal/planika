@@ -3290,6 +3290,258 @@
 "{s} i fins a ≈{b}",
 "{s} e ata ≈{b}",
 "{s} until ≈{b}"
+],
+"1 ya estaba": [
+"1 lehendik zegoen",
+"1 ja hi era",
+"1 xa estaba",
+"1 was already there"
+],
+"Actividad cambiada": [
+"Jarduera aldatuta",
+"Activitat canviada",
+"Actividade cambiada",
+"Activity changed"
+],
+"Añadido 1 plan a «{p}»": [
+"Plan 1 gehitu da «{p}» planera",
+"S'ha afegit 1 pla a «{p}»",
+"Engadiuse 1 plan a «{p}»",
+"1 plan added to «{p}»"
+],
+"Añadidos {n} planes a «{p}»": [
+"{n} plan gehitu dira «{p}» planera",
+"S'han afegit {n} plans a «{p}»",
+"Engadíronse {n} plans a «{p}»",
+"{n} plans added to «{p}»"
+],
+"Añadir 1 a «{p}»": [
+"Gehitu 1 «{p}» planera",
+"Afegeix-ne 1 a «{p}»",
+"Engadir 1 a «{p}»",
+"Add 1 to «{p}»"
+],
+"Añadir a «{p}»": [
+"Gehitu «{p}» planera",
+"Afegir a «{p}»",
+"Engadir a «{p}»",
+"Add to «{p}»"
+],
+"Añadir {n} a «{p}»": [
+"Gehitu {n} «{p}» planera",
+"Afegeix-ne {n} a «{p}»",
+"Engadir {n} a «{p}»",
+"Add {n} to «{p}»"
+],
+"Cambiar actividad": [
+"Aldatu jarduera",
+"Canviar activitat",
+"Cambiar actividade",
+"Change activity"
+],
+"Cambiar «{t}» por:": [
+"Aldatu «{t}» honekin:",
+"Canviar «{t}» per:",
+"Cambiar «{t}» por:",
+"Swap «{t}» for:"
+],
+"Confirmar cambio": [
+"Berretsi aldaketa",
+"Confirmar el canvi",
+"Confirmar o cambio",
+"Confirm change"
+],
+"Crear un plan nuevo: «{p}»": [
+"Sortu plan berri bat: «{p}»",
+"Crear un pla nou: «{p}»",
+"Crear un plan novo: «{p}»",
+"Create a new plan: «{p}»"
+],
+"El plan ha cambiado mientras tanto: revisa el resumen.": [
+"Planak aldaketak izan ditu bitartean: berrikusi laburpena.",
+"El pla ha canviat mentrestant: revisa el resum.",
+"O plan cambiou mentres tanto: revisa o resumo.",
+"The plan changed in the meantime: check the summary."
+],
+"Elegir otra": [
+"Aukeratu beste bat",
+"Triar-ne una altra",
+"Escoller outra",
+"Pick another"
+],
+"Elegir otro plan": [
+"Aukeratu beste plan bat",
+"Triar un altre pla",
+"Escoller outro plan",
+"Pick another plan"
+],
+"Ese cambio ya no encaja: elige otra": [
+"Aldaketa horrek ez du jada bat egiten: aukeratu beste bat",
+"Aquest canvi ja no encaixa: tria'n una altra",
+"Ese cambio xa non encaixa: escolle outra",
+"That change no longer fits: pick another"
+],
+"Ese plan ya no está o no se puede cambiar.": [
+"Plan hori ez dago jada edo ezin da aldatu.",
+"Aquest pla ja no hi és o no es pot canviar.",
+"Ese plan xa non está ou non se pode cambiar.",
+"That plan is gone or can't be changed."
+],
+"Esta propuesta ya no se puede rehacer: vuelve a armar el plan.": [
+"Proposamen hau ezin da berregin: osatu plana berriro.",
+"Aquesta proposta ja no es pot refer: torna a muntar el pla.",
+"Esta proposta xa non se pode refacer: volve armar o plan.",
+"This proposal can't be rebuilt: build the plan again."
+],
+"Mismo tipo": [
+"Mota berekoa",
+"Mateix tipus",
+"Mesmo tipo",
+"Same type"
+],
+"No caben: el plan tendría {n} planes y el máximo es {m}.": [
+"Ez dira sartzen: planak {n} plan izango lituzke eta gehienez {m} dira.",
+"No hi caben: el pla tindria {n} plans i el màxim és {m}.",
+"Non caben: o plan tería {n} plans e o máximo é {m}.",
+"They don't fit: the plan would have {n} plans and the limit is {m}."
+],
+"No caben: «{p}» tendría {n} planes y el máximo es {m}. No se añadiría nada: crea un plan nuevo o quita alguno.": [
+"Ez dira sartzen: «{p}» planak {n} plan izango lituzke eta gehienez {m} dira. Ez litzateke ezer gehituko: sortu plan berri bat edo kendu batzuk.",
+"No hi caben: «{p}» tindria {n} plans i el màxim és {m}. No s'afegiria res: crea un pla nou o treu-ne algun.",
+"Non caben: «{p}» tería {n} plans e o máximo é {m}. Non se engadiría nada: crea un plan novo ou quita algún.",
+"They don't fit: «{p}» would have {n} plans and the limit is {m}. Nothing would be added: create a new plan or remove some."
+],
+"No hay nada nuevo que añadir a «{p}».": [
+"Ez dago ezer berririk «{p}» planera gehitzeko.",
+"No hi ha res de nou per afegir a «{p}».",
+"Non hai nada novo que engadir a «{p}».",
+"There's nothing new to add to «{p}»."
+],
+"No hay otra actividad que encaje en ese hueco con lo que has elegido ({c}) sin pisarse con las demás. Prueba «Otra opción» o cambia los criterios.": [
+"Ez dago tarte horretan aukeratu duzunarekin ({c}) besteekin talka egin gabe bat datorren beste jarduerarik. Probatu «Beste aukera bat» edo aldatu irizpideak.",
+"No hi ha cap altra activitat que encaixi en aquest buit amb el que has triat ({c}) sense trepitjar-se amb les altres. Prova «Una altra opció» o canvia els criteris.",
+"Non hai outra actividade que encaixe nese oco co que escolliches ({c}) sen pisarse coas demais. Proba «Outra opción» ou cambia os criterios.",
+"No other activity fits that slot with what you chose ({c}) without clashing with the rest. Try «Another option» or change the criteria."
+],
+"No se añaden porque ya no se pueden hacer ese día:": [
+"Ez dira gehitzen, egun horretan ezin direlako egin:",
+"No s'afegeixen perquè ja no es poden fer aquell dia:",
+"Non se engaden porque xa non se poden facer ese día:",
+"Not added because they can no longer be done that day:"
+],
+"No se ha podido guardar en este dispositivo: no se ha creado el plan.": [
+"Ezin izan da gailu honetan gorde: ez da plana sortu.",
+"No s'ha pogut desar en aquest dispositiu: no s'ha creat el pla.",
+"Non se puido gardar neste dispositivo: non se creou o plan.",
+"Couldn't save on this device: the plan wasn't created."
+],
+"No se ha podido guardar en este dispositivo: «{p}» se queda como estaba.": [
+"Ezin izan da gailu honetan gorde: «{p}» lehen bezala geratzen da.",
+"No s'ha pogut desar en aquest dispositiu: «{p}» es queda com estava.",
+"Non se puido gardar neste dispositivo: «{p}» queda como estaba.",
+"Couldn't save on this device: «{p}» stays as it was."
+],
+"Nuevo": [
+"Berria",
+"Nou",
+"Novo",
+"New"
+],
+"O añádelo a uno de tus planes (lo que ya tiene se queda como está):": [
+"Edo gehitu zure planetako batera (lehendik duena bere horretan geratzen da):",
+"O afegeix-lo a un dels teus plans (el que ja té es queda com està):",
+"Ou engádeo a un dos teus plans (o que xa ten queda como está):",
+"Or add it to one of your plans (what's already there stays as it is):"
+],
+"Otro tipo": [
+"Beste mota bat",
+"Un altre tipus",
+"Outro tipo",
+"Other type"
+],
+"Parecido": [
+"Antzekoa",
+"Semblant",
+"Parecido",
+"Similar"
+],
+"Plan que ya no está en la agenda": [
+"Agendan jada ez dagoen plana",
+"Pla que ja no és a l'agenda",
+"Plan que xa non está na axenda",
+"Plan no longer in the agenda"
+],
+"Se añadirá 1 plan:": [
+"Plan 1 gehituko da:",
+"S'afegirà 1 pla:",
+"Engadirase 1 plan:",
+"1 plan will be added:"
+],
+"Se añadirán {n} planes:": [
+"{n} plan gehituko dira:",
+"S'afegiran {n} plans:",
+"Engadiranse {n} plans:",
+"{n} plans will be added:"
+],
+"Vista previa del cambio": [
+"Aldaketaren aurrebista",
+"Previsualització del canvi",
+"Vista previa do cambio",
+"Preview of the change"
+],
+"Volver a la propuesta": [
+"Itzuli proposamenera",
+"Tornar a la proposta",
+"Volver á proposta",
+"Back to the proposal"
+],
+"Ya estaban en el plan (no se duplican):": [
+"Lehendik zeuden planean (ez dira bikoizten):",
+"Ja eren al pla (no es dupliquen):",
+"Xa estaban no plan (non se duplican):",
+"Already in the plan (not duplicated):"
+],
+"está el {d} y se queda ese día": [
+"{d}(e)an dago eta egun horretan geratzen da",
+"hi és el {d} i es queda aquell dia",
+"está o {d} e queda ese día",
+"it's on {d} and stays on that day"
+],
+"mismo día": [
+"egun berean",
+"mateix dia",
+"mesmo día",
+"same day"
+],
+"solo gratis": [
+"doakoak bakarrik",
+"només gratuïts",
+"só de balde",
+"free only"
+],
+"{n} ya estaban": [
+"{n} lehendik zeuden",
+"{n} ja hi eren",
+"{n} xa estaban",
+"{n} were already there"
+],
+"«{a}» por «{b}». Horarios, huecos y paseos ya recalculados; aún no se ha cambiado nada.": [
+"«{a}» ordez «{b}». Ordutegiak, tarteak eta ibilbideak birkalkulatuta; oraindik ez da ezer aldatu.",
+"«{a}» per «{b}». Horaris, buits i passejos ja recalculats; encara no s'ha canviat res.",
+"«{a}» por «{b}». Horarios, ocos e paseos xa recalculados; aínda non se cambiou nada.",
+"«{a}» for «{b}». Times, gaps and walks already recalculated; nothing has changed yet."
+],
+"«{p}» conserva lo que tiene: {a} y {b}, con sus horas y notas.": [
+"«{p}» planak duena gordetzen du: {a} eta {b}, beren ordu eta oharrekin.",
+"«{p}» conserva el que té: {a} i {b}, amb les seves hores i notes.",
+"«{p}» conserva o que ten: {a} e {b}, coas súas horas e notas.",
+"«{p}» keeps what it has: {a} and {b}, with their times and notes."
+],
+"¿Dónde lo guardas?": [
+"Non gordeko duzu?",
+"On el deses?",
+"Onde o gardas?",
+"Where do you save it?"
 ]
 };
   /*END*/
