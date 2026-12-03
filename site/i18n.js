@@ -3044,6 +3044,252 @@
 "Menys dates",
 "Menos datas",
 "Fewer dates"
+],
+"Hazme un plan": [
+"Egidazu plan bat",
+"Fes-me un pla",
+"Faime un plan",
+"Make me a plan"
+],
+"Dinos dónde, cuándo y con quién: armamos el día con planes de la agenda que encajan en horario y distancia.": [
+"Esan non, noiz eta norekin: agendako planekin osatuko dugu eguna, ordutegian eta distantzian bat datozenekin.",
+"Digues-nos on, quan i amb qui: muntem el dia amb plans de l'agenda que encaixen en horari i distància.",
+"Dinos onde, cando e con quen: armamos o día con plans da axenda que encaixan en horario e distancia.",
+"Tell us where, when and who with: we'll build your day from agenda plans that fit in time and distance."
+],
+"Mañana": [
+"Bihar",
+"Demà",
+"Mañá",
+"Tomorrow"
+],
+"Este finde": [
+"Asteburu honetan",
+"Aquest cap de setmana",
+"Esta fin de semana",
+"This weekend"
+],
+"Con quién": [
+"Norekin",
+"Amb qui",
+"Con quen",
+"Who with"
+],
+"En familia": [
+"Familian",
+"En família",
+"En familia",
+"With family"
+],
+"En pareja": [
+"Bikotean",
+"En parella",
+"En parella",
+"As a couple"
+],
+"Con amigos": [
+"Lagunekin",
+"Amb amics",
+"Con amigos",
+"With friends"
+],
+"Por mi cuenta": [
+"Nire kabuz",
+"Pel meu compte",
+"Pola miña conta",
+"On my own"
+],
+"Ritmo": [
+"Erritmoa",
+"Ritme",
+"Ritmo",
+"Pace"
+],
+"Tranquilo · 2": [
+"Lasai · 2",
+"Tranquil · 2",
+"Tranquilo · 2",
+"Relaxed · 2"
+],
+"Normal · 3": [
+"Normala · 3",
+"Normal · 3",
+"Normal · 3",
+"Normal · 3"
+],
+"A tope · 4": [
+"Bete-betean · 4",
+"A fons · 4",
+"A tope · 4",
+"Full on · 4"
+],
+"Solo planes gratis": [
+"Doako planak bakarrik",
+"Només plans gratuïts",
+"Só plans de balde",
+"Free plans only"
+],
+"Armar mi plan": [
+"Nire plana osatu",
+"Muntar el meu pla",
+"Armar o meu plan",
+"Build my plan"
+],
+"A mediodía": [
+"Eguerdian",
+"Al migdia",
+"Ao mediodía",
+"Around midday"
+],
+"De {a} a ≈{b}": [
+"{a} – ≈{b}",
+"De {a} a ≈{b}",
+"De {a} a ≈{b}",
+"From {a} to ≈{b}"
+],
+"Elige dónde": [
+"Aukeratu non",
+"Tria on",
+"Escolle onde",
+"Choose where"
+],
+"Elige un día a partir de hoy": [
+"Aukeratu gaurtik aurrerako egun bat",
+"Tria un dia a partir d'avui",
+"Escolle un día a partir de hoxe",
+"Choose a day from today on"
+],
+"Ese día no hay nada más que encaje sin repetir.": [
+"Egun horretan ez dago errepikatu gabe bat datorren beste ezer.",
+"Aquell dia no hi ha res més que encaixi sense repetir.",
+"Ese día non hai nada máis que encaixe sen repetir.",
+"Nothing else fits that day without repeating."
+],
+"Está varios días en cartel: confirma que hay función ese día": [
+"Hainbat egunetan dago kartelean: egiaztatu egun horretan emanaldia dagoela",
+"És diversos dies en cartell: confirma que hi ha funció aquell dia",
+"Está varios días en cartel: confirma que hai función ese día",
+"It runs on several days: check there is a show that day"
+],
+"Finde": [
+"Asteburua",
+"Cap de setmana",
+"Fin de semana",
+"Weekend"
+],
+"Guardado en «{p}»": [
+"«{p}» planean gordeta",
+"Desat a «{p}»",
+"Gardado en «{p}»",
+"Saved to «{p}»"
+],
+"Incluir planes de pago": [
+"Ordaindu beharreko planak ere bai",
+"Incloure plans de pagament",
+"Incluír plans de pago",
+"Include paid plans"
+],
+"No hemos encontrado planes que encajen en {x} para ese día con lo que has elegido.": [
+"Ez dugu aurkitu egun horretarako aukeratu duzunarekin bat datorren planik ({x}).",
+"No hem trobat plans que encaixin a {x} per a aquell dia amb el que has triat.",
+"Non atopamos plans que encaixen en {x} para ese día co que escolliches.",
+"We found no plans in {x} for that day that fit what you chose."
+],
+"Opción {a} de {b}": [
+"{a}. aukera ({b} guztira)",
+"Opció {a} de {b}",
+"Opción {a} de {b}",
+"Option {a} of {b}"
+],
+"Otra opción": [
+"Beste aukera bat",
+"Una altra opció",
+"Outra opción",
+"Another option"
+],
+"Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.": [
+"Egun horretarako gutxi dago aukeratu duzunarekin ({x}): hau da bat datorrena.",
+"Per a aquell dia hi ha poca cosa a {x} amb el que has triat: això és el que encaixa.",
+"Para ese día hai pouco en {x} co que escolliches: isto é o que encaixa.",
+"There isn't much in {x} that day for what you chose: this is what fits."
+],
+"Por la mañana": [
+"Goizean",
+"Al matí",
+"Pola mañá",
+"In the morning"
+],
+"Por la tarde": [
+"Arratsaldean",
+"A la tarda",
+"Pola tarde",
+"In the afternoon"
+],
+"Prueba en:": [
+"Saiatu hemen:",
+"Prova a:",
+"Proba en:",
+"Try:"
+],
+"Sin dirección exacta: mira cómo llegar": [
+"Helbide zehatzik gabe: begiratu nola iritsi",
+"Sense adreça exacta: mira com arribar-hi",
+"Sen enderezo exacto: mira como chegar",
+"No exact address: check how to get there"
+],
+"Sin hora fija (la agenda indica las {h}): mira su horario": [
+"Ordu finkorik gabe (agendak {h} dio): begiratu ordutegia",
+"Sense hora fixa (l'agenda indica les {h}): mira'n l'horari",
+"Sen hora fixa (a axenda indica ás {h}): mira o seu horario",
+"No fixed time (the agenda says {h}): check its hours"
+],
+"Sin hora fija: mira su horario antes de ir": [
+"Ordu finkorik gabe: begiratu ordutegia joan aurretik",
+"Sense hora fixa: mira'n l'horari abans d'anar-hi",
+"Sen hora fixa: mira o seu horario antes de ir",
+"No fixed time: check its hours before going"
+],
+"cerca de ti": [
+"zure inguruan",
+"a prop teu",
+"preto de ti",
+"near you"
+],
+"{n} km a pie": [
+"{n} km oinez",
+"{n} km a peu",
+"{n} km a pé",
+"{n} km on foot"
+],
+"≈ Hora de fin estimada según el tipo de plan: la agenda solo trae la hora de inicio. Los paseos se calculan en línea recta desde la dirección de cada plan.": [
+"≈ Amaiera-ordua plan motaren arabera kalkulatua: agendak hasiera-ordua baino ez du ematen. Oinezko ibilbideak plan bakoitzaren helbidetik lerro zuzenean kalkulatzen dira.",
+"≈ Hora de final estimada segons el tipus de pla: l'agenda només porta l'hora d'inici. Els passejos es calculen en línia recta des de l'adreça de cada pla.",
+"≈ Hora de fin estimada segundo o tipo de plan: a axenda só trae a hora de inicio. Os paseos calcúlanse en liña recta desde o enderezo de cada plan.",
+"≈ End time estimated by type of plan: the agenda only gives the start time. Walks are worked out in a straight line from each plan's address."
+],
+"Para niños": [
+"Haurrentzat",
+"Per a infants",
+"Para nenos",
+"For kids"
+],
+"Solo ese día": [
+"Egun horretan bakarrik",
+"Només aquell dia",
+"Só ese día",
+"That day only"
+],
+"Últimos días": [
+"Azken egunak",
+"Últims dies",
+"Últimos días",
+"Last days"
+],
+"{s} y hasta ≈{b}": [
+"{s}, ≈{b} arte",
+"{s} i fins a ≈{b}",
+"{s} e ata ≈{b}",
+"{s} until ≈{b}"
 ]
 };
   /*END*/
