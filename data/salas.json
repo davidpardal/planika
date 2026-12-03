@@ -745,6 +745,7 @@
 "48|ea|eskolondo casa de cultura de ea": {"checked": "2026-12-02", "ok": false},
 "48|elorrio|arriola antzokia": {"checked": "2026-11-21", "lat": 43.130141, "lon": -2.543343, "nombre": "Arriola antzokia", "ok": true, "osm": "way/410644770", "q": "Arriola Antzokia", "tipo": "amenity=theatre"},
 "48|elorrio|iturri kultur etxea elorrio": {"checked": "2026-11-25", "lat": 43.129223, "lon": -2.542413, "nombre": "Iturri kultur etxea", "ok": true, "osm": "way/419712189", "q": "Iturri Kultur Etxea", "tipo": "building=public"},
+"48|erandio|biblioteca de erandio altzaga": {"checked": "2026-12-03", "lat": 43.302169, "lon": -2.97443, "nombre": "Altzaga", "ok": true, "osm": "node/9408160079", "q": "Biblioteca Altzaga", "tipo": "amenity=library"},
 "48|erandio|centro cultural josu murueta": {"checked": "2026-11-21", "ok": false},
 "48|erandio|galeria 104 5o": {"checked": "2026-11-21", "ok": false},
 "48|erandio|merkatu zaharra": {"checked": "2026-11-21", "ok": false},
