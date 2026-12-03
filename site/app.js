@@ -50,6 +50,7 @@
   var fmtLong = dtf({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   var fmtMonth = dtf({ month: 'long', year: 'numeric' });
   var fmtDayName = dtf({ weekday: 'long', day: 'numeric', month: 'long' });
+  var fmtWeekday = dtf({ weekday: 'long' });
   function fmtD(s) { return fmtDay.format(fromIso(s)) + (s.slice(0, 4) !== thisYear ? ' ' + s.slice(0, 4) : ''); }
   // updated_at va en hora de Madrid ("2026-11-24T06:50"): «Actualizado hoy a las 6:50», «ayer a las…», «el lun 22 nov a las…»
   function updatedText(s) {
@@ -1042,6 +1043,7 @@
     closeSide();
     if (act === 'plan') { openPlans(); track('menu_plan'); return; }
     if (act === 'acct') { openAcct(); track('menu_acct'); return; }
+    if (act === 'hazme') { openExp(); track('menu_hazme'); return; }
     if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
     else if (act === 'near') { $('geoBtn').click(); }
@@ -1312,6 +1314,198 @@
     openPlanId(p.id, true);
   });
   $('planBack').addEventListener('click', openPlans);
+
+  // ---------- «Hazme un plan»: motor de planes hechos (motor.js) con los planes de la agenda
+  // Eliges dónde, cuándo, con quién y a qué ritmo; el motor propone hasta 3 opciones que encajan en horario y distancia,
+  // y la elegida se guarda como un plan normal de «Mis planes» (mismo formato [[id, día]]: nada nuevo en el móvil, en
+  // la nube ni en los enlaces). Las duraciones son estimaciones por tipo de plan («≈»): se enseñan y no se guardan.
+  var MOTOR = window.PlanikaMotor || null;
+  var EXP_KEY = 'planika_hazme';  // lo último que elegiste (dónde, con quién, ritmo, gratis), solo en este navegador
+  var exp = { where: '', when: '', date: '', who: 'pareja', pace: 'normal', free: false, res: null, k: 0, place: null };
+  try {
+    var expSaved = JSON.parse(localStorage.getItem(EXP_KEY) || 'null');
+    if (expSaved) ['where', 'who', 'pace', 'free'].forEach(function (k) { if (expSaved[k] != null) exp[k] = expSaved[k]; });
+  } catch (e) { /* sin almacenamiento */ }
+  var expPlacesCache = null;
+  function expPlaces() {  // localidades con al menos 5 planes vigentes, con su centro
+    if (!expPlacesCache) expPlacesCache = MOTOR.places(current(), { approx: approxPoint }).filter(function (p) { return p.n >= 5; });
+    return expPlacesCache;
+  }
+  function expPlace(key) { return expPlaces().filter(function (p) { return p.key === key; })[0] || null; }
+  function expWhereOptions() {
+    var by = {}, out = [];
+    if (state.geo) out.push('<option value="geo">📍 ' + esc(tr('Cerca de mí')) + '</option>');
+    expPlaces().forEach(function (p) { (by[p.prov] = by[p.prov] || []).push(p); });
+    Object.keys(by).sort(function (a, b) { return ((PROV[a] || {}).name || a).localeCompare((PROV[b] || {}).name || b, 'es'); }).forEach(function (c) {
+      out.push('<optgroup label="' + esc((PROV[c] || {}).name || c) + '">' + by[c].map(function (p) {
+        return '<option value="' + esc(p.key) + '">' + esc(p.city) + '</option>';
+      }).join('') + '</optgroup>');
+    });
+    return out.join('');
+  }
+  // Dónde: la localidad o provincia que tienes elegida en los filtros; si no, la última vez; si no, cerca de ti
+  function expDefaultWhere() {
+    var list = expPlaces();
+    if (state.city && state.prov && expPlace(state.prov + '|' + norm(state.city))) return state.prov + '|' + norm(state.city);
+    var area = list.filter(function (p) { return state.prov ? p.prov === state.prov : state.ccaa ? (PROV[p.prov] || {}).ccaa === state.ccaa : false; });
+    if (area.length && !(exp.where && area.some(function (p) { return p.key === exp.where; }))) return area[0].key;
+    if (exp.where === 'geo' ? !!state.geo : !!expPlace(exp.where)) return exp.where;
+    if (state.geo) return 'geo';
+    return list[0] ? list[0].key : '';
+  }
+  function expDays() {
+    var dow = fromIso(TODAY).getDay();  // 0 = domingo
+    if (exp.when === 'hoy') return [TODAY];
+    if (exp.when === 'manana') return [addDays(TODAY, 1)];
+    if (exp.when === 'finde') return dow === 0 ? [TODAY] : dow === 6 ? [TODAY, addDays(TODAY, 1)] : [addDays(TODAY, 6 - dow), addDays(TODAY, 7 - dow)];
+    return exp.date && exp.date >= TODAY ? [exp.date] : [];
+  }
+  function expSeg(id, v) {
+    $(id).querySelectorAll('button').forEach(function (b) { var on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function expSyncForm() {
+    expSeg('expWhen', exp.when); expSeg('expWho', exp.who); expSeg('expPace', exp.pace);
+    $('expDate').hidden = exp.when !== 'dia'; $('expDate').min = TODAY; $('expDate').value = exp.date || '';
+    $('expFree').checked = exp.free;
+  }
+  function openExp() {
+    if (!MOTOR) return;
+    $('expWhere').innerHTML = expWhereOptions();
+    $('expWhere').value = exp.where = expDefaultWhere();
+    if (!exp.when) exp.when = NOW_MIN < 17 * 60 ? 'hoy' : 'manana';
+    expSyncForm();
+    $('expForm').hidden = false; $('expOut').hidden = true;
+    if (!$('expDlg').open) $('expDlg').showModal();
+    $('expDlg').scrollTop = 0;
+    track('exp_open');
+  }
+  ['expWhen', 'expWho', 'expPace'].forEach(function (id) {
+    $(id).addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-v]'); if (!b) return;
+      var key = { expWhen: 'when', expWho: 'who', expPace: 'pace' }[id];
+      exp[key] = b.dataset.v; expSyncForm();
+      if (id === 'expWhen' && exp.when === 'dia') { if (!exp.date) exp.date = addDays(TODAY, 1); $('expDate').value = exp.date; $('expDate').focus(); }
+    });
+  });
+  $('expDate').addEventListener('change', function () { exp.date = this.value; });
+  $('expWhere').addEventListener('change', function () { exp.where = this.value; });
+  $('expFree').addEventListener('change', function () { exp.free = this.checked; });
+  $('expForm').addEventListener('submit', function (ev) { ev.preventDefault(); expRun(); });
+  $('expClose').addEventListener('click', function () { $('expDlg').close(); });
+  $('expDlg').addEventListener('click', function (ev) { if (ev.target === $('expDlg')) $('expDlg').close(); });
+  function expRun() {
+    var ds = expDays();
+    if (!ds.length) { toast(tr('Elige un día a partir de hoy')); return; }
+    var o = { days: ds, who: exp.who, pace: exp.pace, free: exp.free, approx: approxPoint, now: { day: TODAY, min: nowMin() },
+      // lo que sale en la web ese día (con lo que ya ha empezado hoy) y, además, las visitas permanentes (sin días fijos)
+      avail: function (e, d) { return isPermanent(e) || onDay(e, d); } };
+    exp.place = null;
+    if (exp.where === 'geo' && state.geo) { o.center = state.geo; o.radius = Math.min(state.radius, 10); }
+    else {
+      var p = expPlace(exp.where); if (!p) { toast(tr('Elige dónde')); return; }
+      exp.place = p; o.cityKey = p.cityKey; o.prov = p.prov; o.radius = 6;
+      if (p.lat != null) o.center = { lat: p.lat, lon: p.lon };
+    }
+    exp.res = MOTOR.make(current(), o); exp.k = 0; exp.ds = ds;
+    try { localStorage.setItem(EXP_KEY, JSON.stringify({ where: exp.where, who: exp.who, pace: exp.pace, free: exp.free })); } catch (e) { /* sin almacenamiento */ }
+    track('exp_make', { who: exp.who, pace: exp.pace, days: ds.length, options: exp.res.options.length, few: exp.res.few ? 1 : 0 });
+    renderExp();
+  }
+  function expWhereName() { return exp.place ? exp.place.city : tr('cerca de ti'); }
+  function expSlot(m) { return m < 13 * 60 ? tr('Por la mañana') : m < 16 * 60 ? tr('A mediodía') : tr('Por la tarde'); }
+  var EXP_WHY = { kids: ['🧒', 'Para niños'], free: ['🎟', 'Gratis'], featured: ['⭐', 'Destacado'], oneday: ['📅', 'Solo ese día'], lastdays: ['⏳', 'Últimos días'] };
+  function expHop(h) {
+    if (!h) return '';
+    if (h.mode === 'same') return '📍 ' + tr('En el mismo sitio');
+    if (h.mode === 'walk') return '🚶 ' + tr('unos {n} min a pie', { n: h.min });
+    if (h.mode === 'transit') return '🚌 ' + tr('a {n} km: mejor en transporte', { n: num(h.km < 10 ? Math.round(h.km * 10) / 10 : Math.round(h.km)) });
+    return '❔ ' + tr('Sin dirección exacta: mira cómo llegar');
+  }
+  function expDaySum(d) {
+    var n = d.items.length, t = n === 1 ? tr('1 plan') : tr('{n} planes', { n: n });
+    // Si el día empieza con algo sin hora fija, no se da una hora de comienzo que la agenda no trae
+    if (d.first != null) t = (d.items[0].fixed ? tr('De {a} a ≈{b}', { a: hhmm(d.first), b: hhmm(d.estEnd) })
+      : tr('{s} y hasta ≈{b}', { s: expSlot(d.first), b: hhmm(d.estEnd) })) + ' · ' + t;
+    if (d.walkKm >= 0.1) t += ' · ' + tr('{n} km a pie', { n: num(Math.round(d.walkKm * 10) / 10) });
+    return t;
+  }
+  function renderExp() {
+    var r = exp.res, op = r.options[exp.k], out = [];
+    out.push('<div class="exp-top"><button type="button" class="btn" data-exp="back">‹ ' + esc(tr('Cambiar')) + '</button>' +
+      (r.options.length > 1 ? '<button type="button" class="btn" data-exp="next">' + esc(tr('Otra opción')) + ' ›</button>' : '') + '</div>' +
+      (r.options.length > 1 ? '<p class="exp-n">' + esc(tr('Opción {a} de {b}', { a: exp.k + 1, b: r.options.length })) + '</p>' : ''));
+    if (!op) {
+      out.push('<div class="empty exp-empty">' + esc(tr('No hemos encontrado planes que encajen en {x} para ese día con lo que has elegido.', { x: expWhereName() })) + '</div>');
+    } else {
+      if (r.few) out.push('<p class="exp-few">' + esc(tr('Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.', { x: expWhereName() })) + '</p>');
+      op.days.forEach(function (d) {
+        out.push('<h3 class="plan-day">' + esc(fmtDayName.format(fromIso(d.day))) + ' · ' + esc(expWhereName()) + '</h3>');
+        if (!d.items.length) { out.push('<p class="exp-few">' + esc(tr('Ese día no hay nada más que encaje sin repetir.')) + '</p>'); return; }
+        out.push('<p class="ag-sum">' + esc(expDaySum(d)) + '</p><div class="ag-day exp-day">');
+        d.items.forEach(function (it, k) {
+          var e = it.e, c = CATS[e.category] || {}, price = e.free ? tr('Gratis') : e.price;
+          if (it.hop) out.push('<div class="plan-walk">' + esc(expHop(it.hop)) + '</div>');
+          var when = it.fixed ? '<span class="tm">' + esc(it.start != null ? hhmm(it.start) : '') + '<small>≈ ' + esc(hhmm(it.estEnd)) + '</small></span>'
+            : '<span class="tm exp-flex">' + esc(expSlot(it.from)) + '</span>';
+          var why = it.why.map(function (w) { return EXP_WHY[w] ? '<i>' + EXP_WHY[w][0] + ' ' + esc(tr(EXP_WHY[w][1])) + '</i>' : ''; }).join('');
+          var warn = it.warn === 'checkday' ? tr('Está varios días en cartel: confirma que hay función ese día') : it.warn === 'checkhours' ? (it.opens != null ? tr('Sin hora fija (la agenda indica las {h}): mira su horario', { h: hhmm(it.opens) }) : tr('Sin hora fija: mira su horario antes de ir')) : '';
+          out.push('<div class="plan-item pop' + (k % 4) + '">' + when + '<div><b><a href="#" data-exp-ev="' + esc(e.id) + '">' + esc(c.icon || '') + ' ' + esc(title(e)) + '</a></b>' +
+            '<span>' + esc([e.venue || e.city, e.venue && e.city ? e.city : '', price].filter(Boolean).join(' · ')) + '</span>' +
+            (why ? '<span class="exp-why">' + why + '</span>' : '') + (warn ? '<span class="exp-warn">' + esc(warn) + '</span>' : '') + '</div></div>');
+        });
+        out.push('</div>');
+      });
+      out.push('<p class="exp-note">' + esc(tr('≈ Hora de fin estimada según el tipo de plan: la agenda solo trae la hora de inicio. Los paseos se calculan en línea recta desde la dirección de cada plan.')) + '</p>');
+      out.push('<button type="button" class="btn primary plans-new" data-exp="save">💾 ' + esc(tr('Guardar en Mis planes')) + '</button>');
+    }
+    if (!op || r.few) {
+      var alt = expAlternatives();
+      if (alt.length) out.push('<p class="exp-alt">' + esc(tr('Prueba en:')) + ' ' + alt.map(function (p) { return '<button type="button" class="chip" data-exp-where="' + esc(p.key) + '">' + esc(p.city) + '</button>'; }).join(' ') + '</p>');
+      if (exp.free) out.push('<p class="exp-alt"><button type="button" class="chip" data-exp="paid">' + esc(tr('Incluir planes de pago')) + '</button></p>');
+    }
+    $('expOut').innerHTML = out.join('');
+    $('expForm').hidden = true; $('expOut').hidden = false; $('expDlg').scrollTop = 0;
+  }
+  // Si hay poco: localidades cercanas (a menos de 30 km) con más planes
+  function expAlternatives() {
+    var here = exp.place || (state.geo ? { lat: state.geo.lat, lon: state.geo.lon, key: 'geo' } : null);
+    if (!here || here.lat == null) return [];
+    return expPlaces().filter(function (p) { return p.key !== here.key && p.lat != null && MOTOR.km(here, p) < 30; }).slice(0, 3);
+  }
+  $('expOut').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-exp-ev]');
+    if (a) { ev.preventDefault(); openModal(a.dataset.expEv); return; }
+    var w = ev.target.closest('[data-exp-where]');
+    if (w) { exp.where = w.dataset.expWhere; $('expWhere').value = exp.where; expRun(); return; }
+    var b = ev.target.closest('[data-exp]'); if (!b) return;
+    var act = b.dataset.exp;
+    if (act === 'back') { $('expForm').hidden = false; $('expOut').hidden = true; $('expDlg').scrollTop = 0; }
+    else if (act === 'next') { exp.k = (exp.k + 1) % exp.res.options.length; renderExp(); track('exp_other'); }
+    else if (act === 'paid') { exp.free = false; $('expFree').checked = false; expRun(); }
+    else if (act === 'save') expSave();
+  });
+  function expName(op) {
+    var ds = op.days.map(function (d) { return d.day; }), where = expWhereName();
+    var day = ds.length > 1 ? tr('Finde') : fmtWeekday.format(fromIso(ds[0]));
+    return (day.charAt(0).toUpperCase() + day.slice(1) + ' ' + (exp.place ? tr('en {x}', { x: where }) : where)).slice(0, 60);
+  }
+  function expSave() {
+    var op = exp.res && exp.res.options[exp.k];
+    if (!op || !makeRoom()) return;
+    var items = [];
+    op.days.forEach(function (d) { d.items.forEach(function (it) { items.push([it.id, d.day]); }); });
+    var name = expName(op), p = addPlan(cleanPlan({ n: name, i: items.slice(0, PLAN_MAX.i), o: [] }));
+    setActive(p); savePlan(); items.forEach(function (x) { syncPlanBtns(x[0]); });
+    $('expDlg').close();
+    openPlanId(p.id);
+    toast(tr('Guardado en «{p}»', { p: name }));
+    track('exp_save', { who: exp.who, pace: exp.pace, n: items.length, option: exp.k + 1 });
+  }
+  if (MOTOR) {
+    document.querySelectorAll('.sm-hazme').forEach(function (a) { a.hidden = false; });
+    $('plansHazme').hidden = false;
+    $('plansHazme').addEventListener('click', function () { $('planDlg').close(); openExp(); track('plans_hazme'); });
+  }
   function km(a, b) {
     var R = 6371, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
     var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
@@ -1829,6 +2023,7 @@
     if (/^[A-Za-z0-9_-]{22}$/.test(p.get('plan') || '')) openLivePlan(p.get('plan'));
     if (p.get('miplan')) openSharedPlan(p.get('miplan'));
     if (p.get('add') && BY_ID[p.get('add')]) togglePlanAdd(p.get('add'));
+    if (p.get('hazme') && MOTOR) openExp();  // enlace directo a «Hazme un plan» (Instagram, páginas de temporada…)
     if (p.get('su') || p.get('sx')) {  // Android: «Compartir» → Planika
       var l = sharedLink([p.get('su'), p.get('sx'), p.get('st')].join(' '));
       if (l) { track('plan_share_target'); openShared(l); } else toast(tr('Ese enlace no es de un plan de Planika'));

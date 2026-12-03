@@ -623,3 +623,27 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .acct-row em { font-style: normal; font-weight: 800; color: var(--ink-2); }
 .acct-end { margin: 16px 0 0; font-size: 13px; color: var(--ink-2); }
 .linklike.danger { color: #c4004f; }
+
+/* ---------- «Hazme un plan» (motor.js) */
+.exp-form { display: flex; flex-direction: column; gap: 14px; }
+.exp-form .plans-sub { margin: 0; }
+.exp-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.exp-seg button { flex: 1 1 auto; }
+.exp-date { margin-top: 8px; font: inherit; font-weight: 700; border: var(--b2); border-radius: 12px; padding: 8px 10px; background: var(--white); color: var(--ink); min-height: 42px; }
+.exp-free { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.exp-free input { width: 20px; height: 20px; accent-color: var(--hot); }
+.exp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 44px 6px 0; }
+.exp-top .btn { white-space: nowrap; }
+.exp-n { margin: 8px 0 0; font-weight: 800; font-size: 13px; color: var(--ink-2); }
+.exp-day > .plan-item { align-items: flex-start; }
+.exp-day .tm small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.exp-day .exp-flex { font-size: 12.5px; line-height: 1.2; font-weight: 800; max-width: 64px; }
+.exp-day .plan-item b a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.exp-why { display: flex !important; flex-wrap: wrap; gap: 4px 6px; margin-top: 5px; }
+.exp-why i { font-style: normal; font-size: 12px; font-weight: 800; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.exp-warn { margin-top: 4px; font-size: 12.5px !important; font-weight: 700; color: #7a2a14 !important; }
+.exp-note { font-size: 12.5px; color: var(--ink-2); margin: 6px 0 14px; }
+.exp-few { font-weight: 700; color: #7a2a14; margin: 8px 0; }
+.exp-alt { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
+.plans-hazme { width: 100%; justify-content: center; margin-top: 10px; background: var(--yellow); }
+.sm-hazme { font-weight: 900; }

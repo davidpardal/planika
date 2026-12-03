@@ -45,6 +45,7 @@
   <a class="sm-big lilac" href="./?favs=1" data-menu="favs"><span aria-hidden="true">⭐</span> Mis favoritos <span class="pill" id="menuFavCount"></span></a>
   <details class="sm-acc hot" open>
     <summary><span aria-hidden="true">♥</span> Mi Planika</summary>
+    <a href="./?hazme=1" data-menu="hazme" class="sm-hazme" hidden><span aria-hidden="true">✨</span> Hazme un plan</a>
     <a href="./" data-menu="plan"><span aria-hidden="true">✚</span> Mis planes <span class="pill" id="menuPlanCount"></span></a>
     <a href="./" data-menu="acct"><span aria-hidden="true">☁️</span> Tu cuenta y copia en la nube</a>
     <a href="./?view=cal" data-menu="cal"><span aria-hidden="true">▦</span> Calendario: elige tus días</a>
@@ -224,6 +225,7 @@
     <button type="button" class="cloud-line" id="cloudLine" hidden></button>
     <div id="plansList" class="plans-list"></div>
     <button type="button" class="btn primary plans-new" id="plansNew">＋ Nuevo plan</button>
+    <button type="button" class="btn plans-hazme" id="plansHazme" hidden>✨ Hazme un plan</button>
     <button type="button" class="btn plans-paste" id="plansPaste">📋 Pegar un enlace de Planika</button>
     <form class="plans-paste-form" id="plansPasteForm" hidden>
       <input type="text" inputmode="url" id="plansPasteInput" placeholder="Pega aquí el enlace que te han mandado" aria-label="Enlace de Planika">
@@ -269,6 +271,33 @@
   <div id="pickList" class="plans-list"></div>
   <button type="button" class="btn primary plans-new" id="pickNew">＋ Nuevo plan con este</button>
 </dialog>
+<dialog id="expDlg" class="modal plan-dlg exp-dlg" aria-labelledby="expTitle">
+  <button type="button" class="close" id="expClose" aria-label="Cerrar">✕</button>
+  <h2 class="plans-h" id="expTitle">✨ Hazme un plan</h2>
+  <form id="expForm" class="exp-form">
+    <p class="plans-sub">Dinos dónde, cuándo y con quién: armamos el día con planes de la agenda que encajan en horario y distancia.</p>
+    <label class="field"><span>Dónde</span><select id="expWhere"></select></label>
+    <div class="field"><span>Cuándo</span>
+      <div class="segmented exp-seg" id="expWhen" role="group" aria-label="Cuándo">
+        <button type="button" data-v="hoy">Hoy</button><button type="button" data-v="manana">Mañana</button><button type="button" data-v="finde">Este finde</button><button type="button" data-v="dia">Otro día</button>
+      </div>
+      <input type="date" id="expDate" class="exp-date" aria-label="Día" hidden>
+    </div>
+    <div class="field"><span>Con quién</span>
+      <div class="segmented exp-seg" id="expWho" role="group" aria-label="Con quién">
+        <button type="button" data-v="familia">👨‍👩‍👧 En familia</button><button type="button" data-v="pareja">💑 En pareja</button><button type="button" data-v="amigos">🍻 Con amigos</button><button type="button" data-v="solo">🙋 Por mi cuenta</button>
+      </div>
+    </div>
+    <div class="field"><span>Ritmo</span>
+      <div class="segmented exp-seg" id="expPace" role="group" aria-label="Ritmo">
+        <button type="button" data-v="tranquilo">🐢 Tranquilo · 2</button><button type="button" data-v="normal">🙂 Normal · 3</button><button type="button" data-v="intenso">⚡ A tope · 4</button>
+      </div>
+    </div>
+    <label class="exp-free"><input type="checkbox" id="expFree"> Solo planes gratis</label>
+    <button type="submit" class="btn primary plans-new">✨ Armar mi plan</button>
+  </form>
+  <div id="expOut" class="exp-out" hidden></div>
+</dialog>
 <dialog id="acctDlg" class="modal plan-dlg acct-dlg" aria-labelledby="acctTitle">
   <button type="button" class="close" id="acctClose" aria-label="Cerrar">✕</button>
   <h2 class="plans-h" id="acctTitle">☁️ Tu cuenta</h2>
@@ -288,6 +317,7 @@
 <script defer src="data/core.js?v=b8377533d9"></script>
 <script defer src="data/d/0.js?v=9cf908789c"></script>
 <script defer src="sync.js?v=e9cbbc38e7"></script>
+<script defer src="motor.js"></script>
 <script defer src="app.js?v=8e4be2ba87"></script>
 </body>
 </html>

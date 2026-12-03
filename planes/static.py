@@ -435,7 +435,7 @@ def stamp_index(site_dir):
     except OSError:
         return False
     out = page
-    for name in ("styles.css", "i18n.js", "sync.js", "app.js", "data/core.js", "data/d/0.js"):
+    for name in ("styles.css", "i18n.js", "sync.js", "motor.js", "app.js", "data/core.js", "data/d/0.js"):
         try:
             with open(os.path.join(site_dir, name), "rb") as fh:
                 v = hashlib.sha1(fh.read()).hexdigest()[:10]
