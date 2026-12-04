@@ -387,6 +387,7 @@ PROVINCIAS = [
     ("51", "Ceuta", "Ceuta"), ("52", "Melilla", "Melilla"),
     # Fuera de España: código propio que no choca con los del INE (ver country())
     ("FR33", "Gironda", "Francia"),
+    ("FR31", "Alto Garona", "Francia"),
 ]
 PROV_BY_CODE = {c: {"code": c, "name": n, "ccaa": a} for c, n, a in PROVINCIAS}
 

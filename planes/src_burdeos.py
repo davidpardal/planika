@@ -47,10 +47,11 @@ def translations():
     return _ES
 
 
-def spanish(uid, title, desc, price):
+def spanish(uid, title, desc, price, table=None):
     """(título, título en castellano o "", descripción, precio) con la traducción guardada si el francés no ha cambiado.
-    Si solo cambian signos («Monet ! Monet !» → «¡Monet! ¡Monet!»), se corrige el título sin repetir el original."""
-    tr = translations().get(str(uid))
+    Si solo cambian signos («Monet ! Monet !» → «¡Monet! ¡Monet!»), se corrige el título sin repetir el original.
+    table: otra tabla de traducciones con el mismo formato (Toulouse); por defecto, la de Burdeos."""
+    tr = (translations() if table is None else table).get(str(uid))
     if not tr or norm(tr.get("fr")) != norm(title):
         return title, "", desc, price
     title_es = tr["es"] if norm(tr["es"]) != norm(title) else ""
