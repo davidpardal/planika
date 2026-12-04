@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Pruebas mínimas de las piezas que más se rompen: fechas, provincias, clasificación, iCal y sesiones."""
+import io
 import json
 import os
 import re
@@ -491,17 +492,77 @@ class TestOrganizadores(unittest.TestCase):
         base.update(d)
         return {"sub_id": "1234abcd-0000-0000-0000-000000000000", "sent": "2099-04-01", "plan": "destacado", "data": base}
 
-    def test_entry_from_submission_has_no_email_and_is_not_featured_yet(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
-        import organizadores as tool
-        e = tool.entry(self._row(), checked="2099-04-02")
+    def test_entry_from_submission_has_no_email_and_keeps_the_panel_featured_flag(self):
+        from planes import src_organizadores
+        e = src_organizadores.from_submission(self._row(), checked="2099-04-02")
         self.assertEqual(e["id"], "org-1234abcd")
         self.assertEqual(e["province"], "Álava")
-        self.assertFalse(e["destacado"])          # el destacado se activa a mano cuando está pagado
+        self.assertFalse(e["destacado"])          # sin «featured» del panel, no sale destacado
         self.assertNotIn("email", json.dumps(e))
-        from planes import src_organizadores
         self.assertEqual(src_organizadores.problems(e), [])
-        self.assertIn("Destacado (5 €)", tool.summary([e]))
+        row = dict(self._row(), featured=True, decided_at="2099-04-03T10:00:00+00:00")
+        e = src_organizadores.from_submission(row)
+        self.assertTrue(e["destacado"])
+        self.assertEqual(e["checked"], "2099-04-03")
+        self.assertNotIn("destacado_hasta", e)   # un evento sale destacado hasta su día
+
+    def test_panel_approvals_are_published_with_the_file_and_never_by_default_from_tests(self):
+        from planes import src_organizadores
+        self.assertEqual(src_organizadores.from_supabase(), [])  # sin PLANIKA_ORGANIZADORES_SUPABASE=1 no sale a la red
+        rows = [dict(self._row(title="Aprobado en el panel"), featured=True, decided_at="2099-04-03T10:00:00+00:00"),
+                dict(self._row(title="Ya pasó", start="2000-01-01", end="2000-01-01"), sub_id="9999ffff-0000")]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "organizadores.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump({"events": [{"id": "org-amano01", "title": "Puesto a mano", "start": "2099-06-01", "url": "https://example.org/a",
+                                       "province": "Álava", "city": "Vitoria-Gasteiz", "checked": "2099-04-02"}]}, fh)
+            old = src_organizadores.PATH
+            src_organizadores.PATH = path
+            try:
+                evs = src_organizadores.fetch(lambda m: None, rows=rows)
+            finally:
+                src_organizadores.PATH = old
+        self.assertEqual(sorted(e["title"] for e in evs), ["Aprobado en el panel", "Puesto a mano"])
+        self.assertTrue(next(e for e in evs if e["title"] == "Aprobado en el panel").get("featured"))
+        self.assertFalse(next(e for e in evs if e["title"] == "Puesto a mano").get("featured"))
+
+    def test_panel_failure_keeps_what_was_published(self):
+        from planes import src_organizadores
+        published = [util.event(src_organizadores.NAME, "org-1", "Ya publicado", "2099-05-01", province_code="01", city="Vitoria-Gasteiz"),
+                     util.event("Agenda", "2", "Otro", "2099-05-01", province_code="01", city="Vitoria-Gasteiz")]
+        old, msgs = src_organizadores.fetch, []
+        src_organizadores.fetch = lambda log, rows=None: (_ for _ in ()).throw(OSError("Supabase no responde"))
+        try:
+            out = src_organizadores.replace_events(published, msgs.append)
+        finally:
+            src_organizadores.fetch = old
+        self.assertEqual(out, published)
+        self.assertIn("se mantiene la mezcla anterior", msgs[0])
+
+    def test_approved_reads_the_public_function_without_emails(self):
+        from planes import src_organizadores
+        seen = {}
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake(req, timeout=0):
+            seen["url"], seen["key"] = req.full_url, req.headers.get("Apikey")
+            return Resp(json.dumps([{"sub_id": "1234abcd-0000", "decided_at": "2099-04-03T10:00:00+00:00", "featured": False,
+                                     "plan": "gratis", "data": self._row()["data"]}]).encode())
+        old = src_organizadores.urllib.request.urlopen
+        src_organizadores.urllib.request.urlopen = fake
+        try:
+            rows = src_organizadores.approved()
+        finally:
+            src_organizadores.urllib.request.urlopen = old
+        self.assertTrue(seen["url"].endswith("/rest/v1/rpc/approved_events"))
+        self.assertTrue(seen["key"].startswith("sb_publishable_"))
+        self.assertEqual(rows[0]["sub_id"], "1234abcd-0000")
 
     def test_featured_events_go_first_with_badge(self):
         from planes import src_organizadores
@@ -555,21 +616,22 @@ class TestLocalesDeOcio(unittest.TestCase):
             self.assertNotIn(classify.classify(types, title), classify.ORGANIZER_ONLY)
 
     def test_submission_of_a_place_becomes_an_all_year_listing(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
-        import organizadores as tool
         from planes import src_organizadores
-        row = {"sub_id": "abcd1234-0000", "sent": "2026-11-26", "plan": "gratis",
+        row = {"sub_id": "abcd1234-0000", "decided_at": "2026-11-26T09:00:00+00:00", "plan": "gratis",
                "data": {"kind": "lugar", "title": "Escape room de prueba", "start": None, "end": None, "time": "",
                         "horario": "Mar-dom 11-21", "city": "Vitoria-Gasteiz", "province_code": "01", "venue": "Escape room de prueba",
                         "address": "Calle de prueba 1", "category": "ocio", "url": "https://example.org/escape",
                         "description": "Sala de escape de prueba para los tests."}}
-        e = tool.entry(row, checked="2026-11-26")
+        e = src_organizadores.from_submission(row, checked="2026-11-26")
         self.assertEqual(e["kind"], "lugar")
         self.assertNotIn("start", e)
         self.assertEqual(src_organizadores.problems(e), [])
-        self.assertIn("Todo el año (Mar-dom 11-21)", tool.summary([e]))
         self.assertIn("falta address", src_organizadores.problems(dict(e, address="")))
         self.assertIn("un local destacado necesita destacado_hasta", src_organizadores.problems(dict(e, destacado=True)))
+        # destacado desde el panel: 30 días desde que se aprueba
+        f = src_organizadores.from_submission(dict(row, featured=True))
+        self.assertEqual(f["destacado_hasta"], "2026-12-26")
+        self.assertEqual(src_organizadores.problems(f), [])
 
     def _fetch(self, raws):
         from planes import src_organizadores

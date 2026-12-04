@@ -64,8 +64,7 @@ begin
       'Descripción:',
       left(coalesce(d ->> 'description', ''), 2000),
       '',
-      'Para publicarlo: sale cada mañana en «Eventos de organizadores para aprobar» en GitHub:',
-      'https://github.com/davidpardal/planika/issues?q=is%3Aopen+%22Eventos+de+organizadores%22',
+      'Para aprobarlo o descartarlo, en el panel: https://planikaapp.com/panel.html',
       case when n = 30 then E'\nEste es el aviso n.º 30 de hoy: hasta mañana no se mandan más (los envíos se siguen guardando).' end);
     execute 'select net.http_post(url := $1, body := $2, headers := $3, timeout_milliseconds := 10000)'
       using 'https://api.brevo.com/v3/smtp/email',

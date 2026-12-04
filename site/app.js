@@ -498,7 +498,7 @@
   function sorted(list) {
     if (state.geo) return list.slice().sort(function (a, b) { return dist(a) - dist(b); });
     var out = list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).map(function (x) { return x[1]; });
-    // Destacados (pagados por el organizador): arriba de la lista que encajan con los filtros, como mucho 3, con su etiqueta
+    // Destacados (aprobados en el panel: los 20 primeros de lanzamiento y los que eligen destacado): arriba de la lista que encajan con los filtros, como mucho 3, con su etiqueta
     var top = out.filter(function (e) { return e.ft; }).slice(0, 3);
     return top.length ? top.concat(out.filter(function (e) { return top.indexOf(e) < 0; })) : out;
   }

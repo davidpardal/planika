@@ -1,11 +1,14 @@
-// Supabase simulado (Auth + las RPC de cuentas) para probar site/sync.js sin tocar el proyecto real.
-// Imita la semántica de supabase/migrations/20261202080246_cuentas_mis_planes.sql (que se prueba aparte en
-// tests/js/sql_check.mjs) y del Auth de Supabase (anónimos, enlace/código por correo, cambio de correo).
+// Supabase simulado (Auth + las RPC de cuentas y del panel) para probar site/sync.js y site/panel.js sin tocar el
+// proyecto real. Imita la semántica de supabase/migrations/20261202080246_cuentas_mis_planes.sql y de
+// supabase/panel.sql (que se prueban aparte en PGlite: tests/js/sql_check.mjs y sql_panel.mjs), del Auth de Supabase
+// (anónimos, enlace/código por correo, cambio de correo) y de la función panel-visitas.
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 
 export function createMock(opts = {}) {
-  const S = { users: {}, tokens: {}, refresh: {}, plans: {}, versions: {}, favs: {}, prefs: {}, mail: {}, calls: [], anonymous: opts.anonymous !== false, failNext: 0, reject: [] };
+  const S = { users: {}, tokens: {}, refresh: {}, plans: {}, versions: {}, favs: {}, prefs: {}, mail: {}, calls: [], anonymous: opts.anonymous !== false, failNext: 0, reject: [],
+    submissions: [], admins: [], ga: null };
+  // submissions/admins/ga se rellenan con POST /__seed; ga = null es «Analytics sin conectar»
   // reject: respuestas de error para las próximas llamadas a user_plan_save, p. ej. [[422, 'plan no válido']]
   const now = () => new Date().toISOString();
   function session(u) {
@@ -17,6 +20,10 @@ export function createMock(opts = {}) {
   const byEmail = (e) => Object.values(S.users).find((u) => u.email === e);
   function code(email, type, uid) { const c = String(100000 + Math.floor(Math.random() * 899999)); S.mail[email] = { code: c, type, uid }; return c; }
   const key = (uid, id) => uid + '|' + id;
+  const LAUNCH = 20;  // supabase/panel.sql: los 20 primeros aprobados salen destacados
+  const isAdmin = (uid) => { const u = S.users[uid]; return !!(u && u.email && !u.unconfirmed && S.admins.includes(u.email.toLowerCase())); };
+  const adminOnly = (uid) => { if (!isAdmin(uid)) throw [403, 'solo para administración']; };
+  const approvedCount = () => S.submissions.filter((x) => x.status === 'approved').length;
 
   const rpc = {
     my_sync(uid) {
@@ -56,6 +63,30 @@ export function createMock(opts = {}) {
       S.favs[uid] = [...set]; return [...set];
     },
     my_prefs_save(uid, a) { S.prefs[uid] = { prefs: a.p_prefs, at: now() + '#' + Math.random() }; return S.prefs[uid].at; },
+    is_admin(uid) { return isAdmin(uid); },
+    admin_overview(uid) {
+      adminOnly(uid);
+      const users = Object.values(S.users);
+      return {
+        submissions: [...S.submissions].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)),
+        accounts: users.filter((u) => u.email).map((u) => ({ email: u.email, created_at: u.created_at || now(), last_sign_in_at: u.last_sign_in_at || null, last_seen: null,
+          confirmed: !u.unconfirmed, plans: Object.values(S.plans).filter((p) => p.user_id === u.id && !p.deleted_at).length, favorites: (S.favs[u.id] || []).length })),
+        anonymous: users.filter((u) => !u.email).length, anonymous_7d: users.filter((u) => !u.email).length,
+        launch_left: Math.max(0, LAUNCH - approvedCount()), now: now(),
+      };
+    },
+    admin_decide(uid, a) {
+      adminOnly(uid);
+      if (!['pending', 'approved', 'discarded'].includes(a.p_status)) throw [400, 'estado no válido'];
+      const r = S.submissions.find((x) => x.id === a.p_id);
+      if (!r) throw [404, 'ese envío ya no existe'];
+      if (r.status !== a.p_status) {
+        if (a.p_status === 'approved') Object.assign(r, { featured: approvedCount() < LAUNCH || r.plan !== 'gratis', decided_at: now() });
+        else Object.assign(r, { featured: false, decided_at: a.p_status === 'pending' ? null : now() });
+        r.status = a.p_status; r.changed_at = now();
+      }
+      return { id: r.id, status: r.status, featured: r.featured, decided_at: r.decided_at };
+    },
     delete_my_account(uid) {
       delete S.users[uid]; Object.keys(S.plans).forEach((k) => { if (S.plans[k].user_id === uid) delete S.plans[k]; }); delete S.favs[uid]; delete S.prefs[uid]; return null;
     },
@@ -71,6 +102,16 @@ export function createMock(opts = {}) {
       S.calls.push(req.method + ' ' + url.pathname);
       if (S.failNext > 0) { S.failNext -= 1; return send(503, { message: 'Servicio no disponible (simulado)' }); }
       if (url.pathname === '/__mail') return send(200, S.mail[url.searchParams.get('e')] || null);  // solo pruebas: el «correo» enviado
+      if (url.pathname === '/__seed' && req.method === 'POST') {  // solo pruebas: envíos, administración y Analytics
+        (body.submissions || []).forEach((x, i) => S.submissions.push(Object.assign({ id: randomUUID(), ref: 'P' + (1000 + S.submissions.length), created_at: new Date(Date.now() - i * 3600e3).toISOString(),
+          email: '', plan: 'gratis', status: 'pending', decided_at: null, featured: false, data: {} }, x)));
+        if (body.admins) S.admins = body.admins.map((e) => e.toLowerCase());
+        (body.users || []).forEach((u) => { const id = randomUUID(); S.users[id] = { id, email: u.email, unconfirmed: !u.confirmed }; });
+        if ('ga' in body) S.ga = body.ga;
+        return send(200, { ok: true });
+      }
+      if (url.pathname === '/__subs') return send(200, S.submissions);  // solo pruebas: estado de los envíos
+      if (url.pathname === '/__users') return send(200, Object.values(S.users).map((u) => ({ email: u.email || null, confirmed: !u.unconfirmed })));
       if (url.pathname === '/__plans') return send(200, Object.values(S.plans).map((p) => ({ id: p.id, data: p.data, version: p.version })));  // solo pruebas: lo guardado
       if (!req.headers.apikey) return send(401, { message: 'sin apikey' });
       const p = url.pathname, uid = S.tokens[auth];
@@ -86,13 +127,23 @@ export function createMock(opts = {}) {
           if (byEmail(body.email)) return send(422, { error_code: 'email_exists', msg: 'A user with this email address has already been registered' });
           S.users[uid].new_email = body.email; code(body.email, 'email_change', uid); return send(200, pub(S.users[uid]));
         }
-        if (p === '/auth/v1/otp') { let u = byEmail(body.email); if (!u) { u = { id: randomUUID(), email: body.email, unconfirmed: true }; S.users[u.id] = u; } code(body.email, 'email', u.id); return send(200, {}); }
+        if (p === '/auth/v1/otp') {
+          let u = byEmail(body.email);
+          if (!u && body.create_user === false) return send(422, { error_code: 'otp_disabled', msg: 'Signups not allowed for otp' });  // como Supabase
+          if (!u) { u = { id: randomUUID(), email: body.email, unconfirmed: true }; S.users[u.id] = u; }
+          code(body.email, 'email', u.id); return send(200, {});
+        }
         if (p === '/auth/v1/verify') {
           const m = S.mail[body.email];
           if (!m || m.code !== body.token || m.type !== body.type) return send(403, { error_code: 'otp_expired', msg: 'Token has expired or is invalid' });
           delete S.mail[body.email]; const u = S.users[m.uid];
           if (m.type === 'email_change') { u.email = u.new_email; delete u.new_email; }
           delete u.unconfirmed; return send(200, session(u));
+        }
+        if (p === '/functions/v1/panel-visitas' && req.method === 'POST') {
+          if (!uid || !S.users[uid]) return send(401, { error: 'sin sesión' });
+          if (!isAdmin(uid)) return send(403, { error: 'solo para administración' });
+          return send(200, S.ga ? Object.assign({ configured: true, at: now() }, S.ga) : { configured: false });
         }
         if (p === '/auth/v1/logout') { delete S.tokens[auth]; return send(204); }
         const fn = p.match(/^\/rest\/v1\/rpc\/(\w+)$/);

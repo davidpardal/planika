@@ -6,8 +6,8 @@
 -- - La tabla tiene RLS sin políticas y sin permisos para anon: nadie puede leerla ni escribirla directamente.
 -- - submit_event(p): valida y guarda un envío. Límites: 5 envíos al día por correo y 300 al día en total.
 --   Si viene relleno el campo trampa «hp» (bots), responde «ok» sin guardar nada.
--- - event_submissions_pending(): lo que usa el flujo diario de GitHub Actions para proponer los envíos en un PR.
---   Devuelve solo los datos del evento (que se envían para publicarse), nunca el correo.
+-- - event_submissions_pending(): lo usaba la revisión diaria por GitHub; panel.sql la borra (ahora se aprueba en el
+--   panel y se publica con approved_events()).
 -- - Los envíos se borran 6 meses después (pg_cron «planika-envios-organizadores-6-meses»).
 -- - Cada envío nuevo manda un aviso por correo a Planika: ver aviso_envios.sql.
 

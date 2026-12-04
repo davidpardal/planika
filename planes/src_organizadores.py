@@ -1,32 +1,91 @@
 # -*- coding: utf-8 -*-
-"""Eventos que envían los propios organizadores desde «Publica tu evento» (data/organizadores.json).
+"""Eventos que envían los propios organizadores desde «Publica tu evento».
 
-El flujo: el formulario de la web guarda el envío en Supabase; cada día tools/organizadores.py propone los nuevos
-en un pull request (rama organizadores-nuevos) y quedan publicados cuando David lo fusiona. Este módulo solo lee
-el fichero ya aprobado, como data/destacados.json: se vuelve a mezclar en cada ejecución y lo que ya ha pasado se
-descarta solo.
+El flujo: el formulario de la web guarda el envío en Supabase (avisa por correo a Planika) y se aprueba o se descarta
+en el panel (planikaapp.com/panel.html). Lo aprobado lo devuelve la función approved_events() de Supabase, sin
+correos, y se publica en cada actualización de la web; el workflow aprobados.yml lanza una actualización en la hora
+siguiente a cada decisión. También se publica lo que haya a mano en data/organizadores.json (mismo formato que
+data/destacados.json). Se vuelve a mezclar en cada ejecución y lo que ya ha pasado se descarta solo.
 
 Locales abiertos todo el año ("kind": "lugar": escape rooms, boleras, parques de bolas…): no tienen fecha. Se publican
 como las visitas permanentes de data/curated.json (empiezan hoy y se reescriben cada día) con «Todo el año».
 
 Destacados: una entrada con "destacado": true (y opcionalmente "destacado_hasta": "AAAA-MM-DD") sale arriba en las
 listas de su provincia y su categoría con la etiqueta «Destacado» hasta esa fecha (o hasta el día del evento). Un local
-no tiene día del evento: necesita destacado_hasta (30 días desde que se activa).
+no tiene día del evento: necesita destacado_hasta (30 días desde que se aprueba). Los de Supabase llegan con el
+destacado que decide el panel al aprobar: los 20 primeros aprobados, y después los que eligieron destacado.
 """
 import json
 import os
 import re
+import urllib.request
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from . import src_destacados
 from .classify import CATEGORY_KEYS
-from .util import PERMANENT_SUBTYPE, event, iso, today
+from .util import PERMANENT_SUBTYPE, PROVINCIAS, event, iso, today
 
 NAME = "Organizadores"
 HOME = "https://planikaapp.com/promociona-tu-evento.html"
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "organizadores.json")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Lo aprobado en el panel (Supabase, con la clave pública: solo devuelve lo publicado, sin correos). Solo se consulta
+# donde PLANIKA_ORGANIZADORES_SUPABASE=1 (la actualización de la web); las pruebas y las copias locales no salen a la red.
+API = "https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/"
+KEY = "sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF"  # clave pública de la web
+PLANES = {"gratis": "Publicar gratis", "destacado": "Destacado (5 €)", "destacado_instagram": "Destacado + Instagram (12 €)",
+          "bono": "Bono de 5 destacados (20 €)"}
+PROV = {c: n for c, n, _ in PROVINCIAS}
+PLACE_FEATURED_DAYS = 30
+
+
+def approved():
+    """Envíos aprobados en el panel: [{sub_id, decided_at, featured, plan, data}]. Lanza si Supabase no responde."""
+    req = urllib.request.Request(API + "approved_events", data=b"{}", method="POST",
+                                 headers={"apikey": KEY, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = json.load(r)
+    if not isinstance(rows, list):
+        raise ValueError("approved_events no devuelve una lista")
+    return rows
+
+
+def from_submission(row, checked=None):
+    """Un envío aprobado -> entrada como las de data/organizadores.json. Nunca lleva el correo del organizador."""
+    d = row.get("data") or {}
+    url = d.get("url") or d.get("tickets_url") or ""
+    lugar = d.get("kind") == "lugar"  # local abierto todo el año (escape room, parque de bolas…): sin fechas
+    decided = str(row.get("decided_at") or "")[:10]
+    out = {
+        "id": "org-" + str(row["sub_id"])[:8],
+        "kind": "lugar" if lugar else "",
+        "title": d.get("title") or "",
+        "start": "" if lugar else d.get("start") or "",
+        "end": "" if lugar else d.get("end") or d.get("start") or "",
+        "time": "" if lugar else d.get("time") or "",
+        "horario": d.get("horario") or "",
+        "city": d.get("city") or "",
+        "province": PROV.get(d.get("province_code") or "", ""),
+        "venue": d.get("venue") or "",
+        "address": d.get("address") or "",
+        "description": d.get("description") or "",
+        "category": d.get("category") or "otros",
+        "price": d.get("price") or "",
+        "free": bool(d.get("free")),
+        "url": url,
+        "tickets_url": d.get("tickets_url") or "",
+        "image": d.get("image") or "",
+        "organizer": d.get("organizer") or "",
+        "plan": row.get("plan") or "gratis",
+        "destacado": bool(row.get("featured")),
+        "refs": [url] if url else [],
+        "checked": checked or decided or iso(today()),
+    }
+    if out["destacado"] and lugar and _DATE.match(decided):
+        out["destacado_hasta"] = iso(date.fromisoformat(decided) + timedelta(days=PLACE_FEATURED_DAYS))
+    keep = ("id", "title", "url", "province", "checked") + (() if lugar else ("start",))
+    return {k: v for k, v in out.items() if v not in ("", None) or k in keep}
 
 
 def load(path=None):
@@ -72,10 +131,18 @@ def is_featured(raw, now=None):
     return bool(until) and now <= until
 
 
-def fetch(log):
+def from_supabase():
+    """Lo aprobado en el panel, en formato de entrada; [] donde no se consulta Supabase."""
+    if os.environ.get("PLANIKA_ORGANIZADORES_SUPABASE") != "1":
+        return []
+    return [from_submission(r) for r in approved()]
+
+
+def fetch(log, rows=None):
+    """rows: lo aprobado en el panel (por defecto, from_supabase()); se suma a lo que haya en el fichero."""
     out, seen, skipped = [], set(), 0
     now = iso(today())
-    for raw in load():
+    for raw in load() + (from_supabase() if rows is None else [from_submission(r) for r in rows]):
         bad = problems(raw)
         if bad or raw["id"] in seen:
             skipped += 1
@@ -111,6 +178,12 @@ def fetch(log):
 
 
 def replace_events(events, log=None):
-    """Quita la mezcla anterior de esta fuente y añade la versión de hoy."""
-    fresh = fetch(log or (lambda msg: None))
+    """Quita la mezcla anterior de esta fuente y añade la versión de hoy. Si Supabase no responde o el fichero está
+    roto, se queda la mezcla anterior: nunca se despublica nada por un fallo."""
+    log = log or (lambda msg: None)
+    try:
+        fresh = fetch(log)
+    except Exception as exc:  # noqa: BLE001
+        log("%s: se mantiene la mezcla anterior (%s)" % (NAME, exc))
+        return events
     return [e for e in events if e.get("source") != NAME] + fresh

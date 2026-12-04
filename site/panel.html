@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acceso · Planika</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffd23f">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body.pn-body{background:var(--cream,#fff8ec)}
+.pn{max-width:880px;margin:0 auto;padding:16px 14px 80px}
+.pn-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.pn-h h1{margin:0;font-size:24px;flex:1 1 auto}
+.pn-who{font-size:13px;font-weight:700;color:#5b556d;overflow-wrap:anywhere}
+.pn-box{background:var(--white);border:var(--b);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:16px;margin:0 0 16px}
+.pn-box h2{margin:0 0 8px;font-size:19px}
+.pn-box label{display:grid;gap:5px;font-weight:800;font-size:14px;margin:10px 0}
+.pn-box input{font:inherit;font-size:16px;padding:10px 12px;border:var(--b);border-radius:var(--r-in);background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.pn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pn-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.pn-tabs button,.pn-filter button{font:inherit;font-weight:800;font-size:14px;border:var(--b2);border-radius:999px;background:var(--white);color:var(--ink);padding:7px 13px;cursor:pointer}
+.pn-tabs button.on,.pn-filter button.on{background:var(--ink);color:var(--yellow)}
+.pn-filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pn-n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--pink,#ff3d81);color:#fff;font-size:12px;line-height:18px;text-align:center}
+.pn-card{background:var(--white);border:var(--b);border-radius:var(--r);box-shadow:5px 5px 0 var(--ink);padding:14px;margin:0 0 14px}
+.pn-card.st-approved{background:#effcf9}.pn-card.st-discarded{background:#f4f2f6;opacity:.85}
+.pn-card h3{margin:4px 0 6px;font-size:18px;overflow-wrap:anywhere}
+.pn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#5b556d}
+.pn-st{font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.pn-feat{display:inline-block;background:var(--ink);color:var(--yellow);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:900;letter-spacing:.05em;margin-left:6px}
+.pn-meta{margin:3px 0;font-size:14px;overflow-wrap:anywhere}
+.pn-card details{margin:8px 0 0;font-size:14px}.pn-card details p{white-space:pre-wrap;margin:6px 0 0}
+.pn-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pn-hint{font-size:13px;font-weight:700;color:#5b556d;width:100%}
+.pn-ask{width:100%;background:var(--yellow);border:var(--b2);border-radius:var(--r-in);padding:10px;font-weight:800;font-size:14px}
+.pn-ask .pn-row{margin-top:8px}
+.pn-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.pn-kpi{background:var(--white);border:var(--b2);border-radius:var(--r-in);padding:10px 12px}
+.pn-kpi b{display:block;font-size:26px;letter-spacing:-.02em}.pn-kpi span{font-size:13px;font-weight:700;color:#5b556d}
+.pn-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--white);border:var(--b2);border-radius:var(--r-in);overflow:hidden}
+.pn-table th,.pn-table td{padding:7px 8px;border-bottom:1px solid #e8e3d6;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.pn-table th{background:#fff3c4;font-size:12.5px}
+.pn-scroll{overflow-x:auto}
+@media (max-width:640px){
+  .pn-table thead{display:none}
+  .pn-table,.pn-table tbody,.pn-table tr,.pn-table td{display:block;width:100%;box-sizing:border-box}
+  .pn-table tr{border-bottom:2px solid #e8e3d6;padding:6px 0}
+  .pn-table td{display:flex;gap:10px;justify-content:space-between;border:0;padding:3px 10px;text-align:right}
+  .pn-table td::before{content:attr(data-l);font-weight:800;color:#5b556d;text-align:left;flex:0 0 auto}
+  .pn-table td:first-child{font-weight:800;text-align:left}
+  .pn-table td:first-child::before{content:none}
+}
+.pn-empty{padding:18px;text-align:center;font-weight:700;color:#5b556d}
+.pn-msg{padding:10px 12px;border-radius:var(--r-in);font-weight:800;margin:10px 0}
+.pn-msg.err{background:#ffe3ee;border:2px solid #ff3d81}.pn-msg.ok{background:#e3faf6;border:2px solid #1fa99b}
+.pn-chart{width:100%;height:auto;display:block;margin:4px 0 14px}
+.pn-list{margin:0;padding-left:18px;font-size:14px}.pn-list li{margin:3px 0;overflow-wrap:anywhere}
+.pn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+#pnToast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;max-width:92vw;z-index:50;font-size:14px}
+</style>
+</head>
+<body class="pn-body">
+<main class="pn">
+  <header class="pn-h">
+    <h1 id="pnTitle">🔒 Planika</h1>
+    <span class="pn-who" id="pnWho"></span>
+    <button type="button" class="btn" id="pnRefresh" hidden>↻ Actualizar</button>
+    <button type="button" class="btn" id="pnOut" hidden>Salir</button>
+  </header>
+
+  <section class="pn-box" id="pnLogin" hidden>
+    <h2>Acceso privado</h2>
+    <p class="pn-meta">Escribe tu correo. Si tiene acceso, te llegará un código de 6 cifras.</p>
+    <form id="pnAsk"><label>Correo<input type="email" id="pnEmail" autocomplete="email" required></label>
+      <button type="submit" class="btn primary">Enviar el código</button></form>
+    <form id="pnVerify" hidden><label>Código de 6 cifras<input type="text" id="pnCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+      <div class="pn-row"><button type="submit" class="btn primary">Entrar</button><button type="button" class="btn" id="pnOther">Otro correo</button></div></form>
+    <div id="pnLoginMsg"></div>
+  </section>
+
+  <section class="pn-box" id="pnDenied" hidden>
+    <h2>Esta cuenta no tiene acceso</h2>
+    <button type="button" class="btn" id="pnRetry">Probar con otro correo</button>
+  </section>
+
+  <nav class="pn-tabs" id="pnTabs" hidden>
+    <button type="button" data-tab="envios" class="on">📥 Envíos <span class="pn-n" id="pnPend" hidden></span></button>
+    <button type="button" data-tab="orgs">👤 Quién publica</button>
+    <button type="button" data-tab="cuentas">🔑 Cuentas</button>
+    <button type="button" data-tab="visitas">📈 Visitas</button>
+  </nav>
+  <div id="pnMsg"></div>
+  <section id="pnView"></section>
+</main>
+<div id="pnToast" hidden role="status"></div>
+<script src="panel.js"></script>
+</body></html>

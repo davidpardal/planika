@@ -182,8 +182,8 @@ _PAGE = """<!doctype html>
 """
 
 
-# «Publica tu evento»: formulario propio (los envíos se guardan en Supabase con submit_event y se aprueban al fusionar
-# el PR diario de tools/organizadores.py), precios de los destacados, un ejemplo real y cifras del día.
+# «Publica tu evento»: formulario propio (los envíos se guardan en Supabase con submit_event, avisan por correo y se
+# aprueban en el panel, planikaapp.com/panel.html), precios de los destacados, un ejemplo real y cifras del día.
 PROMO_API = "https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/submit_event"
 PROMO_KEY = "sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF"  # clave pública: solo llama a funciones con validación
 PRICES = [  # (opción del formulario, nombre, precio, qué incluye)
@@ -246,7 +246,7 @@ _PROMO = """<!doctype html>
 <form class="find" action="./" method="get" role="search"><input type="search" name="q" placeholder="Nombre del evento o del local" aria-label="Buscar tu evento" required><button class="btn" type="submit">Buscar</button></form>
 <h2 id="precios" style="margin:26px 0 10px">Precios</h2>
 <div class="pr-grid">%(prices)s</div>
-<p class="launch">🚀 Lanzamiento: los 10 primeros destacados son gratis. Elige «Destacado» en el formulario y te escribimos.</p>
+<p class="launch">🚀 Lanzamiento: los 20 primeros eventos aprobados salen destacados gratis, elijas la opción que elijas.</p>
 <p class="src">Precios por evento, IVA incluido. El pago de los destacados se activará muy pronto; hasta entonces, te contamos cómo hacerlo por correo. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
 <h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
 <form class="pf" id="pf" novalidate>
@@ -342,7 +342,7 @@ _PROMO = """<!doctype html>
 
 _FAQ = [
     ("¿Cuánto cuesta publicar un evento en Planika?",
-     "Publicar es gratis: tu evento tiene ficha propia y aparece en los listados de su provincia y su categoría. Si quieres más visibilidad, destacarlo cuesta 5 € (por evento, o 30 días si es un local) (12 € con Instagram, o 20 € un bono de 5). Los 10 primeros destacados son gratis."),
+     "Publicar es gratis: tu evento tiene ficha propia y aparece en los listados de su provincia y su categoría. Si quieres más visibilidad, destacarlo cuesta 5 € (por evento, o 30 días si es un local) (12 € con Instagram, o 20 € un bono de 5). Los 20 primeros eventos aprobados salen destacados gratis."),
     ("¿Qué es un evento destacado?",
      "Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento. Al terminar te mandamos cuántas veces apareció en Google y cuántos clics tuvo."),
     ("¿Puedo publicar mi escape room, parque de bolas, spa o bodega?",
@@ -946,7 +946,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
 
     def upcoming(items):
         # Primero la agenda con fecha; después las visitas permanentes.
-        # Los destacados (pagados por el organizador) van primero; después la agenda con fecha y al final lo permanente.
+        # Los destacados (aprobados en el panel: lanzamiento o de pago) van primero; después la agenda con fecha y al final lo permanente.
         return sorted(items, key=lambda e: (0 if e.get("featured") else 1, 1 if is_permanent(e) else 0, max(e["start"], t0),
                                             e.get("time") or "99", e.get("title") or ""))
 

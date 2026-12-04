@@ -39,6 +39,8 @@ jobs:
           PLANIKA_LLM: ${{ vars.PLANIKA_LLM || 'off' }}
           # Segundos como máximo para buscar en OpenStreetMap las salas nuevas (1 consulta por segundo)
           PLANIKA_GEO_BUDGET: "120"
+          # Lo aprobado en el panel (planikaapp.com/panel.html) se lee de Supabase con la clave pública
+          PLANIKA_ORGANIZADORES_SUPABASE: "1"
         run: python3 fetch_events.py --days 180
       - name: Guardar datos actualizados en el repositorio
         run: |
