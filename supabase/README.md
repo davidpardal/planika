@@ -6,6 +6,12 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
 
 - `aviso_envios.sql`: con cada envío de «Publica tu evento», un correo a planikaapp.com@gmail.com (Brevo vía pg_net; la
   clave y el remitente van en Supabase Vault, nunca aquí). Se prueba con `node tests/js/sql_aviso.mjs`.
+- `confirmacion_envios.sql`: correo automático «Hemos recibido tu evento» a quien envía el formulario (Brevo, con la
+  misma clave y remitente de Vault), en HTML y texto. Firman David y Ion, con el logotipo (`site/email-logo.png`, se
+  genera con `tools/email_logo.py`), la web y el Instagram; «responder a» es el buzón de Planika. Contra el abuso (el
+  formulario no comprueba que el correo sea de quien lo escribe): uno al día por dirección, 50 al día en total, sin la
+  descripción ni enlaces del envío, quitando lo que parezca un enlace y escapando el HTML. Se prueba con
+  `node tests/js/sql_confirmacion.mjs`.
 - `panel.sql`: el panel de administración (planikaapp.com/panel.html), privado. Añade a `event_submissions` el estado
   (pendiente, aprobado, descartado) y si sale destacado; la tabla `admins` (correos con acceso: se rellena al aplicar,
   nunca en el repositorio, que es público; vacía, nadie entra) y las funciones

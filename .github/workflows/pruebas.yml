@@ -44,4 +44,4 @@ jobs:
       - name: Cuentas en la nube, dos móviles (Chromium)
         run: python3 tests/js/e2e_cuentas.py /tmp/e2e-cuentas
       - name: Migraciones de Supabase en un Postgres en memoria (PGlite)
-        run: cd tests/js && node sql_check.mjs && node sql_aviso.mjs && node sql_panel.mjs
+        run: cd tests/js && node sql_check.mjs && node sql_aviso.mjs && node sql_panel.mjs && node sql_confirmacion.mjs

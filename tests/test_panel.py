@@ -76,6 +76,17 @@ class TestPanelEstatico(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(ROOT, "tools", "organizadores.py")), "el flujo de issues/PR ya no existe")
         self.assertFalse(os.path.exists(os.path.join(ROOT, ".github", "workflows", "organizadores.yml")))
 
+    def test_confirmation_email_is_tested_and_announced(self):
+        self.assertIn("node sql_confirmacion.mjs", read(".github", "workflows", "pruebas.yml"))
+        sql = read("supabase", "confirmacion_envios.sql")
+        self.assertIn("David y Ion", sql)
+        self.assertIn("https://planikaapp.com/email-logo.png", sql)
+        self.assertTrue(os.path.exists(os.path.join(ROOT, "site", "email-logo.png")), "el logotipo de la firma está publicado")
+        self.assertIn("https://www.instagram.com/planikaapp/", sql)
+        for page in (read("planes", "publish.py"), read("site", "promociona-tu-evento.html")):
+            self.assertIn("Te hemos mandado un correo de confirmación", page)
+        self.assertIn("correo automático de confirmación", read("site", "privacidad.html"))
+
     def test_hourly_publish_only_reads_public_data(self):
         wf = read(".github", "workflows", "aprobados.yml")
         self.assertIn("submissions_changed_at", wf)

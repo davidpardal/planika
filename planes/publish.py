@@ -276,7 +276,7 @@ _PROMO = """<!doctype html>
 </form>
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
 <ol>
-<li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local.</li>
+<li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
 <li><strong>Lo revisamos</strong> a mano para evitar spam y errores. Si falta algo, te escribimos.</li>
 <li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan.</li>
 </ol>
@@ -320,7 +320,7 @@ _PROMO = """<!doctype html>
       .then(function (r) {
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
         f.reset(); setKind();
-        show('¡Recibido! (referencia ' + r.j + '). Lo revisamos y normalmente está publicado en 24–48 horas. Si falta algo, te escribimos.', true);
+        show('¡Recibido! (referencia ' + r.j + '). Te hemos mandado un correo de confirmación (mira también en Spam). Lo revisamos y normalmente está publicado en 24–48 horas.', true);
         try { if (window.gtag) gtag('event', 'publica_evento_enviado', { plan: p.plan }); } catch (e) {}
       })
       .catch(function (e) {
