@@ -6,5 +6,21 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
 
 - `aviso_envios.sql`: con cada envío de «Publica tu evento», un correo a planikaapp.com@gmail.com (Brevo vía pg_net; la
   clave y el remitente van en Supabase Vault, nunca aquí). Se prueba con `node tests/js/sql_aviso.mjs`.
+- `panel.sql`: el panel de administración (planikaapp.com/panel.html), privado. Añade a `event_submissions` el estado
+  (pendiente, aprobado, descartado) y si sale destacado; la tabla `admins` (correos con acceso: se rellena al aplicar,
+  nunca en el repositorio, que es público; vacía, nadie entra) y las funciones
+  `is_admin`, `admin_overview` y `admin_decide` (solo para esas cuentas, con el correo confirmado); `approved_events` y
+  `submissions_changed_at` (públicas, sin correos) para publicar lo aprobado; y el borrado a los 6 meses (se quedan los
+  aprobados vigentes, sin correo). Regla de destacados: los 20 primeros aprobados salen destacados; después, solo los
+  que eligen una opción de pago. El formulario del panel no crea cuentas (`create_user: false`) ni dice qué correos
+  tienen acceso; una cuenta sin permiso se cierra al entrar y la sesión caduca a los 7 días. Se prueba con
+  `node tests/js/sql_panel.mjs` y `python3 tests/js/e2e_panel.py`.
+- `functions/panel-visitas/`: función de Supabase con las cifras de Google Analytics para la pestaña «Visitas» del
+  panel. Comprueba el permiso con `is_admin` (se despliega con `verify_jwt = false`). Necesita dos secretos de Edge
+  Functions: `GA_SERVICE_ACCOUNT` (la clave JSON de una cuenta de servicio de Google Cloud con la Google Analytics
+  Data API activada, añadida como «Lector» en la propiedad de GA) y `GA_PROPERTY_ID` (el número de la propiedad, no el
+  `G-…`). Sin ellos, el panel explica qué falta. Se prueba con `node --test tests/js/panel_visitas.test.mjs`.
+- Publicar lo aprobado: `.github/workflows/aprobados.yml` mira cada hora `submissions_changed_at` y, si hay decisiones
+  nuevas, lanza `update.yml`, que lee `approved_events` (`planes/src_organizadores.py`).
 - Antes de aplicar una migración nueva, pruébala: `cd tests/js && npm i --no-save @electric-sql/pglite@0.2 && node sql_check.mjs` (Postgres en memoria con PGlite).
 - Cuentas y copia en la nube: ver [`docs/cuentas.md`](../docs/cuentas.md).

@@ -1,0 +1,309 @@
+/* Planika · panel de administración (planikaapp.com/panel.html).
+ *
+ * Privado:
+ * - Todo lo comprueba el servidor: las funciones admin_* de supabase/panel.sql y la función panel-visitas solo
+ *   responden a las cuentas de la tabla admins con el correo confirmado. Sin eso, esta página no recibe ni un dato.
+ * - El formulario no crea cuentas ni dice si un correo tiene acceso: solo llega código a cuentas que ya existen y la
+ *   respuesta es siempre la misma. Una cuenta sin permiso se cierra al momento.
+ * - La sesión es propia de esta página (no toca «Mis planes») y caduca a los 7 días: después, código otra vez.
+ * - Envíos de «Publica tu evento»: aprobar (se publica en la web en la hora siguiente; los 20 primeros y los que
+ *   eligen destacado salen DESTACADOS), descartar, quitar de la web o devolver a pendiente.
+ * - Quién publica (por correo), las cuentas registradas (las anónimas, solo en cifras) y las visitas de Google Analytics
+ *   (función panel-visitas de Supabase, si está configurada).
+ */
+(function () {
+  'use strict';
+  var API = window.PLANIKA_SUPABASE_URL || 'https://rqjrrdtdscvcimwzrwxj.supabase.co';
+  var KEY = window.PLANIKA_SUPABASE_KEY || 'sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF';  // clave pública (RLS)
+  var LS = 'planika_panel_auth', LS_MAIL = 'planika_panel_mail', MAX_AGE = 7 * 864e5;
+  var SELF = location.origin + location.pathname;
+  var $ = function (id) { return document.getElementById(id); };
+  var auth = load(LS), data = null, tab = 'envios', filter = 'pending', asking = null, visits = null;
+  var PLANES = { gratis: 'Publicar gratis', destacado: 'Destacado (5 €)', destacado_instagram: 'Destacado + Instagram (12 €)', bono: 'Bono de 5 destacados (20 €)' };
+  var CATS = { musica: '🎵 Música', escena: '🎭 Teatro y escena', expos: '🖼️ Exposiciones', cine: '🎬 Cine', deporte: '⚽ Deporte',
+    gastro: '🍷 Gastronomía y mercados', infantil: '🧸 Infantil', navidad: '🎄 Navidad', fiestas: '🎉 Fiestas', naturaleza: '🌿 Naturaleza',
+    charlas: '📚 Charlas y talleres', ocio: '🔐 Escape rooms y ocio', parques: '🛝 Parques infantiles', aventura: '🧗 Aventura',
+    bienestar: '🧖 Bienestar', experiencias: '🍇 Bodegas y experiencias', otros: '✨ Otros' };
+
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function url(u) { return /^https?:\/\//i.test(u || '') ? esc(u) : ''; }  // solo enlaces web: nada de javascript: ni similares
+  function toast(t) { var el = $('pnToast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 3500); }
+  function msg(t, ok) { $('pnMsg').innerHTML = t ? '<div class="pn-msg ' + (ok ? 'ok' : 'err') + '" role="alert">' + esc(t) + '</div>' : ''; }
+  var fmtDT = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+  var fmtD = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  function when(ts) { return ts ? fmtDT.format(new Date(ts)) : '—'; }
+  function day(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? fmtD.format(new Date(iso + 'T00:00:00Z')) : ''; }
+
+  // ---------------------------------------------------------------- Supabase (Auth y funciones)
+  function http(method, path, body, token) {
+    var h = { apikey: KEY, 'Content-Type': 'application/json' };
+    if (token) h.Authorization = 'Bearer ' + token;
+    return fetch(API + path, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+        if (!r.ok) { var e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || 'HTTP ' + r.status); e.status = r.status; throw e; }
+        return j;
+      });
+    });
+  }
+  function adopt(s) {
+    var u = s.user || {};
+    auth = { at: s.access_token, rt: s.refresh_token, exp: Date.now() + (s.expires_in || 3600) * 1000, email: u.email || (auth && auth.email) || '',
+      since: (auth && auth.since) || Date.now() };
+    save(LS, auth);
+  }
+  function expired() { return !auth || !auth.since || Date.now() - auth.since > MAX_AGE; }
+  function forget() {
+    var t = auth && auth.at;
+    auth = null; save(LS, null); data = null; visits = null;
+    if (t) http('POST', '/auth/v1/logout', {}, t).catch(function () { /* da igual */ });
+  }
+  function token() {
+    if (auth && expired()) forget();
+    if (!auth) return Promise.resolve(null);
+    if (auth.exp - 60000 > Date.now()) return Promise.resolve(auth.at);
+    return http('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: auth.rt }).then(function (s) { adopt(s); return auth.at; }, function (e) {
+      if (e.status >= 400 && e.status < 500) { auth = null; save(LS, null); return null; }
+      throw e;
+    });
+  }
+  function rpc(fn, args) {
+    return token().then(function (t) { if (!t) { var e = new Error('sin sesión'); e.status = 401; throw e; } return http('POST', '/rest/v1/rpc/' + fn, args || {}, t); });
+  }
+
+  // ---------------------------------------------------------------- entrar y salir
+  function showLogin() {
+    $('pnTitle').textContent = '🔒 Planika';
+    $('pnLogin').hidden = false; $('pnDenied').hidden = true; $('pnTabs').hidden = true; $('pnView').innerHTML = '';
+    $('pnOut').hidden = true; $('pnRefresh').hidden = true; $('pnWho').textContent = '';
+    var m = load(LS_MAIL);
+    var waiting = m && Date.now() - m.at < 3600e3;
+    $('pnAsk').hidden = !!waiting; $('pnVerify').hidden = !waiting;
+    if (waiting) { $('pnLoginMsg').innerHTML = '<p class="pn-meta">Si <b>' + esc(m.email) + '</b> tiene acceso, te llega un código. Mira también en Spam.</p>'; $('pnCode').focus(); }
+  }
+  $('pnAsk').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = $('pnEmail').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('pnLoginMsg').innerHTML = '<div class="pn-msg err">Ese correo no es válido.</div>'; return; }
+    // create_user: false → nunca crea una cuenta. Pase lo que pase se responde igual, para no desvelar qué correos
+    // existen; solo se avisa si hay demasiados intentos.
+    var go = function () { save(LS_MAIL, { email: email, at: Date.now() }); showLogin(); };
+    http('POST', '/auth/v1/otp?redirect_to=' + encodeURIComponent(SELF), { email: email, create_user: false }).then(go, function (e) {
+      if (e.status === 429) { $('pnLoginMsg').innerHTML = '<div class="pn-msg err">Demasiados intentos. Espera unos minutos.</div>'; return; }
+      go();
+    });
+  });
+  $('pnVerify').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var m = load(LS_MAIL), code = $('pnCode').value.replace(/\D/g, '');
+    if (!m || code.length < 6) return;
+    http('POST', '/auth/v1/verify', { type: 'email', email: m.email, token: code }).then(function (s) {
+      save(LS_MAIL, null); adopt(s); $('pnCode').value = ''; $('pnLoginMsg').innerHTML = ''; start();
+    }, function () { $('pnLoginMsg').innerHTML = '<div class="pn-msg err">Código incorrecto o caducado.</div>'; });
+  });
+  $('pnOther').addEventListener('click', function () { save(LS_MAIL, null); $('pnLoginMsg').innerHTML = ''; showLogin(); });
+  $('pnOut').addEventListener('click', function () { forget(); showLogin(); });
+  $('pnRetry').addEventListener('click', function () { $('pnDenied').hidden = true; showLogin(); });
+  $('pnRefresh').addEventListener('click', function () { visits = null; refresh(); });
+  // Vuelta desde el enlace del correo (#access_token=…): se entra igual que con el código
+  function fromLink() {
+    if (!/access_token=/.test(location.hash)) return Promise.resolve();
+    var q = new URLSearchParams(location.hash.slice(1));
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* */ }
+    var at = q.get('access_token');
+    return http('GET', '/auth/v1/user', undefined, at).then(function (u) {
+      save(LS_MAIL, null);
+      adopt({ access_token: at, refresh_token: q.get('refresh_token'), expires_in: +q.get('expires_in') || 3600, user: u });
+    }, function () { /* enlace caducado: se pide el código */ });
+  }
+
+  function start() {
+    if (auth && expired()) forget();
+    if (!auth) { showLogin(); return; }
+    $('pnLogin').hidden = true;
+    rpc('is_admin').then(function (ok) {
+      if (ok !== true) {  // cuenta sin permiso: se cierra la sesión al momento y no se pinta nada
+        forget(); $('pnLogin').hidden = true; $('pnDenied').hidden = false; $('pnTabs').hidden = true; $('pnView').innerHTML = ''; return;
+      }
+      $('pnTitle').textContent = '⚙️ Panel de Planika'; $('pnWho').textContent = auth.email; $('pnOut').hidden = false;
+      $('pnDenied').hidden = true; $('pnTabs').hidden = false; $('pnRefresh').hidden = false;
+      refresh();
+    }, function (e) {
+      if (e.status === 401) { auth = null; save(LS, null); showLogin(); return; }
+      msg('No se ha podido comprobar el acceso: ' + e.message);
+    });
+  }
+  function refresh() {
+    return rpc('admin_overview').then(function (d) { data = d; msg(''); render(); }, function (e) {
+      if (e.status === 401) { auth = null; save(LS, null); showLogin(); return; }
+      msg('No se han podido cargar los datos: ' + e.message);
+    });
+  }
+
+  // ---------------------------------------------------------------- pestañas
+  $('pnTabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-tab]'); if (!b) return;
+    tab = b.dataset.tab; asking = null; render();
+  });
+  function render() {
+    if (!data) return;
+    $('pnTabs').querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    var pend = data.submissions.filter(function (s) { return s.status === 'pending'; }).length;
+    $('pnPend').hidden = !pend; $('pnPend').textContent = pend;
+    var html = tab === 'envios' ? renderEnvios() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
+    $('pnView').innerHTML = html;
+  }
+
+  // ---- Envíos
+  var ST = { pending: 'Pendiente', approved: 'Aprobado', discarded: 'Descartado' };
+  function willFeature(s) { return data.launch_left > 0 || s.plan !== 'gratis'; }
+  function card(s) {
+    var d = s.data || {}, lugar = d.kind === 'lugar';
+    var whenTxt = lugar ? '🏠 Local abierto todo el año' + (d.horario ? ' · ' + esc(d.horario) : '')
+      : '📅 ' + esc(day(d.start)) + (d.end && d.end !== d.start ? ' → ' + esc(day(d.end)) : '') + (d.time ? ' · ' + esc(d.time) : '');
+    var where = [d.venue, d.address, d.city].filter(Boolean).map(esc).join(' · ');
+    var links = [['Web', d.url], ['Entradas', d.tickets_url], ['Imagen', d.image]].filter(function (x) { return url(x[1]); })
+      .map(function (x) { return '<a href="' + url(x[1]) + '" target="_blank" rel="noopener nofollow">' + x[0] + ' ↗</a>'; }).join(' · ');
+    var act = '';
+    if (asking && asking.id === s.id) {
+      var q = asking.to === 'approved' ? '¿Aprobar y publicar «' + esc(d.title) + '»?' + (willFeature(s) ? ' Saldrá DESTACADO.' : ' Saldrá sin destacar.')
+        : asking.to === 'discarded' ? (s.status === 'approved' ? '¿Quitar «' + esc(d.title) + '» de la web?' : '¿Descartar «' + esc(d.title) + '»?')
+          : '¿Devolver «' + esc(d.title) + '» a pendiente?' + (s.status === 'approved' ? ' Se quita de la web.' : '');
+      act = '<div class="pn-ask">' + q + '<div class="pn-row"><button type="button" class="btn primary" data-yes="' + esc(s.id) + '">Sí</button>' +
+        '<button type="button" class="btn" data-no>Cancelar</button></div></div>';
+    } else if (s.status === 'pending') {
+      act = '<button type="button" class="btn primary" data-do="approved" data-id="' + esc(s.id) + '">✓ Aprobar</button>' +
+        '<button type="button" class="btn" data-do="discarded" data-id="' + esc(s.id) + '">✕ Descartar</button>' +
+        '<span class="pn-hint">' + (willFeature(s) ? (s.plan !== 'gratis' ? '⭐ Eligió destacado: saldrá DESTACADO.' : '⭐ Lanzamiento: saldrá DESTACADO (quedan ' + data.launch_left + ' de 20).') : 'Saldrá sin destacar (ya hay 20 de lanzamiento).') + '</span>';
+    } else if (s.status === 'approved') {
+      act = '<button type="button" class="btn" data-do="discarded" data-id="' + esc(s.id) + '">Quitar de la web</button>' +
+        '<button type="button" class="btn" data-do="pending" data-id="' + esc(s.id) + '">Volver a pendiente</button>';
+    } else {
+      act = '<button type="button" class="btn" data-do="approved" data-id="' + esc(s.id) + '">✓ Aprobar</button>' +
+        '<button type="button" class="btn" data-do="pending" data-id="' + esc(s.id) + '">Volver a pendiente</button>';
+    }
+    return '<article class="pn-card st-' + esc(s.status) + '" data-sub="' + esc(s.id) + '">' +
+      '<div class="pn-top"><span><span class="pn-st">' + ST[s.status] + '</span>' + (s.status === 'approved' && s.featured ? '<span class="pn-feat">⭐ Destacado</span>' : '') +
+      (s.decided_at ? ' · ' + esc(when(s.decided_at)) : '') + '</span><span>#' + esc(s.ref) + ' · recibido ' + esc(when(s.created_at)) + '</span></div>' +
+      '<h3>' + esc(d.title) + '</h3>' +
+      '<p class="pn-meta">' + whenTxt + '</p>' +
+      (where ? '<p class="pn-meta">📍 ' + where + (d.province_code ? ' (provincia ' + esc(d.province_code) + ')' : '') + '</p>' : '') +
+      '<p class="pn-meta">' + esc(CATS[d.category] || d.category || '') + ' · 💶 ' + (d.free ? 'Gratis' : esc(d.price || 'sin precio')) + ' · Opción: <b>' + esc(PLANES[s.plan] || s.plan) + '</b></p>' +
+      '<p class="pn-meta">👤 ' + esc(d.organizer || 'Sin nombre') + (s.email ? ' · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '') + '</p>' +
+      (links ? '<p class="pn-meta">' + links + '</p>' : '') +
+      (d.description ? '<details><summary>Descripción</summary><p>' + esc(d.description) + '</p></details>' : '') +
+      '<div class="pn-act">' + act + '</div></article>';
+  }
+  function renderEnvios() {
+    var n = { pending: 0, approved: 0, discarded: 0 };
+    data.submissions.forEach(function (s) { n[s.status]++; });
+    var list = data.submissions.filter(function (s) { return filter === 'all' || s.status === filter; });
+    var f = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['discarded', 'Descartados'], ['all', 'Todos']].map(function (x) {
+      return '<button type="button" data-filter="' + x[0] + '"' + (filter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + (x[0] === 'all' ? data.submissions.length : n[x[0]]) + ')</button>';
+    }).join('');
+    return '<div class="pn-filter">' + f + '</div>' +
+      '<p class="pn-meta">⭐ Destacados de lanzamiento: quedan <b>' + data.launch_left + '</b> de 20. Lo aprobado sale en la web en la hora siguiente.</p>' +
+      (list.length ? list.map(card).join('') : '<div class="pn-box pn-empty">' + (filter === 'pending' ? 'No hay envíos pendientes. 🎉' : 'No hay envíos aquí.') + '</div>');
+  }
+  $('pnView').addEventListener('click', function (ev) {
+    var f = ev.target.closest('[data-filter]');
+    if (f) { filter = f.dataset.filter; asking = null; render(); return; }
+    var b = ev.target.closest('[data-do]');
+    if (b) { asking = { id: b.dataset.id, to: b.dataset.do }; render(); return; }
+    if (ev.target.closest('[data-no]')) { asking = null; render(); return; }
+    var y = ev.target.closest('[data-yes]');
+    if (y && asking) {
+      var a = asking; asking = null; y.disabled = true;
+      rpc('admin_decide', { p_id: a.id, p_status: a.to }).then(function (r) {
+        toast(r.status === 'approved' ? (r.featured ? '✓ Aprobado y DESTACADO: sale en la web en la próxima hora' : '✓ Aprobado: sale en la web en la próxima hora')
+          : r.status === 'discarded' ? 'Descartado' : 'Vuelve a pendiente');
+        return refresh();
+      }, function (e) { msg('No se ha podido guardar: ' + e.message); render(); });
+      return;
+    }
+    if (ev.target.closest('[data-load-visits]')) { visits = null; loadVisits(); }
+  });
+
+  // ---- Quién publica (por correo)
+  function renderOrgs() {
+    var by = {};
+    data.submissions.forEach(function (s) {
+      var k = s.email || '(sin correo)', o = by[k] || (by[k] = { email: s.email, names: {}, n: 0, pending: 0, approved: 0, discarded: 0, last: '' });
+      o.n++; o[s.status]++; if ((s.data || {}).organizer) o.names[s.data.organizer] = 1;
+      if (s.created_at > o.last) o.last = s.created_at;
+    });
+    var rows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return a.last < b.last ? 1 : -1; });
+    if (!rows.length) return '<div class="pn-box pn-empty">Todavía no ha publicado nadie.</div>';
+    return '<div class="pn-kpis"><div class="pn-kpi"><b>' + rows.length + '</b><span>organizadores</span></div><div class="pn-kpi"><b>' + data.submissions.length + '</b><span>envíos</span></div></div>' +
+      '<div class="pn-scroll"><table class="pn-table"><thead><tr><th>Correo</th><th>Organizador</th><th>Envíos</th><th>Aprob. / Desc. / Pend.</th><th>Último</th></tr></thead><tbody>' +
+      rows.map(function (o) {
+        return '<tr><td data-l="Correo">' + (o.email ? '<a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a>' : '—') + '</td><td data-l="Organizador">' + esc(Object.keys(o.names).join(', ') || '—') +
+          '</td><td data-l="Envíos">' + o.n + '</td><td data-l="Aprob. / Desc. / Pend.">' + o.approved + ' / ' + o.discarded + ' / ' + o.pending + '</td><td data-l="Último">' + esc(when(o.last)) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  // ---- Cuentas
+  function renderCuentas() {
+    var acc = data.accounts || [];
+    var weekAgo = Date.now() - 7 * 864e5, active = acc.filter(function (a) { return new Date(a.last_seen || a.last_sign_in_at || 0).getTime() > weekAgo; }).length;
+    return '<div class="pn-kpis"><div class="pn-kpi"><b>' + acc.length + '</b><span>cuentas con correo</span></div>' +
+      '<div class="pn-kpi"><b>' + active + '</b><span>con correo, activas en 7 días</span></div>' +
+      '<div class="pn-kpi"><b>' + data.anonymous + '</b><span>anónimas (copia en la nube sin correo)</span></div>' +
+      '<div class="pn-kpi"><b>' + data.anonymous_7d + '</b><span>anónimas activas en 7 días</span></div></div>' +
+      (acc.length ? '<div class="pn-scroll"><table class="pn-table"><thead><tr><th>Correo</th><th>Alta</th><th>Último acceso</th><th>Planes</th><th>Favoritos</th></tr></thead><tbody>' +
+        acc.map(function (a) {
+          var last = [a.last_seen, a.last_sign_in_at].filter(Boolean).sort().pop();
+          return '<tr><td data-l="Correo">' + esc(a.email) + (a.confirmed ? '' : ' <small>(sin confirmar)</small>') + '</td><td data-l="Alta">' + esc(when(a.created_at)) +
+            '</td><td data-l="Último acceso">' + esc(when(last)) + '</td><td data-l="Planes">' + (a.plans | 0) + '</td><td data-l="Favoritos">' + (a.favorites | 0) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="pn-box pn-empty">Todavía no hay cuentas con correo.</div>') +
+      '<p class="pn-meta">De quien visita la web sin cuenta no se guarda quién es: eso son las visitas, en cifras.</p>';
+  }
+
+  // ---- Visitas (Google Analytics, por la función panel-visitas)
+  function loadVisits() {
+    visits = { loading: true }; render();
+    token().then(function (t) {
+      return fetch(API + '/functions/v1/panel-visitas', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: '{}' })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }); });
+    }).then(function (j) { visits = j; render(); }, function (e) { visits = { error: e.message }; render(); });
+  }
+  function num(n) { return new Intl.NumberFormat('es-ES').format(n || 0); }
+  function chart(daily) {
+    if (!daily || !daily.length) return '';
+    var W = 600, H = 140, max = Math.max.apply(null, daily.map(function (d) { return d.users; }).concat([1])), bw = W / daily.length;
+    var bars = daily.map(function (d, k) {
+      var h = Math.round((d.users / max) * (H - 24));
+      return '<rect x="' + (k * bw + 1).toFixed(1) + '" y="' + (H - 16 - h) + '" width="' + (bw - 2).toFixed(1) + '" height="' + h + '" rx="2" fill="#1a1033"><title>' + esc(d.date) + ': ' + d.users + '</title></rect>';
+    }).join('');
+    return '<svg class="pn-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Usuarios por día, últimos 28 días">' + bars +
+      '<text x="0" y="' + (H - 2) + '" font-size="12" fill="#5b556d">' + esc(daily[0].date) + '</text><text x="' + W + '" y="' + (H - 2) + '" font-size="12" fill="#5b556d" text-anchor="end">' + esc(daily[daily.length - 1].date) + '</text>' +
+      '<text x="0" y="12" font-size="12" fill="#5b556d">máx. ' + max + '</text></svg>';
+  }
+  function list(rows, label, val) {
+    return rows && rows.length ? '<ol class="pn-list">' + rows.map(function (r) { return '<li>' + esc(r[label]) + ' · <b>' + num(r[val]) + '</b></li>'; }).join('') + '</ol>' : '<p class="pn-meta">Sin datos.</p>';
+  }
+  function renderVisitas() {
+    if (!visits) { setTimeout(loadVisits, 0); return '<div class="pn-box pn-empty">Cargando visitas…</div>'; }
+    if (visits.loading) return '<div class="pn-box pn-empty">Cargando visitas…</div>';
+    if (visits.error) return '<div class="pn-msg err">No se han podido cargar las visitas: ' + esc(visits.error) + '</div><button type="button" class="btn" data-load-visits>Reintentar</button>';
+    if (visits.configured === false) {
+      return '<div class="pn-box"><h2>Falta conectar Google Analytics</h2><p class="pn-meta">Para ver aquí las visitas hay que dar al panel permiso de lectura de Analytics:</p>' +
+        '<ol class="pn-list"><li>En Google Cloud, una cuenta de servicio con la «Google Analytics Data API» activada y su clave JSON.</li>' +
+        '<li>En Google Analytics › Administrar › Acceso a la propiedad, añadir el correo de esa cuenta de servicio como «Lector».</li>' +
+        '<li>En Supabase › Edge Functions › Secrets: <code>GA_SERVICE_ACCOUNT</code> (el JSON entero) y <code>GA_PROPERTY_ID</code> (el número de la propiedad).</li></ol></div>';
+    }
+    var t = visits.totals || {}, a = t.d7 || {}, b = t.d28 || {};
+    return '<div class="pn-kpis">' +
+      [[a.users, 'usuarios · 7 días'], [a.sessions, 'visitas · 7 días'], [a.views, 'páginas vistas · 7 días'], [b.users, 'usuarios · 28 días'], [b.sessions, 'visitas · 28 días'], [b.views, 'páginas vistas · 28 días']]
+        .map(function (k) { return '<div class="pn-kpi"><b>' + num(k[0]) + '</b><span>' + k[1] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="pn-box"><h2>Usuarios por día (28 días)</h2>' + chart(visits.daily) + '</div>' +
+      '<div class="pn-two"><div class="pn-box"><h2>Páginas más vistas</h2>' + list(visits.pages, 'path', 'views') + '</div>' +
+      '<div class="pn-box"><h2>De dónde llegan</h2>' + list(visits.sources, 'channel', 'sessions') + '</div>' +
+      '<div class="pn-box"><h2>Ciudades</h2>' + list(visits.cities, 'city', 'users') + '</div></div>' +
+      '<p class="pn-meta">Datos de Google Analytics (solo de quien acepta la analítica). Actualizado ' + esc(when(visits.at)) + '.</p>';
+  }
+
+  fromLink().then(start);
+})();

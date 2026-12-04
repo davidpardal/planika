@@ -70,7 +70,7 @@ assert.deepEqual(b.replyTo, { email: 'org@ejemplo.org' });
 assert.equal(b.subject, 'Planika · nuevo envío: Torneo de prueba');
 for (const s of ['referencia ' + ref, 'Tipo: Evento con fecha', 'Opción: Destacado (5 €)', 'Cuándo: ' + day(10) + ' · 10:00',
   'Dónde: Sala Uno · Calle Mayor 1 · Zamora · provincia 49', 'Tipo de plan: ocio', 'Precio: 5 €', 'Web: https://ejemplo.org/torneo',
-  'Organizador: Club de prueba · org@ejemplo.org', 'Un torneo de prueba con más de veinte letras.', 'Eventos+de+organizadores']) {
+  'Organizador: Club de prueba · org@ejemplo.org', 'Un torneo de prueba con más de veinte letras.', 'https://planikaapp.com/panel.html']) {
   assert.ok(b.textContent.includes(s), 'falta en el correo: ' + s + '\n' + b.textContent);
 }
 assert.ok(!b.textContent.includes('Entradas:') && !b.textContent.includes('Imagen:'), 'sin líneas vacías de lo que no hay');
