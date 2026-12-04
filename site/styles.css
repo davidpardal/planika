@@ -154,6 +154,21 @@ h1, h2 { letter-spacing: -.02em; }
 .pop2 { --c: var(--teal); }
 .pop3 { --c: var(--lilac); }
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px 24px; }
+/* Fila «⭐ Destacados» encima de la lista: se desliza de lado (con botones en ordenador) */
+.featrow { margin: 0 0 30px; }
+.featrow-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.featrow-head h2 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -.01em; }
+.featrow-n { font-weight: 800; font-size: 14px; background: var(--ink); color: var(--yellow); border-radius: 999px; padding: 2px 10px; }
+.featrow-nav { margin-left: auto; display: flex; gap: 8px; }
+.featrow-nav[hidden] { display: none; }
+.featrow-nav button { width: 44px; height: 44px; min-height: 0; padding: 0; border: var(--b); border-radius: 50%; background: var(--white); color: var(--ink);
+  font-size: 26px; line-height: 1; font-weight: 900; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.featrow-nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.featrow-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding: 4px 8px 16px 4px; margin: 0 -4px; scroll-padding-left: 4px; scrollbar-width: thin; }
+.featrow-track:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.featrow-track > .card { flex: 0 0 min(300px, 80vw); min-width: 0; scroll-snap-align: start; }
+.featrow-track > .card .desc, .featrow-track > .card .sessions, .featrow-track > .card .src { display: none; }
 .card {
   position: relative;
   background: var(--c, var(--yellow)); color: var(--ink); border: var(--b); border-radius: var(--r);

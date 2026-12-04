@@ -2127,6 +2127,24 @@
 "Destacado",
 "Featured"
 ],
+"Destacados": [
+"Nabarmenduak",
+"Destacats",
+"Destacados",
+"Featured"
+],
+"Destacados anteriores": [
+"Aurreko nabarmenduak",
+"Destacats anteriors",
+"Destacados anteriores",
+"Previous featured"
+],
+"Más destacados": [
+"Nabarmendu gehiago",
+"Més destacats",
+"Máis destacados",
+"More featured"
+],
 "Plan propio": [
 "Plan propioa",
 "Pla propi",

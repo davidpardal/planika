@@ -495,12 +495,14 @@
     if (state.days.length) from = s;
     return (s > from ? s : from) + '|' + pad(Math.min(99, e.sessions ? 0 : spanDays(e))) + '|' + (e.time || '99');
   }
-  function sorted(list) {
+  // featuredFirst: los destacados delante (los días del calendario). En la lista, los destacados van en su propia fila
+  // (renderFeatured) y la lista sigue en orden de fecha, cada uno en su sitio con su etiqueta.
+  function sorted(list, featuredFirst) {
     if (state.geo) return list.slice().sort(function (a, b) { return dist(a) - dist(b); });
     var out = list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).map(function (x) { return x[1]; });
-    // Destacados (aprobados en el panel: los 20 primeros de lanzamiento y los que eligen destacado): arriba de la lista que encajan con los filtros, como mucho 3, con su etiqueta
-    var top = out.filter(function (e) { return e.ft; }).slice(0, 3);
-    return top.length ? top.concat(out.filter(function (e) { return top.indexOf(e) < 0; })) : out;
+    if (!featuredFirst) return out;
+    var top = out.filter(function (e) { return e.ft; });
+    return top.length ? top.concat(out.filter(function (e) { return !e.ft; })) : out;
   }
 
   // ---------- tarjetas
@@ -537,10 +539,45 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
+  // Fila «⭐ Destacados» encima de la lista: todos los destacados que encajan con los filtros (aprobados en el panel:
+  // los 20 primeros del lanzamiento y los que eligen destacado), en orden de fecha, deslizando de lado.
+  function renderFeatured(list) {
+    var box = $('featured');
+    if (!box) return;
+    var ft = state.view === 'list' ? list.filter(function (e) { return e.ft; }) : [];
+    if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
+    need(ft);
+    $('featTrack').innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
+    $('featTrack').scrollLeft = 0;
+    $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
+    box.hidden = false;
+    featNav();
+  }
+  function featNav() {
+    var t = $('featTrack'), max = t.scrollWidth - t.clientWidth;
+    $('featNav').hidden = max <= 4;
+    $('featPrev').disabled = t.scrollLeft <= 4;
+    $('featNext').disabled = t.scrollLeft >= max - 4;
+  }
+  function featGo(dir) {
+    var t = $('featTrack'), c = t.querySelector('.card');
+    var step = c ? c.getBoundingClientRect().width + 16 : t.clientWidth * 0.8;
+    t.scrollBy({ left: dir * Math.max(step, Math.floor(t.clientWidth / step) * step), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  $('featPrev').addEventListener('click', function () { featGo(-1); });
+  $('featNext').addEventListener('click', function () { featGo(1); });
+  $('featTrack').addEventListener('scroll', featNav, { passive: true });
+  $('featTrack').addEventListener('keydown', function (ev) {
+    if (ev.target !== $('featTrack')) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); featGo(ev.key === 'ArrowRight' ? 1 : -1); }
+  });
+  window.addEventListener('resize', function () { if (!$('featured').hidden) featNav(); });
+
   function renderList() {
     var list = sorted(filtered());
     var el = $('list');
     setCount(list.length, list.length !== current().length ? tr('de {n}', { n: num(current().length) }) : '', '');
+    renderFeatured(list);
     if (!list.length) { el.innerHTML = '<div class="empty">' + tr('No hay planes con esos filtros. Prueba a ampliar las fechas o quitar algún filtro.') + '</div>'; $('more').hidden = true; return; }
     var page = list.slice(0, state.shown);
     need(page);
@@ -610,7 +647,7 @@
     if (!total) h += '<p class="empty">' + tr(one ? 'Nada registrado ese día con los filtros actuales.' : 'Nada registrado esos días con los filtros actuales.') + '</p>';
     var k = 0;
     days.forEach(function (d) {
-      var st = sorted(byDay[d] || []);
+      var st = sorted(byDay[d] || [], true);
       if (!st.length) return;
       h += '<h4>' + (one ? tr('Este día') : esc(cap(fmtDayName.format(fromIso(d))))) + ' (' + st.length + ')</h4><div class="mini">' +
         st.slice(0, limit).map(function (e) { return card(e, { noOngoing: true, i: k++ }); }).join('') +
@@ -867,6 +904,7 @@
     state.view = v;
     $('view').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
     $('calendar').hidden = v !== 'cal'; $('list').hidden = v !== 'list'; $('more').hidden = v !== 'list'; $('mapView').hidden = v !== 'map';
+    if (v !== 'list') $('featured').hidden = true;
     refresh();
   }
   function clearQuick() { $('quick').querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); }); }
