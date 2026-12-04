@@ -77,8 +77,8 @@ class TestPanelEstatico(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(ROOT, ".github", "workflows", "organizadores.yml")))
 
     def test_confirmation_email_is_tested_and_announced(self):
-        self.assertIn("node sql_confirmacion.mjs", read(".github", "workflows", "pruebas.yml"))
-        sql = read("supabase", "confirmacion_envios.sql")
+        self.assertIn("node sql_correos.mjs", read(".github", "workflows", "pruebas.yml"))
+        sql = read("supabase", "correos_organizadores.sql")
         self.assertIn("David y Ion", sql)
         self.assertIn("https://planikaapp.com/email-logo.png", sql)
         self.assertTrue(os.path.exists(os.path.join(ROOT, "site", "email-logo.png")), "el logotipo de la firma está publicado")
@@ -86,6 +86,12 @@ class TestPanelEstatico(unittest.TestCase):
         for page in (read("planes", "publish.py"), read("site", "promociona-tu-evento.html")):
             self.assertIn("Te hemos mandado un correo de confirmación", page)
         self.assertIn("correo automático de confirmación", read("site", "privacidad.html"))
+        self.assertIn("otro con el enlace cuando se publica", read("site", "privacidad.html"))
+        for page in (read("planes", "publish.py"), read("site", "promociona-tu-evento.html")):
+            self.assertIn("Te avisamos por correo con el enlace", page)
+        wf = read(".github", "workflows", "update.yml")
+        self.assertIn("python3 tools/avisar_publicados.py", wf)
+        self.assertRegex(wf, r"avisar-organizadores:\n    needs: deploy")
 
     def test_hourly_publish_only_reads_public_data(self):
         wf = read(".github", "workflows", "aprobados.yml")

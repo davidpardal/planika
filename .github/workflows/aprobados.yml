@@ -1,12 +1,13 @@
 name: Publicar lo aprobado en el panel
 
-# Cada hora mira si en el panel (planikaapp.com/panel.html) se ha aprobado, descartado o quitado algo después de la
+# Cada 15 minutos mira si en el panel (planikaapp.com/panel.html) se ha aprobado, descartado o quitado algo después de la
 # última publicación y, si es así, lanza «Actualizar planes y publicar» (update.yml), que lee lo aprobado de Supabase.
 # Solo usa una función pública de Supabase (submissions_changed_at: una fecha, nada más).
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    # Cada 15 minutos (GitHub puede retrasar las tareas programadas): es una sola consulta
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -30,7 +31,7 @@ jobs:
             -H "apikey: sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF" -H "Content-Type: application/json" -d '{}' | tr -d '"')
           if [ -z "$changed" ] || [ "$changed" = "null" ]; then echo "Todavía no hay decisiones en el panel."; exit 0; fi
           busy=$(gh run list -R "$REPO" --workflow update.yml -L 5 --json status --jq '[.[] | select(.status != "completed")] | length')
-          if [ "$busy" != "0" ]; then echo "Hay una actualización en marcha o en cola: se vuelve a mirar dentro de una hora."; exit 0; fi
+          if [ "$busy" != "0" ]; then echo "Hay una actualización en marcha o en cola: se vuelve a mirar dentro de 15 minutos."; exit 0; fi
           last=$(gh run list -R "$REPO" --workflow update.yml --status success -L 1 --json createdAt --jq '.[0].createdAt // ""')
           echo "Última decisión en el panel: $changed · última publicación: ${last:-ninguna}"
           if [ "$(date -d "$changed" +%s)" -gt "$(date -d "${last:-1970-01-01T00:00:00Z}" +%s)" ]; then

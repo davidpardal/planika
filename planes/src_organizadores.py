@@ -3,8 +3,8 @@
 
 El flujo: el formulario de la web guarda el envío en Supabase (avisa por correo a Planika) y se aprueba o se descarta
 en el panel (planikaapp.com/panel.html). Lo aprobado lo devuelve la función approved_events() de Supabase, sin
-correos, y se publica en cada actualización de la web; el workflow aprobados.yml lanza una actualización en la hora
-siguiente a cada decisión. También se publica lo que haya a mano en data/organizadores.json (mismo formato que
+correos, y se publica en cada actualización de la web; el workflow aprobados.yml mira cada 15 minutos y lanza una
+actualización tras cada decisión. También se publica lo que haya a mano en data/organizadores.json (mismo formato que
 data/destacados.json). Se vuelve a mezclar en cada ejecución y lo que ya ha pasado se descarta solo.
 
 Locales abiertos todo el año ("kind": "lugar": escape rooms, boleras, parques de bolas…): no tienen fecha. Se publican

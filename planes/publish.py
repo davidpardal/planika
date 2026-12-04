@@ -278,7 +278,7 @@ _PROMO = """<!doctype html>
 <ol>
 <li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
 <li><strong>Lo revisamos</strong> a mano para evitar spam y errores. Si falta algo, te escribimos.</li>
-<li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan.</li>
+<li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan. Te avisamos por correo con el enlace.</li>
 </ol>
 <h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>
 %(faq)s

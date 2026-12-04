@@ -135,6 +135,24 @@ jobs:
           python-version: "3.12"
       - name: Avisar a los buscadores (IndexNow)
         run: python3 tools/indexnow.py site
+  # Con la web ya publicada, «¡Tu evento ya está en Planika!» a los organizadores cuyos envíos aprobados ya tienen ficha
+  # (Supabase escribe una vez por envío y solo con el enlace de su ficha). Nunca bloquea nada: si falla, se reintenta
+  # en la siguiente publicación.
+  avisar-organizadores:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Avisar a los organizadores de lo publicado
+        env:
+          PLANIKA_ORGANIZADORES_SUPABASE: "1"
+        run: python3 tools/avisar_publicados.py
   # Opcional: publica también en Cloudflare Pages. Se activa con la variable del repositorio
   # CLOUDFLARE_ENABLED=true y los secretos CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID.
   deploy-cloudflare:

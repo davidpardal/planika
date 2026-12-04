@@ -6,12 +6,17 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
 
 - `aviso_envios.sql`: con cada envío de «Publica tu evento», un correo a planikaapp.com@gmail.com (Brevo vía pg_net; la
   clave y el remitente van en Supabase Vault, nunca aquí). Se prueba con `node tests/js/sql_aviso.mjs`.
-- `confirmacion_envios.sql`: correo automático «Hemos recibido tu evento» a quien envía el formulario (Brevo, con la
-  misma clave y remitente de Vault), en HTML y texto. Firman David y Ion, con el logotipo (`site/email-logo.png`, se
-  genera con `tools/email_logo.py`), la web y el Instagram; «responder a» es el buzón de Planika. Contra el abuso (el
-  formulario no comprueba que el correo sea de quien lo escribe): uno al día por dirección, 50 al día en total, sin la
-  descripción ni enlaces del envío, quitando lo que parezca un enlace y escapando el HTML. Se prueba con
-  `node tests/js/sql_confirmacion.mjs`.
+- `correos_organizadores.sql`: correos automáticos a quien usa «Publica tu evento», por Brevo (misma clave y
+  remitente de Vault), en HTML y texto, firmados por David y Ion con el logotipo (`site/email-logo.png`, se genera con
+  `tools/email_logo.py`), la web y el Instagram; «responder a» es el buzón de Planika.
+  - «Hemos recibido tu evento», al enviar el formulario (trigger). Contra el abuso (el formulario no comprueba que el
+    correo sea de quien lo escribe): uno al día por dirección, 50 al día en total, sin la descripción ni enlaces del
+    envío, quitando lo que parezca un enlace y escapando el HTML.
+  - «¡Tu evento ya está en Planika!», con el enlace de su ficha, cuando ya está en la web: tras cada publicación,
+    `update.yml` (job `avisar-organizadores`) lanza `tools/avisar_publicados.py`, que llama a
+    `organizer_published()`. Una vez por envío y solo con el enlace de SU ficha (el archivo acaba en el id del evento,
+    que se calcula igual que en `planes/util.py`); si Brevo falla, se reintenta en la siguiente publicación.
+  - Se prueba con `node tests/js/sql_correos.mjs`.
 - `panel.sql`: el panel de administración (planikaapp.com/panel.html), privado. Añade a `event_submissions` el estado
   (pendiente, aprobado, descartado) y si sale destacado; la tabla `admins` (correos con acceso: se rellena al aplicar,
   nunca en el repositorio, que es público; vacía, nadie entra) y las funciones
@@ -26,7 +31,7 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
   Functions: `GA_SERVICE_ACCOUNT` (la clave JSON de una cuenta de servicio de Google Cloud con la Google Analytics
   Data API activada, añadida como «Lector» en la propiedad de GA) y `GA_PROPERTY_ID` (el número de la propiedad, no el
   `G-…`). Sin ellos, el panel explica qué falta. Se prueba con `node --test tests/js/panel_visitas.test.mjs`.
-- Publicar lo aprobado: `.github/workflows/aprobados.yml` mira cada hora `submissions_changed_at` y, si hay decisiones
+- Publicar lo aprobado: `.github/workflows/aprobados.yml` mira cada 15 minutos `submissions_changed_at` y, si hay decisiones
   nuevas, lanza `update.yml`, que lee `approved_events` (`planes/src_organizadores.py`).
 - Antes de aplicar una migración nueva, pruébala: `cd tests/js && npm i --no-save @electric-sql/pglite@0.2 && node sql_check.mjs` (Postgres en memoria con PGlite).
 - Cuentas y copia en la nube: ver [`docs/cuentas.md`](../docs/cuentas.md).
