@@ -9,6 +9,7 @@
 -- - event_submissions_pending(): lo que usa el flujo diario de GitHub Actions para proponer los envíos en un PR.
 --   Devuelve solo los datos del evento (que se envían para publicarse), nunca el correo.
 -- - Los envíos se borran 6 meses después (pg_cron «planika-envios-organizadores-6-meses»).
+-- - Cada envío nuevo manda un aviso por correo a Planika: ver aviso_envios.sql.
 
 create table if not exists public.event_submissions (
   id uuid primary key default gen_random_uuid(),
