@@ -120,6 +120,7 @@
 "04|almeria|yacimiento del barrio andalusi": {"checked": "2026-11-21", "ok": false},
 "05|avila|estadio municipal adolfo suarez": {"checked": "2026-12-02", "lat": 40.64623, "lon": -4.700985, "nombre": "Estadio Municipal Adolfo Suárez", "ok": true, "osm": "relation/5382556", "q": "Estadio Municipal Adolfo Suárez", "tipo": "leisure=stadium"},
 "06|merida|asamblea de extremadura": {"checked": "2026-11-21", "lat": 38.917487, "lon": -6.347723, "nombre": "Asamblea de Extremadura", "ok": true, "osm": "node/9664493321", "q": "Asamblea de Extremadura", "tipo": "office=government"},
+"06|merida|basilica de santa eulalia": {"checked": "2026-12-04", "lat": 38.92077, "lon": -6.342029, "nombre": "Basílica de Santa Eulalia", "ok": true, "osm": "way/213845833", "q": "Basílica de Santa Eulalia", "tipo": "amenity=place_of_worship"},
 "06|merida|cementerio municipal": {"checked": "2026-11-21", "lat": 38.931112, "lon": -6.344959, "nombre": "Cementerio Municipal", "ok": true, "osm": "relation/2106842", "q": "Cementerio Municipal", "tipo": "landuse=cemetery"},
 "06|merida|centro cultural alcazaba": {"checked": "2026-11-21", "lat": 38.915468, "lon": -6.345154, "nombre": "Centro Cultural Alcazaba", "ok": true, "osm": "way/734139254", "q": "Centro Cultural Alcazaba", "tipo": "building=public"},
 "06|merida|centro cultural de nueva ciudad": {"checked": "2026-11-28", "lat": 38.915468, "lon": -6.345154, "nombre": "Centro Cultural Alcazaba", "ok": true, "osm": "way/734139254", "q": "Centro Cultural de Nueva Ciudad", "tipo": "building=public"},

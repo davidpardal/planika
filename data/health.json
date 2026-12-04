@@ -424,7 +424,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 1246,
+    "count": 1256,
     "error": ""
    }
   ],
@@ -2036,7 +2036,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 173,
+    "count": 174,
     "error": ""
    }
   ],
@@ -2615,11 +2615,17 @@
     "count": 625,
     "error": ""
    }
+  ],
+  "toulouse": [
+   {
+    "date": "2026-12-04",
+    "count": 66,
+    "error": ""
+   }
   ]
  },
- "updated_at": "2026-12-04T17:27",
+ "updated_at": "2026-12-04T20:10",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04",
-  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04"
  ]
 }
