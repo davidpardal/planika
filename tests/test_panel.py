@@ -87,10 +87,12 @@ class TestPanelEstatico(unittest.TestCase):
 class TestPanelVisitas(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "sin Node")
     def test_function_with_node(self):
-        r = subprocess.run(["node", "--test", "--test-timeout=20000", os.path.join(ROOT, "tests", "js", "panel_visitas.test.mjs")],
+        # --test-reporter=tap: el formato de salida no depende de la versión de Node (en update.yml sale otro)
+        r = subprocess.run(["node", "--test", "--test-reporter=tap", "--test-timeout=20000", os.path.join(ROOT, "tests", "js", "panel_visitas.test.mjs")],
                            capture_output=True, text=True, timeout=120)
         self.assertEqual(r.returncode, 0, r.stdout[-4000:] + r.stderr[-2000:])
-        self.assertRegex(r.stdout, r"# pass \d+")
+        self.assertRegex(r.stdout, r"# pass [1-9]\d*")
+        self.assertRegex(r.stdout, r"# fail 0")
 
 
 class TestPanelNavegador(unittest.TestCase):
