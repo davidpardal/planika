@@ -424,7 +424,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 1239,
+    "count": 1244,
     "error": ""
    }
   ],
@@ -638,7 +638,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 82,
+    "count": 83,
     "error": ""
    }
   ],
@@ -852,7 +852,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 30,
+    "count": 33,
     "error": ""
    }
   ],
@@ -1066,7 +1066,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 34,
+    "count": 37,
     "error": ""
    }
   ],
@@ -1832,7 +1832,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 1039,
+    "count": 1053,
     "error": ""
    }
   ],
@@ -2036,7 +2036,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 172,
+    "count": 173,
     "error": ""
    }
   ],
@@ -2461,7 +2461,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 61,
+    "count": 62,
     "error": ""
    }
   ],
@@ -2570,7 +2570,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 1,
+    "count": 9,
     "error": ""
    }
   ],
@@ -2612,12 +2612,12 @@
    },
    {
     "date": "2026-12-04",
-    "count": 530,
+    "count": 623,
     "error": ""
    }
   ]
  },
- "updated_at": "2026-12-04T12:24",
+ "updated_at": "2026-12-04T15:08",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04"
  ]
