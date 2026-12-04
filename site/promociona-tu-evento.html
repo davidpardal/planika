@@ -81,9 +81,9 @@
 </form>
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
 <ol>
-<li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local.</li>
+<li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
 <li><strong>Lo revisamos</strong> a mano para evitar spam y errores. Si falta algo, te escribimos.</li>
-<li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan.</li>
+<li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan. Te avisamos por correo con el enlace.</li>
 </ol>
 <h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>
 <h3>¿Cuánto cuesta publicar un evento en Planika?</h3><p>Publicar es gratis: tu evento tiene ficha propia y aparece en los listados de su provincia y su categoría. Si quieres más visibilidad, destacarlo cuesta 5 € (por evento, o 30 días si es un local) (12 € con Instagram, o 20 € un bono de 5). Los 20 primeros eventos aprobados salen destacados gratis.</p><h3>¿Qué es un evento destacado?</h3><p>Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento. Al terminar te mandamos cuántas veces apareció en Google y cuántos clics tuvo.</p><h3>¿Puedo publicar mi escape room, parque de bolas, spa o bodega?</h3><p>Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar o bodegas y experiencias. Publicarlo es gratis; destacarlo 30 días cuesta 5 €.</p><h3>¿Cuándo se publica mi evento?</h3><p>Revisamos cada envío a mano para evitar spam. Un evento aprobado suele estar publicado en 24–48 horas.</p><h3>¿Puedo poner mi enlace de venta de entradas?</h3><p>Sí. La ficha de tu evento incluye un botón de entradas con tu enlace, y otro para que el público lo añada a su calendario.</p><h3>¿Saldrá mi evento el primero en Google?</h3><p>Nadie puede garantizar la primera posición, y en Google no se puede pagar por ella. Lo que sí hacemos es dar a tu evento una ficha con los datos estructurados que Google usa para mostrar eventos, que es donde un evento local tiene opciones reales de salir arriba: en su propio nombre y en búsquedas de su zona.</p><h3>¿Puedo corregir o retirar mi evento?</h3><p>Sí: vuelve a enviar el formulario con los datos correctos y empieza la descripción por «Corrección» o «Retirar». Lo cambiamos en la siguiente actualización diaria.</p>
@@ -125,7 +125,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
         f.reset(); setKind();
-        show('¡Recibido! (referencia ' + r.j + '). Lo revisamos y normalmente está publicado en 24–48 horas. Si falta algo, te escribimos.', true);
+        show('¡Recibido! (referencia ' + r.j + '). Te hemos mandado un correo de confirmación (mira también en Spam). Lo revisamos y normalmente está publicado en 24–48 horas.', true);
         try { if (window.gtag) gtag('event', 'publica_evento_enviado', { plan: p.plan }); } catch (e) {}
       })
       .catch(function (e) {
