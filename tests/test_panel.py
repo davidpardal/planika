@@ -92,6 +92,8 @@ class TestPanelEstatico(unittest.TestCase):
         wf = read(".github", "workflows", "update.yml")
         self.assertIn("python3 tools/avisar_publicados.py", wf)
         self.assertRegex(wf, r"avisar-organizadores:\n    needs: deploy")
+        job = wf[wf.index("avisar-organizadores:"):wf.index("python3 tools/avisar_publicados.py")]
+        self.assertIn("pip install -r requirements.txt", job, "planes/ necesita las dependencias (requests…)")
 
     def test_hourly_publish_only_reads_public_data(self):
         wf = read(".github", "workflows", "aprobados.yml")
