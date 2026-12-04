@@ -424,7 +424,7 @@
    },
    {
     "date": "2026-12-04",
-    "count": 1228,
+    "count": 1229,
     "error": ""
    }
   ],
@@ -2612,13 +2612,14 @@
    },
    {
     "date": "2026-12-04",
-    "count": 516,
+    "count": 528,
     "error": ""
    }
   ]
  },
- "updated_at": "2026-12-04T11:46",
+ "updated_at": "2026-12-04T12:02",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04",
+  "Agendas turísticas (Palma, Elche): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-04"
  ]
 }
