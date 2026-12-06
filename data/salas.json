@@ -561,6 +561,7 @@
 "31|villava / atarrabia|espacio escenico de la casa de cultura de villava": {"checked": "2026-11-21", "ok": false},
 "31|villava / atarrabia|sala totem": {"checked": "2026-11-21", "lat": 42.834653, "lon": -1.615077, "nombre": "Sala Totem Aretoa", "ok": true, "osm": "node/7099638428", "q": "Sala Totem", "tipo": "amenity=nightclub"},
 "31|zizur mayor / zizur nagusia|casa de cultura de zizur mayor": {"checked": "2026-11-21", "lat": 42.786628, "lon": -1.691133, "nombre": "Casa de Cultura de Zizur Mayor", "ok": true, "osm": "way/244746296", "q": "Casa de Cultura de Zizur Mayor", "tipo": "amenity=theatre"},
+"33|gijon|estadio el molinon": {"checked": "2026-12-06", "lat": 43.536271, "lon": -5.637477, "nombre": "Estadio El Molinón-Enrique Castro “Quini”", "ok": true, "osm": "way/4540461", "q": "Estadio El Molinón", "tipo": "leisure=stadium"},
 "33|gijon|parque hermanos castro": {"checked": "2026-11-26", "lat": 43.539869, "lon": -5.640432, "nombre": "Parque Hermanos Castro", "ok": true, "osm": "relation/3910929", "q": "Parque Hermanos Castro", "tipo": "leisure=park"},
 "33|gijon|plaza mayor": {"checked": "2026-11-21", "ok": false},
 "33|gijon|puerto deportivo": {"checked": "2026-11-26", "lat": 43.545938, "lon": -5.668107, "nombre": "Puerto Deportivo de Gijón", "ok": true, "osm": "node/761956109", "q": "Puerto Deportivo", "tipo": "leisure=marina"},
