@@ -149,11 +149,19 @@
     if (e.end && e.end !== e.start) return s + ' – ' + fmtD(e.end);
     return e.time ? s + ' · ' + e.time : s;
   }
+  // Precio de pago más bajo (0 si es gratis; null si no se sabe). Mismo cálculo que util.price_num() en Python:
+  // «De 0 a 18 €» → 18 (no pasa por gratis) y «22 € (a las 18:00)» → 22 (la hora no es un precio).
   function priceNum(e) {
     if (e.free) return 0;
-    var m = String(e.price || '').replace(',', '.').match(/\d+(\.\d+)?/g);
-    if (!m) return null;
-    return Math.min.apply(null, m.map(Number));
+    var t = String(e.price || '').replace(/\b\d{1,2}[:.h]\d{2}\s*h?\b|\b\d{1,2}\s*h\b/gi, ' '), out = [], m;
+    var N = function (x) { return parseFloat(x.replace(',', '.')); };
+    var range = /(\d+(?:[.,]\d+)?)\s*(?:€\s*)?(?:\/|-|–|\ba\b|\by\b|\bo\b)\s*(\d+(?:[.,]\d+)?)\s*(?:€|eur\b|euros?\b)/gi;
+    var single = /(\d+(?:[.,]\d+)?)\s*(?:€|eur\b|euros?\b)|€\s*(\d+(?:[.,]\d+)?)/gi;
+    while ((m = range.exec(t))) out.push(N(m[1]), N(m[2]));
+    while ((m = single.exec(t))) out.push(N(m[1] || m[2]));
+    if (!out.length) out = (t.match(/\d+(?:[.,]\d+)?/g) || []).map(N);
+    out = out.filter(function (x) { return x > 0; });
+    return out.length ? Math.min.apply(null, out) : null;
   }
   function dist(e) {
     if (!state.geo || e.lat == null || e.lon == null) return null;

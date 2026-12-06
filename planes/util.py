@@ -583,8 +583,53 @@ def event(source, source_id, title, start, **kw):
     if ev["free"] is None:
         p = norm(ev["price"])
         if p:
-            ev["free"] = bool(re.search(r"\b(gratis|gratuit|libre|free|doan|dohain)", p)) or p in ("0", "0 eur", "0 euros")
+            ev["free"] = (bool(re.search(r"\b(gratis|gratuit|libre|free|doan|dohain)", p)) or p in ("0", "0 eur", "0 euros")) \
+                and not paid_price(ev["price"])
+    elif ev["free"] and paid_price(ev["price"]):
+        # «3 euros, menores de 13 gratis» o una fuente que marca gratis y da «19 euros/día»: no se anuncia como gratis
+        ev["free"] = False
     return ev
+
+
+# Importes de pago en el texto del precio: «3 €», «3euros», «€ 12», «19 euros/día». No cuentan 0 € ni los donativos.
+_AMOUNT = r"\d+(?:[.,]\d+)?"
+_CUR = r"(?:€|eur\b|euros?\b)"
+_RANGE_RE = re.compile(r"(%s)\s*(?:€\s*)?(?:/|-|–|\ba\b|\by\b|\bo\b)\s*(%s)\s*%s" % (_AMOUNT, _AMOUNT, _CUR), re.I)
+_SINGLE_RE = re.compile(r"(%s)\s*%s|€\s*(%s)" % (_AMOUNT, _CUR, _AMOUNT), re.I)
+_HOUR_RE = re.compile(r"\b\d{1,2}[:.h]\d{2}\s*h?\b|\b\d{1,2}\s*h\b", re.I)
+_DONATION_RE = re.compile(r"donativ|donaci[oó]n|voluntari|aportaci[oó]n|taquilla inversa|la voluntad", re.I)
+
+
+def _num(x):
+    return float(x.replace(",", "."))
+
+
+def price_amounts(text):
+    """Importes en euros del texto del precio (sin horas): los de «N €», «€ N» y los dos de «N / M €» o «de N a M €»."""
+    t = _HOUR_RE.sub(" ", str(text or ""))
+    out = []
+    for a, b in _RANGE_RE.findall(t):
+        out += [_num(a), _num(b)]
+    for a, b in _SINGLE_RE.findall(t):
+        out.append(_num(a or b))
+    return out
+
+
+def paid_price(text):
+    """Hay un importe de pago (más de 0 €) que no es un donativo voluntario."""
+    return any(x > 0 for x in price_amounts(text)) and not _DONATION_RE.search(str(text or ""))
+
+
+def price_num(ev):
+    """Precio más bajo de pago (0 si es gratis; None si no se sabe). Mismo cálculo que priceNum() de site/app.js.
+    «De 0 a 18 €» → 18 (no pasa por gratis); «22 € (a las 18:00)» → 22 (la hora no es un precio)."""
+    if ev.get("free"):
+        return 0.0
+    amounts = price_amounts(ev.get("price"))
+    if not amounts:  # sin «€»: los números que haya («Abonos desde 120 a 139»), sin horas
+        amounts = [_num(x) for x in re.findall(_AMOUNT, _HOUR_RE.sub(" ", str(ev.get("price") or "")))]
+    paid = [x for x in amounts if x > 0]
+    return min(paid) if paid else None
 
 
 # ---------------------------------------------------------------- iCalendar
