@@ -796,7 +796,7 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
         rel_title="Planes parecidos próximos" if pool else "Más planes", related=related, links=" · ".join(links))
 
 
-def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None):
+def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None, archive_path=None):
     """Mantiene GONE_DAYS días las fichas de los planes que han salido de la agenda (ya pasaron, se cancelaron o
     cambiaron de dirección), para que quien llegue desde Google o un enlace compartido no se encuentre un 404.
     El estado (fichas publicadas y fecha en que desaparecieron) se guarda en state_path entre ejecuciones.
@@ -832,6 +832,7 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
     for k in dup:
         by_key.pop(k, None)
     limit = iso(datetime.strptime(t0, "%Y-%m-%d") - timedelta(days=GONE_DAYS))
+    archive = load_archive(archive_path) if archive_path else None
     upcoming = sorted((e for e in events if not is_permanent(e) and e["end"] >= t0),
                       key=lambda e: (max(e["start"], t0), e.get("time") or "99"))
     state = {fn: ficha_meta(e) for fn, e in current.items()}
@@ -842,7 +843,10 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
             continue
         gone = m.get("g") or t0
         if gone < limit:
-            continue  # pasado el plazo, la dirección deja de existir (404)
+            # Pasado el plazo deja de ser una página: queda en el archivo y la dirección la resuelve 404.html
+            if archive is not None:
+                archive[fn] = dict(m, g=gone)
+            continue
         m = dict(m, g=gone)
         if (cancelled or {}).get(m.get("id")):  # la fuente lo marcó como cancelado o aplazado: se recuerda
             m["x"] = cancelled[m["id"]]
@@ -852,9 +856,56 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved))
         n += 1
-    tmp = state_path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:  # una ficha por línea: el diff diario en git es pequeño
-        fh.write("{\n" + ",\n".join("%s:%s" % (json.dumps(k, ensure_ascii=False), json.dumps(state[k], ensure_ascii=False, sort_keys=True))
-                                     for k in sorted(state)) + "\n}\n")
-    os.replace(tmp, state_path)
+    _write_lines(state_path, state)
+    if archive is not None:
+        for fn in current:  # un plan que vuelve a la agenda tiene otra vez su página
+            archive.pop(fn, None)
+        _write_lines(archive_path, archive)
+        write_archive_index(site_dir, archive, prov_slugs)
     return n
+
+
+def _write_lines(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:  # una ficha por línea: el diff diario en git es pequeño
+        fh.write("{\n" + ",\n".join("%s:%s" % (json.dumps(k, ensure_ascii=False), json.dumps(data[k], ensure_ascii=False, sort_keys=True))
+                                     for k in sorted(data)) + "\n}\n")
+    os.replace(tmp, path)
+
+
+# ---------------------------------------------------------------- archivo de fichas antiguas
+# Pasados GONE_DAYS días, la ficha de un plan que ya no está deja de ser una página (no engorda la web), pero su
+# dirección sigue funcionando: 404.html (GitHub Pages la sirve para cualquier dirección que no existe) lee
+# e/_idx/<2 primeras cifras del id>.json y muestra el plan con «Ya pasó», «Cancelado» o «Aplazado» y enlaces a
+# planes parecidos. Para Google sigue siendo un 404, que es lo correcto para un plan que ya no existe.
+
+_ARCHIVE_KEYS = ("id", "t", "s", "e", "k", "pc", "p", "c", "x")
+
+
+def load_archive(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def write_archive_index(site_dir, archive, prov_slugs):
+    """e/_idx/<xx>.json: las fichas archivadas repartidas por las 2 primeras cifras de su id (archivos pequeños)."""
+    out_dir = os.path.join(site_dir, "e", "_idx")
+    if os.path.isdir(out_dir):
+        for f in os.listdir(out_dir):
+            os.remove(os.path.join(out_dir, f))
+    shards = {}
+    for fn, m in archive.items():
+        mid = m.get("id") or fn[-19:-5]
+        row = {k: m[k] for k in _ARCHIVE_KEYS if m.get(k) not in (None, "") and k != "id"}
+        if prov_slugs.get(m.get("pc")):
+            row["ps"] = prov_slugs[m["pc"]]
+        shards.setdefault(mid[:2], {})[fn] = row
+    if shards:
+        os.makedirs(out_dir, exist_ok=True)
+    for key, rows in shards.items():
+        with open(os.path.join(out_dir, "%s.json" % key), "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return len(shards)

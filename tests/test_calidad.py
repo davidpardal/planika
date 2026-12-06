@@ -155,6 +155,92 @@ class PastTest(unittest.TestCase):
         self.assertEqual([e["title"] for e in evs if e["end"] >= t0], ["Hoy", "Expo en curso"])
 
 
+class ArchiveTest(unittest.TestCase):
+    """Pasados 60 días, la ficha deja de ser una página pero su dirección sigue funcionando (404.html + e/_idx)."""
+
+    def setUp(self):
+        self.site = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.site, "e"))
+        self.state = os.path.join(self.site, "fichas.json")
+        self.arch = os.path.join(self.site, "archivo.json")
+
+    def tearDown(self):
+        shutil.rmtree(self.site)
+
+    def gone(self, events, day, cancelled=None):
+        return static.write_gone_pages(self.site, events, self.state, {"48": "planes-bizkaia"}, t0=day, cancelled=cancelled,
+                                       archive_path=self.arch)
+
+    def test_expired_page_goes_to_archive_and_index(self):
+        e = util.event("Open Data Euskadi", "k1", "Concierto de Kalakan", "2026-10-01", province_code="48", city="Bilbao",
+                       category="musica")
+        fn = static.event_file(e)
+        self.gone([e], "2026-10-01")
+        self.gone([], "2026-10-02", cancelled={e["id"]: "cancelado"})
+        self.assertTrue(os.path.exists(os.path.join(self.site, "e", fn)))  # 60 días con página y aviso
+        self.gone([], "2026-12-15")  # pasado el plazo
+        arch = json.loads(read(self.arch))
+        self.assertEqual(list(arch), [fn])
+        self.assertEqual((arch[fn]["t"], arch[fn]["x"]), ("Concierto de Kalakan", "cancelado"))
+        idx = json.loads(read(os.path.join(self.site, "e", "_idx", e["id"][:2] + ".json")))
+        self.assertEqual(idx[fn]["ps"], "planes-bizkaia")
+        self.assertEqual((idx[fn]["s"], idx[fn]["k"], idx[fn]["x"]), ("2026-10-01", "musica", "cancelado"))
+        # Si el plan vuelve a la agenda, vuelve a tener página y sale del archivo
+        self.gone([e], "2026-12-16")
+        self.assertEqual(json.loads(read(self.arch)), {})
+
+    def test_404_page_shows_archived_plan(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("sin playwright")
+        import threading
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        shutil.copy(os.path.join(fe.ROOT, "site", "404.html"), os.path.join(self.site, "404.html"))
+        os.makedirs(os.path.join(self.site, "e", "_idx"))
+        fn = "concierto-de-kalakan-ab12cd34ef5678.html"
+        with open(os.path.join(self.site, "e", "_idx", "ab.json"), "w", encoding="utf-8") as fh:
+            json.dump({fn: {"t": "Concierto de Kalakan", "s": "2026-10-01", "e": "2026-10-01", "k": "musica", "c": "Bilbao",
+                            "p": "Bizkaia", "pc": "48", "ps": "planes-bizkaia", "x": "cancelado"}}, fh)
+
+        class Pages(SimpleHTTPRequestHandler):  # como GitHub Pages: 404.html para lo que no existe
+            def send_error(self, code, message=None, explain=None):
+                if code != 404:
+                    return super().send_error(code, message, explain)
+                body = read(os.path.join(self.directory, "404.html")).encode("utf-8")
+                self.send_response(404)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *a):
+                pass
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=self.site))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as p:
+                b = p.chromium.launch()
+                pg = b.new_page()
+                pg.goto("http://127.0.0.1:%d/e/%s" % (srv.server_port, fn))
+                pg.wait_for_function("document.getElementById('t').textContent === 'Concierto de Kalakan'", timeout=5000)
+                msg = pg.inner_text("#m")
+                links = pg.eval_on_selector_all(".more a", "as => as.map(a => a.getAttribute('href'))")
+                pg.goto("http://127.0.0.1:%d/e/otro-plan-ffffffffffffff.html" % srv.server_port)
+                pg.wait_for_timeout(500)
+                generic = pg.inner_text("#t")
+                b.close()
+        finally:
+            srv.shutdown()
+        self.assertIn("se canceló", msg)
+        self.assertIn("Bilbao", msg)
+        self.assertIn("/p/planes-bizkaia.html", links)
+        self.assertIn("/t/musica.html", links)
+        self.assertEqual(generic, "Este plan ya ha pasado")  # sin archivo: el aviso genérico de siempre
+
+
 class PriceTest(unittest.TestCase):
     def test_free_known_unknown(self):
         self.assertTrue(ev("A", "Gratis", price="Entrada libre")["free"])

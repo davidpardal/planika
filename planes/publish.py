@@ -934,11 +934,13 @@ def season_links(events, t0, up=""):
     return ['<a href="%s%s">%s</a>' % (up, temporada.PAGES[k][0], temporada.PAGES[k][1]) for k in temporada.ORDER if k in on]
 
 
-def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, fichas_path=None, cancelled=None):
+def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, fichas_path=None, cancelled=None,
+                archive_path=None):
     """Genera hubs, fichas, sitemaps y robots.txt. state_path: archivo donde se guarda la huella de cada URL
     para que el lastmod del sitemap solo cambie cuando cambia la página (None: sin memoria entre ejecuciones).
     fichas_path: archivo con las fichas publicadas, para mantener con aviso las de planes que salen de la agenda
-    (None: no se mantienen). cancelled: {id: «cancelado» | «aplazado»} de los planes que la fuente marca así."""
+    (None: no se mantienen). cancelled: {id: «cancelado» | «aplazado»} de los planes que la fuente marca así.
+    archive_path: archivo de las fichas que ya superan ese plazo (su dirección la resuelve 404.html)."""
     t0 = iso(today())
     upd = _upd_text(updated_at)
     entries = [("", "paginas", seo.digest((updated_at or t0)[:10]))]  # la portada cambia con cada actualización de datos
@@ -1405,7 +1407,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     stale = {s["name"]: s["stale_from"] for s in (sources or []) if s.get("stale_from")}
     event_pages = static.write_event_pages(site_dir, events, prov_slug, cities, upd, stale=stale)
     if fichas_path:  # las fichas de planes que ya no están: noindex y fuera del sitemap
-        LAST_RUN["gone"] = static.write_gone_pages(site_dir, events, fichas_path, prov_slug, cities, t0, cancelled=cancelled)
+        LAST_RUN["gone"] = static.write_gone_pages(site_dir, events, fichas_path, prov_slug, cities, t0, cancelled=cancelled,
+                                                     archive_path=archive_path)
     for path, indexable, h in event_pages:
         if indexable:
             entries.append((path, "fichas", h))

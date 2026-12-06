@@ -321,7 +321,8 @@ def write_site(args, site_dir, payload):
         pages = publish.write_pages(site_dir, events, payload.get("sources") or [], payload.get("updated_at") or "",
                                     state_path=os.path.join(ROOT, "data", "sitemap_state.json"),
                                     fichas_path=os.path.join(ROOT, "data", "fichas_publicadas.json"),
-                                    cancelled=payload.get("cancelled") or {})
+                                    cancelled=payload.get("cancelled") or {},
+                                    archive_path=os.path.join(ROOT, "data", "fichas_archivo.json"))
         publish.prerender_index(site_dir, events)  # primeros planes en HTML estático en la portada
         ed = boletin.write(site_dir, events, today())  # boletín «Planes del finde» (web, email y feed)
         if ed:
