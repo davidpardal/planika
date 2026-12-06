@@ -176,6 +176,7 @@
 "08|viladrau|viladrau": {"checked": "2026-11-21", "ok": false},
 "08|viladrau|viladrau parc natural del montseny lloc de trobada hostal bofill c/ sant marcal 2 17406 viladrau": {"checked": "2026-11-21", "ok": false},
 "09|burgos|coliseum burgos": {"checked": "2026-11-21", "lat": 42.344387, "lon": -3.678387, "nombre": "Coliseum Burgos", "ok": true, "osm": "way/35805528", "q": "Coliseum Burgos", "tipo": "leisure=stadium"},
+"09|burgos|estadio municipal de el plantio": {"checked": "2026-12-06", "lat": 42.344363, "lon": -3.680891, "nombre": "Estadio Municipal de El Plantío", "ok": true, "osm": "way/35805548", "q": "Estadio Municipal de El Plantío", "tipo": "leisure=stadium"},
 "11|cadiz|archivo historico provincial de cadiz": {"checked": "2026-11-27", "lat": 36.530742, "lon": -6.293342, "nombre": "Archivo Histórico Provincial", "ok": true, "osm": "node/6693416363", "q": "Archivo Histórico Provincial de Cádiz", "tipo": "amenity=library"},
 "11|cadiz|biblioteca publica del estado biblioteca publica provincial de cadiz": {"checked": "2026-12-04", "ok": false},
 "11|cadiz|biblioteca publica provincial de cadiz": {"checked": "2026-11-27", "ok": false},
