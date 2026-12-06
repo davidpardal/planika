@@ -10,6 +10,7 @@ Supabase real. Uso: pip install playwright && python3 tests/js/e2e_planes.py
 """
 import base64
 import json
+from datetime import date, timedelta
 import os
 import shutil
 import subprocess
@@ -34,7 +35,11 @@ def check(ok, label):
         fails.append(label)
 
 
-def plan(pid, n, ni, no, day="2026-12-05"):
+# Un día que siempre está por venir (con una fecha fija, desde el 6 dic 2026 el plan ya había pasado y la prueba fallaba)
+FUTURE_DAY = (date.today() + timedelta(days=20)).isoformat()
+
+
+def plan(pid, n, ni, no, day=FUTURE_DAY):
     return {"id": pid, "n": n, "i": [["ev%d" % k, day] for k in range(ni)],
             "o": [{"id": "n%d" % k, "d": day, "t": "", "x": "Plan propio %d" % k} for k in range(no)]}
 

@@ -232,8 +232,14 @@
 </footer>
 
 <div id="menu" class="menu" hidden></div>
+<!-- Barra fija de abajo. En el ordenador: «Mi plan» y «Mis planes». En el móvil es el menú inferior: Explorar, Mapa,
+     Hazme plan (botón central), Guardados y Mi plan (el mismo botón #planPill). Todo lo que abre ya existe. -->
 <nav class="plan-bar empty" id="planBar" aria-label="Mi plan">
-  <button type="button" class="pb-main" id="planPill"><span class="pb-ico" aria-hidden="true">🗓</span><span class="pb-txt"><b id="planPillT">Mi plan</b><span class="pb-sub" id="planPillS">Pulsa «＋ Mi plan» en lo que te guste</span></span></button>
+  <button type="button" class="tb" data-tab="explore" aria-current="page"><span class="tb-i" aria-hidden="true">🏠</span><span class="tb-l">Explorar</span></button>
+  <button type="button" class="tb" data-tab="map"><span class="tb-i" aria-hidden="true">🗺️</span><span class="tb-l">Mapa</span></button>
+  <button type="button" class="tb tb-hazme" data-tab="hazme"><span class="tb-fab" aria-hidden="true">✨</span><span class="tb-l">Hazme plan</span></button>
+  <button type="button" class="tb" data-tab="favs"><span class="tb-i" aria-hidden="true">☆</span><span class="tb-l">Guardados</span><span class="tb-badge" id="tabFavN"></span></button>
+  <button type="button" class="pb-main" id="planPill"><span class="pb-ico" aria-hidden="true">🗓</span><span class="pb-txt"><b id="planPillT">Mi plan</b><span class="pb-sub" id="planPillS">Pulsa «＋ Mi plan» en lo que te guste</span></span><span class="tb-l pb-tab" aria-hidden="true">Mi plan</span><span class="tb-badge" id="tabPlanN"></span></button>
   <button type="button" class="pb-all" id="planBarAll" hidden><span class="pb-all-i" aria-hidden="true">🗂</span><span id="planBarAllT">Mis planes</span></button>
 </nav>
 <dialog id="planDlg" class="modal plan-dlg" aria-labelledby="planName">

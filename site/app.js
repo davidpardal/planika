@@ -175,7 +175,11 @@
     t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600);
   }
   function loadFavs() { try { return new Set(JSON.parse(localStorage.getItem('planika_favs') || '[]')); } catch (e) { return new Set(); } }
-  function saveFavs() { try { localStorage.setItem('planika_favs', JSON.stringify(Array.from(favSet))); } catch (e) { /* sin almacenamiento */ } $('favCount').textContent = favSet.size ? favSet.size : ''; }
+  function saveFavs() {
+    try { localStorage.setItem('planika_favs', JSON.stringify(Array.from(favSet))); } catch (e) { /* sin almacenamiento */ }
+    $('favCount').textContent = favSet.size ? favSet.size : '';
+    var t = document.getElementById('tabFavN'); if (t) t.textContent = favSet.size ? String(favSet.size) : '';
+  }
 
   // ---------- estado en la URL (enlaces compartibles con filtros)
   function readURL() {
@@ -425,8 +429,16 @@
     goPending = '';
     $('nearFail').hidden = false; $('nearLine').hidden = false;
   }
+  // Menú inferior del móvil: qué pestaña está activa (mapa, solo guardados o explorar)
+  function syncTabs() {
+    var on = state.view === 'map' ? 'map' : state.favs ? 'favs' : 'explore';
+    document.querySelectorAll('#planBar [data-tab]').forEach(function (b) {
+      if (b.dataset.tab === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+  }
   function syncUI() {
     syncGo();
+    syncTabs();
     $('what').querySelectorAll('a.chip').forEach(function (a) {
       a.classList.toggle('on', a.dataset.free ? state.free : !!state.cats[a.dataset.cat]);
       a.setAttribute('aria-pressed', a.classList.contains('on') ? 'true' : 'false');
@@ -1051,6 +1063,24 @@
       state.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = '📍 ' + tr('Activado'); btn.classList.add('on'); refresh();
     }, function () { btn.textContent = '📍 ' + tr('Activar'); toast(tr('No se ha podido obtener tu ubicación')); nearFailed(); }, { timeout: 10000, maximumAge: 300000 });
   });
+  $('planBar').addEventListener('click', function (ev) {  // menú inferior del móvil
+    var b = ev.target.closest('[data-tab]'); if (!b) return;
+    var key = b.dataset.tab, to = null;
+    track('tab_' + key);
+    if (key === 'hazme') { if (MOTOR) openExp(); else location.href = './?hazme=1'; return; }
+    if (key === 'plan') { openPlan(); return; }
+    if (key === 'explore') {
+      if (state.favs) { state.favs = false; $('favs').checked = false; }
+      if (state.view !== 'list') setView('list'); else refresh();
+      window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+    }
+    if (key === 'map') { setView('map'); to = 'mapView'; }
+    if (key === 'favs') {
+      if (!favSet.size) { toast(tr('Aún no tienes guardados: pulsa ☆ en un plan')); return; }
+      state.favs = true; $('favs').checked = true; setView('list'); to = 'list';
+    }
+    if (to) setTimeout(function () { window.scrollTo({ top: $(to).getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 60);
+  });
   $('goGrid').addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-go]'); if (!a) return;
     var key = a.dataset.go;
@@ -1290,6 +1320,7 @@
     $('planBarAllT').textContent = tr('Mis planes') + (full > 1 ? ' · ' + full : '');
     document.body.classList.toggle('has-plan', !!full);
     $('menuPlanCount').textContent = full ? String(full) : '';
+    $('tabPlanN').textContent = cur ? String(planSize(cur)) : full ? String(full) : '';  // menú inferior del móvil
     return ok;
   }
   function has(p, id) { return p.i.some(function (x) { return x[0] === id; }); }

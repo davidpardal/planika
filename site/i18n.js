@@ -141,6 +141,12 @@
 "Engadir plans",
 "Add plans"
 ],
+"Aún no tienes guardados: pulsa ☆ en un plan": [
+"Oraindik ez duzu ezer gordeta: sakatu ☆ plan batean",
+"Encara no tens res desat: prem ☆ en un pla",
+"Aínda non tes gardados: preme ☆ nun plan",
+"Nothing saved yet: tap ☆ on a plan"
+],
 "Borrar filtros": [
 "Ezabatu iragazkiak",
 "Esborra els filtres",
@@ -561,6 +567,12 @@
 "Este plan xa non está na axenda",
 "This plan is no longer listed"
 ],
+"Explorar": [
+"Arakatu",
+"Explora",
+"Explorar",
+"Explore"
+],
 "Exposiciones": [
 "Erakusketak",
 "Exposicions",
@@ -717,6 +729,12 @@
 "De balde, sen tenda de apps e funciona sen conexión",
 "Free, no app store, works offline"
 ],
+"Guardados": [
+"Gordetakoak",
+"Desats",
+"Gardados",
+"Saved"
+],
 "Guardar en favoritos": [
 "Gorde gogokoetan",
 "Desa als preferits",
@@ -734,6 +752,12 @@
 "Fins al {d}",
 "Ata o {d}",
 "Until {d}"
+],
+"Hazme plan": [
+"Egin plana",
+"Fes-me un pla",
+"Faime un plan",
+"Plan my day"
 ],
 "Horario": [
 "Ordutegia",
@@ -950,6 +974,12 @@
 "Natura, rutes i visites a {x}",
 "Natureza, rutas e visitas en {x}",
 "Nature, routes and tours in {x}"
+],
+"Navegación": [
+"Nabigazioa",
+"Navegació",
+"Navegación",
+"Navigation"
 ],
 "Navidad": [
 "Gabonak",
