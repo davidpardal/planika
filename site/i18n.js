@@ -3663,18 +3663,6 @@
 "Atopa plans e eventos preto de ti",
 "Find plans and events near you"
 ],
-"Buscar por localidad": [
-"Bilatu herriaren arabera",
-"Cerca per localitat",
-"Buscar por localidade",
-"Search by town"
-],
-"Toda España · escribe tu localidad": [
-"Espainia osoa · idatzi zure herria",
-"Tot Espanya · escriu la teva localitat",
-"Toda España · escribe a túa localidade",
-"All of Spain · type your town"
-],
 "Buscando tu ubicación…": [
 "Zure kokapena bilatzen…",
 "Buscant la teva ubicació…",

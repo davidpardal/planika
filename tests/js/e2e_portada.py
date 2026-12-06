@@ -314,21 +314,21 @@ def main():
             check(pg.evaluate("document.getElementById('expDlg').open") and "geo" in geo_opt, "«Hazme un plan» ofrece «Cerca de mí» con la ubicación")
             ctx.close()
 
-            # ---- orden de la portada: Hoy, Fin de semana, Buscar por localidad, Hazme un plan, Destacados y el buscador
+            # ---- orden de la portada: Hoy, Fin de semana, Hazme un plan, el buscador (con «Dónde»), Destacados y la lista
             for w, h, mobile in ((390, 844, True), (1280, 900, False)):
                 ctx, pg = new_page(w, h, mobile=mobile)
                 ready(pg, base=url2)
-                tops = pg.evaluate("""() => ['[data-go=today]', '[data-go=weekend]', '#whereBar', '[data-go=hazme]', 'section.filters', '#featured', '#list']
+                tops = pg.evaluate("""() => ['[data-go=today]', '[data-go=weekend]', '[data-go=hazme]', 'section.filters', '#featured', '#list']
                     .map(s => Math.round(document.querySelector(s).getBoundingClientRect().top))""")
                 if mobile:
-                    ok = tops[0] == tops[1] < tops[2] < tops[3] < tops[4] < tops[5] < tops[6]
-                else:  # en el ordenador, «Hazme un plan» en la fila de las entradas y la localidad debajo
-                    ok = tops[0] == tops[1] == tops[3] < tops[2] < tops[4] < tops[5] < tops[6]
-                check(ok, "%d px: orden Hoy, Fin de semana, Buscar por localidad, Hazme un plan, buscador, Destacados y lista (%s)" % (w, tops))
+                    ok = tops[0] == tops[1] < tops[2] < tops[3] < tops[4] < tops[5]
+                else:  # en el ordenador, «Hazme un plan» en la fila de las entradas
+                    ok = tops[0] == tops[1] == tops[2] < tops[3] < tops[4] < tops[5]
+                check(ok, "%d px: orden Hoy, Fin de semana, Hazme un plan, buscador, Destacados y lista (%s)" % (w, tops))
                 q_top = pg.eval_on_selector("#q", "q => q.getBoundingClientRect().top")
                 check(q_top < (h if not mobile else 1.6 * h), "%d px: el buscador sigue cerca de arriba (a %d px)" % (w, q_top))
-                check(pg.inner_text("#whereBar label[for=where]") == "Buscar por localidad" and pg.is_visible("#where"),
-                      "%d px: «Buscar por localidad» a la vista" % w)
+                check(pg.is_visible("#where") and pg.evaluate("!!document.getElementById('where').closest('section.filters')"),
+                      "%d px: «Dónde» está dentro del buscador, como antes" % w)
                 ctx.close()
 
             # ---- Destacados y la lista: España primero, variedad, sin caducados ni duplicados; lo de fuera, disponible

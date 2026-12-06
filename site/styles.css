@@ -121,14 +121,7 @@ h1, h2 { letter-spacing: -.02em; }
                   grid-column: 1; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
 .go-cta { grid-column: 2; grid-row: 1 / 3; align-self: center; background: var(--yellow); color: var(--ink); border: var(--b);
           border-radius: 999px; padding: 10px 20px; font-weight: 900; font-size: 18px; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; }
-/* Buscar por localidad: el campo «Dónde» (el mismo de los filtros) con el estado de «Cerca de mí» debajo */
-.where-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
-.where-bar .field.where { flex: 1 1 280px; max-width: 520px; }
-.where-bar .field.where > label { font-size: 14px; font-weight: 900; }
-.where-bar .combo::before { content: "📍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; z-index: 1; }
-.where-bar #where { padding-left: 36px; border-radius: 999px; min-height: 46px; }
-.where-bar .field.where-city { flex: 0 1 220px; }
-.near-line { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 14px;
+.near-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 14px;
              background: var(--white); border: var(--b2); border-radius: 14px; padding: 6px 12px; box-shadow: var(--sh-sm); width: fit-content; max-width: 100%; }
 .near-line select { font: inherit; border: var(--b2); border-radius: 999px; padding: 2px 8px; background: var(--white); color: var(--ink); }
 .near-on, .near-fail, .near-wait { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -139,9 +132,8 @@ h1, h2 { letter-spacing: -.02em; }
   .go-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.2fr); gap: 14px; }
   .go { padding: 12px 14px; justify-content: center; }
   .go-k { font-size: 18px; }
-  .go-hazme { grid-column: 4; grid-row: 1; padding: 14px 20px; }  /* en el ordenador, en la fila de las entradas */
+  .go-hazme { grid-column: auto; padding: 14px 20px; }
   .go-hazme .go-k { font-size: 25px; white-space: nowrap; }
-  .where-bar { grid-row: 2; }
 }
 @media (max-width: 640px) {
   .hero .lead { display: none; }  /* sigue en la página para buscadores */
@@ -468,10 +460,6 @@ a.chip.on { color: var(--white); }
   .brand .logo { width: 36px; height: 36px; }
   .brand h1, .brand .brandname { font-size: 30px; }
   .tagline { margin: 8px 0 6px; font-size: 16px; box-shadow: 3px 3px 0 var(--ink); }
-  .where-bar { gap: 6px 10px; }
-  .where-bar .field.where { max-width: none; }
-  .where-bar .field.where > label { font-size: 13px; }
-  .where-bar #where { min-height: 42px; height: 42px; }
   .near-line { font-size: 13.5px; }
   .lead { font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { margin-top: 6px; font-size: 12px; }

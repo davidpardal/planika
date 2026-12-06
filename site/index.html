@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Planika · próximos planes" href="feeds/todos.xml">
-<link rel="stylesheet" href="styles.css?v=a6745e3847">
+<link rel="stylesheet" href="styles.css?v=57a5217cdd">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://planikaapp.com/#web","name":"Planika","url":"https://planikaapp.com/","inLanguage":"es","description":"Agenda de planes de ocio en toda España: conciertos, teatro, exposiciones, deporte, ferias y fiestas por provincia, con calendario, entradas y un clic para guardarlos en tu agenda.","publisher":{"@id":"https://planikaapp.com/#org"}},{"@type":"Organization","@id":"https://planikaapp.com/#org","name":"Planika","url":"https://planikaapp.com/","logo":"https://planikaapp.com/icon.svg","sameAs":["https://www.instagram.com/planikaapp/"]}]}</script>
 <!-- GA4 solo se carga tras consentimiento explícito. -->
 <script defer src="/consent.js"></script>
@@ -81,35 +81,19 @@
       <a class="go go-today" href="planes-hoy.html" data-go="today" aria-pressed="false"><span class="go-ic" aria-hidden="true">☀️</span><b class="go-k">Hoy</b><span class="go-s">Qué hacer hoy</span><span class="go-n" id="goTodayN"></span></a>
       <a class="go go-weekend" href="planes-este-fin-de-semana.html" data-go="weekend" aria-pressed="false"><span class="go-ic" aria-hidden="true">🎉</span><b class="go-k">Fin de semana</b><span class="go-s">Planes para este fin de semana</span><span class="go-n" id="goWeekendN"></span></a>
       <a class="go go-near" href="./?near=1" data-go="near" aria-pressed="false"><span class="go-ic" aria-hidden="true">📍</span><b class="go-k">Cerca de mí</b><span class="go-s">Planes a tu alrededor</span><span class="go-n" id="goNearN"></span></a>
-      <!-- Buscar por localidad: el «Dónde» de los filtros (mismo campo) y el estado de «Cerca de mí» -->
-      <div class="where-bar" id="whereBar">
-        <div class="field where">
-          <label for="where">Buscar por localidad</label>
-          <div class="combo">
-            <input type="text" id="where" placeholder="Toda España · escribe tu localidad" autocomplete="off" autocapitalize="words" spellcheck="false"
-                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="whereList">
-            <button type="button" class="combo-x" id="whereClear" aria-label="Quitar el lugar (toda España)" hidden>✕</button>
-            <ul class="suggest" id="whereList" role="listbox" aria-label="Lugares con planes" hidden></ul>
-          </div>
-        </div>
-        <label class="field where-city" id="cityField" hidden>
-          <span>Ciudad</span>
-          <select id="city"><option value="">Todas</option></select>
-        </label>
-        <!-- Ubicación: un solo estado (data-geo: idle, requesting, on, denied, error, unavailable) y un solo mensaje -->
-        <div class="near-line" id="nearLine" data-geo="idle" hidden aria-live="polite">
-          <span class="near-wait" id="nearWait" hidden><span aria-hidden="true">⏳</span> <span>Buscando tu ubicación…</span>
-            <button type="button" class="linkbtn" id="nearCancel">Cancelar</button></span>
-          <span class="near-on" id="nearOn" hidden><span aria-hidden="true">📍</span> <span>Usando tu ubicación</span>
-            <select id="nearRadius" aria-label="Distancia"><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option><option value="100">100 km</option></select>
-            <button type="button" class="linkbtn" id="nearOff">Quitar</button></span>
-          <span class="near-fail" id="nearFail" hidden><span id="nearMsg">No hemos podido usar tu ubicación.</span>
-            <button type="button" class="linkbtn" id="nearRetry" hidden>Reintentar</button>
-            <button type="button" class="linkbtn" id="nearManual">Escribe tu localidad</button></span>
-        </div>
-      </div>
       <a class="go go-hazme" href="./?hazme=1" data-go="hazme"><span class="go-ic" aria-hidden="true">✨</span><b class="go-k">Hazme un plan</b><span class="go-s">Dinos dónde, cuándo y con quién: te montamos el día</span><span class="go-cta">Empezar →</span></a>
     </nav>
+    <!-- Ubicación: un solo estado (data-geo: idle, requesting, on, denied, error, unavailable) y un solo mensaje -->
+    <div class="near-line" id="nearLine" data-geo="idle" hidden aria-live="polite">
+      <span class="near-wait" id="nearWait" hidden><span aria-hidden="true">⏳</span> <span>Buscando tu ubicación…</span>
+        <button type="button" class="linkbtn" id="nearCancel">Cancelar</button></span>
+      <span class="near-on" id="nearOn" hidden><span aria-hidden="true">📍</span> <span>Usando tu ubicación</span>
+        <select id="nearRadius" aria-label="Distancia"><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option><option value="100">100 km</option></select>
+        <button type="button" class="linkbtn" id="nearOff">Quitar</button></span>
+      <span class="near-fail" id="nearFail" hidden><span id="nearMsg">No hemos podido usar tu ubicación.</span>
+        <button type="button" class="linkbtn" id="nearRetry" hidden>Reintentar</button>
+        <button type="button" class="linkbtn" id="nearManual">Escribe tu localidad</button></span>
+    </div>
     <p class="install" id="installWrap" hidden><button type="button" class="btn" id="installBtn"><span aria-hidden="true">📲</span> Instala Planika en tu móvil</button> <span class="install-note">Gratis, sin tienda de apps y funciona sin conexión</span></p>
   </div>
 </header>
@@ -129,6 +113,19 @@
           <input type="search" id="q" placeholder="Artista, obra, lugar, ciudad…" autocomplete="off">
         </label>
         <button type="button" class="flt-btn" id="fltBtn" aria-controls="adv" aria-expanded="false"><span aria-hidden="true">⚙️</span> Filtros <span class="adv-n" id="fltN" hidden></span></button>
+        <div class="field where">
+          <label for="where">Dónde</label>
+          <div class="combo">
+            <input type="text" id="where" placeholder="Toda España · escribe un lugar" autocomplete="off" autocapitalize="words" spellcheck="false"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="whereList">
+            <button type="button" class="combo-x" id="whereClear" aria-label="Quitar el lugar (toda España)" hidden>✕</button>
+            <ul class="suggest" id="whereList" role="listbox" aria-label="Lugares con planes" hidden></ul>
+          </div>
+        </div>
+        <label class="field where-city" id="cityField" hidden>
+          <span>Ciudad</span>
+          <select id="city"><option value="">Todas</option></select>
+        </label>
         <!-- La app sigue filtrando con estos dos selectores; "Dónde" (autocompletar) los maneja. -->
         <select id="ccaa" hidden aria-hidden="true" tabindex="-1"><option value="">Todas</option></select>
         <select id="prov" hidden aria-hidden="true" tabindex="-1"><option value="">Todas</option></select>
@@ -351,12 +348,12 @@
 <p id="installIosApp" class="install-note" data-i18n-html="install_ios_app">¿Estás dentro de Instagram? Abre antes la página en Safari (menú ··· → «Abrir en el navegador»).</p>
 <p id="installOther" hidden data-i18n-html="install_other">Abre el menú del navegador <strong>⋮</strong> y elige <strong>Añadir a pantalla de inicio</strong> (o <strong>Instalar app</strong>) y después <strong>Instalar</strong>. Planika aparecerá con su icono, como una app más.</p>
 </dialog>
-<script defer src="i18n.js?v=92a551e068"></script>
+<script defer src="i18n.js?v=6e1c4c877a"></script>
 <script defer src="data/core.js?v=e4453505ad"></script>
 <script defer src="data/d/0.js?v=c087ef00d5"></script>
 <script defer src="sync.js?v=e9cbbc38e7"></script>
 <script defer src="motor.js?v=148b05a3ae"></script>
 <script defer src="rank.js?v=16d2a0243e"></script>
-<script defer src="app.js?v=c7c02ea1fa"></script>
+<script defer src="app.js?v=df67f485fe"></script>
 </body>
 </html>

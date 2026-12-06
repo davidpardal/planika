@@ -1375,7 +1375,7 @@
     if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
     else if (act === 'near') { if (!state.geo) requestGeo('tap'); }
-    var target = act === 'map' ? 'mapView' : act === 'cal' ? 'calendar' : act === 'near' ? 'whereBar' : 'list';
+    var target = act === 'map' ? 'mapView' : act === 'cal' ? 'calendar' : act === 'near' ? 'goGrid' : 'list';
     setTimeout(function () { window.scrollTo({ top: $(target).offsetTop - 80, behavior: 'smooth' }); }, 60);
     track('menu_' + act);
   });
