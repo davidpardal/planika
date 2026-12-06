@@ -375,7 +375,50 @@
     var quickAll = $('quick').querySelector('button.on[data-range="all"]');
     return !!(state.q || state.ccaa || state.prov || state.city || state.free || anyCat() || advCount() || state.days.length || state.planOnly || (!quickAll && (state.from || state.to)));
   }
+  // ---------- Entradas de la cabecera: Hoy, Fin de semana, Cerca de mí y Hazme un plan
+  // Cada número es lo que verías al pulsarla: los planes que siguen en pie con tus filtros de ahora (lugar, tipo,
+  // precio, ubicación…) en esas fechas. Un plan de varios días o sesiones cuenta una vez.
+  function inRange(e, from, to) {
+    if (isPermanent(e)) return true;
+    if (e.sessions) return e.sessions.some(function (d) { return d >= from && d <= to && !goneOn(e, d); });
+    return e.start <= to && e.end >= from;
+  }
+  function goCount(key) {
+    var r = rangeOf(key), n = 0;
+    for (var i = 0; i < EVENTS.length; i++) { var e = EVENTS[i]; if (matches(e, true) && inRange(e, r.from, r.to)) n++; }
+    return n;
+  }
+  function goLabel(n) { return n === 1 ? tr('1 plan') : tr('{n} planes', { n: num(n) }); }
+  function goOn(key) {
+    if (state.days.length) return false;
+    var r = rangeOf(key);
+    return state.from === r.from && state.to === r.to;
+  }
+  var goPending = '';  // «Cerca de mí» pulsado: esperando a la ubicación para llevar a los resultados
+  function syncGo() {
+    var g = $('goGrid'); if (!g) return;
+    $('goTodayN').textContent = goLabel(goCount('today'));
+    $('goWeekendN').textContent = goLabel(goCount('weekend'));
+    // Sin ubicación no hay número fiable que dar
+    $('goNearN').textContent = state.geo ? goLabel(filtered().length) + ' · ' + tr('a menos de {n} km', { n: state.radius }) : tr('Usa tu ubicación');
+    g.querySelector('[data-go="today"]').setAttribute('aria-pressed', goOn('today') ? 'true' : 'false');
+    g.querySelector('[data-go="weekend"]').setAttribute('aria-pressed', goOn('weekend') ? 'true' : 'false');
+    g.querySelector('[data-go="near"]').setAttribute('aria-pressed', state.geo ? 'true' : 'false');
+    $('nearOn').hidden = !state.geo; $('nearRadius').value = String(state.radius);
+    $('nearLine').hidden = !state.geo && $('nearFail').hidden;
+    if (state.geo) $('nearFail').hidden = true;
+    if (goPending === 'near' && state.geo) { goPending = ''; goResults(); }
+  }
+  function goResults() {
+    var bar = document.querySelector('section.bar');
+    if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  }
+  function nearFailed() {
+    goPending = '';
+    $('nearFail').hidden = false; $('nearLine').hidden = false;
+  }
   function syncUI() {
+    syncGo();
     $('what').querySelectorAll('a.chip').forEach(function (a) {
       a.classList.toggle('on', a.dataset.free ? state.free : !!state.cats[a.dataset.cat]);
       a.setAttribute('aria-pressed', a.classList.contains('on') ? 'true' : 'false');
@@ -908,17 +951,23 @@
     refresh();
   }
   function clearQuick() { $('quick').querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); }); }
-  function setRange(key) {
-    clearDays();
-    $('quick').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.range === key); });
+  // Fechas de cada atajo de «Cuándo» (y de las entradas Hoy y Fin de semana de la cabecera)
+  function rangeOf(key) {
     var from = TODAY, to = '';
     if (key === 'all') from = '';
     else if (key === 'today') to = TODAY;
     else if (key === 'weekend') {
       var d = fromIso(TODAY); var dow = (d.getDay() + 6) % 7; // 0 = lunes
-      var sat = addDays(TODAY, dow <= 5 ? 5 - dow : 0); var sun = addDays(sat, 1);
+      // El domingo, «este fin de semana» es hoy (antes salía domingo y lunes)
+      var sat = addDays(TODAY, dow <= 5 ? 5 - dow : -1); var sun = addDays(sat, 1);
       from = dow >= 4 ? TODAY : sat; to = sun;
     } else to = addDays(TODAY, +key);
+    return { from: from, to: to };
+  }
+  function setRange(key) {
+    clearDays();
+    $('quick').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.range === key); });
+    var r = rangeOf(key), from = r.from, to = r.to;
     state.from = from; state.to = to; $('from').value = from; $('to').value = to;
     if (from && state.view === 'cal') state.month = fromIso(from);  // que se vean los días marcados
     refresh();
@@ -988,11 +1037,37 @@
   $('radius').addEventListener('change', function () { state.radius = +this.value; if (state.geo) refresh(); });
   $('geoBtn').addEventListener('click', function () {
     if (state.geo) { state.geo = null; this.textContent = '📍 ' + tr('Activar'); this.classList.remove('on'); refresh(); return; }
-    if (!navigator.geolocation) { toast(tr('Tu navegador no permite obtener la ubicación')); return; }
+    if (!navigator.geolocation) { toast(tr('Tu navegador no permite obtener la ubicación')); nearFailed(); return; }
     var btn = this; btn.textContent = '⏳ ' + tr('Buscando…');
     navigator.geolocation.getCurrentPosition(function (pos) {
       state.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = '📍 ' + tr('Activado'); btn.classList.add('on'); refresh();
-    }, function () { btn.textContent = '📍 ' + tr('Activar'); toast(tr('No se ha podido obtener tu ubicación')); }, { timeout: 10000, maximumAge: 300000 });
+    }, function () { btn.textContent = '📍 ' + tr('Activar'); toast(tr('No se ha podido obtener tu ubicación')); nearFailed(); }, { timeout: 10000, maximumAge: 300000 });
+  });
+  $('goGrid').addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[data-go]'); if (!a) return;
+    var key = a.dataset.go;
+    if (key === 'hazme') {
+      if (!MOTOR) return;  // sin el motor, el enlace abre ?hazme=1
+      ev.preventDefault(); openExp(); track('go_hazme'); return;
+    }
+    ev.preventDefault();
+    track('go_' + key);
+    if (key === 'near') {
+      if (state.geo) { goResults(); return; }
+      $('nearFail').hidden = true;
+      goPending = 'near'; $('geoBtn').click(); return;
+    }
+    setRange(goOn(key) ? 'all' : key);  // pulsar otra vez la entrada activa la quita
+    if (state.view !== 'list') setView('list');
+    if (goOn(key)) goResults();
+  });
+  $('nearRadius').addEventListener('change', function () {
+    $('radius').value = this.value; $('radius').dispatchEvent(new Event('change'));
+  });
+  $('nearOff').addEventListener('click', function () { if (state.geo) $('geoBtn').click(); });
+  $('nearManual').addEventListener('click', function () {
+    $('nearFail').hidden = true; $('nearLine').hidden = true;
+    var w = $('where'); w.closest('.field').scrollIntoView({ block: 'center', behavior: 'smooth' }); w.focus();
   });
   // «＋» enseña o esconde 7 días, 30 días y Fechas…; al elegir una, se vuelve a recoger (la elegida sigue a la vista)
   function quickOpen(open) {
@@ -2243,6 +2318,7 @@
     if (p.get('miplan')) openSharedPlan(p.get('miplan'));
     if (p.get('add') && BY_ID[p.get('add')]) togglePlanAdd(p.get('add'));
     if (p.get('hazme') && MOTOR) openExp();  // enlace directo a «Hazme un plan» (Instagram, páginas de temporada…)
+    if (p.get('near') && !state.geo) { goPending = 'near'; $('geoBtn').click(); }  // enlace «Cerca de mí» (sin JavaScript o compartido)
     if (p.get('su') || p.get('sx')) {  // Android: «Compartir» → Planika
       var l = sharedLink([p.get('su'), p.get('sx'), p.get('st')].join(' '));
       if (l) { track('plan_share_target'); openShared(l); } else toast(tr('Ese enlace no es de un plan de Planika'));

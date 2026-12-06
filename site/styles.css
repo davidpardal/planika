@@ -74,10 +74,64 @@ h1, h2 { letter-spacing: -.02em; }
 .tagline { margin: 14px 0 12px; font-size: clamp(17px, 2.4vw, 22px); }
 .lead { margin: 0; max-width: 620px; font-size: 16px; font-weight: 600; }
 .meta { margin: 10px 0 0; color: var(--ink-2); font-size: 13px; }
-@media (min-width: 820px) {
-  .hero { padding: 40px 0 12px; }
-  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; }
-  .hero-img { order: 0; transform: rotate(1.5deg); }
+/* <source> no ocupa celda (si no, la imagen caía debajo del texto en el ordenador) */
+.hero-grid source { display: none; }
+@media (min-width: 900px) {
+  .hero { padding: 58px 0 8px; }  /* debajo de «Menú» e «Idioma», que van fijos arriba */
+  .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 22px 40px; }
+  .hero-img { order: 0; grid-column: 2; grid-row: 1; max-height: 290px; object-fit: cover; transform: rotate(1.5deg); }
+}
+
+/* ---------- cuatro entradas: Hoy, Fin de semana, Cerca de mí y Hazme un plan */
+.go-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.go {
+  position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 108px; padding: 12px 14px 12px;
+  border: var(--b); border-radius: var(--r); box-shadow: 5px 5px 0 var(--ink); color: var(--ink); text-decoration: none;
+  background-color: var(--yellow); overflow: hidden; transition: transform .08s ease, box-shadow .08s ease;
+  /* trama de puntos pop */
+  background-image: radial-gradient(rgba(26, 16, 51, .13) 1.6px, transparent 2.2px); background-size: 11px 11px;
+}
+.go:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.go:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.go:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.go-weekend { background-color: var(--teal); }
+.go-near { background-color: #c4b5fd; }
+.go-hazme { background-color: var(--hot); }
+.go[aria-pressed="true"] { box-shadow: 5px 5px 0 var(--hot); outline: 3px solid var(--ink); outline-offset: -7px; }
+.go-ic { position: absolute; top: 10px; right: 12px; font-size: 28px; line-height: 1; filter: drop-shadow(2px 2px 0 rgba(26, 16, 51, .35)); }
+.go-k { font-size: 21px; line-height: 1.05; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; padding-right: 34px; }
+.go[aria-pressed="true"] .go-k::after { content: " ✓"; }
+.go-s { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.go-n { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; }
+.go-n:empty { display: none; }
+.go-cta { margin-top: auto; align-self: flex-start; background: var(--white); color: var(--ink); border: var(--b2); border-radius: 999px;
+          padding: 4px 14px; font-weight: 900; font-size: 15px; box-shadow: var(--sh-sm); }
+.near-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 14px;
+             background: var(--white); border: var(--b2); border-radius: 14px; padding: 6px 12px; box-shadow: var(--sh-sm); width: fit-content; max-width: 100%; }
+.near-line select { font: inherit; border: var(--b2); border-radius: 999px; padding: 2px 8px; background: var(--white); color: var(--ink); }
+.near-on, .near-fail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+@media (min-width: 900px) {
+  .go-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .go { min-height: 128px; padding: 14px 16px; }
+  .go-k { font-size: 23px; }
+  .go-ic { font-size: 30px; }
+}
+@media (max-width: 640px) {
+  .hero .lead { display: none; }  /* sigue en la página para buscadores */
+  .go { min-height: 0; padding: 11px 12px 12px; gap: 3px; }
+  .go-k { font-size: 19px; }
+  .go-s { font-size: 13.5px; }
+  .go-ic { font-size: 24px; top: 9px; right: 10px; }
+}
+@media (max-width: 899px) {
+  /* Instagram en la misma línea que el lema: solo el icono (el nombre queda para lectores de pantalla) */
+  .hero .ig-brand { padding: 6px; }
+  .hero .ig-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .go { padding: 10px 11px; min-height: 100px; }
+  .go-k { font-size: 18px; }
+  .go-s { font-size: 13px; }
 }
 
 /* ---------- filtros */
@@ -382,7 +436,15 @@ a.chip.on { color: var(--white); }
 @media (max-width: 899px) {
   .hero { padding: 64px 0 0; }  /* debajo de «Menú» e «Idioma», que van fijos arriba */
   .hero-grid { gap: 10px; }
-  .hero-img { height: 112px; object-fit: cover; object-position: 50% 50%; box-shadow: var(--sh); }
+  .hero-img { height: 88px; object-fit: cover; object-position: 50% 50%; box-shadow: var(--sh); }
+  /* La banda PLANIKA es la marca: sin repetir el logotipo; el H1 sigue para buscadores y lectores de pantalla */
+  .hero-text { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .hero .brand { order: 2; margin-left: auto; }
+  .hero .brand .logo { display: none; }
+  .hero .brand h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero .tagline { order: 1; margin: 0; }
+  .hero .lead { order: 3; flex-basis: 100%; }
+  .hero .meta { order: 4; flex-basis: 100%; margin: 0; }
   .brand .logo { width: 36px; height: 36px; }
   .brand h1 { font-size: 30px; }
   .tagline { margin: 8px 0 6px; font-size: 15px; box-shadow: 3px 3px 0 var(--ink); }
