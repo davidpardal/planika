@@ -149,6 +149,35 @@ def main():
             check(vis == 0 and pg.is_visible("#planPillT"), "en el ordenador, la barra de «Mi plan» de siempre y sin pestañas")
             ctx.close()
 
+            # ---- filtros compactos en el móvil: tres líneas y «Búsqueda avanzada» como hoja desde abajo
+            ctx, pg = new_page()
+            ready(pg)
+            h_f = pg.eval_on_selector("section.filters", "f => f.getBoundingClientRect().height")
+            check(h_f < 260 and pg.is_visible("#fltBtn") and not pg.is_visible("#adv") and not pg.is_visible(".filters-head"),
+                  "móvil: el bloque de filtros ocupa %d px, con «Filtros» y sin «Búsqueda avanzada» a la vista" % h_f)
+            row = pg.evaluate("""() => { const q = document.getElementById('quick').getBoundingClientRect(), w = document.getElementById('what').getBoundingClientRect();
+                return [Math.round(q.top), Math.round(w.top)]; }""")
+            check(abs(row[0] - row[1]) < 6, "móvil: «Cuándo» y «Qué» en la misma fila que se desliza (%s)" % row)
+            pg.click("#fltBtn"); pg.wait_for_timeout(300)
+            check(pg.is_visible("#adv") and pg.is_visible("#pmax") and pg.is_visible("#sheetPrefs #prefsBtn"),
+                  "«Filtros» abre la hoja con todo (precio, distancia…) y «Guardar» dentro")
+            pg.fill("#pmax", "10"); pg.dispatch_event("#pmax", "input"); pg.wait_for_timeout(300)
+            pg.click("#sheetApply"); pg.wait_for_timeout(400)
+            check(not pg.is_visible("#adv") and pg.inner_text("#fltN") == "1", "«Ver planes» cierra la hoja y «Filtros» cuenta 1 filtro (%s)" % pg.inner_text("#fltN"))
+            pg.click("#quickMore"); pg.click("#quick [data-range='dates']"); pg.wait_for_timeout(300)
+            check(pg.is_visible("#adv") and pg.evaluate("document.activeElement.id") == "from", "«Fechas…» abre la hoja en «Desde»")
+            pg.click("#sheetClose"); pg.wait_for_timeout(200)
+            check(not pg.is_visible("#adv"), "✕ cierra la hoja")
+            check(pg.eval_on_selector_all("#view .vl", "v => v.filter(x => x.offsetParent).length") == 0 and pg.is_visible("#view [data-view='cal']"),
+                  "móvil: Lista · Calendario · Mapa solo con iconos")
+            check(pg.inner_text("#langCode").lower() == "es" and not pg.is_visible("#installWrap"), "móvil: idioma «ES» arriba e «Instalar» fuera de la portada")
+            ctx.close()
+            ctx, pg = new_page(1280, 900, mobile=False)
+            ready(pg)
+            check(not pg.is_visible("#fltBtn") and pg.is_visible("#adv > summary") and pg.is_visible(".filters-head #prefsBtn")
+                  and pg.is_visible("#view .vl"), "ordenador: los filtros como siempre (Búsqueda avanzada, Guardar, Lista · Calendario · Mapa con texto)")
+            ctx.close()
+
             # ---- ubicación concedida
             ctx, pg = new_page(geo=True)
             ready(pg)
