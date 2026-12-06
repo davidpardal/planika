@@ -283,12 +283,8 @@ def seo_title(e, t0, place, full=False):
 
 
 def price_num(e):
-    if e.get("free"):
-        return 0.0
-    m = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", str(e.get("price") or "").replace(",", "."))]
-    # "De 0 a 18 €" (gratis para algunos): el precio de pago más bajo, no 0, que haría pasar el plan por gratuito
-    paid = [x for x in m if x > 0]
-    return min(paid) if paid else None
+    from .util import price_num as _pn
+    return _pn(e)
 
 
 # ---------------------------------------------------------------- datos troceados
@@ -474,7 +470,7 @@ _EVENT_PAGE = """<!doctype html>
 <div class="where">📍 %(where)s</div>
 %(body)s
 <div class="actions">%(actions)s</div>
-<div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador.</div>
+<div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
 </div></article>
 <nav class="foot evnav"><h2 class="sticker">Más planes</h2>%(related)s
 <p>%(season_link)s%(city_link)s<a href="../p/%(prov_file)s">Todos los planes en %(province)s</a> · <a href="../t/%(cat_key)s.html">%(cat)s en toda España</a> · <a href="../promociona-tu-evento.html">Publica tu evento gratis</a> · <a href="../">Buscar en Planika</a> · <a href="../privacidad.html">Privacidad y cookies</a> · <a href="../privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="../aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
@@ -532,7 +528,7 @@ def _gcal(e, t0):
             % (quote(display_title(e)), s, f, quote(loc)))
 
 
-def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False,
+def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
                season=None):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
     (se usa la sala cuando hay varios planes con el mismo nombre y fecha en la misma ciudad). title_full: el
@@ -565,8 +561,9 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         up = [d for d in e["sessions"] if d >= t0] or e["sessions"][-1:]
         sessions = '<div class="sessions">Fechas: %s%s</div>' % (
             ", ".join(fmt_day(d) for d in up[:12]), (" y %d más" % (len(up) - 12)) if len(up) > 12 else "")
+    # Gratis, precio conocido o precio no indicado: la falta de precio no se da por gratis
     price = '<span class="badge free">Gratis</span>' if e.get("free") else (
-        '<span class="badge">%s</span>' % esc(e["price"]) if e.get("price") else "")
+        '<span class="badge">%s</span>' % esc(e["price"]) if e.get("price") else '<span class="badge noprice">Precio no indicado</span>')
     if is_permanent(e):
         price += '<span class="badge">Permanente</span>'
     rel = ""
@@ -590,7 +587,9 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     return _EVENT_PAGE % dict(
         title=esc(title), seo_title=esc(seo_title(e, t0, title_place or place, title_full)), desc=esc(desc), canonical=esc(canonical),
         robots="index,follow,max-image-preview:large" if indexable else "noindex,follow",
-        updated=('<span class="upd">Agenda actualizada el %s. </span>' % esc(updated)) if updated else "",
+        updated=(('<span class="upd">Datos de la fuente del %s: hoy no ha respondido. </span>' % esc(fmt_day(stale_from)))
+                 if stale_from else ('<span class="upd">Agenda actualizada el %s. </span>' % esc(updated)) if updated else ""),
+        report=report_link(e, canonical),
         city_link=('<a href="../c/%s.html">Planes en %s</a> · ' % (esc(city[1]), esc(city[0]))) if city else "",
         season_link=('<a href="../%s"><b>%s: día y hora por ciudad</b></a> · ' % (esc(season[0]), esc(season[1]))) if season else "",
         og_image=esc(image or SITE_URL + "/og.jpg"), jsonld=ld, analytics=BEACON, cat=esc(cat), cat_key=esc(e["category"]),
@@ -608,6 +607,18 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
                  if (url or tickets) else "")
 
 
+REPORT_EMAIL = "planikaapp.com@gmail.com"
+
+
+def report_link(e, canonical):
+    """«¿Ves un error? Avísanos»: correo con el plan y su ficha ya escritos (sin formularios ni datos guardados)."""
+    from urllib.parse import quote
+    subject = "Error en un plan de Planika: %s" % display_title(e)
+    body = "Ficha: %s\nFuente: %s\n\nQué está mal (fecha, hora, precio, lugar, cancelado…):\n" % (canonical, e.get("source") or "")
+    return '<a href="mailto:%s?subject=%s&amp;body=%s" rel="nofollow">¿Ves un error? Avísanos</a>' % (
+        REPORT_EMAIL, quote(subject[:150], safe=""), quote(body, safe=""))
+
+
 def _event_digest(e, t0, indexable):
     """Huella de lo que muestra la ficha del propio plan (no de la lista de "Más planes", que rota a diario)."""
     keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
@@ -617,7 +628,7 @@ def _event_digest(e, t0, indexable):
     return seo.digest(json.dumps(core, ensure_ascii=False, sort_keys=True))
 
 
-def write_event_pages(site_dir, events, prov_slugs, cities=None, updated=""):
+def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", stale=None):
     """Una página por plan en site/e/. prov_slugs: código de provincia -> nombre de archivo (sin .html) de su página.
     cities: (código de provincia, ciudad normalizada) -> (nombre, archivo) de las ciudades con página propia.
 
@@ -671,6 +682,7 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated=""):
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(event_page(e, related, t0, prov_slugs.get(e["province_code"], ""), city=city,
                                 title_place=title_place, updated=updated, indexable=indexable, title_full=title_full,
+                                stale_from=(stale or {}).get(e.get("source"), ""),
                                 season=season_of.get(e["id"])))
         pages.append(("e/" + fn, indexable, _event_digest(e, t0, indexable)))
     return pages
@@ -720,6 +732,7 @@ def _gone_when(m):
 
 
 def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
+    """m["x"]: «cancelado» o «aplazado» si la fuente lo marcó así antes de quitarlo."""
     """Ficha de un plan que ya no está en la agenda: aviso, planes parecidos próximos y enlaces, con noindex.
     Si el plan sigue en la agenda con otra dirección (cambió el título), redirige a su ficha nueva."""
     from .util import norm
@@ -734,6 +747,16 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
         canonical = "%s/e/%s" % (SITE_URL, moved_to)
         refresh = '\n<meta http-equiv="refresh" content="0; url=%s">' % esc(moved_to)
         actions = '<a class="btn primary" href="%s">Ver la ficha actualizada</a>' % esc(moved_to)
+    elif m.get("x") == "cancelado":
+        state, badge = "cancelado", "Cancelado"
+        msg = ("La fuente de la que tomamos este plan indica que se ha cancelado. Abajo tienes planes parecidos "
+               "en los próximos días.")
+        actions = '<a class="btn primary" href="../">Buscar planes en Planika</a>'
+    elif m.get("x") == "aplazado":
+        state, badge = "aplazado", "Aplazado"
+        msg = ("La fuente de la que tomamos este plan indica que se ha aplazado y aún no da fecha nueva. "
+               "Consulta la web del organizador.")
+        actions = '<a class="btn primary" href="../">Buscar planes en Planika</a>'
     elif m["e"] < t0:
         state, badge = "ya pasó", "Ya pasó"
         msg = "Este plan ya pasó. Abajo tienes planes parecidos en los próximos días."
@@ -773,7 +796,7 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
         rel_title="Planes parecidos próximos" if pool else "Más planes", related=related, links=" · ".join(links))
 
 
-def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None):
+def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None, archive_path=None):
     """Mantiene GONE_DAYS días las fichas de los planes que han salido de la agenda (ya pasaron, se cancelaron o
     cambiaron de dirección), para que quien llegue desde Google o un enlace compartido no se encuentre un 404.
     El estado (fichas publicadas y fecha en que desaparecieron) se guarda en state_path entre ejecuciones.
@@ -809,6 +832,7 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
     for k in dup:
         by_key.pop(k, None)
     limit = iso(datetime.strptime(t0, "%Y-%m-%d") - timedelta(days=GONE_DAYS))
+    archive = load_archive(archive_path) if archive_path else None
     upcoming = sorted((e for e in events if not is_permanent(e) and e["end"] >= t0),
                       key=lambda e: (max(e["start"], t0), e.get("time") or "99"))
     state = {fn: ficha_meta(e) for fn, e in current.items()}
@@ -819,17 +843,69 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
             continue
         gone = m.get("g") or t0
         if gone < limit:
-            continue  # pasado el plazo, la dirección deja de existir (404)
+            # Pasado el plazo deja de ser una página: queda en el archivo y la dirección la resuelve 404.html
+            if archive is not None:
+                archive[fn] = dict(m, g=gone)
+            continue
         m = dict(m, g=gone)
+        if (cancelled or {}).get(m.get("id")):  # la fuente lo marcó como cancelado o aplazado: se recuerda
+            m["x"] = cancelled[m["id"]]
         state[fn] = m
-        moved = by_id.get(m.get("id")) or by_key.get((norm(m.get("t") or ""), m.get("s"), m.get("pc")))
+        moved = None if m.get("x") else (by_id.get(m.get("id")) or by_key.get((norm(m.get("t") or ""), m.get("s"), m.get("pc"))))
         city = cities.get((m.get("pc"), norm(m.get("c") or "")))
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved))
         n += 1
-    tmp = state_path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:  # una ficha por línea: el diff diario en git es pequeño
-        fh.write("{\n" + ",\n".join("%s:%s" % (json.dumps(k, ensure_ascii=False), json.dumps(state[k], ensure_ascii=False, sort_keys=True))
-                                     for k in sorted(state)) + "\n}\n")
-    os.replace(tmp, state_path)
+    _write_lines(state_path, state)
+    if archive is not None:
+        for fn in current:  # un plan que vuelve a la agenda tiene otra vez su página
+            archive.pop(fn, None)
+        _write_lines(archive_path, archive)
+        write_archive_index(site_dir, archive, prov_slugs)
     return n
+
+
+def _write_lines(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:  # una ficha por línea: el diff diario en git es pequeño
+        fh.write("{\n" + ",\n".join("%s:%s" % (json.dumps(k, ensure_ascii=False), json.dumps(data[k], ensure_ascii=False, sort_keys=True))
+                                     for k in sorted(data)) + "\n}\n")
+    os.replace(tmp, path)
+
+
+# ---------------------------------------------------------------- archivo de fichas antiguas
+# Pasados GONE_DAYS días, la ficha de un plan que ya no está deja de ser una página (no engorda la web), pero su
+# dirección sigue funcionando: 404.html (GitHub Pages la sirve para cualquier dirección que no existe) lee
+# e/_idx/<2 primeras cifras del id>.json y muestra el plan con «Ya pasó», «Cancelado» o «Aplazado» y enlaces a
+# planes parecidos. Para Google sigue siendo un 404, que es lo correcto para un plan que ya no existe.
+
+_ARCHIVE_KEYS = ("id", "t", "s", "e", "k", "pc", "p", "c", "x")
+
+
+def load_archive(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def write_archive_index(site_dir, archive, prov_slugs):
+    """e/_idx/<xx>.json: las fichas archivadas repartidas por las 2 primeras cifras de su id (archivos pequeños)."""
+    out_dir = os.path.join(site_dir, "e", "_idx")
+    if os.path.isdir(out_dir):
+        for f in os.listdir(out_dir):
+            os.remove(os.path.join(out_dir, f))
+    shards = {}
+    for fn, m in archive.items():
+        mid = m.get("id") or fn[-19:-5]
+        row = {k: m[k] for k in _ARCHIVE_KEYS if m.get(k) not in (None, "") and k != "id"}
+        if prov_slugs.get(m.get("pc")):
+            row["ps"] = prov_slugs[m["pc"]]
+        shards.setdefault(mid[:2], {})[fn] = row
+    if shards:
+        os.makedirs(out_dir, exist_ok=True)
+    for key, rows in shards.items():
+        with open(os.path.join(out_dir, "%s.json" % key), "w", encoding="utf-8") as fh:
+            json.dump(rows, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return len(shards)

@@ -31,5 +31,38 @@ if (/\/e\/[^/]*\.html$/.test(location.pathname)) {
   }
 }
 Array.prototype.forEach.call(document.querySelectorAll('a.lnk'), function (a) { a.href = base + a.getAttribute('href').slice(1); });
+// Fichas de planes que ya no están desde hace más de 60 días: el archivo e/_idx/<xx>.json guarda su nombre, fechas,
+// lugar y si la fuente lo canceló o aplazó, para decirlo con el plan delante en vez de una página genérica.
+(function () {
+  var m = /\/e\/([^/]*-([0-9a-f]{14}))\.html$/.exec(location.pathname);
+  if (!m || !window.fetch) return;
+  var fn = decodeURIComponent(m[1]) + '.html', id = m[2];
+  fetch(base + 'e/_idx/' + id.slice(0, 2) + '.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (idx) {
+    var p = idx[fn];
+    if (!p) { for (var k in idx) { if (k.slice(-19, -5) === id) { p = idx[k]; break; } } }
+    if (!p) return;
+    var day = function (s) {
+      try { return new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s + 'T12:00:00')); }
+      catch (e) { return s; }
+    };
+    var today = new Date().toISOString().slice(0, 10);
+    var when = p.s === p.e ? day(p.s) : 'del ' + day(p.s) + ' al ' + day(p.e);
+    var where = [p.c, p.p && p.p !== p.c ? p.p : ''].filter(Boolean).join(' · ');
+    var state = p.x === 'cancelado' ? 'La fuente de la que tomamos este plan indica que se canceló.'
+      : p.x === 'aplazado' ? 'La fuente de la que tomamos este plan indica que se aplazó, sin fecha nueva.'
+      : p.e < today ? 'Este plan ya pasó.' : 'Este plan ya no aparece en la agenda de la que lo tomamos.';
+    document.getElementById('t').textContent = p.t;
+    document.title = p.t + ' · Planika';
+    document.getElementById('m').textContent = state + ' Era ' + when + (where ? ', en ' + where : '') + '.';
+    var more = document.querySelector('.more');
+    var links = [];
+    if (p.ps) links.push(['p/' + p.ps + '.html', 'Planes en ' + (p.p || 'la provincia')]);
+    if (p.k) links.push(['t/' + p.k + '.html', 'Planes parecidos']);
+    links.forEach(function (l) {
+      var a = document.createElement('a'); a.href = base + l[0]; a.textContent = l[1];
+      more.insertBefore(a, more.firstChild.nextSibling); more.insertBefore(document.createTextNode(' '), a.nextSibling);
+    });
+  }).catch(function () { /* sin archivo: se queda el aviso genérico */ });
+})();
 </script>
 </body></html>

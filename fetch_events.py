@@ -23,7 +23,7 @@ sys.path.insert(0, ROOT)
 # es un archivo interno del pipeline y no debe publicarse en la web (pesa ~9 MB).
 EVENTS_FILE = os.path.join(ROOT, "data", "events.json")
 
-from planes import boletin, classify, llm, partidos, publish, salas, seo, static, util  # noqa: E402
+from planes import boletin, classify, llm, partidos, publish, quality, salas, seo, static, util  # noqa: E402
 from planes.classify import CATEGORIES  # noqa: E402
 from planes.util import PROVINCIAS, iso, norm, today  # noqa: E402
 
@@ -79,15 +79,46 @@ def load_previous(path):
 
 
 def dedupe(events):
-    """Une duplicados (mismo título, fecha y provincia) conservando el más completo."""
-    best = {}
-    for ev in events:
-        key = (norm(ev["title"])[:60], ev["start"], ev["province_code"])
-        score = sum(1 for k in ("tickets_url", "image", "time", "venue", "description", "price") if ev.get(k))
-        cur = best.get(key)
-        if cur is None or score > cur[0]:
-            best[key] = (score, ev)
-    return [v[1] for v in best.values()]
+    """Une el mismo plan repetido: mismo título, día y provincia, y además misma localidad y sala compatible
+    (la misma, o una de las dos fuentes no la da). Se queda el más completo y se rellenan sus huecos (entradas,
+    imagen, hora, descripción…) con los del otro, para no perder enlaces. El mismo título el mismo día en otra
+    localidad u otra sala es otro plan (los «Cuentacuentos» de cada biblioteca, una exposición en dos sedes).
+    Devuelve (planes, unidos, mismos títulos que se dejan separados por estar en otro sitio)."""
+    groups = {}
+    for i, ev in enumerate(events):
+        groups.setdefault((norm(ev["title"])[:60], ev["start"], ev["province_code"]), []).append(i)
+    drop, apart = set(), 0
+    for idxs in groups.values():
+        if len(idxs) < 2:
+            continue
+        reps = []
+        # El más completo primero; a igualdad, el que llegó antes (como hasta ahora)
+        for i in sorted(idxs, key=lambda i: -_score(events[i])):
+            for r in reps:
+                if _same_spot(events[r], events[i]):
+                    _fill(events[r], events[i])
+                    drop.add(i)
+                    break
+            else:
+                apart += 1 if reps else 0
+                reps.append(i)
+    return [e for i, e in enumerate(events) if i not in drop], len(drop), apart
+
+
+def _score(ev):
+    return sum(1 for k in ("tickets_url", "image", "time", "venue", "description", "price") if ev.get(k))
+
+
+def _same_spot(a, b):
+    """Misma localidad (o una de las dos sin localidad) y sala compatible."""
+    ca, cb = norm(a.get("city")), norm(b.get("city"))
+    return (not ca or not cb or ca == cb) and _same_place(a, b)
+
+
+def _fill(keep, lose, keys=None):
+    for k in keys or _FILL:
+        if not keep.get(k) and lose.get(k):
+            keep[k] = lose[k]
 
 
 # Palabras que no distinguen un plan de otro al comparar títulos de fuentes distintas
@@ -228,6 +259,36 @@ def dedupe_overlap(events):
     return [e for i, e in enumerate(events) if i not in drop], len(drop)
 
 
+def dedupe_same_words(events):
+    """Une el mismo plan de dos fuentes cuyos títulos solo cambian en artículos, preposiciones o el nombre de la
+    localidad («Fira de Nadal a Mataró» y «Fira de Nadal de Mataró»): mismas palabras (al menos dos), misma
+    provincia y localidad, fechas que se solapan, las dos con sala y salas compatibles. Lo que dedupe_overlap no
+    compara porque, quitando el tipo de plan («fira», «nadal»), no queda ninguna palabra que distinga.
+    Devuelve (planes, número unido)."""
+    groups = {}
+    for i, e in enumerate(events):
+        if e.get("subtype") == "Permanente" or not e.get("venue"):
+            continue
+        w = _title_words(e)
+        if len(w) >= 2:
+            groups.setdefault((e["province_code"], norm(e.get("city")), frozenset(w)), []).append(i)
+    drop = set()
+    for idxs in groups.values():
+        for x in range(len(idxs)):
+            for y in range(x + 1, len(idxs)):
+                a, b = idxs[x], idxs[y]
+                ea, eb = events[a], events[b]
+                if a in drop or b in drop or ea.get("source") == eb.get("source"):
+                    continue
+                if ea["start"] > eb["end"] or eb["start"] > ea["end"] or not _same_place(ea, eb):
+                    continue
+                da, db = _days(ea), _days(eb)
+                keep, lose = (a, b) if (da, _richness(ea)) >= (db, _richness(eb)) else (b, a)
+                _fill(events[keep], events[lose], [k for k in _FILL if k != "time" or da == db])
+                drop.add(lose)
+    return [e for i, e in enumerate(events) if i not in drop], len(drop)
+
+
 def fill_venue_coords(events):
     """Planes sin coordenadas en una sala que otra fuente ya sitúa en el mapa (misma provincia, localidad y
     nombre de sala): se toman de ahí. Devuelve cuántos se han completado."""
@@ -259,7 +320,9 @@ def write_site(args, site_dir, payload):
         feeds = publish.write_feeds(os.path.join(site_dir, "feeds"), events)
         pages = publish.write_pages(site_dir, events, payload.get("sources") or [], payload.get("updated_at") or "",
                                     state_path=os.path.join(ROOT, "data", "sitemap_state.json"),
-                                    fichas_path=os.path.join(ROOT, "data", "fichas_publicadas.json"))
+                                    fichas_path=os.path.join(ROOT, "data", "fichas_publicadas.json"),
+                                    cancelled=payload.get("cancelled") or {},
+                                    archive_path=os.path.join(ROOT, "data", "fichas_archivo.json"))
         publish.prerender_index(site_dir, events)  # primeros planes en HTML estático en la portada
         ed = boletin.write(site_dir, events, today())  # boletín «Planes del finde» (web, email y feed)
         if ed:
@@ -376,11 +439,23 @@ def main():
     if renamed:
         log("Nombres de localidad unificados: %d planes" % renamed)
     before = len(all_events)
-    all_events = dedupe(all_events)
+    all_events, same_title, apart = dedupe(all_events)
+    log("Mismo título, día y sitio: %d unidos; %d con el mismo título y día que se dejan separados por ser en otra localidad o sala"
+        % (same_title, apart))
     all_events, same_venue = dedupe_venue(all_events)
     all_events, same_span = dedupe_overlap(all_events)
     if same_span:
         log("Mismo plan en dos fuentes con fechas solapadas: %d unidos" % same_span)
+    all_events, same_words = dedupe_same_words(all_events)
+    if same_words:
+        log("Mismo plan en dos fuentes con el título casi igual: %d unidos" % same_words)
+    # Cancelados y aplazados que la fuente marca en el título: fuera de la agenda; su ficha avisa (quality.py)
+    all_events, cancelled = quality.drop_cancelled(all_events)
+    if cancelled:
+        log("Cancelados o aplazados según la fuente: %d (fuera de la agenda, con aviso en su ficha)" % len(cancelled))
+    links_budget = int(os.environ.get("PLANIKA_LINKS_BUDGET") or 0)
+    if links_budget > 0:
+        quality.check_tickets(all_events, os.path.join(ROOT, "data", "links.json"), links_budget, log)
     all_events, same_match = partidos.dedupe_matches(all_events)
     if same_match:
         log("Mismo partido en dos fuentes: %d unidos" % same_match)
@@ -411,6 +486,7 @@ def main():
         "sources": source_meta,
         "alerts": [],
         "events": all_events,
+        "cancelled": cancelled,  # {id: «cancelado» | «aplazado»}: para el aviso de su ficha
     }
     with open(EVENTS_FILE, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
