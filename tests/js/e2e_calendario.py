@@ -28,7 +28,7 @@ def check(ok, label):
 
 def weekend():  # lo mismo que setRange('weekend') en app.js
     t = date.today(); dow = t.weekday()
-    sat = t + timedelta(days=5 - dow if dow <= 5 else 0)
+    sat = t + timedelta(days=5 - dow if dow <= 5 else -1)  # el domingo, «este fin de semana» es hoy
     start = t if dow >= 4 else sat
     return [(start + timedelta(days=k)).isoformat() for k in range((sat + timedelta(days=1) - start).days + 1)]
 

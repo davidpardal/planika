@@ -417,6 +417,18 @@
 "Desde",
 "From"
 ],
+"Dinos dónde, cuándo y con quién: te montamos el día": [
+"Esan non, noiz eta norekin: guk antolatuko dizugu eguna",
+"Digues-nos on, quan i amb qui: et muntem el dia",
+"Dinos onde, cando e con quen: montámosche o día",
+"Tell us where, when and who with: we'll plan your day"
+],
+"Distancia": [
+"Distantzia",
+"Distància",
+"Distancia",
+"Distance"
+],
 "Dónde": [
 "Non",
 "On",
@@ -429,11 +441,23 @@
 "Non se puido cargar o mapa (sen conexión coa biblioteca de mapas).",
 "The map couldn't load (no connection to the map library)."
 ],
+"Empezar": [
+"Hasi",
+"Començar",
+"Comezar",
+"Start"
+],
 "Empieza a la vez que el anterior": [
 "Aurrekoaren ordu berean hasten da",
 "Comença alhora que l'anterior",
 "Comeza á vez que o anterior",
 "Starts at the same time as the previous one"
+],
+"Empieza por aquí": [
+"Hasi hemendik",
+"Comença per aquí",
+"Comeza por aquí",
+"Start here"
 ],
 "Empieza solo {n} min después del anterior": [
 "Aurrekoa baino {n} min geroago bakarrik hasten da",
@@ -500,6 +524,12 @@
 "Entrades:",
 "Entradas:",
 "Tickets:"
+],
+"Escribe tu localidad": [
+"Idatzi zure herria",
+"Escriu la teva població",
+"Escribe a túa localidade",
+"Type your town"
 ],
 "Ese enlace de plan no se puede leer": [
 "Planaren esteka hori ezin da irakurri",
@@ -951,6 +981,12 @@
 "Non hai plans con eses filtros. Proba a ampliar as datas ou quitar algún filtro.",
 "No plans match those filters. Try widening the dates or removing a filter."
 ],
+"No hemos podido usar tu ubicación.": [
+"Ezin izan dugu zure kokapena erabili.",
+"No hem pogut fer servir la teva ubicació.",
+"Non puidemos usar a túa localización.",
+"We couldn't use your location."
+],
 "No se ha podido obtener tu ubicación": [
 "Ezin izan da zure kokapena lortu",
 "No s'ha pogut obtenir la teva ubicació",
@@ -1016,6 +1052,12 @@
 "Pla que ja no hi és",
 "Plan que xa non está",
 "Plan no longer listed"
+],
+"Planes a tu alrededor": [
+"Zure inguruko planak",
+"Plans al teu voltant",
+"Plans ao teu arredor",
+"Plans around you"
 ],
 "Planes cerca de mí": [
 "Planak nire inguruan",
@@ -1130,6 +1172,12 @@
 "Plans gratuïts a {x}",
 "Plans de balde en {x}",
 "Free plans in {x}"
+],
+"Planes para este fin de semana": [
+"Asteburu honetarako planak",
+"Plans per a aquest cap de setmana",
+"Plans para esta fin de semana",
+"Plans for this weekend"
 ],
 "Planes para hoy en España": [
 "Gaurko planak Espainian",
@@ -1455,6 +1503,18 @@
 "A túa localización",
 "Your location"
 ],
+"Usa tu ubicación": [
+"Erabili zure kokapena",
+"Fes servir la teva ubicació",
+"Usa a túa localización",
+"Use your location"
+],
+"Usando tu ubicación": [
+"Zure kokapena erabiltzen",
+"Amb la teva ubicació",
+"Usando a túa localización",
+"Using your location"
+],
 "Usar mi ubicación": [
 "Erabili nire kokapena",
 "Fes servir la meva ubicació",
@@ -1736,6 +1796,12 @@
 "Planika instal·lada! Ja la tens a la pantalla d'inici",
 "Planika instalada! Xa a tes na pantalla de inicio",
 "Planika installed! It's now on your home screen"
+],
+"¿Buscas algo concreto?": [
+"Zerbait zehatza bilatzen?",
+"Busques alguna cosa concreta?",
+"Buscas algo concreto?",
+"Looking for something specific?"
 ],
 "¿Buscas un plan?": [
 "Plan baten bila?",
