@@ -243,7 +243,7 @@ h1, h2 { letter-spacing: -.02em; }
 .featrow-nav button { width: 44px; height: 44px; min-height: 0; padding: 0; border: var(--b); border-radius: 50%; background: var(--white); color: var(--ink);
   font-size: 26px; line-height: 1; font-weight: 900; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
 .featrow-nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
-.featrow-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+.featrow-track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   padding: 4px 8px 16px 4px; margin: 0 -4px; scroll-padding-left: 4px; scrollbar-width: thin; }
 .featrow-track:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 .featrow-track > .card { flex: 0 0 min(300px, 80vw); min-width: 0; scroll-snap-align: start; }
