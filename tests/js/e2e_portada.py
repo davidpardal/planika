@@ -152,11 +152,14 @@ def main():
                 if w >= 900:
                     cols = pg.eval_on_selector("#goGrid", "g => getComputedStyle(g).gridTemplateColumns.split(' ').length")
                     top = pg.eval_on_selector("#goGrid", "g => g.getBoundingClientRect().bottom")
-                    img = pg.eval_on_selector(".hero-img", "i => { const r = i.getBoundingClientRect(); return [r.left, r.top]; }")
-                    txt = pg.eval_on_selector(".hero-text", "t => t.getBoundingClientRect().right")
                     widths = pg.eval_on_selector_all("#goGrid a[data-go]", "as => as.map(a => a.getBoundingClientRect().width)")
-                    check(cols == 4 and top < h and img[0] > txt - 5 and widths[3] > 1.8 * widths[0],
-                          "%d px: las cuatro en una fila con «Hazme un plan» la más ancha, visibles sin bajar y la imagen al lado del texto" % w)
+                    check(cols == 4 and top < h and widths[3] > 1.8 * widths[0],
+                          "%d px: las cuatro en una fila con «Hazme un plan» la más ancha, visibles sin bajar" % w)
+                # La marca es el logotipo (icono y nombre), visible en todos los anchos; sin imagen grande
+                logo = pg.evaluate("""() => { const l = document.querySelector('.hero .logo').getBoundingClientRect();
+                    const h = document.querySelector('.hero h1').getBoundingClientRect(); return [l.width, h.width, h.height]; }""")
+                check(logo[0] >= 36 and logo[1] > 80 and logo[2] > 30 and not pg.query_selector(".hero-img"),
+                      "%d px: se ve el logotipo de Planika (icono %d px, nombre %dx%d) y no hay imagen de cabecera" % (w, logo[0], logo[1], logo[2]))
                 ctx.close()
 
             # ---- SEO de la portada

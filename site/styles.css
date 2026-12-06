@@ -78,8 +78,8 @@ h1, h2 { letter-spacing: -.02em; }
 .hero-grid source { display: none; }
 @media (min-width: 900px) {
   .hero { padding: 58px 0 8px; }  /* debajo de «Menú» e «Idioma», que van fijos arriba */
-  .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 22px 40px; }
-  .hero-img { order: 0; grid-column: 2; grid-row: 1; max-height: 290px; object-fit: cover; transform: rotate(1.5deg); }
+  .hero-grid { gap: 18px; }
+  .hero .lead { max-width: 760px; }
 }
 
 /* ---------- cuatro entradas: Hoy, Fin de semana y Cerca de mí, pequeñas; «Hazme un plan», la grande */
@@ -449,15 +449,9 @@ a.chip.on { color: var(--white); }
 @media (max-width: 899px) {
   .hero { padding: 64px 0 0; }  /* debajo de «Menú» e «Idioma», que van fijos arriba */
   .hero-grid { gap: 10px; }
-  .hero-img { height: 88px; object-fit: cover; object-position: 50% 50%; box-shadow: var(--sh); }
-  /* La banda PLANIKA es la marca: sin repetir el logotipo; el H1 sigue para buscadores y lectores de pantalla */
-  .hero-text { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .hero .brand { order: 2; margin-left: auto; }
-  .hero .brand .logo { display: none; }
-  .hero .brand h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .hero .tagline { order: 1; margin: 0; }
-  .hero .lead { order: 3; flex-basis: 100%; }
-  .hero .meta { order: 4; flex-basis: 100%; margin: 0; }
+  /* La marca es el logotipo (icono y nombre), con Instagram a la derecha: sin imagen grande */
+  .hero .brand .logo { width: 46px; height: 46px; }
+  .hero .brand h1 { font-size: 42px; }
   .brand .logo { width: 36px; height: 36px; }
   .brand h1 { font-size: 30px; }
   .tagline { margin: 8px 0 6px; font-size: 15px; box-shadow: 3px 3px 0 var(--ink); }
