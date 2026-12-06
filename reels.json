@@ -2,6 +2,68 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "reel-que-hacer-este-finde-en-madrid-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-madrid-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Madrid (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Madrid (11–13 dic) 👇\n\n🎄 Mercado de Navidad de la Plaza Mayor · Plaza Mayor · todo el finde · gratis\n⛸️ Pista de hielo de Matadero · Matadero Madrid · todo el finde · 6,5 €\n⭐ Chamartín Brilla y Belén 2026 · Centro Cultural Nicolás Salmerón · vie 11, 17:00 · gratis\n🎤 Serko · Palacio Vistalegre Arena · sáb 12, 21:00 · Pista: 46 €\n🎶 Jay Wheeler · Movistar Academy Magariños · dom 13, 20:30 · Desde 80,70 €\n\nMás de 730 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #Madrid #PlanesMadrid #QueHacerEnMadrid #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "reel-que-hacer-este-finde-en-barcelona-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-barcelona-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Barcelona (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Barcelona (11–13 dic) 👇\n\n🎁 Drap Art · Arxiu Històric de la Ciutat · todo el finde · gratis\n🩰 El trencanous de Txaikovski · L'Auditori · de viernes a domingo, 19:00 · Desde 20 €\n🎭 El conte de Nadal de Charles Dickens · Gran Teatre del Liceu · sáb 12, 11:30 · De 10 a 29 €\n💃 Así Canta Jerez en Navidad · Palau de la Música Catalana · sáb 12, 21:00 · De 36 a 64 €\n🎼 Concert de Nadal: músiques per la pau · L'Auditori · dom 13, 18:00 · De 13 a 18 €\n\nMás de 1200 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "reel-que-hacer-este-finde-en-bilbao-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-bilbao-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Bilbao (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Bilbao (11–13 dic) 👇\n\n📚 BALA 2026 · AZ Azkuna Zentroa · todo el finde, 11:00 · gratis\n🎶 Kalakan · Bizkaia Aretoa · vie 11, 19:00 · gratis\n⭐ Olentzero, Mari Domingi eta Euskal Ipuinak · Biblioteca de Bilbao (Deusto) · sáb 12, 11:30 · gratis\n🎤 Sergio Dalma · Bilbao Arena · sáb 12, 20:30 · 50 / 72 €\n🏀 Bilbao Basket – Basket Zaragoza · Bilbao Arena · dom 13, 12:00\n\nMás de 140 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #Bilbao #PlanesBilbao #QueHacerEnBilbao #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "reel-que-hacer-este-finde-en-vitoria-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-vitoria-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Vitoria-Gasteiz (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Vitoria-Gasteiz (11–13 dic) 👇\n\n⭐ Belén Monumental de La Florida · Parque de La Florida · todo el finde\n⛸️ Pista de hielo de La Florida · Parque de La Florida · todo el finde\n🎸 Kattalin eta Nenufarrak + Mugan · Sala Kubik · vie 11, 21:00 · 10 / 13 €\n🎻 Elkaar Ensemble · Museo de Bellas Artes de Álava · sáb 12, 12:30 · gratis\n🎭 The Jury Experience: Muerte por IA · Teatro Jesús Ibáñez de Matauco · dom 13, 17:00 · 17 / 32 €\n\nMás de 80 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #VitoriaGasteiz #PlanesVitoria #QueHacerEnVitoria #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "reel-que-hacer-este-finde-en-donostia-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-donostia-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Donostia-San Sebastián (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Donostia-San Sebastián (11–13 dic) 👇\n\n🤡 Magiklown · Centro Cultural Aiete · sáb 12, 17:00 · gratis\n🕯️ Candlelight: Clásicos de Navidad · Aquarium · sáb 12, 17:00 · 20,50 / 38 €\n🎭 La Traviata · Kursaal · sáb 12, 19:00 · 25 / 85 €\n🎶 Banda municipal de txistularis · Plaza de la Constitución · dom 13, 12:15 · gratis\n🎤 Ismael Serrano · Kursaal · dom 13, 19:00 · 32 / 40 €\n\nMás de 90 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #Donostia #SanSebastian #PlanesDonostia #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "reel-que-hacer-este-finde-en-zaragoza-11-13-dic.mp4",
+   "poster": "reel-que-hacer-este-finde-en-zaragoza-11-13-dic.jpg",
+   "title": "Qué hacer este finde en Zaragoza (11–13 dic)",
+   "kind": "viral",
+   "made": "2026-12-06",
+   "caption": "🗓 Qué hacer este finde en Zaragoza (11–13 dic) 👇\n\n🎄 Mercado navideño de la plaza Aragón · Plaza Aragón · todo el finde, 17:00\n🎁 Mercadillo Navideño Solidario · Centro Cívico Distrito Sur · vie 11, 16:00 · gratis\n🎤 Enrique Bunbury · Pabellón Príncipe Felipe · sáb 12, 20:30\n🎼 Concierto de Navidad · 25 aniversario · Auditorio de Zaragoza · dom 13, 11:30\n💃 Sevillanas, jotas y canción ligera · Centro Cívico Teodoro Sánchez Punter · dom 13, 17:30 · gratis\n\nMás de 220 planes, con horarios y mapa, en planikaapp.com\n\n#FinDeSemana #Navidad #Zaragoza #PlanesZaragoza #QueHacerEnZaragoza #Planika",
+   "until": "2026-12-13"
+  },
+  {
+   "file": "tutorial-asi-funciona-planika.mp4",
+   "poster": "tutorial-asi-funciona-planika.jpg",
+   "title": "Así funciona Planika",
+   "kind": "explicacion",
+   "made": "2026-12-06",
+   "caption": "📱 Así funciona Planika, en 20 segundos 👇\n\n1️⃣ Dónde: escribe tu ciudad\n2️⃣ Cuándo: hoy, el finde o los días que quieras\n3️⃣ Qué te apetece: conciertos, teatro, Navidad, con niños, gratis…\n4️⃣ Desliza y elige\n5️⃣ ☆ Guárdalo en favoritos\n6️⃣ ＋ Añádelo a tu plan y ordénalo por horas\n\nMiles de planes de agendas públicas, gratis y sin registrarte, en planikaapp.com\n\n#Planika #PlanesDeOcio #QueHacerHoy #Tutorial"
+  },
+  {
    "file": "reel-que-hacer-este-puente-en-madrid-5-8-dic.mp4",
    "poster": "reel-que-hacer-este-puente-en-madrid-5-8-dic.jpg",
    "title": "Qué hacer este puente en Madrid (5–8 dic)",
