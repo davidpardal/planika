@@ -82,6 +82,9 @@ def main():
                   "Fechas… abre la búsqueda avanzada y se recoge")
             pg.fill("#from", "2030-01-01"); pg.dispatch_event("#from", "change"); pg.wait_for_timeout(200)
             check(on(pg) == [] and shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"], "con fechas a mano, ninguno marcado")
+            # En el móvil, «Fechas…» abre la hoja de filtros: «Ver planes» la cierra
+            check(pg.is_visible("#sheetApply"), "en el móvil, las fechas se eligen en la hoja de filtros")
+            pg.click("#sheetApply"); pg.wait_for_timeout(200)
             pg.click("#quick [data-range='all']"); pg.wait_for_timeout(200)
             check(on(pg) == ["all"], "Todo vuelve a quitar el filtro de fechas")
             pg.context.close()

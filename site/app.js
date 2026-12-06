@@ -445,6 +445,7 @@
     });
     $('cats').querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', !!state.cats[b.dataset.cat]); });
     var n = advCount(); $('advN').hidden = !n; $('advN').textContent = n;
+    $('fltN').hidden = !n; $('fltN').textContent = n;
     $('clearAll').hidden = !anyFilter();
     syncPrefs();
   }
@@ -1037,7 +1038,7 @@
       if (a.dataset.free) { state.free = !state.free; $('free').checked = state.free; } else state.cats[a.dataset.cat] = !state.cats[a.dataset.cat];
       refresh(); return;
     }
-    if (ev.target.closest('#moreTypes')) { $('adv').open = true; $('cats').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (ev.target.closest('#moreTypes')) { openFilters(); $('cats').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   $('clearAll').addEventListener('click', function () {
     state.planOnly = false;
@@ -1114,13 +1115,47 @@
     m.setAttribute('aria-expanded', open ? 'true' : 'false'); m.setAttribute('aria-label', lbl); m.title = lbl;
     m.textContent = open ? '－' : '＋';
   }
+  // ---------- Filtros compactos en el móvil: «Búsqueda avanzada» se abre como hoja desde abajo
+  var MOBILE = window.matchMedia ? window.matchMedia('(max-width: 899px)') : { matches: false };
+  function openFilters() {
+    $('adv').open = true;
+    if (!MOBILE.matches) return;
+    document.body.classList.add('adv-sheet'); $('fltBtn').setAttribute('aria-expanded', 'true');
+    placePrefs();
+  }
+  function closeFilters() {
+    document.body.classList.remove('adv-sheet'); $('fltBtn').setAttribute('aria-expanded', 'false');
+  }
+  // «☆ Guardar» (la búsqueda): en el móvil, dentro de la hoja de filtros; en el ordenador, en su sitio
+  function placePrefs() {
+    var w = document.querySelector('.prefs-wrap'); if (!w) return;
+    var to = MOBILE.matches ? $('sheetPrefs') : document.querySelector('.filters-head');
+    if (w.parentNode !== to) to.appendChild(w);
+  }
+  $('fltBtn').addEventListener('click', function () { openFilters(); track('filters_sheet'); });
+  $('sheetClose').addEventListener('click', closeFilters);
+  $('sheetApply').addEventListener('click', function () {
+    closeFilters();
+    var bar = document.querySelector('section.bar');
+    if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && document.body.classList.contains('adv-sheet')) closeFilters(); });
+  document.addEventListener('click', function (ev) {  // tocar fuera de la hoja la cierra
+    if (document.body.classList.contains('adv-sheet') && !ev.target.closest('#adv, #fltBtn, #quick, #what')) closeFilters();
+  });
+  if (MOBILE.addEventListener) MOBILE.addEventListener('change', function () { if (!MOBILE.matches) closeFilters(); placePrefs(); });
+  placePrefs();
+  // Idioma arriba, en el móvil: el código (ES, EU, CA, GL, EN) encima del selector
+  function langCode() { var sel = document.querySelector('.lang-pill .lang-sel'); $('langCode').textContent = ((sel && sel.value) || document.documentElement.lang || 'es').slice(0, 2); }
+  document.querySelectorAll('.lang-sel').forEach(function (sel) { sel.addEventListener('change', langCode); });
+  langCode();
   $('quick').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     if (b.id === 'quickMore') { quickOpen(!$('quick').classList.contains('open')); return; }
     quickOpen(false);
     if (b.dataset.range === 'dates') {
       if (state.days.length) { setView('cal'); window.scrollTo({ top: $('calendar').offsetTop - 80, behavior: 'smooth' }); return; }
-      $('adv').open = true; $('from').focus(); return;
+      openFilters(); $('from').focus(); return;
     }
     setRange(b.dataset.range);
   });
@@ -1140,8 +1175,8 @@
     // Chrome, Edge y Samsung Internet avisan cuando se puede instalar (Chrome, solo tras un toque y 30 s en la web):
     // entonces el botón abre su ventana de instalación. En el móvil el botón sale siempre; mientras el navegador no
     // avise (o en iPhone, que no avisa nunca), explica cómo instalarla desde su menú.
-    window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); installEv = ev; $('installWrap').hidden = false; });
-    if (mobile) $('installWrap').hidden = false;
+    window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); installEv = ev; $('installWrap').hidden = false; $('smInstall').hidden = false; });
+    if (mobile) { $('installWrap').hidden = false; $('smInstall').hidden = false; }
   } else {
     track('pwa_open');
   }
@@ -1149,7 +1184,7 @@
     track('pwa_install_click', { method: installEv ? 'prompt' : (ios ? 'ios' : 'menu') });
     if (installEv) {
       installEv.prompt();
-      installEv.userChoice.then(function (c) { track('pwa_install_choice', { outcome: c.outcome }); if (c.outcome === 'accepted') $('installWrap').hidden = true; });
+      installEv.userChoice.then(function (c) { track('pwa_install_choice', { outcome: c.outcome }); if (c.outcome === 'accepted') { $('installWrap').hidden = true; $('smInstall').hidden = true; } });
       installEv = null;
       return;
     }
@@ -1157,7 +1192,7 @@
     if ($('installHelp').showModal) $('installHelp').showModal(); else $('installHelp').setAttribute('open', '');
   });
   $('installHelpClose').addEventListener('click', function () { $('installHelp').close(); });
-  window.addEventListener('appinstalled', function () { $('installWrap').hidden = true; track('pwa_installed'); toast(tr('¡Planika instalada! Ya la tienes en tu pantalla de inicio')); });
+  window.addEventListener('appinstalled', function () { $('installWrap').hidden = true; $('smInstall').hidden = true; track('pwa_installed'); toast(tr('¡Planika instalada! Ya la tienes en tu pantalla de inicio')); });
   function netState() { $('offline').hidden = navigator.onLine !== false; }
   window.addEventListener('online', netState); window.addEventListener('offline', netState); netState();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -1195,6 +1230,7 @@
     if (act === 'plan') { openPlans(); track('menu_plan'); return; }
     if (act === 'acct') { openAcct(); track('menu_acct'); return; }
     if (act === 'hazme') { openExp(); track('menu_hazme'); return; }
+    if (act === 'install') { $('installBtn').click(); track('menu_install'); return; }
     if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
     else if (act === 'near') { $('geoBtn').click(); }

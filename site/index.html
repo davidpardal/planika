@@ -33,7 +33,7 @@
 <script defer src="/consent.js"></script>
 </head>
 <body data-i18n>
-<label class="lang-pill"><span aria-hidden="true">🌐</span> <select class="lang-sel" aria-label="Idioma"></select></label>
+<label class="lang-pill"><span aria-hidden="true">🌐</span> <span class="lang-code" id="langCode" aria-hidden="true"></span><select class="lang-sel" aria-label="Idioma"></select></label>
 <button type="button" class="menu-btn" id="menuBtn" aria-controls="sidemenu" aria-expanded="false"><span aria-hidden="true">☰</span> Menú</button>
 <div class="menu-veil" id="menuVeil" hidden></div>
 <nav class="sidemenu" id="sidemenu" aria-label="Menú de Planika" hidden>
@@ -51,6 +51,7 @@
     <a href="./?view=cal" data-menu="cal"><span aria-hidden="true">▦</span> Calendario: elige tus días</a>
     <a href="./?view=map" data-menu="map"><span aria-hidden="true">◎</span> Mapa de planes</a>
     <a href="./" data-menu="near"><span aria-hidden="true">➤</span> Planes cerca de mí</a>
+    <a href="./" data-menu="install" id="smInstall" hidden><span aria-hidden="true">📲</span> Instala Planika en tu móvil</a>
   </details>
   <details class="sm-acc yellow">
     <summary><span aria-hidden="true">🗓</span> Planes destacados</summary>
@@ -107,6 +108,7 @@
           <span>Buscar</span>
           <input type="search" id="q" placeholder="Artista, obra, lugar, ciudad…" autocomplete="off">
         </label>
+        <button type="button" class="flt-btn" id="fltBtn" aria-controls="adv" aria-expanded="false"><span aria-hidden="true">⚙️</span> Filtros <span class="adv-n" id="fltN" hidden></span></button>
         <div class="field where">
           <label for="where">Dónde</label>
           <div class="combo">
@@ -124,6 +126,7 @@
         <select id="ccaa" hidden aria-hidden="true" tabindex="-1"><option value="">Todas</option></select>
         <select id="prov" hidden aria-hidden="true" tabindex="-1"><option value="">Todas</option></select>
       </div>
+      <div class="chipline">
       <div class="row">
         <div class="field">
           <span>Cuándo</span>
@@ -152,8 +155,10 @@
           <button type="button" class="chip" id="moreTypes" aria-controls="adv"><span aria-hidden="true">✨</span> Más tipos</button>
         </div>
       </div>
+      </div>
       <details class="adv" id="adv">
         <summary>Búsqueda avanzada <span class="adv-n" id="advN" hidden></span></summary>
+        <div class="sheet-head"><b>Filtros</b><span class="sheet-prefs" id="sheetPrefs"></span><button type="button" class="close" id="sheetClose" aria-label="Cerrar">✕</button></div>
         <div class="row">
           <label class="field"><span>Desde</span><input type="date" id="from"></label>
           <label class="field"><span>Hasta</span><input type="date" id="to"></label>
@@ -179,6 +184,7 @@
           <span>Todos los tipos de plan</span>
           <div class="chips" id="cats" role="group" aria-label="Tipo de plan"></div>
         </div>
+        <div class="sheet-foot"><button type="button" class="btn primary" id="sheetApply">Ver planes</button></div>
       </details>
     </section>
 
@@ -189,9 +195,9 @@
     </div>
     <div class="barbtns">
       <div class="segmented view" id="view">
-        <button type="button" data-view="list" class="on">☰ Lista</button>
-        <button type="button" data-view="cal">📅 Calendario</button>
-        <button type="button" data-view="map">🗺️ Mapa</button>
+        <button type="button" data-view="list" class="on" aria-label="Lista"><span aria-hidden="true">☰</span> <span class="vl">Lista</span></button>
+        <button type="button" data-view="cal" aria-label="Calendario"><span aria-hidden="true">📅</span> <span class="vl">Calendario</span></button>
+        <button type="button" data-view="map" aria-label="Mapa"><span aria-hidden="true">🗺️</span> <span class="vl">Mapa</span></button>
       </div>
     </div>
   </section>

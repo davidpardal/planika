@@ -786,3 +786,63 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .exp-sum small { color: var(--ink-2); font-weight: 600; }
 .exp-keep { margin: 12px 0; font-size: 14px; font-weight: 600; }
 .exp-sumb .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Filtros compactos en el móvil (en el ordenador, como siempre)
+   Tres líneas: buscador + «Filtros», «Dónde» en píldora y una fila que se desliza con «Cuándo» y «Qué».
+   «Búsqueda avanzada» se abre como hoja desde abajo con el botón «Filtros». */
+.flt-btn, .sheet-head, .sheet-foot, .lang-code { display: none; }
+.chipline { margin-top: 14px; }  /* en el ordenador, el mismo hueco que había entre las filas */
+@media (max-width: 899px) {
+  /* Menú e idioma, arriba: botones redondos pequeños (tapaban el contenido al bajar) */
+  .menu-btn { font-size: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+  .menu-btn span { font-size: 21px; }
+  .lang-pill { position: fixed; padding: 0 10px; height: 44px; }
+  .lang-code { display: inline; font-weight: 900; font-size: 15px; text-transform: uppercase; }
+  .lang-pill .lang-sel { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .install { display: none !important; }  /* «Instalar» pasa al menú */
+
+  section.filters { padding: 12px; margin: 18px 0 14px; box-shadow: var(--sh); }
+  .filters .filters-head { display: none; }
+  /* Títulos de los campos: solo para lectores de pantalla (los textos de dentro ya lo dicen) */
+  .filters .field > span, .filters .where > label, .filters #whatLabel {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .filters > .row:first-of-type, .filters .row:has(#q) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .filters .row:has(#q) .where, .filters .row:has(#q) .where-city { grid-column: 1 / -1; }
+  .filters #q { height: 46px; }
+  .flt-btn { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 14px; border: var(--b2); border-radius: 14px;
+             background: var(--yellow); color: var(--ink); font: inherit; font-weight: 900; box-shadow: var(--sh-sm); white-space: nowrap; cursor: pointer; }
+  .flt-btn .adv-n { margin: 0; }
+  .filters .combo::before { content: "📍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; z-index: 1; }
+  .filters #where { height: 40px; padding-left: 36px; border-radius: 999px; font-size: 15px; }
+  /* Cuándo y Qué en una sola fila que se desliza */
+  .chipline { display: flex; gap: 8px; overflow-x: auto; margin: 10px -12px 0; padding: 2px 12px 8px; scrollbar-width: none; }
+  .chipline::-webkit-scrollbar { display: none; }
+  .chipline > .row, .chipline .field, .chipline .what-field { display: contents; }
+  .chipline .row + .row { margin: 0; }
+  .chipline #quick { display: flex; flex: none; flex-wrap: nowrap; gap: 8px; }
+  .chipline #quick button { white-space: nowrap; }
+  .chipline .what { flex: none; flex-wrap: nowrap; overflow: visible; margin: 0; padding: 0; }
+  .chipline .what::before { content: ""; flex: none; width: 2px; margin: 6px 2px; border-radius: 2px; background: rgba(26, 16, 51, .18); }
+  /* «Búsqueda avanzada» como hoja desde abajo: solo al pulsar «Filtros», «Fechas…» o «Más tipos» */
+  .filters #adv { display: none; }
+  body.adv-sheet .filters #adv { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; max-height: 82vh; overflow-y: auto;
+    margin: 0; padding: 0 16px calc(14px + env(safe-area-inset-bottom)); background: var(--white); border: var(--b); border-bottom: 0;
+    border-radius: 22px 22px 0 0; box-shadow: 0 -6px 0 rgba(26, 16, 51, .12); }
+  body.adv-sheet::after { content: ""; position: fixed; inset: 0; z-index: 79; background: rgba(26, 16, 51, .45); }
+  body.adv-sheet { overflow: hidden; }
+  body.adv-sheet .filters #adv > summary { display: none; }
+  .sheet-head { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 1; background: var(--white);
+                padding: 14px 0 10px; margin-bottom: 4px; border-bottom: 2px solid rgba(26, 16, 51, .12); }
+  .sheet-head b { font-size: 20px; font-weight: 900; }
+  .sheet-head .close { position: static; margin-left: auto; }
+  .sheet-prefs:empty { display: none; }
+  body.adv-sheet .filters #adv .field > span { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .sheet-foot { display: block; position: sticky; bottom: 0; background: var(--white); padding: 12px 0 0; margin-top: 14px; }
+  .sheet-foot .btn { width: 100%; justify-content: center; }
+  /* Lista · Calendario · Mapa: solo los iconos, al lado del contexto de los resultados */
+  section.bar { position: relative; }
+  .barbtns { position: absolute; right: 0; bottom: 2px; }
+  .count-ctx { padding-right: 148px; min-height: 40px; }
+  #view .vl { display: none; }
+  #view button { min-width: 44px; padding: 6px 10px; font-size: 17px; }
+}
