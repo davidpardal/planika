@@ -20,10 +20,18 @@
       province_code: r[7], province: p.name || '', ccaa: p.ccaa || '', city: r[8] || '', venue: r[9] || '',
       lat: r[10] == null ? null : r[10], lon: r[11] == null ? null : r[11], price: r[12] || '', free: !!(r[13] & 1), tk: !!(r[13] & 2), xm: !!(r[13] & 4), ft: !!(r[13] & 8),
       audience: r[14] || '', source: DATA.srcNames[r[15]] || '', sessions: r[16] || null, title_es: r[17] || '', tc: r[18] || '',
+      q: r[19] || 0, cc: /^[A-Za-z]{2}/.test(r[7] || '') ? r[7].slice(0, 2) : 'ES',  // nota de la ficha (planes/rank.py) y país
       description: '', url: '', tickets_url: '', image: '', address: '', _d: false };
     BY_ID[e.id] = e;
     return e;
   });
+  // País de la agenda (el de la mayoría de los planes): lo de otros países se marca con su país y, en la portada
+  // general, va detrás de lo de aquí del mismo día (rank.js). Sale de los datos, no de una lista fija.
+  var HOME_CC = (function () {
+    var n = {}, best = 'ES';
+    EVENTS.forEach(function (e) { n[e.cc] = (n[e.cc] || 0) + 1; if (n[e.cc] > (n[best] || 0)) best = e.cc; });
+    return best;
+  })();
   var NCHUNKS = Math.ceil(EVENTS.length / CHUNK);
   var PAGE = 48;
   var LONG_DAYS = 45; // a partir de aquí un evento se considera "de larga duración" en el calendario
@@ -347,6 +355,9 @@
     $('where').setAttribute('aria-activedescendant', 'wh' + ACTIVE);
   }
   function pickPlace(p) {
+    if (p && p.t !== 'all' && (state.geo || GEO.st === 'requesting')) {  // elegir un lugar deja de usar la ubicación (con aviso)
+      geoOff(true); toast(tr('Usando «{x}» en lugar de tu ubicación', { x: p.name }));
+    }
     state.ccaa = ''; state.prov = ''; state.city = '';
     if (p && p.t === 'c') state.ccaa = p.v;
     else if (p && p.t === 'p') state.prov = p.v;
@@ -411,23 +422,116 @@
     var g = $('goGrid'); if (!g) return;
     $('goTodayN').textContent = goLabel(goCount('today'));
     $('goWeekendN').textContent = goLabel(goCount('weekend'));
-    // Sin ubicación no hay número fiable que dar
-    $('goNearN').textContent = state.geo ? goLabel(filtered().length) : tr('Usa tu ubicación');  // la distancia, en la línea de debajo
+    // Sin ubicación no hay número fiable que dar; mientras se espera o si no se ha podido, lo dice
+    $('goNearN').textContent = state.geo ? goLabel(filtered().length) : tr(GEO_TILE[GEO.st] || 'Usa tu ubicación');
     g.querySelector('[data-go="today"]').setAttribute('aria-pressed', goOn('today') ? 'true' : 'false');
     g.querySelector('[data-go="weekend"]').setAttribute('aria-pressed', goOn('weekend') ? 'true' : 'false');
     g.querySelector('[data-go="near"]').setAttribute('aria-pressed', state.geo ? 'true' : 'false');
-    $('nearOn').hidden = !state.geo; $('nearRadius').value = String(state.radius);
-    $('nearLine').hidden = !state.geo && $('nearFail').hidden;
-    if (state.geo) $('nearFail').hidden = true;
+    $('nearRadius').value = String(state.radius);
+    syncGeo();
     if (goPending === 'near' && state.geo) { goPending = ''; goResults(); }
   }
   function goResults() {
     var bar = document.querySelector('section.bar');
     if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
   }
-  function nearFailed() {
-    goPending = '';
-    $('nearFail').hidden = false; $('nearLine').hidden = false;
+  // ---------- Ubicación («Cerca de mí»): un único estado y una sola función que pinta todo lo que depende de él.
+  // idle (sin pedir) → requesting (esperando al navegador) → on (state.geo) | denied | error | unavailable.
+  // - Nunca dos peticiones a la vez (doble toque) y una respuesta de una petición ya cancelada se ignora: así no
+  //   pueden salir «Usando tu ubicación» y «No hemos podido…» a la vez.
+  // - «Usando tu ubicación» solo cuando el navegador ya ha dado la posición.
+  // - Tras un «no» (o si el navegador la tiene bloqueada) no se vuelve a pedir sola, tampoco al recargar con ?near=1:
+  //   se ofrece escribir la localidad. Volver a intentarlo es siempre un toque de la persona.
+  // - La posición vive solo en memoria (state.geo): no se guarda ni se envía. En sessionStorage solo queda «dijo
+  //   que no» para no volver a preguntar en esta pestaña.
+  // - Una localidad escrita a mano no se pisa sin avisar: «Cerca de mí» la sustituye con un aviso, y una petición
+  //   automática (?near=1) no la toca.
+  var GEO = { st: navigator.geolocation ? 'idle' : 'unavailable', req: 0, perm: '', show: false, user: false };
+  var GEO_MSG = { denied: 'No has dado permiso para usar tu ubicación.', blocked: 'Tienes la ubicación bloqueada para Planika en el navegador.',
+    error: 'No hemos podido usar tu ubicación.', unavailable: 'Tu navegador no permite usar la ubicación.' };
+  function geoMsg(st) { return tr(GEO_MSG[st === 'denied' && GEO.perm === 'denied' ? 'blocked' : st]); }
+  var GEO_TILE = { requesting: 'Buscando…', denied: 'Escribe tu localidad', error: 'Escribe tu localidad', unavailable: 'Escribe tu localidad' };
+  var GEO_NO = 'planika_geo_no';
+  function geoNo(v) {
+    try { if (v === undefined) return sessionStorage.getItem(GEO_NO) === '1'; if (v) sessionStorage.setItem(GEO_NO, '1'); else sessionStorage.removeItem(GEO_NO); } catch (x) { /* sin almacenamiento */ }
+    return false;
+  }
+  function syncGeo() {
+    var st = state.geo ? 'on' : GEO.st === 'on' ? 'idle' : GEO.st, fail = st === 'denied' || st === 'error' || st === 'unavailable';
+    GEO.st = st;
+    $('nearLine').dataset.geo = st;
+    $('nearWait').hidden = st !== 'requesting';
+    $('nearOn').hidden = st !== 'on';
+    $('nearFail').hidden = !fail;
+    if (fail) {
+      $('nearMsg').textContent = geoMsg(st);
+      // Reintentar: tras un error o un «no»; si el navegador la tiene bloqueada, no (no serviría: hay que permitirla en sus ajustes)
+      $('nearRetry').hidden = !(st === 'error' || (st === 'denied' && GEO.perm !== 'denied'));
+    }
+    $('nearLine').hidden = !(st === 'on' || st === 'requesting' || (fail && GEO.show));
+    var b = $('geoBtn');
+    b.textContent = st === 'requesting' ? '⏳ ' + tr('Buscando…') : '📍 ' + tr(st === 'on' ? 'Activado' : 'Activar');
+    b.classList.toggle('on', st === 'on');
+    b.setAttribute('aria-busy', st === 'requesting' ? 'true' : 'false');
+    $('goGrid').querySelector('[data-go="near"]').setAttribute('aria-busy', st === 'requesting' ? 'true' : 'false');
+  }
+  function geoFail(st) {
+    GEO.st = st; GEO.show = true; goPending = '';
+    syncUI();
+    // El aviso flotante solo si la línea de la portada no se ve (p. ej. se pidió desde los filtros o el menú)
+    var r = $('nearLine').getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= window.innerHeight) toast(geoMsg(st));
+  }
+  // mode: 'tap' (la persona pulsa «Cerca de mí»), 'retry' («Reintentar») o 'auto' (enlace ?near=1 al cargar).
+  // Tras un «no» en esta pestaña, solo «Reintentar» vuelve a preguntar; si el navegador la tiene bloqueada, nada.
+  function requestGeo(mode) {
+    if (state.geo || GEO.st === 'requesting') return;  // ya está, o ya se está pidiendo (doble toque)
+    if (!navigator.geolocation) { geoFail('unavailable'); return; }
+    if (GEO.perm === 'denied' || (mode !== 'retry' && (GEO.st === 'denied' || geoNo()))) { geoFail('denied'); return; }
+    var id = ++GEO.req;
+    GEO.st = 'requesting'; GEO.show = true; GEO.user = mode !== 'auto';
+    syncUI();
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (id !== GEO.req || GEO.st !== 'requesting') return;  // cancelada o sustituida
+      var place = placeLabel();
+      if (place && !GEO.user) { GEO.st = 'idle'; GEO.show = false; goPending = ''; syncUI(); return; }  // no pisa la localidad elegida
+      if (place) {
+        state.ccaa = ''; state.prov = ''; state.city = ''; CITY_KEY = '';
+        $('ccaa').value = ''; fillProvinces(); $('prov').value = ''; fillCities(); syncWhere();
+        toast(tr('Usando tu ubicación en lugar de «{x}»', { x: place }));
+      }
+      geoNo(false);
+      state.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      GEO.st = 'on';
+      refresh();
+    }, function (err) {
+      if (id !== GEO.req || GEO.st !== 'requesting') return;
+      if (err && err.code === 1) geoNo(true);
+      geoFail(err && err.code === 1 ? 'denied' : 'error');
+    }, { timeout: 15000, maximumAge: 300000 });
+  }
+  // Deja de usar la ubicación (o cancela la petición en curso). quiet: sin refrescar (lo hace quien llama)
+  function geoOff(quiet) {
+    GEO.req++; GEO.show = false; goPending = '';
+    GEO.st = GEO.perm === 'denied' ? 'denied' : navigator.geolocation ? 'idle' : 'unavailable';
+    if (state.geo) { state.geo = null; if (!quiet) { refresh(); return; } }
+    if (!quiet) syncUI();
+  }
+  // Permisos del navegador: si la tiene bloqueada no se pregunta; si la persona la cambia, se sigue el cambio.
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+        GEO.perm = p.state;
+        if (p.state === 'denied' && GEO.st === 'idle') GEO.st = 'denied';
+        p.onchange = function () {
+          GEO.perm = p.state;
+          if (p.state === 'denied') {
+            if (state.geo) { state.geo = null; GEO.st = 'denied'; GEO.show = true; refresh(); }
+            else if (GEO.st !== 'requesting') { GEO.st = 'denied'; syncUI(); }
+          } else if (GEO.st === 'denied') { geoNo(false); GEO.st = 'idle'; GEO.show = false; syncUI(); }
+        };
+      }, function () { /* sin permisos: se sabe al pedirla */ });
+    } catch (x) { /* navegador antiguo */ }
   }
   // Menú inferior del móvil: qué pestaña está activa (mapa, solo guardados o explorar)
   function syncTabs() {
@@ -559,11 +663,34 @@
     if (state.days.length) from = s;
     return (s > from ? s : from) + '|' + pad(Math.min(99, e.sessions ? 0 : spanDays(e))) + '|' + (e.time || '99');
   }
+  // ---------- relevancia (rank.js): por días y, dentro de cada día, fichas completas, país de la agenda y variedad
+  var RANK = window.PlanikaRank || null;
+  function squash(s) { return s.split(/\s+/).filter(Boolean).join(' '); }
+  function rankItem(e, day) {
+    var it = e._rk;
+    if (!it) {
+      var t = title(e), c = norm(e.city).trim();
+      it = e._rk = { id: e.id, q: e.q, cc: e.cc, src: e.source, city: c, prov: e.province_code, cat: e.category, ser: RANK.series(t),
+        dup: squash(norm(t)) + '|' + c, one: e.sessions || spanDays(e) === 0 ? 1 : 0, span: spanDays(e), time: e.time || '99', ft: e.ft ? 1 : 0, e: e };
+    }
+    it.day = day;
+    return it;
+  }
+  // Contexto del orden: el país de la agenda va primero (con un lugar elegido todo es del mismo país y no cambia nada);
+  // sin lugar ni ubicación, además, variedad de provincias.
+  function rankCtx() {
+    var place = !!(state.ccaa || state.prov || state.city);
+    return { country: HOME_CC, national: !place && !state.geo, today: TODAY, tomorrow: addDays(TODAY, 1) };
+  }
+  function ranked(list, ctx) {
+    return RANK.order(list.map(function (e) { return rankItem(e, sortKey(e).slice(0, 10)); }), ctx || rankCtx()).map(function (it) { return it.e; });
+  }
   // featuredFirst: los destacados delante (los días del calendario). En la lista, los destacados van en su propia fila
-  // (renderFeatured) y la lista sigue en orden de fecha, cada uno en su sitio con su etiqueta.
+  // (renderFeatured) y la lista sigue por días, cada uno en su sitio con su etiqueta.
+  // Con «Cerca de mí», por distancia (lo que promete el botón).
   function sorted(list, featuredFirst) {
     if (state.geo) return list.slice().sort(function (a, b) { return dist(a) - dist(b); });
-    var out = list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).map(function (x) { return x[1]; });
+    var out = RANK ? ranked(list) : list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).map(function (x) { return x[1]; });
     if (!featuredFirst) return out;
     var top = out.filter(function (e) { return e.ft; });
     return top.length ? top.concat(out.filter(function (e) { return !e.ft; })) : out;
@@ -579,7 +706,7 @@
     var ongoing = !e.sessions && !isPermanent(e) && e.start < TODAY && e.end >= TODAY;
     var permBadge = isPermanent(e) && !ALL_YEAR[e.category] ? '<span class="badge">' + tr('Permanente') + '</span>' : '';
     var img = e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
-    var where = [e.venue, e.city, e.province && e.province !== e.city ? e.province : ''].filter(Boolean).join(' · ');
+    var where = [e.venue, e.city, e.province && e.province !== e.city ? e.province : '', e.cc !== HOME_CC ? tr(e.ccaa || e.cc) : ''].filter(Boolean).join(' · ');
     var price = e.free ? '<span class="badge free">' + tr('Gratis') + '</span>' : (e.price ? '<span class="badge">' + esc(e.price) + '</span>' : '');
     var tickets = e.tickets_url ? '<a class="btn primary" href="' + esc(e.tickets_url) + '" target="_blank" rel="noopener">🎫 ' + tr('Entradas') + '</a>' : '';
     var info = e.url && e.url !== e.tickets_url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + tr('Más info') + ' ↗</a>' : '';
@@ -591,10 +718,10 @@
     }
     var fav = '<button type="button" class="fav corner' + (favSet.has(e.id) ? ' on' : '') + '" data-fav="' + e.id + '" title="' + tr('Guardar en favoritos') + '" aria-label="' + tr('Guardar en favoritos') + '">' + (favSet.has(e.id) ? '★' : '☆') + '</button>';
     return '<article class="card pop' + pop + '" data-id="' + e.id + '" data-c="' + Math.floor(e.i / CHUNK) + '" data-pop="' + pop + '"' + (opts.noOngoing ? ' data-no="1"' : '') + '>' + fav + img + '<div class="body">' +
-      '<div class="badges">' + (e.ft ? '<span class="badge featured">⭐ ' + tr('Destacado') + '</span>' : '') + '<span class="badge">' + c.icon + ' ' + esc(tr(c.name)) + '</span>' + price + permBadge + (ongoing && !opts.noOngoing ? '<span class="badge ongoing">' + tr('En curso') + '</span>' : '') + (d !== null ? '<span class="badge dist">' + tr('a {n} km', { n: d < 10 ? d.toFixed(1) : Math.round(d) }) + '</span>' : '') + '</div>' +
+      '<div class="badges">' + (e.ft ? '<span class="badge featured">⭐ ' + tr('Destacado') + '</span>' : '') + '<span class="badge">' + c.icon + ' ' + esc(tr(c.name)) + '</span>' + price + permBadge + (ongoing && !opts.noOngoing ? '<span class="badge ongoing">' + tr('En curso') + '</span>' : '') + (d !== null ? '<span class="badge dist">' + tr('a {n} km', { n: num(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) }) + '</span>' : '') + '</div>' +
       // El título lleva a la ficha del plan en Planika (enlace rastreable); la web oficial sigue en "Entradas" y "Más info".
       '<h3><a href="' + esc(evFile(e)) + '">' + esc(title(e)) + '</a></h3>' +
-      (e.title_es ? '<div class="where">' + esc(e.title) + '</div>' : '') +
+      (e.title_es ? '<div class="where orig">' + tr('Título original:') + ' ' + esc(e.title) + '</div>' : '') +
       '<div class="when">📅 ' + esc(whenText(e)) + '</div>' + sess +
       (where ? '<div class="where">📍 ' + esc(where) + '</div>' : '') +
       (e.description ? '<p class="desc">' + esc(e.description) + '</p>' : '') +
@@ -603,17 +730,35 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
-  // Fila «⭐ Destacados» encima de la lista: todos los destacados que encajan con los filtros (aprobados en el panel:
-  // los 20 primeros del lanzamiento y los que eligen destacado), en orden de fecha, deslizando de lado.
+  // Fila «⭐ Destacados»: primero los destacados de organizadores que encajan con los filtros (aprobados en el panel,
+  // con su etiqueta «⭐ Destacado»), y después, hasta 10, la selección automática de rank.js: fichas completas
+  // (nota >= 5) de los próximos 7 días (o de las fechas elegidas), del país de la agenda en la portada general y
+  // variadas (fuente, ciudad, provincia, serie, tipo). Sin etiqueta: no son destacados de pago. Con pocos resultados
+  // (menos de 16) no hay selección automática: la lista ya se ve entera.
+  var FEAT_N = 10, FEAT_MIN = 16;
+  function featuredPicks(list) {
+    var ft = list.filter(function (e) { return e.ft; });
+    if (!RANK) return ft;
+    var ctx = rankCtx();
+    if (ft.length > 1) ft = ranked(ft, ctx);
+    if (ft.length >= FEAT_N || list.length < FEAT_MIN) return ft;
+    var horizon = state.from || state.to || state.days.length ? '' : addDays(TODAY, 6), items = [];
+    list.forEach(function (e) {
+      if (e.ft || isPermanent(e)) return;
+      var day = !state.geo && e._rk ? e._rk.day : sortKey(e).slice(0, 10);  // sorted() acaba de calcular el día
+      if (!horizon || day <= horizon) items.push(rankItem(e, day));
+    });
+    return ft.concat(RANK.pick(items, ctx, FEAT_N - ft.length).map(function (it) { return it.e; }));
+  }
   function renderFeatured(list) {
     var box = $('featured');
     if (!box) return;
-    var ft = state.view === 'list' ? list.filter(function (e) { return e.ft; }) : [];
-    if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
-    need(ft);
-    $('featTrack').innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
+    var all = state.view === 'list' && !state.favs && !state.planOnly ? featuredPicks(list) : [];
+    if (!all.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
+    need(all);
+    $('featTrack').innerHTML = all.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
     $('featTrack').scrollLeft = 0;
-    $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
+    $('featN').textContent = all.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(all.length) });
     box.hidden = false;
     featNav();
   }
@@ -1044,7 +1189,7 @@
     state.planOnly = false;
     state.q = ''; state.ccaa = ''; state.prov = ''; state.city = ''; state.free = false; state.tickets = false; state.cats = {};
     state.tod = ''; state.aud = ''; state.pmax = ''; state.favs = false;
-    if (state.geo) { state.geo = null; $('geoBtn').textContent = '📍 ' + tr('Activar'); $('geoBtn').classList.remove('on'); }
+    geoOff(true);
     $('q').value = ''; $('ccaa').value = ''; fillProvinces(); syncWhere(); fillCities(); $('free').checked = false; $('tickets').checked = false;
     $('tod').value = ''; $('aud').value = ''; $('pmax').value = ''; $('favs').checked = false;
     setRange('all');
@@ -1057,12 +1202,7 @@
   $('pmax').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { state.pmax = v; refresh(); }, 300); });
   $('radius').addEventListener('change', function () { state.radius = +this.value; if (state.geo) refresh(); });
   $('geoBtn').addEventListener('click', function () {
-    if (state.geo) { state.geo = null; this.textContent = '📍 ' + tr('Activar'); this.classList.remove('on'); refresh(); return; }
-    if (!navigator.geolocation) { toast(tr('Tu navegador no permite obtener la ubicación')); nearFailed(); return; }
-    var btn = this; btn.textContent = '⏳ ' + tr('Buscando…');
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      state.geo = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = '📍 ' + tr('Activado'); btn.classList.add('on'); refresh();
-    }, function () { btn.textContent = '📍 ' + tr('Activar'); toast(tr('No se ha podido obtener tu ubicación')); nearFailed(); }, { timeout: 10000, maximumAge: 300000 });
+    if (state.geo || GEO.st === 'requesting') geoOff(); else requestGeo('tap');
   });
   $('planBar').addEventListener('click', function (ev) {  // menú inferior del móvil
     var b = ev.target.closest('[data-tab]'); if (!b) return;
@@ -1093,8 +1233,7 @@
     track('go_' + key);
     if (key === 'near') {
       if (state.geo) { goResults(); return; }
-      $('nearFail').hidden = true;
-      goPending = 'near'; $('geoBtn').click(); return;
+      goPending = 'near'; requestGeo('tap'); return;
     }
     setRange(goOn(key) ? 'all' : key);  // pulsar otra vez la entrada activa la quita
     if (state.view !== 'list') setView('list');
@@ -1103,9 +1242,11 @@
   $('nearRadius').addEventListener('change', function () {
     $('radius').value = this.value; $('radius').dispatchEvent(new Event('change'));
   });
-  $('nearOff').addEventListener('click', function () { if (state.geo) $('geoBtn').click(); });
+  $('nearOff').addEventListener('click', function () { geoOff(); });
+  $('nearCancel').addEventListener('click', function () { geoOff(); });
+  $('nearRetry').addEventListener('click', function () { goPending = 'near'; requestGeo('retry'); });
   $('nearManual').addEventListener('click', function () {
-    $('nearFail').hidden = true; $('nearLine').hidden = true;
+    GEO.show = false; syncGeo();
     var w = $('where'); w.closest('.field').scrollIntoView({ block: 'center', behavior: 'smooth' }); w.focus();
   });
   // «＋» enseña o esconde 7 días, 30 días y Fechas…; al elegir una, se vuelve a recoger (la elegida sigue a la vista)
@@ -1233,8 +1374,8 @@
     if (act === 'install') { $('installBtn').click(); track('menu_install'); return; }
     if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
-    else if (act === 'near') { $('geoBtn').click(); }
-    var target = act === 'map' ? 'mapView' : act === 'cal' ? 'calendar' : act === 'near' ? 'near' : 'list';
+    else if (act === 'near') { if (!state.geo) requestGeo('tap'); }
+    var target = act === 'map' ? 'mapView' : act === 'cal' ? 'calendar' : act === 'near' ? 'whereBar' : 'list';
     setTimeout(function () { window.scrollTo({ top: $(target).offsetTop - 80, behavior: 'smooth' }); }, 60);
     track('menu_' + act);
   });
@@ -2393,7 +2534,7 @@
     if (p.get('miplan')) openSharedPlan(p.get('miplan'));
     if (p.get('add') && BY_ID[p.get('add')]) togglePlanAdd(p.get('add'));
     if (p.get('hazme') && MOTOR) openExp();  // enlace directo a «Hazme un plan» (Instagram, páginas de temporada…)
-    if (p.get('near') && !state.geo) { goPending = 'near'; $('geoBtn').click(); }  // enlace «Cerca de mí» (sin JavaScript o compartido)
+    if (p.get('near') && !state.geo) { goPending = 'near'; requestGeo('auto'); }  // enlace «Cerca de mí» (sin JavaScript o compartido); tras un «no» no vuelve a preguntar
     if (p.get('su') || p.get('sx')) {  // Android: «Compartir» → Planika
       var l = sharedLink([p.get('su'), p.get('sx'), p.get('st')].join(' '));
       if (l) { track('plan_share_target'); openShared(l); } else toast(tr('Ese enlace no es de un plan de Planika'));

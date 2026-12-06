@@ -1,7 +1,10 @@
 """Pruebas en Chromium de la portada: las cuatro entradas (Hoy, Fin de semana, Cerca de mí y Hazme un plan) llevan a
-resultados reales y sus números coinciden con lo que sale al pulsarlas; ubicación concedida y denegada (con la
-alternativa de escribir la localidad); idioma; la barra de Mi plan no tapa nada; sin desbordes de 320 a 1440 px;
-H1, canonical y datos estructurados intactos.
+resultados reales y sus números coinciden con lo que sale al pulsarlas; el orden de la portada (Hoy, Fin de semana,
+Buscar por localidad, Hazme un plan, Destacados y el buscador); la ubicación con sus seis estados exclusivos (sin
+pedir, pidiendo, activa, denegada, error y no disponible), el doble toque, el cambio de permiso, la recarga y la
+localidad escrita a mano; Destacados y la lista: España primero, variedad de fuentes y series, sin caducados ni
+duplicados, y lo de fuera disponible y marcado; idioma; la barra de Mi plan no tapa nada; sin desbordes de 320 a
+1440 px; H1, canonical y datos estructurados intactos.
 
 Uso: pip install playwright && python3 tests/js/e2e_portada.py
 """
@@ -15,12 +18,24 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from agenda_fixture import build_agenda_site, seed_script  # noqa: E402
+from agenda_fixture import build_agenda_site, build_portada_site, seed_script  # noqa: E402
 from e2e_cuentas import free_port  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 fails, errors = [], []
 VITORIA = {"latitude": 42.8467, "longitude": -2.6716}
+# Geolocalización simulada que se controla desde la prueba: window.__geo = {calls, mode: ok|denied|timeout, delay}
+FAKE_GEO = """(() => { window.__geo = { calls: 0, mode: 'ok', delay: 400 };
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition(ok, ko) {
+    const g = window.__geo, m = g.mode; g.calls++;
+    setTimeout(() => m === 'ok' ? ok({ coords: { latitude: 42.8467, longitude: -2.6716, accuracy: 20 } })
+                                : ko({ code: m === 'denied' ? 1 : 3, message: m }), g.delay); } } }); })();"""
+# Permiso simulado que la prueba puede cambiar (como al tocar los ajustes del navegador): window.__setPerm('denied')
+FAKE_PERM = """(() => { const st = { state: 'prompt', onchange: null };
+  navigator.permissions.query = (d) => d && d.name === 'geolocation' ? Promise.resolve(st) : Promise.reject(new Error('x'));
+  window.__setPerm = (v) => { st.state = v; if (st.onchange) st.onchange(); }; })();"""
+NO_GEO = "Object.defineProperty(navigator, 'geolocation', { configurable: true, value: undefined });"
+STATES = "['nearWait', 'nearOn', 'nearFail'].filter(id => { const e = document.getElementById(id); return e && e.offsetParent !== null; })"
 
 
 def check(ok, label):
@@ -38,31 +53,39 @@ def main():
     tmp = tempfile.mkdtemp()
     site = os.path.join(tmp, "site")
     build_agenda_site(site)
-    port = free_port()
+    site2 = os.path.join(tmp, "site2")
+    ids2 = build_portada_site(site2)
 
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), partial(Quiet, directory=site))
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    url = "http://127.0.0.1:%d/" % port
+    servers = []
+    for d in (site, site2):
+        port = free_port()
+        h = ThreadingHTTPServer(("127.0.0.1", port), partial(Quiet, directory=d))
+        threading.Thread(target=h.serve_forever, daemon=True).start()
+        servers.append((h, "http://127.0.0.1:%d/" % port))
+    httpd, url = servers[0]
+    url2 = servers[1][1]
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
 
-            def new_page(width=390, height=844, mobile=True, geo=False, lang="es-ES"):
+            def new_page(width=390, height=844, mobile=True, geo=False, lang="es-ES", init=()):
                 kw = dict(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile, locale=lang)
                 if geo:
                     kw.update(geolocation=VITORIA, permissions=["geolocation"])
                 ctx = b.new_context(**kw)
                 ctx.add_init_script(seed_script({}))
+                for js in init:
+                    ctx.add_init_script(js)
                 ctx.route("**/*", lambda r, *_: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
                 pg = ctx.new_page()
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 return ctx, pg
 
-            def ready(pg, path=""):
-                pg.goto(url + path)
+            def ready(pg, path="", base=None):
+                pg.goto((base or url) + path)
                 pg.wait_for_selector(".addplan", timeout=10000)
                 pg.wait_for_timeout(300)
 
@@ -197,13 +220,148 @@ def main():
                   "«Quitar» deja de usar la ubicación")
             ctx.close()
 
-            # ---- ubicación denegada: alternativa de escribir la localidad
-            ctx, pg = new_page(geo=False)
+            # ---- ubicación denegada (Chromium real, sin permiso): alternativa de escribir la localidad y sin volver a preguntar
+            calls = ("(() => { window.__calls = 0; const g = navigator.geolocation, o = g.getCurrentPosition.bind(g);"
+                     " g.getCurrentPosition = (a, b, c) => { window.__calls++; return o(a, b, c); }; })();")
+            ctx, pg = new_page(geo=False, init=[calls])
             ready(pg)
+            check(pg.get_attribute("#nearLine", "data-geo") == "idle" and pg.is_hidden("#nearLine"), "al entrar: sin pedir la ubicación y sin mensajes")
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(1500)
-            check(pg.is_visible("#nearFail"), "ubicación denegada: se ofrece escribir la localidad")
+            vis = pg.evaluate(STATES)
+            check(pg.get_attribute("#nearLine", "data-geo") == "denied" and vis == ["nearFail"] and pg.is_visible("#nearManual"),
+                  "ubicación denegada: un solo mensaje (%s) y se ofrece escribir la localidad" % vis)
+            check("permiso" in pg.inner_text("#nearMsg") and pg.inner_text("#goNearN") == "Escribe tu localidad",
+                  "el mensaje dice qué ha pasado y «Cerca de mí» invita a escribir la localidad (%s)" % pg.inner_text("#nearMsg"))
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(800)
+            check(pg.evaluate("__calls") == 1, "tras el «no», otro toque en «Cerca de mí» no vuelve a preguntar (%d peticiones)" % pg.evaluate("__calls"))
+            pg.click("#nearRetry"); pg.wait_for_timeout(1200)
+            check(pg.evaluate("__calls") == 2 and pg.evaluate(STATES) == ["nearFail"], "«Reintentar» sí vuelve a preguntar (es un toque de la persona)")
             pg.click("#nearManual"); pg.wait_for_timeout(600)
-            check(pg.evaluate("document.activeElement && document.activeElement.id") == "where", "«Escribe tu localidad» lleva al campo «Dónde»")
+            check(pg.evaluate("document.activeElement && document.activeElement.id") == "where" and pg.is_hidden("#nearLine"),
+                  "«Escribe tu localidad» lleva al campo de localidad y quita el aviso")
+            ready(pg, "?near=1")  # recargar con el enlace «Cerca de mí» en la misma pestaña
+            check(pg.evaluate("__calls") == 0 and pg.evaluate(STATES) == ["nearFail"],
+                  "al recargar con ?near=1 tras el «no», no se pregunta otra vez y se explica (%d peticiones)" % pg.evaluate("__calls"))
+            ctx.close()
+
+            # ---- los seis estados, de uno en uno: nunca dos mensajes a la vez
+            ctx, pg = new_page(init=[FAKE_GEO, FAKE_PERM])
+            ready(pg)
+            pg.evaluate("__geo.delay = 1500")
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(150)
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(150)  # doble toque mientras espera
+            check(pg.get_attribute("#nearLine", "data-geo") == "requesting" and pg.evaluate(STATES) == ["nearWait"]
+                  and "Buscando" in pg.inner_text("#goNearN") and pg.evaluate("__geo.calls") == 1,
+                  "pidiendo: solo «Buscando tu ubicación…», nada de «Usando» todavía, y el doble toque no pide dos veces")
+            pg.wait_for_timeout(1800)
+            check(pg.get_attribute("#nearLine", "data-geo") == "on" and pg.evaluate(STATES) == ["nearOn"]
+                  and first_int(pg.inner_text("#goNearN")) is not None, "activa: solo «Usando tu ubicación» y el número de planes cerca")
+            pg.evaluate("__setPerm('denied')"); pg.wait_for_timeout(400)
+            check(pg.get_attribute("#nearLine", "data-geo") == "denied" and pg.evaluate(STATES) == ["nearFail"]
+                  and "bloqueada" in pg.inner_text("#nearMsg") and pg.is_hidden("#nearRetry")
+                  and pg.get_attribute("#goGrid [data-go='near']", "aria-pressed") == "false",
+                  "si se bloquea en el navegador, se deja de usar y lo dice (sin «Reintentar», que no serviría)")
+            pg.evaluate("__setPerm('prompt')"); pg.wait_for_timeout(300)
+            check(pg.get_attribute("#nearLine", "data-geo") == "idle" and pg.is_hidden("#nearLine"), "si se vuelve a permitir, queda como al principio")
+            pg.evaluate("__geo.mode = 'timeout'; __geo.delay = 200")
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(700)
+            check(pg.get_attribute("#nearLine", "data-geo") == "error" and pg.evaluate(STATES) == ["nearFail"] and pg.is_visible("#nearRetry"),
+                  "error (tiempo agotado): un solo mensaje y «Reintentar»")
+            pg.evaluate("__geo.mode = 'ok'")
+            pg.click("#nearRetry"); pg.wait_for_timeout(700)
+            check(pg.evaluate(STATES) == ["nearOn"], "«Reintentar» tras el error: activa")
+            pg.click("#nearOff"); pg.wait_for_timeout(300)
+            pg.evaluate("__geo.delay = 1500")
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(200)
+            pg.click("#nearCancel"); pg.wait_for_timeout(1700)
+            check(pg.get_attribute("#nearLine", "data-geo") == "idle" and pg.is_hidden("#nearLine") and pg.evaluate("__geo.calls") >= 3,
+                  "«Cancelar» mientras espera: la respuesta que llega después se ignora")
+            ctx.close()
+            ctx, pg = new_page(init=[NO_GEO])
+            ready(pg)
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(400)
+            check(pg.get_attribute("#nearLine", "data-geo") == "unavailable" and pg.evaluate(STATES) == ["nearFail"]
+                  and pg.is_visible("#nearManual") and pg.is_hidden("#nearRetry"), "no disponible: lo dice y ofrece escribir la localidad")
+            ctx.close()
+
+            # ---- la localidad escrita a mano no se pisa sin avisar
+            ctx, pg = new_page(init=[FAKE_GEO, FAKE_PERM])
+            ready(pg, "?prov=01&near=1")  # enlace automático con un lugar elegido: no lo toca
+            pg.wait_for_timeout(800)
+            check(pg.input_value("#where") == "Álava" and pg.get_attribute("#nearLine", "data-geo") == "idle",
+                  "una petición automática (?near=1) no sustituye la localidad elegida (%s)" % pg.input_value("#where"))
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(900)
+            toast = pg.inner_text(".toast") if pg.is_visible(".toast") else ""
+            check(pg.input_value("#where") == "" and pg.evaluate(STATES) == ["nearOn"] and "en lugar de" in toast,
+                  "pulsar «Cerca de mí» sustituye la localidad, con aviso («%s»)" % toast)
+            pg.fill("#where", "Vitor"); pg.wait_for_timeout(300); pg.keyboard.press("Enter"); pg.wait_for_timeout(500)
+            check(pg.input_value("#where") == "Vitoria-Gasteiz" and pg.get_attribute("#nearLine", "data-geo") == "idle"
+                  and pg.get_attribute("#goGrid [data-go='near']", "aria-pressed") == "false",
+                  "elegir una localidad deja de usar la ubicación (%s)" % pg.input_value("#where"))
+            ctx.close()
+
+            # ---- con ubicación: Cerca de mí, el mapa y Hazme un plan siguen funcionando
+            ctx, pg = new_page(geo=True)
+            ready(pg)
+            pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(900)
+            dists = pg.eval_on_selector_all("#list .card .badge.dist", "b => b.map(x => parseFloat(x.textContent.replace(/[^0-9.,]/g, '').replace(',', '.')))")
+            check(dists and dists == sorted(dists), "«Cerca de mí»: la lista, de más cerca a más lejos (%s)" % dists[:5])
+            pg.click("#planBar [data-tab='map']"); pg.wait_for_timeout(500)
+            check(pg.is_visible("#mapView") and pg.get_attribute("#nearLine", "data-geo") == "on", "el mapa se abre con la ubicación activa")
+            pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(400)
+            pg.click("#goGrid [data-go='hazme']"); pg.wait_for_timeout(400)
+            geo_opt = pg.eval_on_selector_all("#expWhere option", "o => o.map(x => x.value)")
+            check(pg.evaluate("document.getElementById('expDlg').open") and "geo" in geo_opt, "«Hazme un plan» ofrece «Cerca de mí» con la ubicación")
+            ctx.close()
+
+            # ---- orden de la portada: Hoy, Fin de semana, Buscar por localidad, Hazme un plan, Destacados y el buscador
+            for w, h, mobile in ((390, 844, True), (1280, 900, False)):
+                ctx, pg = new_page(w, h, mobile=mobile)
+                ready(pg, base=url2)
+                tops = pg.evaluate("""() => ['[data-go=today]', '[data-go=weekend]', '#whereBar', '[data-go=hazme]', '#featured', 'section.filters', '#list']
+                    .map(s => Math.round(document.querySelector(s).getBoundingClientRect().top))""")
+                if mobile:
+                    ok = tops[0] == tops[1] < tops[2] < tops[3] < tops[4] < tops[5] < tops[6]
+                else:  # en el ordenador, «Hazme un plan» en la fila de las entradas y la localidad debajo
+                    ok = tops[0] == tops[1] == tops[3] < tops[2] < tops[4] < tops[5] < tops[6]
+                check(ok, "%d px: orden Hoy, Fin de semana, Buscar por localidad, Hazme un plan, Destacados, buscador y lista (%s)" % (w, tops))
+                check(pg.inner_text("#whereBar label[for=where]") == "Buscar por localidad" and pg.is_visible("#where"),
+                      "%d px: «Buscar por localidad» a la vista" % w)
+                ctx.close()
+
+            # ---- Destacados y la lista: España primero, variedad, sin caducados ni duplicados; lo de fuera, disponible
+            ctx, pg = new_page(init=[FAKE_GEO, FAKE_PERM])
+            ready(pg, base=url2)
+            pg.wait_for_timeout(400)
+            card_info = """cs => cs.map(c => ({ t: c.querySelector('h3').textContent, src: (c.querySelector('.src') || {}).textContent || '',
+                where: [...c.querySelectorAll('.where')].map(w => w.textContent).join(' | '), when: (c.querySelector('.when') || {}).textContent || '' }))"""
+            top = pg.eval_on_selector_all("#list .card", card_info)[:12]
+            feat = pg.eval_on_selector_all("#featTrack .card", card_info)
+            by_src = lambda cards: max(sum(1 for c in cards if c["src"] == s) for s in {c["src"] for c in cards})  # noqa: E731
+            check(len(top) == 12 and not any("Francia" in c["where"] for c in top),
+                  "lista: las 12 primeras son de España aunque las de Francia empiecen antes (%s)" % [c["t"] for c in top[:4]])
+            check(sum(1 for c in top if c["t"].startswith("Durangoko Azoka")) <= 1 and by_src(top) <= 3,
+                  "lista: la serie de 16 actos no llena la pantalla (máx. 1 de la serie y 3 por fuente en 12)")
+            check(sum(1 for c in top if c["t"] == "Mercado de Navidad de Bilbao") <= 1, "lista: el mismo plan de dos fuentes no sale dos veces seguidas")
+            check(len(feat) == 10 and not any("Francia" in c["where"] for c in feat) and by_src(feat) <= 2
+                  and not pg.query_selector("#featTrack .badge.featured"),
+                  "Destacados: 10, de España, como mucho 2 por fuente y sin la etiqueta de pago (%s)" % [c["t"] for c in feat[:3]])
+            whens = [c["when"].split("·")[0].strip() for c in feat]
+            check(max(whens.count(x) for x in set(whens)) <= 3, "Destacados: como mucho 3 del mismo día (%s)" % sorted(set(whens)))
+            n_all = first_int(pg.inner_text("#count"))
+            check(n_all == len(ids2) - 1 and "Plan que terminó ayer" not in pg.inner_text("#list"),
+                  "el plan caducado no sale (%s planes de %d)" % (n_all, len(ids2)))
+            pg.fill("#q", "Toulouse"); pg.wait_for_timeout(700)
+            res = pg.eval_on_selector_all("#list .card", card_info)
+            check(len(res) == 5 and all("Toulouse" in c["where"] and "Francia" in c["where"] for c in res),
+                  "buscar «Toulouse» enseña los de Toulouse, con el país a la vista (%d)" % len(res))
+            pg.fill("#q", ""); pg.wait_for_timeout(500)
+            pg.fill("#where", "Burdeos"); pg.wait_for_timeout(300); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
+            res = pg.eval_on_selector_all("#list .card", card_info)
+            orig = [c for c in res if "Título original:" in c["where"]]
+            check(len(res) == 5 and orig and all("Concierto de Navidad" in c["t"] for c in orig),
+                  "eligiendo Burdeos salen sus planes; los traducidos dicen su título original (%d de %d)" % (len(orig), len(res)))
+            check(pg.is_hidden("#featured"), "con pocos resultados no hay fila de Destacados (ya se ve todo)")
             ctx.close()
 
             # ---- idioma
@@ -227,7 +385,7 @@ def main():
                           "%d px: las cuatro en una fila con «Hazme un plan» la más ancha, visibles sin bajar" % w)
                 # La marca es el logotipo (icono y nombre), visible en todos los anchos; sin imagen grande
                 logo = pg.evaluate("""() => { const l = document.querySelector('.hero .logo').getBoundingClientRect();
-                    const h = document.querySelector('.hero h1').getBoundingClientRect(); return [l.width, h.width, h.height]; }""")
+                    const h = document.querySelector('.hero .brandname').getBoundingClientRect(); return [l.width, h.width, h.height]; }""")
                 check(logo[0] >= 36 and logo[1] > 80 and logo[2] > 30 and not pg.query_selector(".hero-img"),
                       "%d px: se ve el logotipo de Planika (icono %d px, nombre %dx%d) y no hay imagen de cabecera" % (w, logo[0], logo[1], logo[2]))
                 ctx.close()
@@ -244,11 +402,14 @@ def main():
                     json.loads(t)
                 except ValueError:
                     ok = False
-            check(h1 == ["Planika"] and canon and lds and ok, "un H1 «Planika», canonical y JSON-LD válido (%s, %s, %d)" % (h1, canon, len(lds)))
+            check(h1 == ["Encuentra planes y eventos cerca de ti"] and canon and lds and ok,
+                  "un H1 «Encuentra planes y eventos cerca de ti», canonical y JSON-LD válido (%s, %s, %d)" % (h1, canon, len(lds)))
+            check("Planika" in pg.title() and pg.inner_text(".hero .brandname") == "Planika", "la marca sigue en el título y en el logotipo")
             ctx.close()
             b.close()
     finally:
-        httpd.shutdown()
+        for h, _ in servers:
+            h.shutdown()
     if errors:
         print("Errores de JavaScript:", errors)
     print("\n%d fallos" % len(fails))

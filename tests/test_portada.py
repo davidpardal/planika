@@ -1,5 +1,6 @@
-"""Portada: las cuatro entradas (Hoy, Fin de semana, Cerca de mí y Hazme un plan), sus números, la ubicación concedida o
-denegada, el idioma, la barra de Mi plan y los anchos de 320 a 1440 px (tests/js/e2e_portada.py, en Chromium).
+"""Portada: las cuatro entradas (Hoy, Fin de semana, Cerca de mí y Hazme un plan), sus números, el orden de la portada,
+los seis estados de la ubicación, Destacados y la lista (España primero, variedad, sin caducados ni duplicados, lo de
+fuera marcado), el idioma, la barra de Mi plan y los anchos de 320 a 1440 px (tests/js/e2e_portada.py, en Chromium).
 
 Como test_planes_integridad: en cada PR con PLANIKA_REQUIRE_BROWSER=1 falla si no hay navegador; en la actualización
 diaria se salta.
@@ -33,7 +34,11 @@ class TestPortada(unittest.TestCase):
         i18n = read(os.path.join(ROOT, "site", "i18n.js"))
         for key in ("Empezar", "Usa tu ubicación", "Empieza por aquí", "Planes para este fin de semana", "Planes a tu alrededor",
                     "Usando tu ubicación", "Escribe tu localidad", "¿Buscas algo concreto?", "No hemos podido usar tu ubicación.",
-                    "Dinos dónde, cuándo y con quién: te montamos el día", "Distancia", "Qué hacer hoy", "Cerca de mí", "Hazme un plan"):
+                    "Dinos dónde, cuándo y con quién: te montamos el día", "Distancia", "Qué hacer hoy", "Cerca de mí", "Hazme un plan",
+                    "Encuentra planes y eventos cerca de ti", "Buscar por localidad", "Toda España · escribe tu localidad",
+                    "Buscando tu ubicación…", "Reintentar", "No has dado permiso para usar tu ubicación.",
+                    "Tienes la ubicación bloqueada para Planika en el navegador.", "Tu navegador no permite usar la ubicación.",
+                    "Título original:", "Francia"):
             m = re.search(r'^"%s": \[\n((?:".*",?\n){4})\]' % re.escape(key), i18n, re.M)
             self.assertTrue(m, key)
 

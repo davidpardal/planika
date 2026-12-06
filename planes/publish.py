@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 
 from . import legal, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
-from .util import PROVINCIAS, display_title, is_permanent, iso, norm, now_madrid, stamp, today
+from .util import PROVINCIAS, country, display_title, is_permanent, iso, norm, now_madrid, stamp, today
 
 SITE_URL = static.SITE_URL  # configurable con la variable de entorno PLANIKA_SITE_URL
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
@@ -620,18 +620,22 @@ def _card(e, up="../", t0=None):
         more = len([d for d in e["sessions"] if d >= t0]) - 1
         if more > 0:
             when += " (+%d fechas)" % more
-    where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province")) if x)
+    # Fuera de España, el país (la «comunidad» de esas provincias es el país: «Francia»), para que se vea dónde es
+    abroad = e.get("ccaa") if country(e.get("province_code")) != "ES" else ""
+    where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province"), abroad) if x)
     link = up + "e/" + static.event_file(e)  # la ficha propia del plan: enlazado interno para buscadores
     badges = ("<span class=\"badge featured\">⭐ Destacado</span>" if e.get("featured") else "") + (
         "<span class=\"badge free\">Gratis</span>" if e.get("free") else "") + (
         "<span class=\"badge\">Permanente</span>" if is_permanent(e) and e.get("category") not in ORGANIZER_ONLY else "")
     desc = static.clip(e.get("description") or "", 220)
     return ("<article class=\"card\"><div class=\"body\"><div class=\"badges\"><span class=\"badge\">%s %s</span>%s</div>"
-            "<h3><a href=\"%s\">%s</a></h3><div class=\"when\">📅 %s%s</div>"
+            "<h3><a href=\"%s\">%s</a></h3>%s<div class=\"when\">📅 %s%s</div>"
             "<div class=\"where\">📍 %s</div>%s%s</div></article>") % (
         CAT_ICON.get(e["category"], "✨"), html.escape(CAT_NAME.get(e["category"], "Otros")),
         badges,
-        html.escape(link), html.escape(display_title(e)), html.escape(when), "",
+        html.escape(link), html.escape(display_title(e)),
+        ("<div class=\"where orig\">Título original: %s</div>" % html.escape(e["title"])) if e.get("title_es") else "",
+        html.escape(when), "",
         html.escape(where), ("<p class=\"desc\">%s</p>" % html.escape(desc)) if desc else "",
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
@@ -640,7 +644,8 @@ def prerender_index(site_dir, events, t0=None, n=24):
     """Pinta en la portada (index.html) los primeros planes de la lista y el recuento, en HTML estático.
     Sin esto la portada llega vacía hasta que se descargan los datos (core.js, varios MB): los buscadores
     ven una página sin planes y en el móvil el contenido tarda en aparecer. La app sustituye esta lista
-    por la suya en cuanto carga. Los eventos llegan ya en el orden por defecto (static.default_order)."""
+    por la suya en cuanto carga. Los eventos llegan ya en el orden de la portada (rank.home_order: por días y, dentro de
+    cada día, España primero, fichas completas y variedad), el mismo que la app calcula con rank.js."""
     t0 = t0 or iso(today())
     path = os.path.join(site_dir, "index.html")
     try:

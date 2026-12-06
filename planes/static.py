@@ -289,11 +289,16 @@ def price_num(e):
 
 # ---------------------------------------------------------------- datos troceados
 
-def write_data(out_dir, payload):
+def write_data(out_dir, payload, qualities=None):
     """Escribe core.js (lo necesario para filtrar, ordenar, calendario y mapa) y d/<n>.js (descripción, enlaces, imagen).
 
-    payload["events"] debe venir ya en default_order(). Devuelve (bytes de core.js, número de bloques)."""
+    payload["events"] debe venir ya ordenado (rank.home_order o default_order): las primeras tarjetas de la portada
+    salen del bloque 0 de detalles. qualities: {id: nota 0-10} de rank.qualities (si no llega, se calcula); viaja en
+    r[19] para que la web ordene por relevancia sin descargar los detalles. Devuelve (bytes de core.js, número de bloques)."""
     events = payload["events"]
+    if qualities is None:
+        from . import rank
+        qualities = rank.qualities(events)
     src_names = []
     for e in events:
         if e["source"] not in src_names:
@@ -307,7 +312,7 @@ def write_data(out_dir, payload):
             e.get("city") or "", e.get("venue") or "",
             None if e.get("lat") is None else round(e["lat"], 5), None if e.get("lon") is None else round(e["lon"], 5),
             e.get("price") or "", flags, e.get("audience") or "", src_names.index(e["source"]),
-            e.get("sessions") or 0, e.get("title_es") or "", _shown_title(e)]))
+            e.get("sessions") or 0, e.get("title_es") or "", _shown_title(e), qualities.get(e["id"], 0)]))
     version = payload["updated_at"]
     core = {k: payload[k] for k in ("updated_at", "from", "to", "days", "provinces", "sources")}
     # Siempre la lista del código: los índices de cada plan (CAT_KEYS) salen de ella, aunque events.json sea de antes
@@ -431,7 +436,7 @@ def stamp_index(site_dir):
     except OSError:
         return False
     out = page
-    for name in ("styles.css", "i18n.js", "sync.js", "motor.js", "app.js", "data/core.js", "data/d/0.js"):
+    for name in ("styles.css", "i18n.js", "sync.js", "motor.js", "rank.js", "app.js", "data/core.js", "data/d/0.js"):
         try:
             with open(os.path.join(site_dir, name), "rb") as fh:
                 v = hashlib.sha1(fh.read()).hexdigest()[:10]
