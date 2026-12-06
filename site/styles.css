@@ -529,6 +529,37 @@ body.menu-open { overflow: hidden; }
 .pb-all-i { font-size: 20px; }
 @media (min-width: 700px) { .plan-bar { justify-content: center; } .pb-main { flex: 0 1 480px; } }
 body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+/* ---------- Menú inferior (móvil): Explorar, Mapa, Hazme plan (botón central elevado), Guardados y Mi plan.
+   Es la misma barra #planBar: en el ordenador solo se ven «Mi plan» y «Mis planes» */
+.plan-bar .tb, .pb-tab, .plan-bar .tb-badge { display: none; }
+@media (max-width: 899px) {
+  .plan-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 0;
+              padding: 4px 2px calc(6px + env(safe-area-inset-bottom)); }
+  .plan-bar .pb-all { display: none; }
+  .plan-bar .tb, .plan-bar .pb-main { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+        gap: 2px; min-height: 52px; padding: 2px 0; border: 0; border-radius: 12px; background: none; box-shadow: none; color: var(--ink);
+        font-size: 11.5px; font-weight: 700; text-align: center; }
+  .plan-bar.empty .pb-main { background: none; }
+  .plan-bar .pb-main::after, .plan-bar .pb-txt { display: none; }
+  .plan-bar .pb-tab { display: block; }
+  .plan-bar .tb-i, .plan-bar .pb-ico { width: 46px; height: 30px; display: grid; place-items: center; border-radius: 999px; font-size: 21px;
+        line-height: 1; border: 2px solid transparent; }
+  .plan-bar .tb[aria-current="page"] .tb-i { background: var(--yellow); border-color: var(--ink); }
+  .plan-bar .tb[aria-current="page"] .tb-l { font-weight: 900; }
+  .plan-bar .tb:focus-visible, .plan-bar .pb-main:focus-visible { outline: 3px solid var(--hot); outline-offset: -2px; }
+  .tb-l { white-space: nowrap; }
+  .plan-bar .tb-hazme { margin-top: -26px; }
+  .tb-fab { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 27px; background-color: var(--hot);
+            border: var(--b); box-shadow: 3px 3px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease;
+            background-image: radial-gradient(rgba(255, 255, 255, .3) 1.6px, transparent 2.2px); background-size: 9px 9px; }
+  .plan-bar .tb-hazme:active .tb-fab { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .plan-bar .tb-hazme .tb-l { font-weight: 900; }
+  .plan-bar .tb-badge { display: block; position: absolute; top: 0; left: calc(50% + 8px); min-width: 19px; height: 19px; padding: 0 5px;
+              border-radius: 999px; background: var(--hot); color: var(--white); border: 2px solid var(--ink); font-size: 11px; font-weight: 900;
+              line-height: 15px; text-align: center; }
+  .plan-bar .tb-badge:empty { display: none; }
+  body.has-bar { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
 .plan-dlg { max-width: 560px; padding: 18px 18px 22px; }
 .plan-kicker { margin: 0 0 6px; font-weight: 800; font-size: 14px; color: var(--ink-2); }
 .plan-name { width: 100%; font: inherit; font-size: 22px; font-weight: 900; border: 0; border-bottom: var(--b2); background: transparent; padding: 4px 0 6px; color: var(--ink); }

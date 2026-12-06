@@ -108,6 +108,47 @@ def main():
             check(gap >= 0, "la barra de Mi plan no tapa el final de la página (margen %d px)" % gap)
             ctx.close()
 
+            # ---- menú inferior del móvil: Explorar, Mapa, Hazme plan, Guardados y Mi plan
+            ctx, pg = new_page()
+            ready(pg)
+            tabs = pg.eval_on_selector_all("#planBar [data-tab], #planPill", "bs => bs.filter(b => b.offsetParent).map(b => b.dataset.tab || 'plan')")
+            labels = pg.eval_on_selector_all("#planBar .tb-l", "ls => ls.filter(l => l.offsetParent).map(l => l.textContent.trim())")
+            check(tabs == ["explore", "map", "hazme", "favs", "plan"] and labels == ["Explorar", "Mapa", "Hazme plan", "Guardados", "Mi plan"],
+                  "menú inferior con cinco botones en orden: %s" % labels)
+            check(pg.get_attribute("#planBar [data-tab='explore']", "aria-current") == "page", "al entrar, «Explorar» está marcado")
+            fab = pg.eval_on_selector("#planBar .tb-fab", "f => { const r = f.getBoundingClientRect(); return [r.width, r.top]; }")
+            bar = pg.eval_on_selector("#planBar", "b => b.getBoundingClientRect().top")
+            check(fab[0] >= 54 and fab[1] < bar, "«Hazme plan» es el botón grande del centro y sobresale de la barra")
+            pg.click("#planBar [data-tab='map']"); pg.wait_for_timeout(500)
+            check(pg.is_visible("#mapView") and pg.get_attribute("#planBar [data-tab='map']", "aria-current") == "page", "«Mapa» abre el mapa y queda marcado")
+            pg.click("#planBar [data-tab='favs']"); pg.wait_for_timeout(400)
+            check(pg.is_visible(".toast") and "pulsa ☆" in pg.inner_text(".toast"), "«Guardados» sin favoritos explica cómo guardar")
+            pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(500)
+            pg.locator("#list .card button.fav").first.click(); pg.wait_for_timeout(300)
+            check(pg.inner_text("#tabFavN") == "1", "el número de «Guardados» sube al guardar un plan (%s)" % pg.inner_text("#tabFavN"))
+            pg.click("#planBar [data-tab='favs']"); pg.wait_for_timeout(500)
+            n_list = pg.eval_on_selector_all("#list .card", "c => c.length")
+            check(pg.is_checked("#favs") and n_list == 1 and pg.get_attribute("#planBar [data-tab='favs']", "aria-current") == "page",
+                  "«Guardados» enseña solo los favoritos (%d) y queda marcado" % n_list)
+            pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(500)
+            check(not pg.is_checked("#favs") and pg.evaluate("scrollY") < 50, "«Explorar» quita el filtro de guardados y vuelve arriba")
+            pg.locator("#list .card button.addplan").first.click(); pg.wait_for_timeout(400)
+            if pg.locator("#pickDlg[open]").count():
+                pg.locator("#pickList button").first.click(); pg.wait_for_timeout(300)
+            check(pg.inner_text("#tabPlanN") == "1", "el número de «Mi plan» cuenta los planes del plan (%s)" % pg.inner_text("#tabPlanN"))
+            pg.click("#planPill"); pg.wait_for_timeout(400)
+            check(pg.evaluate("document.getElementById('planDlg').open"), "«Mi plan» abre tu plan")
+            pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+            pg.click("#planBar [data-tab='hazme']"); pg.wait_for_timeout(400)
+            check(pg.evaluate("document.getElementById('expDlg').open"), "«Hazme plan» abre el motor")
+            ctx.close()
+            # En el ordenador sigue la barra de «Mi plan» de siempre, sin las pestañas
+            ctx, pg = new_page(1280, 900, mobile=False)
+            ready(pg)
+            vis = pg.eval_on_selector_all("#planBar [data-tab]", "bs => bs.filter(b => b.offsetParent).length")
+            check(vis == 0 and pg.is_visible("#planPillT"), "en el ordenador, la barra de «Mi plan» de siempre y sin pestañas")
+            ctx.close()
+
             # ---- ubicación concedida
             ctx, pg = new_page(geo=True)
             ready(pg)
