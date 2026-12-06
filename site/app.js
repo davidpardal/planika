@@ -400,7 +400,7 @@
     $('goTodayN').textContent = goLabel(goCount('today'));
     $('goWeekendN').textContent = goLabel(goCount('weekend'));
     // Sin ubicación no hay número fiable que dar
-    $('goNearN').textContent = state.geo ? goLabel(filtered().length) + ' · ' + tr('a menos de {n} km', { n: state.radius }) : tr('Usa tu ubicación');
+    $('goNearN').textContent = state.geo ? goLabel(filtered().length) : tr('Usa tu ubicación');  // la distancia, en la línea de debajo
     g.querySelector('[data-go="today"]').setAttribute('aria-pressed', goOn('today') ? 'true' : 'false');
     g.querySelector('[data-go="weekend"]').setAttribute('aria-pressed', goOn('weekend') ? 'true' : 'false');
     g.querySelector('[data-go="near"]').setAttribute('aria-pressed', state.geo ? 'true' : 'false');

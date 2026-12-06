@@ -82,46 +82,57 @@ h1, h2 { letter-spacing: -.02em; }
   .hero-img { order: 0; grid-column: 2; grid-row: 1; max-height: 290px; object-fit: cover; transform: rotate(1.5deg); }
 }
 
-/* ---------- cuatro entradas: Hoy, Fin de semana, Cerca de mí y Hazme un plan */
-.go-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+/* ---------- cuatro entradas: Hoy, Fin de semana y Cerca de mí, pequeñas; «Hazme un plan», la grande */
+.go-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .go {
-  position: relative; display: flex; flex-direction: column; gap: 2px; min-height: 108px; padding: 12px 14px 12px;
-  border: var(--b); border-radius: var(--r); box-shadow: 5px 5px 0 var(--ink); color: var(--ink); text-decoration: none;
-  background-color: var(--yellow); overflow: hidden; transition: transform .08s ease, box-shadow .08s ease;
-  /* trama de puntos pop */
-  background-image: radial-gradient(rgba(26, 16, 51, .13) 1.6px, transparent 2.2px); background-size: 11px 11px;
+  position: relative; display: flex; flex-direction: column; gap: 1px; padding: 9px 10px 9px 12px;
+  border: var(--b2); border-radius: 16px; box-shadow: var(--sh); color: var(--ink); text-decoration: none;
+  background: var(--white); transition: transform .08s ease, box-shadow .08s ease;
 }
-.go:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-.go:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.go:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .go:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
-.go-weekend { background-color: var(--teal); }
-.go-near { background-color: #c4b5fd; }
-.go-hazme { background-color: var(--hot); }
-.go[aria-pressed="true"] { box-shadow: 5px 5px 0 var(--hot); outline: 3px solid var(--ink); outline-offset: -7px; }
-.go-ic { position: absolute; top: 10px; right: 12px; font-size: 28px; line-height: 1; filter: drop-shadow(2px 2px 0 rgba(26, 16, 51, .35)); }
-.go-k { font-size: 21px; line-height: 1.05; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; padding-right: 34px; }
-.go[aria-pressed="true"] .go-k::after { content: " ✓"; }
-.go-s { font-size: 14px; font-weight: 700; line-height: 1.25; }
-.go-n { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; }
+.go-ic { display: inline-grid; place-items: center; width: 30px; height: 30px; border: var(--b2); border-radius: 50%;
+         font-size: 16px; line-height: 1; background: var(--yellow); margin-bottom: 4px; }
+.go-weekend .go-ic { background: var(--teal); }
+.go-near .go-ic { background: #c4b5fd; }
+.go-k { font-size: 16px; line-height: 1.1; font-weight: 900; }
+.go-s { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* para lectores de pantalla */
+.go-n { font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .go-n:empty { display: none; }
-.go-cta { margin-top: auto; align-self: flex-start; background: var(--white); color: var(--ink); border: var(--b2); border-radius: 999px;
-          padding: 4px 14px; font-weight: 900; font-size: 15px; box-shadow: var(--sh-sm); }
+.go[aria-pressed="true"] { background: var(--ink); color: var(--white); box-shadow: 3px 3px 0 var(--hot); }
+.go[aria-pressed="true"] .go-n { color: var(--white); }
+.go[aria-pressed="true"] .go-k::after { content: " ✓"; }
+/* «Hazme un plan»: la protagonista, a todo lo ancho, con trama pop y botón grande */
+.go-hazme {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 14px;
+  padding: 16px 18px; border: var(--b); border-radius: var(--r); box-shadow: 6px 6px 0 var(--ink);
+  background-color: var(--hot); color: var(--ink);
+  background-image: radial-gradient(rgba(255, 255, 255, .28) 1.8px, transparent 2.4px); background-size: 12px 12px;
+}
+.go-hazme:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.go-hazme .go-ic { display: none; }
+.go-hazme .go-k { grid-column: 1; font-size: 26px; letter-spacing: -.01em; text-transform: uppercase; color: var(--white);
+                  -webkit-text-stroke: 1.2px var(--ink); text-shadow: 3px 3px 0 var(--ink); }
+.go-hazme .go-k::before { content: "✨ "; -webkit-text-stroke: 0; }
+.go-hazme .go-s { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+                  grid-column: 1; font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+.go-cta { grid-column: 2; grid-row: 1 / 3; align-self: center; background: var(--yellow); color: var(--ink); border: var(--b);
+          border-radius: 999px; padding: 10px 20px; font-weight: 900; font-size: 18px; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; }
 .near-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; font-size: 14px;
              background: var(--white); border: var(--b2); border-radius: 14px; padding: 6px 12px; box-shadow: var(--sh-sm); width: fit-content; max-width: 100%; }
 .near-line select { font: inherit; border: var(--b2); border-radius: 999px; padding: 2px 8px; background: var(--white); color: var(--ink); }
 .near-on, .near-fail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 @media (min-width: 900px) {
-  .go-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .go { min-height: 128px; padding: 14px 16px; }
-  .go-k { font-size: 23px; }
-  .go-ic { font-size: 30px; }
+  /* En el ordenador, una fila: las tres pequeñas y «Hazme un plan» con el doble de ancho */
+  .go-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.2fr); gap: 14px; }
+  .go { padding: 12px 14px; justify-content: center; }
+  .go-k { font-size: 18px; }
+  .go-hazme { grid-column: auto; padding: 14px 20px; }
+  .go-hazme .go-k { font-size: 25px; white-space: nowrap; }
 }
 @media (max-width: 640px) {
   .hero .lead { display: none; }  /* sigue en la página para buscadores */
-  .go { min-height: 0; padding: 11px 12px 12px; gap: 3px; }
-  .go-k { font-size: 19px; }
-  .go-s { font-size: 13.5px; }
-  .go-ic { font-size: 24px; top: 9px; right: 10px; }
 }
 @media (max-width: 899px) {
   /* Instagram en la misma línea que el lema: solo el icono (el nombre queda para lectores de pantalla) */
@@ -129,9 +140,11 @@ h1, h2 { letter-spacing: -.02em; }
   .hero .ig-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media (max-width: 380px) {
-  .go { padding: 10px 11px; min-height: 100px; }
-  .go-k { font-size: 18px; }
-  .go-s { font-size: 13px; }
+  .go { padding: 8px 8px 8px 9px; }
+  .go-k { font-size: 14.5px; }
+  .go-hazme { grid-template-columns: 1fr; }
+  .go-hazme .go-k { font-size: 22px; }
+  .go-cta { grid-column: 1; grid-row: auto; justify-self: start; font-size: 16px; padding: 7px 16px; }
 }
 
 /* ---------- filtros */

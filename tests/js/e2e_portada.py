@@ -74,7 +74,9 @@ def main():
             box = pg.eval_on_selector("#goGrid", "g => { const r = g.getBoundingClientRect(); return [r.top, r.bottom]; }")
             check(box[1] < 844 - 80, "en el móvil las cuatro entradas se ven sin bajar (acaban en %d px)" % box[1])
             cols = pg.eval_on_selector("#goGrid", "g => getComputedStyle(g).gridTemplateColumns.split(' ').length")
-            check(cols == 2, "en el móvil, dos columnas (%s)" % cols)
+            widths = pg.eval_on_selector_all("#goGrid a[data-go]", "as => as.map(a => a.getBoundingClientRect().width)")
+            check(cols == 3 and widths[3] > 2.5 * widths[0],
+                  "en el móvil, las tres pequeñas en fila y «Hazme un plan» a lo ancho, la más grande (%s)" % [round(w) for w in widths])
             for key, n_id in (("today", "#goTodayN"), ("weekend", "#goWeekendN")):
                 want = first_int(pg.inner_text(n_id))
                 pg.click("#goGrid [data-go='%s']" % key); pg.wait_for_timeout(500)
@@ -111,13 +113,15 @@ def main():
             ready(pg)
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(800)
             check(pg.is_visible("#nearOn") and pg.get_attribute("#goGrid [data-go='near']", "aria-pressed") == "true",
-                  "ubicación concedida: «Cerca de mí» activa y con distancia")
+                  "ubicación concedida: «Cerca de mí» activa y con la línea de distancia")
             n25 = first_int(pg.inner_text("#goNearN"))
             check(n25 is not None and n25 == first_int(pg.inner_text("#count")),
                   "«Cerca de mí» cuenta lo mismo que los resultados (%s / %s)" % (pg.inner_text("#goNearN"), pg.inner_text("#count")))
             pg.select_option("#nearRadius", "10"); pg.wait_for_timeout(400)
-            check(pg.input_value("#radius") == "10" and "10 km" in pg.inner_text("#goNearN"),
-                  "la distancia de la cabecera es la de «Búsqueda avanzada» (%s)" % pg.inner_text("#goNearN"))
+            check(pg.input_value("#radius") == "10" and first_int(pg.inner_text("#goNearN")) == first_int(pg.inner_text("#count"))
+                  and "10 km" in pg.inner_text("#countCtx"),
+                  "la distancia de la cabecera es la de «Búsqueda avanzada» y el número la sigue (%s · %s)"
+                  % (pg.inner_text("#goNearN"), pg.inner_text("#countCtx")))
             pg.click("#nearOff"); pg.wait_for_timeout(400)
             check(pg.is_hidden("#nearLine") and pg.get_attribute("#goGrid [data-go='near']", "aria-pressed") == "false",
                   "«Quitar» deja de usar la ubicación")
@@ -150,8 +154,9 @@ def main():
                     top = pg.eval_on_selector("#goGrid", "g => g.getBoundingClientRect().bottom")
                     img = pg.eval_on_selector(".hero-img", "i => { const r = i.getBoundingClientRect(); return [r.left, r.top]; }")
                     txt = pg.eval_on_selector(".hero-text", "t => t.getBoundingClientRect().right")
-                    check(cols == 4 and top < h and img[0] > txt - 5,
-                          "%d px: cuatro entradas en fila, visibles sin bajar y la imagen al lado del texto" % w)
+                    widths = pg.eval_on_selector_all("#goGrid a[data-go]", "as => as.map(a => a.getBoundingClientRect().width)")
+                    check(cols == 4 and top < h and img[0] > txt - 5 and widths[3] > 1.8 * widths[0],
+                          "%d px: las cuatro en una fila con «Hazme un plan» la más ancha, visibles sin bajar y la imagen al lado del texto" % w)
                 ctx.close()
 
             # ---- SEO de la portada
