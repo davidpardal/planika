@@ -52,9 +52,11 @@ En el panel del proyecto (cuenta planikaapp.com@gmail.com):
    - *Site URL*: `https://planikaapp.com`
    - *Redirect URLs*: `https://planikaapp.com/**`
 3. **Authentication → Emails → SMTP Settings**: SMTP propio. **Imprescindible:** el correo de prueba de Supabase solo
-   envía a miembros del equipo del proyecto y con un límite de unos pocos correos por hora. Con Brevo (ya se usa para
-   el boletín): servidor `smtp-relay.brevo.com`, puerto `587`, usuario y clave SMTP de Brevo, remitente
-   `hola@planikaapp.com` (o el que esté verificado en Brevo, con SPF y DKIM en el DNS de OVH), nombre «Planika».
+   envía a miembros del equipo del proyecto y con un límite de unos pocos correos por hora. Con Resend: servidor
+   `smtp.resend.com`, puerto `465`, usuario `resend`, contraseña = la clave de API de Resend (la misma que
+   `planika_resend_api_key` en Vault), remitente `hola@planikaapp.com` (dominio verificado en Resend, con sus registros
+   DKIM y del subdominio `send` en el DNS de OVH), nombre «Planika». Brevo cerró la cuenta de Planika el 7 de
+   diciembre de 2026: ya no se usa.
 4. **Authentication → Emails → Templates**: que lleven el código `{{ .Token }}` además del enlace. Plantillas en
    [`docs/cuentas-correos.md`](cuentas-correos.md) para *Magic Link*, *Confirm signup* y *Change Email Address*.
 5. **Authentication → Rate Limits**: con SMTP propio, subir *emails per hour* (p. ej. 100). *Anonymous sign-ins*

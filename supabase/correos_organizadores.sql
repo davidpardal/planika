@@ -1,5 +1,5 @@
 -- Correos automáticos a quien usa «Publica tu evento» (migración «correos_organizadores»). Se apoya en
--- eventos_organizadores.sql y panel.sql, y usa la misma clave y remitente de Brevo (Vault) que aviso_envios.sql.
+-- eventos_organizadores.sql, aviso_envios.sql (manda con su _mail_send, por Resend) y panel.sql.
 --
 -- 1. «Hemos recibido tu evento»: al guardar un envío (trigger). Qué ha enviado (título, cuándo, dónde, opción), que lo
 --    revisamos a mano y en cuánto se suele publicar, y la oferta de lanzamiento (publicar y destacar, gratis).
@@ -9,12 +9,12 @@
 --    destacarlo. Uno por envío, nunca más (published_notified_at).
 --
 -- Los dos van en HTML y texto, firmados por David y Ion con el logotipo de Planika (site/email-logo.png), la web y el
--- Instagram; «responder a» es el buzón de Planika. pg_net es asíncrono: si Brevo falla o tarda, nada se pierde (el envío
+-- Instagram; «responder a» es el buzón de Planika. pg_net es asíncrono: si Resend falla o tarda, nada se pierde (el envío
 -- se guarda; el de publicado se reintenta en la siguiente publicación). Sin clave en Vault no se manda nada.
 --
 -- Contra el abuso:
 -- - El formulario no comprueba que el correo sea de quien lo escribe: el de recibido sale una vez al día por dirección
---   (el primer envío del día; el correo lo dice) y como mucho 50 al día en total (comparten el cupo diario de Brevo con
+--   (el primer envío del día; el correo lo dice) y como mucho 50 al día en total (comparten el cupo diario de Resend con
 --   los correos de acceso).
 -- - Nada de la descripción ni de los enlaces del envío; de lo que se cita se quita cualquier cosa con pinta de enlace
 --   (http…, www…, dominio.com), los saltos de línea y los caracteres de control, y en el HTML todo va escapado. Los únicos
@@ -89,34 +89,8 @@ returns text language sql immutable set search_path = '' as $$
     || '<p style="margin:24px 0 0;font-size:12px;color:#6b6480">' || public._html(pie) || '</p></div>'
 $$;
 
--- Manda un correo por Brevo (pg_net, asíncrono). false si falta pg_net, Vault o la clave: no se ha mandado.
-create or replace function public._brevo_send(p_to text, p_subject text, p_html text, p_text text, p_tag text)
-returns boolean language plpgsql security definer set search_path = '' as $$
-declare k text; snd text;
-begin
-  if to_regclass('vault.decrypted_secrets') is null
-     or to_regprocedure('net.http_post(text,jsonb,jsonb,jsonb,integer)') is null then
-    return false;
-  end if;
-  execute 'select max(decrypted_secret) filter (where name = $1), max(decrypted_secret) filter (where name = $2)
-           from vault.decrypted_secrets where name in ($1, $2)'
-    into k, snd using 'planika_brevo_api_key', 'planika_brevo_sender';
-  if coalesce(k, '') = '' or coalesce(snd, '') = '' then
-    return false;
-  end if;
-  execute 'select net.http_post(url := $1, body := $2, headers := $3, timeout_milliseconds := 10000)'
-    using 'https://api.brevo.com/v3/smtp/email',
-      jsonb_build_object(
-        'sender', jsonb_build_object('name', 'Planika', 'email', snd),
-        'to', jsonb_build_array(jsonb_build_object('email', p_to)),
-        'replyTo', jsonb_build_object('email', 'planikaapp.com@gmail.com', 'name', 'Planika'),
-        'subject', p_subject,
-        'htmlContent', p_html,
-        'textContent', p_text,
-        'tags', jsonb_build_array(p_tag)),
-      jsonb_build_object('api-key', k, 'Content-Type', 'application/json', 'accept', 'application/json');
-  return true;
-end $$;
+-- Los correos salen por public._mail_send (aviso_envios.sql). La función de antes, por Brevo, ya no existe.
+drop function if exists public._brevo_send(text, text, text, text, text);
 
 -- ---------------------------------------------------------------- 1. «Hemos recibido tu evento»
 
@@ -201,11 +175,11 @@ begin
       || '<li><b>Dónde:</b> ' || public._html(donde) || '</li>'
       || '<li><b>Opción:</b> ' || public._html(opcion) || '</li></ul>'
       || '<p style="margin:0 0 14px">Revisamos cada envío a mano para evitar errores y spam. Normalmente lo publicamos en <b>24–48 horas</b> y te escribimos en cuanto esté en la web.</p>'
-      || '<p style="margin:0 0 14px;padding:10px 12px;background:#fff6d1;border:2px solid #1a1033;border-radius:10px">⭐ ' || public._html(lanz) || '</p>'
+      || '<p style="margin:0 0 14px;padding:10px 12px;background-color:#fff6d1;border:2px solid #1a1033;border-radius:10px">⭐ ' || public._html(lanz) || '</p>'
       || '<p style="margin:0 0 14px">Si ves algo mal o quieres añadir algo (entradas, una imagen, el precio), responde a este correo. Si nos mandas más eventos hoy, los revisamos todos igual: este correo solo te llega una vez al día.</p>',
       pie);
-    perform public._brevo_send(new.email, case when lugar then 'Hemos recibido tu local en Planika' else 'Hemos recibido tu evento en Planika' end,
-                               html, body, 'publica-tu-evento-confirmacion');
+    perform public._mail_send(new.email, case when lugar then 'Hemos recibido tu local en Planika' else 'Hemos recibido tu evento en Planika' end,
+                              html, body, 'publica-tu-evento-confirmacion');
   exception when others then
     raise warning 'confirmación de envío: %', sqlerrm;  -- pase lo que pase con el correo, el envío se guarda
   end;
@@ -265,19 +239,22 @@ begin
     '—',
     pie);
   dest_h := case when r.featured
-    then '<p style="margin:0 0 14px;padding:10px 12px;background:#fff6d1;border:2px solid #1a1033;border-radius:10px">⭐ ' || public._html(dest_t) || '</p>'
+    then '<p style="margin:0 0 14px;padding:10px 12px;background-color:#fff6d1;border:2px solid #1a1033;border-radius:10px">⭐ ' || public._html(dest_t) || '</p>'
     else '<p style="margin:0 0 14px">' || public._html(dest_t) || '</p>' end;
   html := public._html_correo(
     '<p style="margin:0 0 14px">Hola' || case when hola <> '' then ', ' || public._html(hola) else '' end || ':</p>'
     || '<p style="margin:0 0 16px">¡<b>' || public._html(citado) || '</b> ya está publicado en Planika!</p>'
-    || '<p style="margin:0 0 18px"><a href="' || public._html(p_url) || '" style="display:inline-block;background:#ff3d81;color:#fff;font-weight:800;'
-    || 'text-decoration:none;padding:11px 18px;border:2px solid #1a1033;border-radius:999px">Ver ' || case when lugar then 'mi local' else 'mi evento' end || ' en Planika</a></p>'
+    -- botón en tabla, con bgcolor y background-color: Gmail quita el atajo de «fondo» y el texto blanco no se vería
+    || '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px"><tr>'
+    || '<td bgcolor="#ff3d81" style="background-color:#ff3d81;border:2px solid #1a1033;border-radius:999px;padding:11px 18px">'
+    || '<a href="' || public._html(p_url) || '" style="color:#ffffff;font-weight:800;text-decoration:none">Ver '
+    || case when lugar then 'mi local' else 'mi evento' end || ' en Planika</a></td></tr></table>'
     || dest_h
     || '<p style="margin:0 0 14px">Para que llegue a más gente, comparte el enlace en tus redes o en tu web. Si cambia algo (hora, precio, entradas), responde a este correo y lo corregimos.</p>'
     || '<p style="margin:0 0 14px">¿Tienes más eventos? <a href="https://planikaapp.com/promociona-tu-evento.html" style="color:#1a1033;font-weight:700">Publícalos cuando quieras</a>.</p>',
     pie);
-  return public._brevo_send(r.email, case when lugar then '¡Tu local ya está en Planika!' else '¡Tu evento ya está en Planika!' end,
-                            html, body, 'publica-tu-evento-publicado');
+  return public._mail_send(r.email, case when lugar then '¡Tu local ya está en Planika!' else '¡Tu evento ya está en Planika!' end,
+                           html, body, 'publica-tu-evento-publicado');
 exception when others then
   raise warning 'aviso de publicado: %', sqlerrm;
   return false;
@@ -333,7 +310,6 @@ revoke all on function public._citado(text) from public, anon, authenticated;
 revoke all on function public._firma_texto() from public, anon, authenticated;
 revoke all on function public._firma_html() from public, anon, authenticated;
 revoke all on function public._html_correo(text, text) from public, anon, authenticated;
-revoke all on function public._brevo_send(text, text, text, text, text) from public, anon, authenticated;
 revoke all on function public._confirm_submission() from public, anon, authenticated;
 revoke all on function public._org_event_id(uuid) from public, anon, authenticated;
 revoke all on function public._send_published(public.event_submissions, text) from public, anon, authenticated;

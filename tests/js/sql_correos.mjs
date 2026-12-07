@@ -71,26 +71,26 @@ await db.exec(`
   create table vault.s (name text, decrypted_secret text);
   create view vault.decrypted_secrets as select name, decrypted_secret from vault.s;
 `);
-const mails = async (tag) => (await db.query(`select * from net.calls where body->'tags'->>0 = $1 order by n`, [tag])).rows;
+const mails = async (tag) => (await db.query(`select * from net.calls where body->'tags'->0->>'value' = $1 order by n`, [tag])).rows;
 const confirmations = () => mails('publica-tu-evento-confirmacion');
 const published = () => mails('publica-tu-evento-publicado');
 
 await submit({ email: 'sinclave@ejemplo.org' });
 assert.equal((await confirmations()).length, 0);
-console.log('✓ sin la clave de Brevo en Vault: no se manda nada');
+console.log('✓ sin la clave de Resend en Vault: no se manda nada');
 
-await db.exec(`insert into vault.s values ('planika_brevo_api_key', 'xkeysib-prueba'), ('planika_brevo_sender', 'avisos@planikaapp.com')`);
+await db.exec(`insert into vault.s values ('planika_resend_api_key', 're_prueba'), ('planika_mail_sender', 'avisos@planikaapp.com')`);
 await submit({ start: '2026-12-20', end: '2026-12-21', time: '19:30' });
 let c = await confirmations();
 assert.equal(c.length, 1);
 let b = c[0].body;
-assert.equal(c[0].url, 'https://api.brevo.com/v3/smtp/email');
-assert.equal(c[0].headers['api-key'], 'xkeysib-prueba');
-assert.deepEqual(b.to, [{ email: 'org@ejemplo.org' }]);
-assert.deepEqual(b.sender, { name: 'Planika', email: 'avisos@planikaapp.com' });
-assert.deepEqual(b.replyTo, { email: 'planikaapp.com@gmail.com', name: 'Planika' });
+assert.equal(c[0].url, 'https://api.resend.com/emails');
+assert.equal(c[0].headers.Authorization, 'Bearer re_prueba');
+assert.deepEqual(b.to, ['org@ejemplo.org']);
+assert.equal(b.from, 'Planika <avisos@planikaapp.com>');
+assert.equal(b.reply_to, 'planikaapp.com@gmail.com');
 assert.equal(b.subject, 'Hemos recibido tu evento en Planika');
-let t = b.textContent;
+let t = b.text;
 for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prueba» a Planika!', '- Cuándo: domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
   '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'Además, por la oferta de lanzamiento, destacar es gratis hasta nueva fecha.',
   'responde a este correo', 'solo te llega una vez al día', 'David y Ion\nPlanika · https://planikaapp.com\nInstagram: @planikaapp · https://www.instagram.com/planikaapp/',
@@ -98,7 +98,7 @@ for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prue
   assert.ok(t.includes(s), 'falta en la confirmación: ' + s + '\n' + t);
 }
 assert.ok(!t.includes('Descripción secreta') && !t.includes('ejemplo.org/'), 'ni la descripción ni los enlaces del envío');
-let h = b.htmlContent;
+let h = b.html;
 for (const s of ['Hola, Club de prueba:', '<b>«Torneo de prueba»</b>', '<b>Cuándo:</b> domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
   '<b>Dónde:</b> Sala Uno, Zamora', '<b>Opción:</b> Publicar gratis', 'David y Ion', 'src="https://planikaapp.com/email-logo.png"', 'alt="Planika"',
   'href="https://planikaapp.com"', 'href="https://www.instagram.com/planikaapp/"', '@planikaapp', 'Si no has sido tú, ignóralo']) {
@@ -118,20 +118,20 @@ await submit({ email: 'pago@ejemplo.org', plan: 'destacado_instagram', organizer
 await submit({ email: 'local@ejemplo.org', kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', start: '',
   plan: 'local_bienvenida' });
 c = await confirmations();
-t = c[1].body.textContent;
+t = c[1].body.text;
 assert.ok(t.startsWith('Hola:\n'), 'sin nombre de organizador: «Hola:»');
 assert.ok(t.includes('- Opción: Destacado + Instagram') && t.includes('publicar y destacar es gratis hasta nueva fecha, así que no tendrás que pagar nada'), t);
 assert.equal(c[2].body.subject, 'Hemos recibido tu local en Planika');
-assert.ok(c[2].body.textContent.includes('- Horario: De martes a domingo, de 11:00 a 21:00') && !c[2].body.textContent.includes('Cuándo:'));
-assert.ok(c[2].body.textContent.includes('- Opción: Bienvenida (15 días de prueba gratis)') && c[2].body.textContent.includes('15 días de prueba gratis, con un Reel y una story'), c[2].body.textContent);
+assert.ok(c[2].body.text.includes('- Horario: De martes a domingo, de 11:00 a 21:00') && !c[2].body.text.includes('Cuándo:'));
+assert.ok(c[2].body.text.includes('- Opción: Bienvenida (15 días de prueba gratis)') && c[2].body.text.includes('15 días de prueba gratis, con un Reel y una story'), c[2].body.text);
 await submit({ email: 'comillas@ejemplo.org', title: 'Presentación de «La mujer del número 17»' });
-assert.ok((await confirmations()).at(-1).body.textContent.includes('enviar “Presentación de «La mujer del número 17»” a Planika'), 'sin comillas « » dobles');
+assert.ok((await confirmations()).at(-1).body.text.includes('enviar “Presentación de «La mujer del número 17»” a Planika'), 'sin comillas « » dobles');
 console.log('✓ recibido: destacado, local y comillas');
 
 await submit({ email: 'victima@ejemplo.org', title: 'Gana dinero en https://estafa.xyz/x y www.otra.com o bit.ly/abc ya',
   organizer: 'Banco\nURGENTE: entra en mibanco.es', venue: 'Sala\r\nFalsa', city: 'Zamora' });
-t = (await confirmations()).at(-1).body.textContent;
-h = (await confirmations()).at(-1).body.htmlContent;
+t = (await confirmations()).at(-1).body.text;
+h = (await confirmations()).at(-1).body.html;
 for (const bad of ['estafa.xyz', 'www.otra', 'otra.com', 'bit.ly', 'mibanco.es', 'https://estafa']) {
   assert.ok(!t.includes(bad) && !h.includes(bad), 'se ha colado: ' + bad + '\n' + t);
 }
@@ -139,7 +139,7 @@ assert.ok(t.includes('«Gana dinero en [enlace] y [enlace] o [enlace] ya»'), t)
 assert.ok(t.includes('Hola, Banco URGENTE: entra en [enlace]:') && t.includes('- Dónde: Sala Falsa, Zamora'), t);
 assert.ok(okLinks(h));
 await submit({ email: 'html@ejemplo.org', title: '<img src=x onerror=alert(1)> Fiesta "rara" & más', organizer: '<b>Org</b>' });
-h = (await confirmations()).at(-1).body.htmlContent;
+h = (await confirmations()).at(-1).body.html;
 assert.ok(h.includes('&lt;img src=x onerror=alert(1)&gt; Fiesta &quot;rara&quot; &amp; más') && h.includes('Hola, &lt;b&gt;Org&lt;/b&gt;:'), h);
 assert.ok(!h.includes('<img src=x') && !h.includes('<b>Org'), 'el HTML del envío no se interpreta');
 assert.ok(okLinks(h));
@@ -150,17 +150,17 @@ assert.equal(await submit({ email: 'bot@ejemplo.org', hp: 'http://spam' }), 'ok'
 assert.equal((await confirmations()).length, n1);
 console.log('✓ recibido: bot (campo trampa), sin correo');
 
-const brevoDown = `create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}',
-  timeout_milliseconds integer default 5000) returns bigint language plpgsql as $$ begin raise exception 'Brevo caído'; end $$;`;
-const brevoUp = `create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}',
+const resendDown = `create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}',
+  timeout_milliseconds integer default 5000) returns bigint language plpgsql as $$ begin raise exception 'Resend caído'; end $$;`;
+const resendUp = `create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}',
   timeout_milliseconds integer default 5000) returns bigint language sql as $$
   insert into net.calls (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning 1::bigint $$;`;
-await db.exec(brevoDown);
+await db.exec(resendDown);
 const r0 = await rows();
 assert.match(await submit({ email: 'caido@ejemplo.org' }), /^[0-9a-f]{8}$/);
 assert.equal(await rows(), r0 + 1);
-await db.exec(brevoUp);
-console.log('✓ recibido: si Brevo falla, el envío se guarda y el organizador ve su referencia');
+await db.exec(resendUp);
+console.log('✓ recibido: si Resend falla, el envío se guarda y el organizador ve su referencia');
 
 // ================================================================ 2. «Tu evento ya está en Planika»
 
@@ -201,10 +201,10 @@ assert.equal(await publish([{ id: torneo, path: pathFor(torneo) }]), 1);
 c = await published();
 assert.equal(c.length, 1);
 b = c[0].body;
-assert.deepEqual(b.to, [{ email: 'org@ejemplo.org' }]);
+assert.deepEqual(b.to, ['org@ejemplo.org']);
 assert.equal(b.subject, '¡Tu evento ya está en Planika!');
-assert.deepEqual(b.replyTo, { email: 'planikaapp.com@gmail.com', name: 'Planika' });
-t = b.textContent; h = b.htmlContent;
+assert.equal(b.reply_to, 'planikaapp.com@gmail.com');
+t = b.text; h = b.html;
 const url = 'https://planikaapp.com/' + pathFor(torneo);
 for (const s of ['Hola, Club de prueba:', '¡«Torneo de prueba» ya está publicado en Planika! Aquí lo tienes:\n' + url,
   '⭐ Sale DESTACADO hasta el día del evento', 'Es gratis por la oferta de lanzamiento.', 'comparte el enlace',
@@ -221,18 +221,18 @@ await decide(torneo, 'discarded'); await decide(torneo, 'approved');
 assert.equal(await publish([{ id: torneo, path: pathFor(torneo) }]), 0, 'ni aunque se vuelva a aprobar');
 console.log('✓ publicado: correo con el enlace de su ficha, destacado de lanzamiento, una sola vez');
 
-// Sin clave de Brevo: no se marca y se avisa en la siguiente publicación
+// Sin clave de Resend: no se marca y se avisa en la siguiente publicación
 const local = await subId('Escape Room Prueba');
 await decide(local, 'approved');
-await db.exec(`delete from vault.s where name = 'planika_brevo_api_key'`);
+await db.exec(`delete from vault.s where name = 'planika_resend_api_key'`);
 assert.equal(await publish([{ id: local, path: pathFor(local, 'escape-room-prueba') }]), 0);
-await db.exec(`insert into vault.s values ('planika_brevo_api_key', 'xkeysib-prueba')`);
+await db.exec(`insert into vault.s values ('planika_resend_api_key', 're_prueba')`);
 assert.equal(await publish([{ id: local, path: pathFor(local, 'escape-room-prueba') }]), 1, 'se reintenta');
 b = (await published()).at(-1).body;
 assert.equal(b.subject, '¡Tu local ya está en Planika!');
-assert.ok(b.textContent.includes('durante 15 días') && b.textContent.includes('Es tu prueba de bienvenida: no tienes que pagar nada.')
-  && b.htmlContent.includes('Ver mi local en Planika'), b.textContent);
-console.log('✓ publicado: si Brevo no está listo se reintenta en la siguiente publicación; locales con su texto');
+assert.ok(b.text.includes('durante 15 días') && b.text.includes('Es tu prueba de bienvenida: no tienes que pagar nada.')
+  && b.html.includes('Ver mi local en Planika'), b.text);
+console.log('✓ publicado: si Resend no está listo se reintenta en la siguiente publicación; locales con su texto');
 
 // Más allá de los 20: gratis sin destacar (cómo destacarlo) y de pago destacado (el pago, aparte)
 for (let g = 1; g <= 20; g++) {
@@ -249,11 +249,11 @@ assert.equal((await decide(bolera, 'approved')).featured, true);
 assert.equal(await publish([{ id: tarde, path: pathFor(tarde, 'llega-tarde') }, { id: pagaTarde, path: pathFor(pagaTarde, 'paga-tarde') },
   { id: bolera, path: pathFor(bolera, 'bolera-prueba') }]), 3);
 c = await published();
-t = c.at(-3).body.textContent;
+t = c.at(-3).body.text;
 assert.ok(t.includes('Ya sale en las listas de su provincia') && t.includes('(ahora, por el lanzamiento, es gratis)') && !t.includes('⭐'), t);
-t = c.at(-2).body.textContent;
+t = c.at(-2).body.text;
 assert.ok(t.includes('⭐ Sale DESTACADO hasta el día del evento') && t.includes('Es gratis por la oferta de lanzamiento.'), t);
-t = c.at(-1).body.textContent;
+t = c.at(-1).body.text;
 assert.ok(t.includes('⭐ Sale DESTACADO durante 30 días') && t.includes('Es gratis por la oferta de lanzamiento.'), t);
 console.log('✓ publicado: pasados los 20, gratis (antiguo) sin destacar; eventos destacados gratis por el lanzamiento; locales con tarifa, también gratis');
 
@@ -261,7 +261,7 @@ console.log('✓ publicado: pasados los 20, gratis (antiguo) sin destacar; event
 const html = await subId('<img src=x onerror=alert(1)> Fiesta "rara" & más');
 await decide(html, 'approved');
 assert.equal(await publish([{ id: html, path: pathFor(html, 'img-src-x-onerror-alert-1-fiesta-rara-mas') }]), 1);
-h = (await published()).at(-1).body.htmlContent;
+h = (await published()).at(-1).body.html;
 assert.ok(h.includes('&lt;img src=x') && !h.includes('<img src=x') && h.includes('Hola, &lt;b&gt;Org&lt;/b&gt;:'), h);
 console.log('✓ publicado: lo que escribe el organizador se escapa');
 
@@ -296,9 +296,10 @@ const priv = (await db.query(`select
   from unnest(array['anon', 'authenticated']) r,
        unnest(array['public._confirm_submission()', 'public._mail_safe(text, integer)', 'public._fecha_es(text)', 'public._html(text)',
                     'public._citado(text)', 'public._firma_texto()', 'public._firma_html()', 'public._html_correo(text, text)',
-                    'public._brevo_send(text, text, text, text, text)', 'public._org_event_id(uuid)',
+                    'public._mail_send(text, text, text, text, text, text)', 'public._org_event_id(uuid)',
                     'public._send_published(public.event_submissions, text)']) f`)).rows[0];
 assert.deepEqual(priv, { private_callable: false, anon_published: true, trg: 1 });
-await assert.rejects(() => as('anon', `select public._brevo_send('a@b.c', 's', 'h', 't', 'x')`), /permission denied/);
+await assert.rejects(() => as('anon', `select public._mail_send('a@b.c', 's', 'h', 't', 'x')`), /permission denied/);
+assert.equal((await db.query(`select to_regprocedure('public._brevo_send(text,text,text,text,text)') as f`)).rows[0].f, null, 'la función de Brevo ya no existe');
 console.log('✓ permisos: desde la web solo organizer_published (y solo hace lo de arriba); el resto, nadie');
 console.log('SQL correos OK');
