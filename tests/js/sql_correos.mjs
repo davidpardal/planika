@@ -92,7 +92,7 @@ assert.deepEqual(b.replyTo, { email: 'planikaapp.com@gmail.com', name: 'Planika'
 assert.equal(b.subject, 'Hemos recibido tu evento en Planika');
 let t = b.textContent;
 for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prueba» a Planika!', '- Cuándo: domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
-  '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'los 20 primeros eventos aprobados salen destacados gratis, arriba de su provincia',
+  '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'Además, estamos de lanzamiento: destacar un evento es gratis hasta nueva fecha.',
   'responde a este correo', 'solo te llega una vez al día', 'David y Ion\nPlanika · https://planikaapp.com\nInstagram: @planikaapp · https://www.instagram.com/planikaapp/',
   'Si no has sido tú, ignóralo']) {
   assert.ok(t.includes(s), 'falta en la confirmación: ' + s + '\n' + t);
@@ -115,13 +115,15 @@ assert.equal((await db.query('select count(*)::int as n from net.calls')).rows[0
 console.log('✓ recibido: uno al día por dirección (el aviso a Planika sí sale)');
 
 await submit({ email: 'pago@ejemplo.org', plan: 'destacado_instagram', organizer: '' });
-await submit({ email: 'local@ejemplo.org', kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', start: '' });
+await submit({ email: 'local@ejemplo.org', kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', start: '',
+  plan: 'local_bienvenida' });
 c = await confirmations();
 t = c[1].body.textContent;
 assert.ok(t.startsWith('Hola:\n'), 'sin nombre de organizador: «Hola:»');
-assert.ok(t.includes('- Opción: Destacado + Instagram') && t.includes('Si el tuyo entra, no tendrás que pagar nada'), t);
+assert.ok(t.includes('- Opción: Destacado + Instagram') && t.includes('destacar un evento es gratis hasta nueva fecha, así que no tendrás que pagar nada'), t);
 assert.equal(c[2].body.subject, 'Hemos recibido tu local en Planika');
 assert.ok(c[2].body.textContent.includes('- Horario: De martes a domingo, de 11:00 a 21:00') && !c[2].body.textContent.includes('Cuándo:'));
+assert.ok(c[2].body.textContent.includes('- Opción: Bienvenida (15 días de prueba gratis)') && c[2].body.textContent.includes('15 días de prueba gratis, con un Reel y una story'), c[2].body.textContent);
 await submit({ email: 'comillas@ejemplo.org', title: 'Presentación de «La mujer del número 17»' });
 assert.ok((await confirmations()).at(-1).body.textContent.includes('enviar “Presentación de «La mujer del número 17»” a Planika'), 'sin comillas « » dobles');
 console.log('✓ recibido: destacado, local y comillas');
@@ -205,7 +207,7 @@ assert.deepEqual(b.replyTo, { email: 'planikaapp.com@gmail.com', name: 'Planika'
 t = b.textContent; h = b.htmlContent;
 const url = 'https://planikaapp.com/' + pathFor(torneo);
 for (const s of ['Hola, Club de prueba:', '¡«Torneo de prueba» ya está publicado en Planika! Aquí lo tienes:\n' + url,
-  '⭐ Sale DESTACADO hasta el día del evento', 'Es gratis: es de los 20 primeros del lanzamiento.', 'comparte el enlace',
+  '⭐ Sale DESTACADO hasta el día del evento', 'Es gratis por la oferta de lanzamiento.', 'comparte el enlace',
   'responde a este correo y lo corregimos', 'https://planikaapp.com/promociona-tu-evento.html', 'David y Ion', 'enviaste este evento a Planika']) {
   assert.ok(t.includes(s), 'falta en el de publicado: ' + s + '\n' + t);
 }
@@ -228,7 +230,8 @@ await db.exec(`insert into vault.s values ('planika_brevo_api_key', 'xkeysib-pru
 assert.equal(await publish([{ id: local, path: pathFor(local, 'escape-room-prueba') }]), 1, 'se reintenta');
 b = (await published()).at(-1).body;
 assert.equal(b.subject, '¡Tu local ya está en Planika!');
-assert.ok(b.textContent.includes('durante 30 días') && b.htmlContent.includes('Ver mi local en Planika'), b.textContent);
+assert.ok(b.textContent.includes('durante 15 días') && b.textContent.includes('Es tu prueba de bienvenida: no tienes que pagar nada.')
+  && b.htmlContent.includes('Ver mi local en Planika'), b.textContent);
 console.log('✓ publicado: si Brevo no está listo se reintenta en la siguiente publicación; locales con su texto');
 
 // Más allá de los 20: gratis sin destacar (cómo destacarlo) y de pago destacado (el pago, aparte)
@@ -238,16 +241,21 @@ for (let g = 1; g <= 20; g++) {
 }
 await submit({ email: 'tarde@ejemplo.org', title: 'Llega tarde' });
 await submit({ email: 'pagatarde@ejemplo.org', title: 'Paga tarde', plan: 'destacado' });
-const tarde = await subId('Llega tarde'), pagaTarde = await subId('Paga tarde');
+await submit({ email: 'bolera@ejemplo.org', kind: 'lugar', title: 'Bolera Prueba', horario: 'Todos los días, de 17:00 a 23:00', start: '', plan: 'local_basico' });
+const tarde = await subId('Llega tarde'), pagaTarde = await subId('Paga tarde'), bolera = await subId('Bolera Prueba');
 assert.equal((await decide(tarde, 'approved')).featured, false);
 assert.equal((await decide(pagaTarde, 'approved')).featured, true);
-assert.equal(await publish([{ id: tarde, path: pathFor(tarde, 'llega-tarde') }, { id: pagaTarde, path: pathFor(pagaTarde, 'paga-tarde') }]), 2);
+assert.equal((await decide(bolera, 'approved')).featured, true);
+assert.equal(await publish([{ id: tarde, path: pathFor(tarde, 'llega-tarde') }, { id: pagaTarde, path: pathFor(pagaTarde, 'paga-tarde') },
+  { id: bolera, path: pathFor(bolera, 'bolera-prueba') }]), 3);
 c = await published();
+t = c.at(-3).body.textContent;
+assert.ok(t.includes('Ya sale en las listas de su provincia') && t.includes('(ahora, por el lanzamiento, es gratis)') && !t.includes('⭐'), t);
 t = c.at(-2).body.textContent;
-assert.ok(t.includes('Ya sale en las listas de su provincia') && t.includes('cuesta 5 €') && !t.includes('⭐'), t);
+assert.ok(t.includes('⭐ Sale DESTACADO hasta el día del evento') && t.includes('Es gratis por la oferta de lanzamiento.'), t);
 t = c.at(-1).body.textContent;
-assert.ok(t.includes('⭐ Sale DESTACADO') && t.includes('Para el pago del destacado te escribimos aparte.'), t);
-console.log('✓ publicado: pasados los 20, gratis sin destacar (cómo destacarlo) y de pago destacado');
+assert.ok(t.includes('⭐ Sale DESTACADO durante 30 días') && t.includes('Para el pago de la tarifa te escribimos aparte.'), t);
+console.log('✓ publicado: pasados los 20, gratis (antiguo) sin destacar; eventos destacados gratis por el lanzamiento; locales con tarifa, el pago aparte');
 
 // Título con HTML y enlaces: escapado y sin enlaces
 const html = await subId('<img src=x onerror=alert(1)> Fiesta "rara" & más');

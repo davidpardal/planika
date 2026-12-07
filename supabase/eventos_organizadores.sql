@@ -15,7 +15,8 @@ create table if not exists public.event_submissions (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
   email text not null check (char_length(email) <= 160),
-  plan text not null check (plan in ('gratis', 'destacado', 'destacado_instagram', 'bono')),
+  plan text not null check (plan in ('gratis', 'destacado', 'destacado_instagram', 'bono',  -- gratis y bono: envíos antiguos
+                                    'local_basico', 'local_plus', 'local_premium', 'local_bienvenida')),
   data jsonb not null check (octet_length(data::text) <= 8000)
 );
 create index if not exists event_submissions_created_idx on public.event_submissions (created_at);
@@ -100,7 +101,8 @@ begin
     raise exception 'categoría no válida' using errcode = '22023';
   end if;
   pl := coalesce(nullif(public._sub_text(p, 'plan', 30), ''), 'gratis');
-  if pl not in ('gratis', 'destacado', 'destacado_instagram', 'bono') then
+  if pl not in ('gratis', 'destacado', 'destacado_instagram', 'bono',
+                'local_basico', 'local_plus', 'local_premium', 'local_bienvenida') then
     raise exception 'opción no válida' using errcode = '22023';
   end if;
   if p ? 'free' and jsonb_typeof(p -> 'free') not in ('boolean', 'null') then

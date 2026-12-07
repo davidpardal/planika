@@ -2,7 +2,7 @@
 -- eventos_organizadores.sql y panel.sql, y usa la misma clave y remitente de Brevo (Vault) que aviso_envios.sql.
 --
 -- 1. «Hemos recibido tu evento»: al guardar un envío (trigger). Qué ha enviado (título, cuándo, dónde, opción), que lo
---    revisamos a mano y en cuánto se suele publicar, y lo del lanzamiento (los 20 primeros aprobados, destacados gratis).
+--    revisamos a mano y en cuánto se suele publicar, y lo que cuesta su opción (lanzamiento: destacar es gratis).
 -- 2. «Tu evento ya está en Planika»: cuando su ficha ya está en la web. Tras cada publicación, la actualización de la
 --    web (tools/avisar_publicados.py, en update.yml) llama a organizer_published() con los envíos aprobados que han
 --    salido y la ruta de su ficha. Va con el enlace, si sale destacado (y si es gratis por el lanzamiento) o cómo
@@ -146,6 +146,9 @@ begin
     citado := public._citado(public._mail_safe(d ->> 'title', 140));
     hola := public._mail_safe(d ->> 'organizer', 60);
     opcion := case new.plan when 'destacado' then 'Destacado' when 'destacado_instagram' then 'Destacado + Instagram'
+                            when 'local_basico' then 'Básico (9,95 € al mes)' when 'local_plus' then 'Plus (14,95 € al mes)'
+                            when 'local_premium' then 'Premium (50 € al mes)'
+                            when 'local_bienvenida' then 'Bienvenida (15 días de prueba gratis)'
                             when 'bono' then 'Bono de 5 destacados' else 'Publicar gratis' end;
     if lugar then
       cuando_k := 'Horario';
@@ -158,9 +161,15 @@ begin
         || case when coalesce(d ->> 'time', '') ~ '^\d{2}:\d{2}$' then ', a las ' || (d ->> 'time') else '' end;
     end if;
     donde := concat_ws(', ', nullif(public._mail_safe(d ->> 'venue', 120), ''), nullif(public._mail_safe(d ->> 'city', 80), ''));
-    lanz := case when pagado
-      then 'Sobre el destacado: estamos de lanzamiento y los 20 primeros eventos aprobados salen destacados gratis. Si el tuyo entra, no tendrás que pagar nada; si no, te contamos cómo hacerlo antes de destacarlo.'
-      else 'Además, estamos de lanzamiento: los 20 primeros eventos aprobados salen destacados gratis, arriba de su provincia y con la etiqueta «Destacado».' end;
+    -- Eventos: oferta de lanzamiento, destacar es gratis hasta nueva fecha. Locales: tarifa al mes o 15 días de prueba.
+    lanz := case
+      when new.plan = 'local_bienvenida'
+        then 'Has elegido la bienvenida: 15 días de prueba gratis, con un Reel y una story en Instagram. No tendrás que pagar nada.'
+      when new.plan like 'local\_%'
+        then 'Sobre la tarifa: todavía no se cobra desde la web. Antes de activarla te escribimos para contarte cómo pagarla.'
+      when pagado
+        then 'Sobre el pago: estamos de lanzamiento y destacar un evento es gratis hasta nueva fecha, así que no tendrás que pagar nada.'
+      else 'Además, estamos de lanzamiento: destacar un evento es gratis hasta nueva fecha.' end;
     pie := 'Te llega este correo porque se ha enviado un evento con tu dirección en «Publica tu evento» de Planika. Si no has sido tú, ignóralo: no publicamos nada sin revisarlo.';
 
     body := concat_ws(E'\n',
@@ -220,7 +229,7 @@ $$;
 create or replace function public._send_published(r public.event_submissions, p_url text)
 returns boolean language plpgsql security definer set search_path = '' as $$
 declare
-  d jsonb := r.data; lugar boolean; launch boolean; citado text; hola text; dest_t text; dest_h text; pie text; body text; html text;
+  d jsonb := r.data; lugar boolean; citado text; hola text; dest_t text; dest_h text; pie text; body text; html text;
 begin
   if coalesce(r.email, '') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
     return false;
@@ -228,17 +237,17 @@ begin
   lugar := d ->> 'kind' = 'lugar';
   citado := public._citado(public._mail_safe(d ->> 'title', 140));
   hola := public._mail_safe(d ->> 'organizer', 60);
-  -- ¿Entra en los 20 primeros aprobados (destacado gratis)?
-  launch := (select count(*) from public.event_submissions s
-              where s.status = 'approved' and s.id <> r.id and s.decided_at < r.decided_at) < 20;
   if r.featured then
-    dest_t := 'Sale DESTACADO ' || case when lugar then 'durante 30 días' else 'hasta el día del evento' end
+    dest_t := 'Sale DESTACADO '
+      || case when r.plan = 'local_bienvenida' then 'durante 15 días' when lugar then 'durante 30 días' else 'hasta el día del evento' end
       || ': arriba en las listas de su provincia y de su tipo de plan, con la etiqueta «Destacado».'
-      || case when launch then ' Es gratis: es de los 20 primeros del lanzamiento.' else ' Para el pago del destacado te escribimos aparte.' end;
+      || case when r.plan = 'local_bienvenida' then ' Es tu prueba de bienvenida: no tienes que pagar nada.'
+              when r.plan like 'local\_%' then ' Para el pago de la tarifa te escribimos aparte.'
+              else ' Es gratis por la oferta de lanzamiento.' end;
   else
     dest_t := 'Ya sale en las listas de su provincia y de su tipo de plan. Si quieres que salga arriba, con la etiqueta «Destacado», '
-      || case when lugar then 'durante 30 días' else 'hasta el día del evento' end
-      || ', cuesta 5 €: responde a este correo y te contamos cómo.';
+      || 'responde a este correo y te contamos cómo'
+      || case when lugar then '.' else ' (ahora, por el lanzamiento, es gratis).' end;
   end if;
   pie := 'Te llega este correo porque enviaste ' || case when lugar then 'este local' else 'este evento' end || ' a Planika con esta dirección.';
 

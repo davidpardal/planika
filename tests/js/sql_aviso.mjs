@@ -77,12 +77,12 @@ assert.ok(!b.textContent.includes('Entradas:') && !b.textContent.includes('Image
 assert.ok(!('htmlContent' in b), 'solo texto: nada de lo que escribe el organizador se interpreta como HTML');
 console.log('✓ correo a planikaapp.com@gmail.com con los datos, la opción y el organizador como «responder a»');
 
-// 4. Un local abierto todo el año, gratis, con entradas e imagen
-await submit({ kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', plan: 'gratis',
+// 4. Un local abierto todo el año, gratis, con entradas e imagen y tarifa Plus de locales
+await submit({ kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', plan: 'local_plus',
   free: true, tickets_url: 'https://ejemplo.org/reservas', image: 'https://ejemplo.org/foto.jpg', start: '' });
 c = await calls();
 const t = c[1].body.textContent;
-for (const s of ['Tipo: Local abierto todo el año', 'Opción: Publicar gratis', 'Horario: De martes a domingo, de 11:00 a 21:00',
+for (const s of ['Tipo: Local abierto todo el año', 'Opción: Local Plus (14,95 €/mes)', 'Horario: De martes a domingo, de 11:00 a 21:00',
   'Precio: Gratis', 'Entradas: https://ejemplo.org/reservas', 'Imagen: https://ejemplo.org/foto.jpg']) {
   assert.ok(t.includes(s), 'falta en el correo del local: ' + s + '\n' + t);
 }
