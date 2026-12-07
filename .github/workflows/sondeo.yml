@@ -19,6 +19,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sondeo.json
-          git commit -m "Resultado del sondeo"
+          git add sondeo sondeo.json
+          git commit -m "Resultado del sondeo 2"
           git push
