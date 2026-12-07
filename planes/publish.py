@@ -6,7 +6,7 @@ import os
 import re
 from datetime import datetime, timedelta
 
-from . import legal, seo, static, temporada
+from . import legal, rank, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
 from .marca import brand
 from .util import PROVINCIAS, country, display_title, is_permanent, iso, norm, now_madrid, stamp, today
@@ -629,15 +629,18 @@ def _card(e, up="../", t0=None):
         "<span class=\"badge free\">Gratis</span>" if e.get("free") else "") + (
         "<span class=\"badge\">Permanente</span>" if is_permanent(e) and e.get("category") not in ORGANIZER_ONLY else "")
     desc = static.clip(e.get("description") or "", 220)
+    lg = rank.text_lang(e)  # de fuera de España y sin traducir: con su idioma, no como texto en español
+    orig = ("<div class=\"where orig\">Título original: <span lang=\"%s\">%s</span></div>" % (lg.get("code", "und"), html.escape(e["title"]))
+            if e.get("title_es") else "") + ("<div class=\"where orig lang-note\">🗣 %s</div>" % lg["note"] if lg.get("note") else "")
     return ("<article class=\"card\"><div class=\"body\"><div class=\"badges\"><span class=\"badge\">%s %s</span>%s</div>"
-            "<h3><a href=\"%s\">%s</a></h3>%s<div class=\"when\">📅 %s%s</div>"
+            "<h3%s><a href=\"%s\">%s</a></h3>%s<div class=\"when\">📅 %s%s</div>"
             "<div class=\"where\">📍 %s</div>%s%s</div></article>") % (
         CAT_ICON.get(e["category"], "✨"), html.escape(CAT_NAME.get(e["category"], "Otros")),
         badges,
-        html.escape(link), html.escape(display_title(e)),
-        ("<div class=\"where orig\">Título original: %s</div>" % html.escape(e["title"])) if e.get("title_es") else "",
+        (" lang=\"%s\"" % lg["code"]) if lg.get("t") else "", html.escape(link), html.escape(display_title(e)),
+        orig,
         html.escape(when), "",
-        html.escape(where), ("<p class=\"desc\">%s</p>" % html.escape(desc)) if desc else "",
+        html.escape(where), ("<p class=\"desc\"%s>%s</p>" % ((" lang=\"%s\"" % lg["code"]) if lg.get("d") else "", html.escape(desc))) if desc else "",
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
 
@@ -659,8 +662,11 @@ def prerender_index(site_dir, events, t0=None, n=24):
                     for i, e in enumerate(items[:n]))
     out = re.sub(r'(<section id="list" class="list" aria-live="polite">).*?(</section>)',
                  lambda m: m.group(1) + cards + m.group(2), page, count=1, flags=re.S)
+    # El mismo número que calcula la app al cargar (current(): lo que sigue en pie, visitas permanentes incluidas),
+    # para que no salte de una cifra a otra
+    standing = sum(1 for e in events if is_permanent(e) or e["end"] >= t0)
     out = re.sub(r'(<h2 class="count" id="count" aria-live="polite">).*?(</h2>)',
-                 lambda m: m.group(1) + "%s planes" % fmt_n(len(items)) + m.group(2), out, count=1, flags=re.S)
+                 lambda m: m.group(1) + "%s planes" % fmt_n(standing) + m.group(2), out, count=1, flags=re.S)
     # Enlace a la página del puente de diciembre solo en temporada: la portada es lo que Google visita cada día,
     # así descubre la página a tiempo (si no, solo la enlazan las páginas de provincia).
     puente = '<a href="puente-diciembre.html">Puente de diciembre</a> · ' if puente_planes(events, t0) else ""

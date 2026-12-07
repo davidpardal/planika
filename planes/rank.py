@@ -81,6 +81,25 @@ def foreign_text(text):
     return fr >= 2 and fr > es
 
 
+# Idioma de los planes de fuera de España según su país (igual que LANG_OF de app.js)
+LANG_OF = {"FR": ("fr", "francés"), "PT": ("pt", "portugués"), "IT": ("it", "italiano"), "DE": ("de", "alemán"),
+           "GB": ("en", "inglés"), "IE": ("en", "inglés"), "AD": ("ca", "catalán")}
+
+
+def text_lang(e):
+    """Textos de un plan de fuera de España que siguen en su idioma: para no presentarlos como texto en español.
+    Devuelve {} o {"code", "t" (título sin traducir), "d" (descripción sin traducir), "note" (aviso para la tarjeta)}."""
+    lang = LANG_OF.get(country(e.get("province_code")))
+    if not lang:
+        return {}
+    t = not e.get("title_es")
+    desc = e.get("description") or ""
+    d = bool(desc) and (foreign_text(desc) if lang[0] == "fr" else t)
+    note = ("Texto en %s, sin traducir" if t and d else "Título en %s, sin traducir" if t else
+            "Descripción en %s, sin traducir" if d else "") % lang[1] if (t or d) else ""
+    return {"code": lang[0], "t": t, "d": d, "note": note}
+
+
 def quality(e, generic=frozenset()):
     """Nota de 0 a 10: lo completa, clara y comprensible que es la ficha. No inventa nada: solo mira lo que hay."""
     q = 0

@@ -517,7 +517,7 @@ a.chip.on { color: var(--white); }
 .sm-acc.yellow > a, .sm-acc.yellow .sm-dyn > a { border-left-color: #e0b100; background: #fff8dc; }
 .sm-foot { margin: auto 0 0; font-size: 13px; color: var(--ink-2); }
 body.menu-open { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .sidemenu { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sidemenu, .menu-btn, .lang-pill { transition: none; } }
 
 /* ---------- mis planes */
 .btn.addplan.on { background: var(--teal); }
@@ -558,13 +558,16 @@ body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .plan-bar .tb[aria-current="page"] .tb-l { font-weight: 900; }
   .plan-bar .tb:focus-visible, .plan-bar .pb-main:focus-visible { outline: 3px solid var(--hot); outline-offset: -2px; }
   .tb-l { white-space: nowrap; }
+  /* Pantallas de 320-359 px: las cinco etiquetas caben sin pisarse («Hazme plan» y «Guardados») */
+  @media (max-width: 359px) { .plan-bar .tb, .plan-bar .pb-main { font-size: 10px; letter-spacing: -.02em; } }
   .plan-bar .tb-hazme { margin-top: -26px; }
   .tb-fab { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 27px; background-color: var(--hot);
             border: var(--b); box-shadow: 3px 3px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease;
             background-image: radial-gradient(rgba(255, 255, 255, .3) 1.6px, transparent 2.2px); background-size: 9px 9px; }
   .plan-bar .tb-hazme:active .tb-fab { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
   .plan-bar .tb-hazme .tb-l { font-weight: 900; }
-  .plan-bar .tb-badge { display: block; position: absolute; top: 0; left: calc(50% + 8px); min-width: 19px; height: 19px; padding: 0 5px;
+  /* Anclado por la derecha (esquina del icono): con 2 o 3 cifras crece hacia dentro y no se sale en pantallas de 320 px */
+  .plan-bar .tb-badge { display: block; position: absolute; top: 0; right: calc(50% - 30px); min-width: 19px; height: 19px; padding: 0 5px;
               border-radius: 999px; background: var(--hot); color: var(--white); border: 2px solid var(--ink); font-size: 11px; font-weight: 900;
               line-height: 15px; text-align: center; }
   .plan-bar .tb-badge:empty { display: none; }
@@ -802,6 +805,7 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
    «Búsqueda avanzada» se abre como hoja desde abajo con el botón «Filtros». */
 .flt-btn, .sheet-head, .sheet-foot, .lang-code { display: none; }
 .chipline { margin-top: 14px; }  /* en el ordenador, el mismo hueco que había entre las filas */
+.chip-more { display: none; }  /* solo en el móvil, donde la fila se desliza */
 @media (max-width: 899px) {
   /* Menú e idioma, arriba: botones redondos pequeños (tapaban el contenido al bajar) */
   .menu-btn { font-size: 0; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
@@ -833,6 +837,17 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
   .chipline #quick button { white-space: nowrap; }
   .chipline .what { flex: none; flex-wrap: nowrap; overflow: visible; margin: 0; padding: 0; }
   .chipline .what::before { content: ""; flex: none; width: 2px; margin: 6px 2px; border-radius: 2px; background: rgba(26, 16, 51, .18); }
+  .chipline { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  /* Flecha pegada al borde derecho mientras quedan filtros por ver: el degradado tapa el corte y avisa de que sigue */
+  .chip-more { position: sticky; right: -12px; z-index: 1; flex: none; display: flex; align-items: center; align-self: stretch;
+               margin: -2px -12px -8px -22px; padding: 0 10px 0 20px; border: 0; cursor: pointer; font: inherit;
+               background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--white) 50%); }
+  .chip-more span { display: grid; place-items: center; width: 34px; height: 34px; border: var(--b2); border-radius: 999px; background: var(--white);
+                    color: var(--ink); font-size: 22px; font-weight: 900; line-height: 1; box-shadow: var(--sh-sm); }
+  .chipline:not(.more-r) .chip-more { visibility: hidden; }
+  /* «☰ Menú» y el idioma se apartan al bajar y vuelven al subir (app.js: body.chrome-up) */
+  .menu-btn, .lang-pill { transition: transform .2s ease; }
+  body.chrome-up .menu-btn, body.chrome-up .lang-pill { transform: translateY(-90px); }
   /* «Búsqueda avanzada» como hoja desde abajo: solo al pulsar «Filtros», «Fechas…» o «Más tipos» */
   .filters #adv { display: none; }
   body.adv-sheet .filters #adv { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; max-height: 82vh; overflow-y: auto;

@@ -60,14 +60,24 @@
   var fmtDayName = dtf({ weekday: 'long', day: 'numeric', month: 'long' });
   var fmtWeekday = dtf({ weekday: 'long' });
   function fmtD(s) { return fmtDay.format(fromIso(s)) + (s.slice(0, 4) !== thisYear ? ' ' + s.slice(0, 4) : ''); }
-  // updated_at va en hora de Madrid ("2026-11-24T06:50"): «Actualizado hoy a las 6:50», «ayer a las…», «el lun 22 nov a las…»
+  // updated_at va en hora de Madrid ("2026-11-24T06:50"). Se pasa a la hora del móvil para que «hoy», «ayer» y la hora
+  // cuadren también en Canarias o fuera de España: «Actualizado hoy a las 6:50», «ayer a las…», «el lun 22 nov a las…».
+  function madridToLocal(y, mo, d, h, mi) {
+    var guess = Date.UTC(y, mo - 1, d, h, mi);
+    try {  // la diferencia entre la hora de Madrid y UTC en ese momento (cambia con el horario de verano)
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(guess)).forEach(function (x) { p[x.type] = +x.value; });
+      return new Date(guess - (Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - guess));
+    } catch (x) { return new Date(y, mo - 1, d, h, mi); }  // sin zonas horarias: como si el móvil estuviera en Madrid
+  }
   function updatedText(s) {
-    var m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(s || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || '');
     if (!m) return tr('Actualizado');
-    var h = (+m[2]) + ':' + m[3];
-    if (m[1] === TODAY) return tr('Actualizado hoy a las {h}', { h: h });
-    if (m[1] === addDays(TODAY, -1)) return tr('Actualizado ayer a las {h}', { h: h });
-    return tr('Actualizado el {d} a las {h}', { d: fmtD(m[1]), h: h });
+    var t = madridToLocal(+m[1], +m[2], +m[3], +m[4], +m[5]), day = isoDate(t), h = t.getHours() + ':' + pad(t.getMinutes());
+    if (day === TODAY) return tr('Actualizado hoy a las {h}', { h: h });
+    if (day === addDays(TODAY, -1)) return tr('Actualizado ayer a las {h}', { h: h });
+    return tr('Actualizado el {d} a las {h}', { d: fmtD(day), h: h });
   }
   function spanDays(e) { return Math.round((fromIso(e.end) - fromIso(e.start)) / 864e5); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -250,7 +260,11 @@
       b.addEventListener('click', function () { state.cats[c.key] = !state.cats[c.key]; b.classList.toggle('on', !!state.cats[c.key]); refresh(); });
       chips.appendChild(b);
     });
-    $('meta').textContent = updatedText(DATA.updated_at) + ' · ' + tr('{n} planes del {a} al {b}', { n: num(current().length), a: fmtDay.format(fromIso(DATA.from)), b: fmtDay.format(fromIso(DATA.to)) });
+    // Intervalo de la consulta: desde hoy (los datos se generan un día y se ven al siguiente) hasta el último día que
+    // se pidió a las fuentes, con el año si no es el de hoy («del lun, 7 dic al sáb, 5 jun 2027»).
+    // El número: los planes que siguen en pie (current(), como el contador de la lista).
+    var from = DATA.from > TODAY ? DATA.from : TODAY;
+    $('meta').textContent = updatedText(DATA.updated_at) + ' · ' + tr('{n} planes del {a} al {b}', { n: num(current().length), a: fmtD(from), b: fmtD(DATA.to) });
     var pc = provCounts();
     $('seoLinks').innerHTML = DATA.provinces.filter(function (p) { return pc[p.code]; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'es'); })
       .map(function (p) { return '<a href="p/' + slug(p.name) + '.html">' + esc(p.name) + '</a>'; }).join(' · ') + '<br>' +
@@ -459,7 +473,8 @@
   function syncGeo() {
     var st = state.geo ? 'on' : GEO.st === 'on' ? 'idle' : GEO.st, fail = st === 'denied' || st === 'error' || st === 'unavailable';
     GEO.st = st;
-    $('nearLine').dataset.geo = st;
+    // «manual»: sin ubicación y con una localidad elegida a mano (la que manda; la ubicación no la pisa sola)
+    $('nearLine').dataset.geo = st === 'idle' && placeLabel() ? 'manual' : st;
     $('nearWait').hidden = st !== 'requesting';
     $('nearOn').hidden = st !== 'on';
     $('nearFail').hidden = !fail;
@@ -541,6 +556,7 @@
     });
   }
   function syncUI() {
+    chipEdge();
     syncGo();
     syncTabs();
     $('what').querySelectorAll('a.chip').forEach(function (a) {
@@ -699,6 +715,21 @@
   // ---------- tarjetas
   // Color pop de la tarjeta (amarillo, rosa, turquesa, lila): rota por posición en la lista.
   function popOf(id) { var h = 0, s = String(id); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 4; }
+  // Idioma de los textos de planes de fuera de España: lo que no está traducido no se presenta como texto en español.
+  // El idioma sale del país del plan (Francia → francés); la descripción se mira por sus palabras más frecuentes.
+  // t / d: título / descripción sin traducir; note: el aviso que se enseña en la tarjeta.
+  var LANG_OF = { FR: ['fr', 'francés'], PT: ['pt', 'portugués'], IT: ['it', 'italiano'], DE: ['de', 'alemán'], GB: ['en', 'inglés'], IE: ['en', 'inglés'], AD: ['ca', 'catalán'] };
+  var FR_WORDS = /\b(le|les|des|du|et|au|aux|pour|avec|une|est|sur|dans|vous|nous|cette|ce|qui|leur)\b/gi;
+  var ES_WORDS = /\b(el|los|las|del|y|con|una|para|por|que|este|esta|se|al|como|sus|entre)\b/gi;
+  function looksFrench(s) { var f = (s.match(FR_WORDS) || []).length, x = (s.match(ES_WORDS) || []).length; return f >= 2 && f > x; }
+  function textLang(e) {
+    var l = e.cc !== HOME_CC && LANG_OF[e.cc];
+    if (!l) return {};
+    var t = !e.title_es, d = !!e.description && (l[0] === 'fr' ? looksFrench(e.description) : t);
+    var name = tr(l[1]);
+    return { code: l[0], t: t, d: d, note: t && d ? tr('Texto en {l}, sin traducir', { l: name }) : t ? tr('Título en {l}, sin traducir', { l: name })
+      : d ? tr('Descripción en {l}, sin traducir', { l: name }) : '' };
+  }
   function card(e, opts) {
     opts = opts || {};
     var pop = opts.i != null ? opts.i % 4 : popOf(e.id);
@@ -707,6 +738,7 @@
     var permBadge = isPermanent(e) && !ALL_YEAR[e.category] ? '<span class="badge">' + tr('Permanente') + '</span>' : '';
     var img = e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
     var where = [e.venue, e.city, e.province && e.province !== e.city ? e.province : '', e.cc !== HOME_CC ? tr(e.ccaa || e.cc) : ''].filter(Boolean).join(' · ');
+    var lg = textLang(e);
     var price = e.free ? '<span class="badge free">' + tr('Gratis') + '</span>' : (e.price ? '<span class="badge">' + esc(e.price) + '</span>' : '');
     var tickets = e.tickets_url ? '<a class="btn primary" href="' + esc(e.tickets_url) + '" target="_blank" rel="noopener">🎫 ' + tr('Entradas') + '</a>' : '';
     var info = e.url && e.url !== e.tickets_url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + tr('Más info') + ' ↗</a>' : '';
@@ -720,11 +752,12 @@
     return '<article class="card pop' + pop + '" data-id="' + e.id + '" data-c="' + Math.floor(e.i / CHUNK) + '" data-pop="' + pop + '"' + (opts.noOngoing ? ' data-no="1"' : '') + '>' + fav + img + '<div class="body">' +
       '<div class="badges">' + (e.ft ? '<span class="badge featured">⭐ ' + tr('Destacado') + '</span>' : '') + '<span class="badge">' + c.icon + ' ' + esc(tr(c.name)) + '</span>' + price + permBadge + (ongoing && !opts.noOngoing ? '<span class="badge ongoing">' + tr('En curso') + '</span>' : '') + (d !== null ? '<span class="badge dist">' + tr('a {n} km', { n: num(d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) }) + '</span>' : '') + '</div>' +
       // El título lleva a la ficha del plan en Planika (enlace rastreable); la web oficial sigue en "Entradas" y "Más info".
-      '<h3><a href="' + esc(evFile(e)) + '">' + esc(title(e)) + '</a></h3>' +
-      (e.title_es ? '<div class="where orig">' + tr('Título original:') + ' ' + esc(e.title) + '</div>' : '') +
+      '<h3' + (lg.t ? ' lang="' + lg.code + '"' : '') + '><a href="' + esc(evFile(e)) + '">' + esc(title(e)) + '</a></h3>' +
+      (e.title_es ? '<div class="where orig">' + tr('Título original:') + ' <span lang="' + (lg.code || 'und') + '">' + esc(e.title) + '</span></div>' : '') +
+      (lg.note ? '<div class="where orig lang-note">🗣 ' + esc(lg.note) + '</div>' : '') +
       '<div class="when">📅 ' + esc(whenText(e)) + '</div>' + sess +
       (where ? '<div class="where">📍 ' + esc(where) + '</div>' : '') +
-      (e.description ? '<p class="desc">' + esc(e.description) + '</p>' : '') +
+      (e.description ? '<p class="desc"' + (lg.d ? ' lang="' + lg.code + '"' : '') + '>' + esc(e.description) + '</p>' : '') +
       '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" data-id="' + e.id + '">＋ ' + tr('Calendario') + '</button>' +
       '<button type="button" class="btn share" data-share="' + e.id + '" title="' + tr('Compartir este plan') + '">↗ ' + tr('Compartir') + '</button>' + planBtn(e.id) + '</div>' +
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
@@ -1286,6 +1319,28 @@
   });
   if (MOBILE.addEventListener) MOBILE.addEventListener('change', function () { if (!MOBILE.matches) closeFilters(); placePrefs(); });
   placePrefs();
+  // Fila de filtros que se desliza (móvil): la flecha › sale mientras quedan filtros a la derecha y los trae al tocarla
+  var chipLine = document.querySelector('.chipline');
+  function chipEdge() {
+    if (!chipLine) return;
+    chipLine.classList.toggle('more-r', MOBILE.matches && chipLine.scrollLeft + chipLine.clientWidth < chipLine.scrollWidth - 8);
+  }
+  if (chipLine) {
+    chipLine.addEventListener('scroll', chipEdge, { passive: true });
+    window.addEventListener('resize', chipEdge);
+    $('chipMore').addEventListener('click', function () {
+      chipLine.scrollBy({ left: Math.round(chipLine.clientWidth * 0.7), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+  // Móvil: «☰ Menú» y el idioma, fijos arriba, se apartan al bajar (no tapan filtros ni tarjetas) y vuelven al subir
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, up = document.body.classList.contains('chrome-up');
+    if (y > lastY + 4 && y > 160) up = true; else if (y < lastY - 4 || y < 160) up = false;
+    if (!MOBILE.matches || document.body.classList.contains('menu-open')) up = false;
+    document.body.classList.toggle('chrome-up', up);
+    lastY = y;
+  }, { passive: true });
   // Idioma arriba, en el móvil: el código (ES, EU, CA, GL, EN) encima del selector
   function langCode() { var sel = document.querySelector('.lang-pill .lang-sel'); $('langCode').textContent = ((sel && sel.value) || document.documentElement.lang || 'es').slice(0, 2); }
   document.querySelectorAll('.lang-sel').forEach(function (sel) { sel.addEventListener('change', langCode); });

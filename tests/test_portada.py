@@ -38,7 +38,8 @@ class TestPortada(unittest.TestCase):
                     "Encuentra planes y eventos cerca de ti",
                     "Buscando tu ubicación…", "Reintentar", "No has dado permiso para usar tu ubicación.",
                     "Tienes la ubicación bloqueada para Planika en el navegador.", "Tu navegador no permite usar la ubicación.",
-                    "Título original:", "Francia"):
+                    "Título original:", "Francia", "Texto en {l}, sin traducir", "Título en {l}, sin traducir",
+                    "Descripción en {l}, sin traducir", "francés"):
             m = re.search(r'^"%s": \[\n((?:".*",?\n){4})\]' % re.escape(key), i18n, re.M)
             self.assertTrue(m, key)
 

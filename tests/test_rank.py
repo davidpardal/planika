@@ -62,6 +62,16 @@ class TestQuality(unittest.TestCase):
         self.assertIn("visita guiada", generic)
         self.assertEqual(rank.quality(ev(9, title="Visita guiada"), generic), 8)
 
+    def test_text_language_of_foreign_plans(self):
+        fr = dict(province_code="FR31", city="Toulouse", source="OpenAgenda Toulouse")
+        french = "Le marché de Noël revient sur la place avec des artisans et des animations pour les enfants."
+        self.assertEqual(rank.text_lang(ev(1, title="Le marché de Noël", description=french, **fr))["note"], "Texto en francés, sin traducir")
+        self.assertEqual(rank.text_lang(ev(1, title="Le marché de Noël", **fr))["note"], "Título en francés, sin traducir")
+        got = rank.text_lang(ev(1, title="Le marché de Noël", title_es="El mercado de Navidad", description=french, **fr))
+        self.assertEqual((got["t"], got["d"], got["note"]), (False, True, "Descripción en francés, sin traducir"))
+        self.assertEqual(rank.text_lang(ev(1, title="Le marché de Noël", title_es="El mercado de Navidad", **fr))["note"], "")
+        self.assertEqual(rank.text_lang(ev(1, title="Durangoko Azoka", description="Azoka Durangon egingo da.")), {})  # en España, nada
+
     def test_untranslated_foreign_plans_are_penalised(self):
         fr = dict(province_code="FR31", city="Toulouse", source="OpenAgenda Toulouse")
         self.assertEqual(rank.quality(ev(1, title="Le marché de Noël des artisans", title_es="El mercado navideño de los artesanos", **fr)), 10)
@@ -154,7 +164,10 @@ class TestPipeline(unittest.TestCase):
                  title="Marché de Noël numéro %d" % i, title_es="Mercado de Navidad número %d" % i) for i in range(12)]
         es = [ev(100 + i, time="20:00", image="") for i in range(12)]
         old = ev(300, date=yesterday, title="Plan que ya pasó ayer")
-        events = static.default_order(fr + es + [old], T0)
+        museo = ev(400, title="Museo de Bellas Artes", subtype=util.PERMANENT_SUBTYPE)  # visita permanente: cuenta en el número
+        untranslated = ev(500, province_code="FR31", city="Toulouse", source="OpenAgenda Toulouse", title="Concert de jazz au Capitole",
+                          description="Le concert de jazz revient avec des musiciens et une soirée pour les amateurs.")
+        events = static.default_order(fr + es + [old, museo, untranslated], T0)
         home = rank.home_order(events, rank.qualities(events), T0)
         tmp = tempfile.mkdtemp()
         try:
@@ -166,14 +179,18 @@ class TestPipeline(unittest.TestCase):
             with open(os.path.join(tmp, "index.html"), encoding="utf-8") as fh:
                 page = fh.read()
             cards = re.search(r'<section id="list" class="list" aria-live="polite">(.*?)</section>', page, re.S).group(1)
-            titles = re.findall(r"<h3><a [^>]*>(.*?)</a></h3>", cards)
+            titles = re.findall(r"<h3[^>]*><a [^>]*>(.*?)</a></h3>", cards)
             self.assertEqual(len(titles), 24)
             self.assertTrue(all(t.startswith("Plan número") for t in titles[:12]), titles[:12])
-            self.assertTrue(all(t.startswith("Mercado de Navidad") for t in titles[12:]), titles[12:])
+            self.assertTrue(all(t.startswith(("Mercado de Navidad", "Concert de jazz")) for t in titles[12:]), titles[12:])
+            self.assertIn('<h3 lang="fr"><a', cards)  # sin traducir: con su idioma
+            self.assertIn("🗣 Texto en francés, sin traducir", cards)
             self.assertNotIn("Plan que ya pasó ayer", cards)
             self.assertIn("Burdeos · Gironda · Francia", cards)
-            self.assertIn("Título original: Marché de Noël numéro", cards)
+            self.assertIn('Título original: <span lang="fr">Marché de Noël numéro', cards)
             self.assertEqual(page.count("<h1"), 1)
+            # El número es el de la app al cargar: lo que sigue en pie, visitas permanentes incluidas (12 + 12 + 1 + 1)
+            self.assertIn('<h2 class="count" id="count" aria-live="polite">26 planes</h2>', page)
         finally:
             shutil.rmtree(tmp)
 

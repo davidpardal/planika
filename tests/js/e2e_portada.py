@@ -14,7 +14,8 @@ import re
 import sys
 import tempfile
 import threading
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -73,8 +74,10 @@ def main():
         with sync_playwright() as p:
             b = p.chromium.launch()
 
-            def new_page(width=390, height=844, mobile=True, geo=False, lang="es-ES", init=()):
+            def new_page(width=390, height=844, mobile=True, geo=False, lang="es-ES", init=(), tz=None):
                 kw = dict(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile, locale=lang)
+                if tz:
+                    kw["timezone_id"] = tz
                 if geo:
                     kw.update(geolocation=VITORIA, permissions=["geolocation"])
                 ctx = b.new_context(**kw)
@@ -300,14 +303,14 @@ def main():
             ctx, pg = new_page(init=[FAKE_GEO, FAKE_PERM])
             ready(pg, "?prov=01&near=1")  # enlace automático con un lugar elegido: no lo toca
             pg.wait_for_timeout(800)
-            check(pg.input_value("#where") == "Álava" and pg.get_attribute("#nearLine", "data-geo") == "idle",
+            check(pg.input_value("#where") == "Álava" and pg.get_attribute("#nearLine", "data-geo") == "manual",
                   "una petición automática (?near=1) no sustituye la localidad elegida (%s)" % pg.input_value("#where"))
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(900)
             toast = pg.inner_text(".toast") if pg.is_visible(".toast") else ""
             check(pg.input_value("#where") == "" and pg.evaluate(STATES) == ["nearOn"] and "en lugar de" in toast,
                   "pulsar «Cerca de mí» sustituye la localidad, con aviso («%s»)" % toast)
             pg.fill("#where", "Vitor"); pg.wait_for_timeout(300); pg.keyboard.press("Enter"); pg.wait_for_timeout(500)
-            check(pg.input_value("#where") == "Vitoria-Gasteiz" and pg.get_attribute("#nearLine", "data-geo") == "idle"
+            check(pg.input_value("#where") == "Vitoria-Gasteiz" and pg.get_attribute("#nearLine", "data-geo") == "manual"
                   and pg.get_attribute("#goGrid [data-go='near']", "aria-pressed") == "false",
                   "elegir una localidad deja de usar la ubicación (%s)" % pg.input_value("#where"))
             ctx.close()
@@ -325,6 +328,99 @@ def main():
             geo_opt = pg.eval_on_selector_all("#expWhere option", "o => o.map(x => x.value)")
             check(pg.evaluate("document.getElementById('expDlg').open") and "geo" in geo_opt, "«Hazme un plan» ofrece «Cerca de mí» con la ubicación")
             ctx.close()
+
+            # ---- línea «Actualizado …»: pasada la medianoche, «ayer», el intervalo desde hoy y con año; misma cifra que la lista
+            ctx, pg = new_page()
+            ready(pg)
+            upd, d_from, d_to = pg.evaluate("[PLANES_CORE.updated_at, PLANES_CORE.from, PLANES_CORE.to]")
+            ctx.close()
+            next_day = (date.fromisoformat(upd[:10]) + timedelta(days=1)).isoformat()
+            off = datetime.fromisoformat(next_day + "T00:30").replace(tzinfo=ZoneInfo("Europe/Madrid")).strftime("%z")
+            clock = "%sT00:30:00%s:%s" % (next_day, off[:3], off[3:])
+            fmt_js = """d => { const f = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+                const p = d.split('-'); return f.format(new Date(+p[0], +p[1] - 1, +p[2])); }"""
+            metas = {}
+            for tz in ("Europe/Madrid", "Atlantic/Canary"):
+                ctx, pg = new_page(tz=tz)
+                pg.clock.install(time=clock)
+                ready(pg)
+                metas[tz] = pg.inner_text("#meta")
+                if tz == "Europe/Madrid":
+                    fmt = pg.evaluate(fmt_js, next_day)
+                    n_meta = first_int(metas[tz].split("·")[1]) if "·" in metas[tz] else None
+                    n_list = first_int(pg.inner_text("#count"))
+                    check(metas[tz].startswith("Actualizado ayer a las %d:%s" % (int(upd[11:13]), upd[14:16])) and ("del " + fmt) in metas[tz],
+                          "pasada la medianoche: «ayer» y el intervalo empieza hoy, no el día que se generaron los datos («%s»)" % metas[tz])
+                    year_ok = d_to[:4] == next_day[:4] or metas[tz].rstrip().endswith(d_to[:4])
+                    check(year_ok, "el final del intervalo lleva el año si no es el de hoy (%s → «%s»)" % (d_to, metas[tz].split(" al ")[-1]))
+                    check(n_meta == n_list and n_meta, "la cifra de la línea es la misma que la de la lista (%s y %s)" % (n_meta, n_list))
+                ctx.close()
+            h_mad = int(metas["Europe/Madrid"].split("a las ")[1].split(":")[0])
+            h_can = int(metas["Atlantic/Canary"].split("a las ")[1].split(":")[0])
+            check((h_mad - h_can) % 24 == 1 and "hoy" in metas["Atlantic/Canary"],
+                  "en Canarias, la hora de la actualización en su hora (%d:.. frente a %d:.. en Madrid) y su «hoy»" % (h_can, h_mad))
+
+            # ---- filtros que se deslizan en el móvil: la flecha avisa de que hay más, los trae y desaparece al final
+            for w, h in ((320, 640), (390, 844), (430, 932)):
+                ctx, pg = new_page(w, h)
+                ready(pg)
+                st = pg.evaluate("""() => { const l = document.querySelector('.chipline'), m = document.getElementById('chipMore');
+                    const a = m.getBoundingClientRect(), r = l.getBoundingClientRect();
+                    return [l.scrollWidth > l.clientWidth + 8, getComputedStyle(m).visibility, Math.round(r.right - a.right)]; }""")
+                check(st[0] and st[1] == "visible" and abs(st[2]) <= 2, "%d px: hay más filtros y la flecha › lo dice, pegada al borde (%s)" % (w, st))
+                pg.hover(".chipline #quick"); pg.mouse.wheel(160, 0); pg.wait_for_timeout(500)
+                left = pg.evaluate("document.querySelector('.chipline').scrollLeft")
+                pg.click("#chipMore"); pg.wait_for_timeout(1000)
+                left2 = pg.evaluate("document.querySelector('.chipline').scrollLeft")
+                check(left > 40 and left2 > left + 80, "%d px: deslizar y la flecha mueven la fila (%d, %d)" % (w, left, left2))
+                pg.evaluate("document.querySelector('.chipline').scrollLeft = 1e6"); pg.wait_for_timeout(300)
+                end = pg.evaluate("""() => { const l = document.querySelector('.chipline').getBoundingClientRect(), b = document.getElementById('moreTypes').getBoundingClientRect();
+                    return [getComputedStyle(document.getElementById('chipMore')).visibility, b.right <= l.right + 1 && b.left >= l.left]; }""")
+                check(end == ["hidden", True], "%d px: al final no hay flecha y el último filtro se ve entero (%s)" % (w, end))
+                pg.click("#moreTypes"); pg.wait_for_timeout(400)
+                check(pg.evaluate("document.body.classList.contains('adv-sheet')"), "%d px: el último filtro («Más tipos») se puede pulsar" % w)
+                pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+                ctx.close()
+            ctx, pg = new_page(1280, 900, mobile=False)
+            ready(pg)
+            check(pg.evaluate("getComputedStyle(document.getElementById('chipMore')).display") == "none"
+                  and pg.evaluate("(l => l.scrollWidth <= l.clientWidth + 1)(document.querySelector('.chipline'))"),
+                  "ordenador: los filtros como siempre, sin flecha ni desplazamiento")
+            ctx.close()
+
+            # ---- «☰ Menú» y el idioma no tapan el contenido al bajar; vuelven al subir
+            ctx, pg = new_page()
+            ready(pg)
+            pg.evaluate("window.scrollTo(0, document.querySelector('section.filters').getBoundingClientRect().top + scrollY - 5)"); pg.wait_for_timeout(500)
+            hid = pg.evaluate("[document.body.classList.contains('chrome-up'), document.getElementById('menuBtn').getBoundingClientRect().bottom, document.querySelector('.lang-pill').getBoundingClientRect().bottom]")
+            top_hit = pg.evaluate("(r => document.elementFromPoint(r.right - 20, r.top + 20).closest('section.filters') !== null)(document.querySelector('section.filters').getBoundingClientRect())")
+            check(hid[0] and hid[1] <= 0 and hid[2] <= 0 and top_hit, "al bajar, ☰ y el idioma se apartan y el buscador queda a la vista (%s)" % hid)
+            pg.mouse.wheel(0, -300); pg.wait_for_timeout(500)
+            check(pg.evaluate("document.getElementById('menuBtn').getBoundingClientRect().top") >= 0, "al subir, vuelven")
+            ctx.close()
+
+            # ---- menú de abajo: los números no se cortan (2 cifras) en varios anchos
+            notes = [{"d": d0, "t": "1%d:00" % k, "x": "Plan propio %d" % k} for k in range(10)]
+            store = {"a": "p8", "p": [{"id": "p8", "n": "Sábado", "o": notes, "i": [[ids["concierto"], d0], [ids["mercado"], d0]]}]}
+            for w, h in ((320, 640), (390, 844), (430, 932)):
+                ctx, pg = new_page(w, h, init=["localStorage.setItem('planika_plans', %s);" % json.dumps(json.dumps(store))])
+                ready(pg)
+                bd = pg.evaluate("""() => { const e = document.getElementById('tabPlanN'), r = e.getBoundingClientRect(), bar = document.getElementById('planBar').getBoundingClientRect();
+                    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    return [e.textContent, r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, hit === e, e.scrollWidth <= e.clientWidth + 1,
+                            [Math.round(r.left), Math.round(r.right), Math.round(r.top), Math.round(r.bottom), Math.round(bar.top), innerWidth]]; }""")
+                check(bd[:4] == ["12", True, True, True], "%d px: el número de «Mi plan» (12) se ve entero (%s)" % (w, bd))
+                over = pg.evaluate("""() => { const r = [...document.querySelectorAll('#planBar .tb-l')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
+                    return r.slice(1).filter((b, k) => b.left < r[k].right - 0.5).length + r.filter(b => b.left < 0 || b.right > innerWidth).length; }""")
+                check(over == 0, "%d px: las cinco etiquetas de abajo caben sin pisarse" % w)
+                pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300)
+                gap = pg.evaluate("""() => { const bar = document.getElementById('planBar').getBoundingClientRect().top;
+                    const els = [...document.querySelectorAll('footer *, .foot *')].filter(x => x.offsetParent && x.children.length === 0);
+                    return Math.round(bar - Math.max(...els.map(x => x.getBoundingClientRect().bottom))); }""")
+                check(gap >= 0, "%d px: al final de la página, la barra no tapa nada (%d px de margen)" % (w, gap))
+                pg.click("#planBar [data-tab='hazme']"); pg.wait_for_timeout(400)
+                check(pg.evaluate("document.getElementById('expDlg').open"), "%d px: el botón central abre «Hazme un plan»" % w)
+                ctx.close()
 
             # ---- orden de la portada: Hoy, Fin de semana, Hazme un plan, el buscador (con «Dónde»), Destacados y la lista
             for w, h, mobile in ((390, 844, True), (1280, 900, False)):
@@ -369,6 +465,12 @@ def main():
             res = pg.eval_on_selector_all("#list .card", card_info)
             check(len(res) == 5 and all("Toulouse" in c["where"] and "Francia" in c["where"] for c in res),
                   "buscar «Toulouse» enseña los de Toulouse, con el país a la vista (%d)" % len(res))
+            langs = pg.eval_on_selector_all("#list .card", """cs => cs.map(c => [c.querySelector('h3').getAttribute('lang'),
+                (c.querySelector('.lang-note') || {}).textContent || '', !!c.querySelector('.orig span[lang=fr]')])""")
+            untr = [x for x in langs if x[0] == "fr"]
+            check(len(untr) == 3 and all("Título en francés, sin traducir" in x[1] for x in untr)
+                  and sum(1 for x in langs if x[2] and not x[0]) == 2,
+                  "lo que sigue en francés lo dice (y lleva lang=fr); lo traducido enseña su título original (%s)" % langs)
             pg.fill("#q", ""); pg.wait_for_timeout(500)
             pg.fill("#where", "Burdeos"); pg.wait_for_timeout(300); pg.keyboard.press("Enter"); pg.wait_for_timeout(600)
             res = pg.eval_on_selector_all("#list .card", card_info)
