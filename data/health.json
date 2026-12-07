@@ -2321,7 +2321,7 @@
    },
    {
     "date": "2026-12-07",
-    "count": 154,
+    "count": 171,
     "error": ""
    }
   ],
@@ -3042,9 +3042,16 @@
     "count": 26,
     "error": ""
    }
+  ],
+  "clm": [
+   {
+    "date": "2026-12-07",
+    "count": 156,
+    "error": ""
+   }
   ]
  },
- "updated_at": "2026-12-07T21:41",
+ "updated_at": "2026-12-07T23:21",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-07",
   "OpenAgenda Toulouse: 26 eventos, un 61% menos que los últimos días (66)"
