@@ -31,6 +31,7 @@ NAME = "Organizadores"
 HOME = "https://planikaapp.com/promociona-tu-evento.html"
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "organizadores.json")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_IG = re.compile(r"^(?!\.)(?!.*\.\.)(?!.*\.$)[a-z0-9._]{1,30}$")  # usuario de Instagram, sin «@»
 # Lo aprobado en el panel (Supabase, con la clave pública: solo devuelve lo publicado, sin correos). Solo se consulta
 # donde PLANIKA_ORGANIZADORES_SUPABASE=1 (la actualización de la web); las pruebas y las copias locales no salen a la red.
 API = "https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/"
@@ -81,6 +82,7 @@ def from_submission(row, checked=None):
         "tickets_url": d.get("tickets_url") or "",
         "image": d.get("image") or "",
         "organizer": d.get("organizer") or "",
+        "instagram": d.get("instagram") or "",
         "plan": row.get("plan") or "gratis",
         "destacado": bool(row.get("featured")),
         "refs": [url] if url else [],
@@ -122,6 +124,8 @@ def problems(raw):
             out.append("un local destacado necesita destacado_hasta")
     else:
         out = src_destacados.problems(dict(raw, refs=refs))
+    if raw.get("instagram") and not _IG.match(str(raw["instagram"])):
+        out.append("instagram no válido")
     if raw.get("destacado_hasta") and not _DATE.match(str(raw["destacado_hasta"])):
         out.append("destacado_hasta no es AAAA-MM-DD")
     return out
@@ -175,6 +179,8 @@ def fetch(log, rows=None):
             continue
         if is_featured(raw, now):
             ev["featured"] = True
+        if raw.get("instagram"):  # para etiquetar al organizador en el reel y el post (planes/reel_destacado.py)
+            ev["instagram"] = raw["instagram"]
         out.append(ev)
     n_feat = sum(1 for e in out if e.get("featured"))
     log("%s: %d planes enviados por organizadores%s%s" % (NAME, len(out), (", %d destacados" % n_feat) if n_feat else "",

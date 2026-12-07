@@ -511,11 +511,15 @@ class TestOrganizadores(unittest.TestCase):
         self.assertTrue(e["destacado"])
         self.assertEqual(e["checked"], "2099-04-03")
         self.assertNotIn("destacado_hasta", e)   # un evento sale destacado hasta su día
+        e = src_organizadores.from_submission(dict(self._row(), data=dict(self._row()["data"], instagram="utopian.getxo")))
+        self.assertEqual(e["instagram"], "utopian.getxo")
+        self.assertEqual(src_organizadores.problems(e), [])
+        self.assertEqual(src_organizadores.problems(dict(e, instagram="mal usuario")), ["instagram no válido"])
 
     def test_panel_approvals_are_published_with_the_file_and_never_by_default_from_tests(self):
         from planes import src_organizadores
         self.assertEqual(src_organizadores.from_supabase(), [])  # sin PLANIKA_ORGANIZADORES_SUPABASE=1 no sale a la red
-        rows = [dict(self._row(title="Aprobado en el panel"), featured=True, decided_at="2099-04-03T10:00:00+00:00"),
+        rows = [dict(self._row(title="Aprobado en el panel", instagram="sala.ejemplo"), featured=True, decided_at="2099-04-03T10:00:00+00:00"),
                 dict(self._row(title="Ya pasó", start="2000-01-01", end="2000-01-01"), sub_id="9999ffff-0000")]
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "organizadores.json")
@@ -530,6 +534,8 @@ class TestOrganizadores(unittest.TestCase):
                 src_organizadores.PATH = old
         self.assertEqual(sorted(e["title"] for e in evs), ["Aprobado en el panel", "Puesto a mano"])
         self.assertTrue(next(e for e in evs if e["title"] == "Aprobado en el panel").get("featured"))
+        self.assertEqual(next(e for e in evs if e["title"] == "Aprobado en el panel").get("instagram"), "sala.ejemplo")
+        self.assertNotIn("instagram", next(e for e in evs if e["title"] == "Puesto a mano"))
         self.assertFalse(next(e for e in evs if e["title"] == "Puesto a mano").get("featured"))
 
     def test_panel_failure_keeps_what_was_published(self):

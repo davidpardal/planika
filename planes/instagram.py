@@ -322,8 +322,9 @@ def index_page(eds, files, updated, reels=()):
         '<video controls playsinline preload="none" poster="%(poster)s" src="%(file)s"></video>'
         '<p class="acts"><button type="button" class="btn primary" data-save-video>📲 Guardar el vídeo</button> '
         '<button type="button" class="btn" data-copy>📋 Copiar el texto</button></p>'
-        '<pre class="cap">%(cap)s</pre></section>'
-        % dict(file=html.escape(r["file"]), poster=html.escape(r.get("poster") or ""), title=html.escape(r.get("title") or r["file"]),
+        '%(tag)s<pre class="cap">%(cap)s</pre></section>'
+        % dict(tag=('<p class="tag">🏷️ Al publicarlo, etiqueta a <b>%s</b> en «Etiquetar personas».</p>' % html.escape(r["tag"])) if r.get("tag") else "",
+               file=html.escape(r["file"]), poster=html.escape(r.get("poster") or ""), title=html.escape(r.get("title") or r["file"]),
                kind=html.escape({"viral": "Viral", "explicacion": "Explicación de la web", "destacado": "⭐ Destacado"}.get(r.get("kind"), "")),
                cap=html.escape(r.get("caption") or ""))
         for r in reels)
@@ -355,6 +356,7 @@ h3{font-size:19px;margin:0 0 10px}
 .reel video{display:block;width:100%%;max-width:300px;aspect-ratio:9/16;background:#000;border:2px solid %(ink)s;border-radius:12px}
 .btn{font:inherit;font-weight:800;border:2px solid %(ink)s;border-radius:999px;background:#fff;padding:10px 16px;box-shadow:3px 3px 0 %(ink)s;margin:4px 6px 4px 0;color:%(ink)s}
 .btn.primary{background:%(hot)s;color:#fff}
+.tag{margin:10px 0 0;font-size:14px}
 .cap{white-space:pre-wrap;font-size:14px;line-height:1.45;font-family:inherit;background:%(page)s;border:2px dashed #cfc7dc;border-radius:12px;padding:10px;margin:10px 0 0}
 </style></head><body><main>
 <h1>📸 Instagram de Planika</h1>

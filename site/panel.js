@@ -193,7 +193,8 @@
       '<p class="pn-meta">' + whenTxt + '</p>' +
       (where ? '<p class="pn-meta">📍 ' + where + (d.province_code ? ' (provincia ' + esc(d.province_code) + ')' : '') + '</p>' : '') +
       '<p class="pn-meta">' + esc(CATS[d.category] || d.category || '') + ' · 💶 ' + (d.free ? 'Gratis' : esc(d.price || 'sin precio')) + ' · Opción: <b>' + esc(PLANES[s.plan] || s.plan) + '</b></p>' +
-      '<p class="pn-meta">👤 ' + esc(d.organizer || 'Sin nombre') + (s.email ? ' · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '') + '</p>' +
+      '<p class="pn-meta">👤 ' + esc(d.organizer || 'Sin nombre') + (s.email ? ' · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '') +
+      (d.instagram ? ' · 📸 <a href="https://www.instagram.com/' + encodeURIComponent(d.instagram) + '/" target="_blank" rel="noopener">@' + esc(d.instagram) + '</a>' : '') + '</p>' +
       (links ? '<p class="pn-meta">' + links + '</p>' : '') +
       (d.description ? '<details><summary>Descripción</summary><p>' + esc(d.description) + '</p></details>' : '') +
       '<div class="pn-act">' + act + '</div></article>';

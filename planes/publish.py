@@ -274,6 +274,7 @@ _PROMO = """<!doctype html>
 <label>Imagen <small>(enlace a una foto o cartel)</small><input type="url" name="image" maxlength="400" placeholder="https://"></label>
 <label>Descripción * <small>(qué es, para quién, qué lo hace especial)</small><textarea name="description" required minlength="20" maxlength="2000"></textarea></label>
 <label>Organizador<input name="organizer" maxlength="120" autocomplete="organization"></label>
+<label>Instagram <small>(vuestro usuario, para etiquetaros en el reel y el post de Instagram)</small><input name="instagram" maxlength="120" placeholder="@vuestrousuario" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
 <label>Tu correo * <small>(solo para avisarte; no se publica)</small><input type="email" name="email" required maxlength="160" autocomplete="email"></label>
 <div class="hp" aria-hidden="true"><label>Web<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 <label class="chk"><input type="checkbox" name="ok" required> <span>Confirmo que puedo publicar este evento o local y su imagen, que los datos son correctos y que he leído la <a href="privacidad.html#organizadores">política de privacidad</a>.</span></label>
@@ -294,7 +295,7 @@ _PROMO = """<!doctype html>
 <script>
 (function () {
   var f = document.getElementById('pf'), msg = document.getElementById('pfMsg'), btn = document.getElementById('pfSend');
-  var KEYS = ['title', 'start', 'end', 'time', 'horario', 'province_code', 'city', 'venue', 'address', 'category', 'price', 'url', 'tickets_url', 'image', 'description', 'organizer', 'email', 'hp'];
+  var KEYS = ['title', 'start', 'end', 'time', 'horario', 'province_code', 'city', 'venue', 'address', 'category', 'price', 'url', 'tickets_url', 'image', 'description', 'organizer', 'instagram', 'email', 'hp'];
   // Evento con fecha o local abierto todo el año: cambian los campos obligatorios
   function kind() { return (f.querySelector('input[name=kind]:checked') || {}).value || 'evento'; }
   function setKind() {
@@ -332,7 +333,7 @@ _PROMO = """<!doctype html>
       .catch(function (e) {
         var m = String(e && e.message || ''), F = { title: 'el nombre', url: 'la web', tickets_url: 'el enlace de entradas', image: 'el enlace de la imagen',
           description: 'la descripción (mínimo 20 letras)', email: 'el correo', venue: 'el lugar', city: 'la ciudad', time: 'la hora', 'fechas fuera de rango': 'las fechas',
-          address: 'la dirección', horario: 'el horario', 'categoría': 'el tipo de local' };
+          address: 'la dirección', horario: 'el horario', 'categoría': 'el tipo de local', instagram: 'el usuario de Instagram' };
         var bad = Object.keys(F).filter(function (k) { return m.indexOf(k) === 0; })[0];
         show(/demasiados/.test(m) ? 'Has enviado muchos hoy. Prueba mañana.'
           : bad ? 'Revisa ' + F[bad] + '.'
