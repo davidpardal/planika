@@ -23,7 +23,7 @@ sys.path.insert(0, ROOT)
 # es un archivo interno del pipeline y no debe publicarse en la web (pesa ~9 MB).
 EVENTS_FILE = os.path.join(ROOT, "data", "events.json")
 
-from planes import boletin, classify, llm, partidos, publish, quality, salas, seo, static, util  # noqa: E402
+from planes import boletin, classify, llm, partidos, publish, quality, rank, salas, seo, static, util  # noqa: E402
 from planes.classify import CATEGORIES  # noqa: E402
 from planes.util import PROVINCIAS, iso, norm, today  # noqa: E402
 
@@ -311,7 +311,12 @@ def write_site(args, site_dir, payload):
     events = static.default_order(static.unique_ids(payload["events"]))
     for e in events:
         e["xmas"] = classify.is_xmas(e)
-    core_size, chunks = static.write_data(args.out, dict(payload, events=events))
+    # Portada general: por días y, dentro de cada día, España primero, fichas completas y variedad (planes/rank.py).
+    # core.js va en ese orden para que las primeras tarjetas salgan del bloque 0 de detalles; el resto (feeds,
+    # páginas, boletín) sigue en el orden por fecha de siempre.
+    qualities = rank.qualities(events)
+    home = rank.home_order(events, qualities)
+    core_size, chunks = static.write_data(args.out, dict(payload, events=home), qualities)
     old = os.path.join(args.out, "events.js")  # formato anterior (un único archivo de varios MB)
     if os.path.exists(old):
         os.remove(old)
@@ -323,7 +328,7 @@ def write_site(args, site_dir, payload):
                                     fichas_path=os.path.join(ROOT, "data", "fichas_publicadas.json"),
                                     cancelled=payload.get("cancelled") or {},
                                     archive_path=os.path.join(ROOT, "data", "fichas_archivo.json"))
-        publish.prerender_index(site_dir, events)  # primeros planes en HTML estático en la portada
+        publish.prerender_index(site_dir, home)  # primeros planes en HTML estático en la portada (orden de la portada)
         ed = boletin.write(site_dir, events, today())  # boletín «Planes del finde» (web, email y feed)
         if ed:
             log("Boletín del finde %s: %d planes, %d en la selección" % (boletin.iso(ed["fri"]), ed["total"],

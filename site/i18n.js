@@ -3656,16 +3656,76 @@
 "On el deses?",
 "Onde o gardas?",
 "Where do you save it?"
+],
+"Encuentra planes y eventos cerca de ti": [
+"Aurkitu planak eta ekitaldiak zure inguruan",
+"Troba plans i esdeveniments a prop teu",
+"Atopa plans e eventos preto de ti",
+"Find plans and events near you"
+],
+"Buscando tu ubicación…": [
+"Zure kokapena bilatzen…",
+"Buscant la teva ubicació…",
+"Buscando a túa localización…",
+"Finding your location…"
+],
+"Reintentar": [
+"Saiatu berriro",
+"Torna-ho a provar",
+"Tentar de novo",
+"Try again"
+],
+"Tienes la ubicación bloqueada para Planika en el navegador.": [
+"Kokapena blokeatuta duzu Planikarentzat nabigatzailean.",
+"Tens la ubicació bloquejada per a Planika al navegador.",
+"Tes a localización bloqueada para Planika no navegador.",
+"Location is blocked for Planika in your browser."
+],
+"Tu navegador no permite usar la ubicación.": [
+"Zure nabigatzaileak ez du kokapena erabiltzen uzten.",
+"El teu navegador no permet fer servir la ubicació.",
+"O teu navegador non permite usar a localización.",
+"Your browser doesn't allow using your location."
+],
+"Usando tu ubicación en lugar de «{x}»": [
+"Zure kokapena erabiltzen «{x}» ordez",
+"Amb la teva ubicació en lloc de «{x}»",
+"Usando a túa localización en lugar de «{x}»",
+"Using your location instead of “{x}”"
+],
+"Usando «{x}» en lugar de tu ubicación": [
+"«{x}» erabiltzen zure kokapenaren ordez",
+"Amb «{x}» en lloc de la teva ubicació",
+"Usando «{x}» en lugar da túa localización",
+"Using “{x}” instead of your location"
+],
+"Título original:": [
+"Jatorrizko izenburua:",
+"Títol original:",
+"Título orixinal:",
+"Original title:"
+],
+"Francia": [
+"Frantzia",
+"França",
+"Francia",
+"France"
+],
+"No has dado permiso para usar tu ubicación.": [
+"Ez duzu baimenik eman zure kokapena erabiltzeko.",
+"No has donat permís per fer servir la teva ubicació.",
+"Non deches permiso para usar a túa localización.",
+"You haven't allowed access to your location."
 ]
 };
   /*END*/
   /*HTML*/
   var H = {
 "lead": [
-"Kontzertuak, antzerkia, erakusketak, kirola, azokak eta jaiak, agenda publikoetatik bilduta. Iragazi probintziaren eta plan motaren arabera, begiratu egutegia eta gorde plana zure agendan.",
-"Concerts, teatre, exposicions, esport, fires i festes recollits d'agendes públiques. Filtra per província i tipus de pla, mira el calendari i desa el pla a la teva agenda.",
-"Concertos, teatro, exposicións, deporte, feiras e festas recollidos de axendas públicas. Filtra por provincia e tipo de plan, mira o calendario e garda o plan na túa axenda.",
-"Concerts, theatre, exhibitions, sport, fairs and festivities gathered from public listings. Filter by province and type of plan, check the calendar and save plans to your calendar."
+"Aisi planak Espainia osoan: kontzertuak, antzerkia, erakusketak, kirola, azokak eta jaiak, agenda publikoetatik bilduta. Iragazi probintziaren eta plan motaren arabera, begiratu egutegia eta gorde plana zure agendan.",
+"Plans d'oci a tot Espanya: concerts, teatre, exposicions, esport, fires i festes recollits d'agendes públiques. Filtra per província i tipus de pla, mira el calendari i desa el pla a la teva agenda.",
+"Plans de lecer en toda España: concertos, teatro, exposicións, deporte, feiras e festas recollidos de axendas públicas. Filtra por provincia e tipo de plan, mira o calendario e garda o plan na túa axenda.",
+"Leisure plans all over Spain: concerts, theatre, exhibitions, sport, fairs and festivities gathered from public listings. Filter by province and type of plan, check the calendar and save plans to your calendar."
 ],
 "cal_hint": [
 "Zenbaki handia egun horretan <strong>hasten</strong> diren planak dira; txikia, martxan jarraitzen dutenak (erakusketak, zikloak…). Sakatu egun bat edo gehiago (ez dute jarraian egon behar) haien planak ikusteko; sakatu berriro kentzeko.",
