@@ -9,6 +9,7 @@ import json
 import os
 
 from . import static
+from .marca import brand
 
 SITE_URL = static.SITE_URL
 UPDATED = "1 de diciembre de 2026"
@@ -55,8 +56,8 @@ _PAGE = """<!doctype html>
 <link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml">
 %(analytics)s
 </head><body>
-<header class="hero"><div class="wrap"><div class="brand"><a href="./" style="text-decoration:none;color:inherit"><h1>Planika</h1></a></div>
-<p class="tagline">%(title)s</p>
+<header class="hero"><div class="wrap">""" + brand("./") + """
+<h1 class="tagline">%(title)s</h1>
 <p class="meta"><a class="btn primary" href="./">Explorar Planika</a> &nbsp; Última actualización: %(updated)s</p></div></header>
 <main class="wrap legal" style="max-width:820px;line-height:1.6">
 %(body)s

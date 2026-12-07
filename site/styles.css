@@ -370,7 +370,12 @@ h1, h2 { letter-spacing: -.02em; }
 .marker-cluster div { border: 2px solid var(--ink); font-weight: 800; }
 /* Página propia de cada plan (site/e/) */
 .evhero { padding-bottom: 0; }
-.evbrand { font-size: clamp(30px, 6vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--ink); text-decoration: none; }
+.evbrand { font-size: clamp(30px, 6vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--ink); text-decoration: none;
+           display: inline-flex; align-items: center; gap: 10px; }
+.evbrand .logo { width: 44px; height: 44px; }
+.evbrand span { background: var(--rainbow); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+/* El logotipo (icono y nombre) enlazado a la portada en todas las páginas, como en la portada */
+.brandlink { display: inline-flex; align-items: center; gap: inherit; text-decoration: none; color: inherit; }
 .evpage { max-width: 760px; margin: 18px auto 0; }
 .evpage h1 { margin: 4px 0 0; font-size: clamp(22px, 4.4vw, 32px); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .evpage .when { font-size: 17px; }

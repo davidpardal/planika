@@ -5,11 +5,16 @@
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff8e7; color: #1a1033; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 440px; margin: 24px; padding: 26px 24px; background: #ffd23f; border: 3px solid #1a1033; border-radius: 18px; box-shadow: 6px 6px 0 #1a1033; }
 h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.15; }
+a.brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 0; background: none; border: 0; box-shadow: none;
+          font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
+a.brand .logo { filter: drop-shadow(2px 2px 0 #1a1033); }
+a.brand span { background: linear-gradient(90deg, #ff3d81, #ff9f1c, #2ec4b6, #7b5cff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 p { margin: 0 0 18px; }
 .more { font-size: 15px; margin: 18px 0 0; } .more a { margin: 6px 4px 0 0; } #search { margin-left: 6px; }
 a { display: inline-block; padding: 10px 18px; background: #fff; color: inherit; font-weight: 800; text-decoration: none; border: 2.5px solid #1a1033; border-radius: 999px; box-shadow: 3px 3px 0 #1a1033; }
 </style></head><body>
-<main><h1 id="t">Aquí no hay nada</h1>
+<main><a class="brand" id="brand" href="/"><svg class="logo" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect x="5.5" y="9.5" width="53" height="48" rx="11" fill="#fff" stroke="#1a1033" stroke-width="3"/><path d="M5.5 26V20.5a11 11 0 0 1 11-11h31a11 11 0 0 1 11 11V26z" fill="#ff3d81" stroke="#1a1033" stroke-width="3"/><circle cx="20" cy="41" r="5" fill="#ffd23f" stroke="#1a1033" stroke-width="2.5"/><circle cx="32" cy="41" r="5" fill="#4fd6c8" stroke="#1a1033" stroke-width="2.5"/><circle cx="44" cy="41" r="5" fill="#a78bfa" stroke="#1a1033" stroke-width="2.5"/><rect x="16" y="2" width="6" height="13" rx="3" fill="#1a1033"/><rect x="42" y="2" width="6" height="13" rx="3" fill="#1a1033"/></svg><span translate="no">Planika</span></a>
+<h1 id="t">Aquí no hay nada</h1>
 <p id="m">La página que buscas no existe o ha cambiado de sitio.</p>
 <p><a id="home" href="/">Ver los planes de hoy</a> <a id="search" href="/" hidden>Buscar planes parecidos</a></p>
 <p class="more">O mira: <a class="lnk" href="/planes-este-fin-de-semana.html">este fin de semana</a> <a class="lnk" href="/planes-gratis.html">planes gratis</a></p></main>
@@ -17,6 +22,7 @@ a { display: inline-block; padding: 10px 18px; background: #fff; color: inherit;
 // En GitHub Pages sin dominio propio la web cuelga de /<repositorio>/
 var base = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
 document.getElementById('home').href = base;
+document.getElementById('brand').href = base;
 if (/\/e\/[^/]*\.html$/.test(location.pathname)) {
   document.getElementById('t').textContent = 'Este plan ya ha pasado';
   document.getElementById('m').textContent = 'El plan que buscas ya se ha celebrado o el organizador lo ha retirado de su agenda.';
