@@ -45,8 +45,11 @@ begin
       '',
       'Qué: ' || coalesce(d ->> 'title', ''),
       'Tipo: ' || case when lugar then 'Local abierto todo el año' else 'Evento con fecha' end,
-      'Opción: ' || case new.plan when 'destacado' then 'Destacado (5 €)' when 'destacado_instagram' then 'Destacado + Instagram (12 €)'
-                                  when 'bono' then 'Bono de 5 destacados (20 €)' else 'Publicar gratis' end,
+      'Opción: ' || case new.plan when 'destacado' then 'Destacado (5 €)' when 'destacado_instagram' then 'Destacado + Instagram (10 €)'
+                                  when 'local_basico' then 'Local Básico (9,95 €/mes)' when 'local_plus' then 'Local Plus (14,95 €/mes)'
+                                  when 'local_premium' then 'Local Premium (50 €/mes)'
+                                  when 'local_bienvenida' then 'Local Bienvenida (15 días gratis)'
+                                  when 'bono' then 'Bono de 5 destacados (antiguo)' else 'Publicar gratis' end,
       case when lugar then 'Horario: ' || coalesce(nullif(d ->> 'horario', ''), '(sin horario)')
            else 'Cuándo: ' || coalesce(d ->> 'start', '') || case when coalesce(d ->> 'end', '') not in ('', d ->> 'start')
                                                                then ' → ' || (d ->> 'end') else '' end

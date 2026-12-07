@@ -62,14 +62,18 @@ class TestPanelEstatico(unittest.TestCase):
         self.assertIn("Deno.env.get('GA_SERVICE_ACCOUNT')", read("supabase", "functions", "panel-visitas", "index.ts"))
         self.assertIn("rpc/is_admin", read("supabase", "functions", "panel-visitas", "ga.mjs"))
 
-    def test_launch_rule_is_20_everywhere(self):
+    def test_launch_rule_and_offer_everywhere(self):
         sql = read("supabase", "panel.sql")
         self.assertRegex(sql, r"greatest\(0, 20 - ")
         self.assertRegex(sql, r"< 20 or ")
         self.assertIn("LAUNCH = 20", read("tests", "js", "mock_supabase.mjs"))
-        self.assertIn("20 primeros eventos aprobados", read("planes", "publish.py"))
-        self.assertIn("20 primeros eventos aprobados", read("site", "promociona-tu-evento.html"))
-        self.assertIn("20 primeros eventos aprobados", read("site", "aviso-legal.html"))
+        # Lo público ya no habla de «los 20 primeros» (envíos antiguos): destacar un evento es gratis hasta nueva fecha.
+        self.assertIn("gratis hasta nueva fecha", read("planes", "publish.py"))
+        self.assertIn("gratis hasta nueva fecha", read("site", "promociona-tu-evento.html"))
+        self.assertIn("no tiene coste hasta nueva fecha", read("site", "aviso-legal.html"))
+        for f in (("planes", "publish.py"), ("site", "promociona-tu-evento.html"), ("site", "aviso-legal.html"),
+                  ("supabase", "correos_organizadores.sql")):
+            self.assertNotIn("20 primeros eventos aprobados", read(*f))
 
     def test_notification_email_points_to_panel(self):
         self.assertIn("https://planikaapp.com/panel.html", read("supabase", "aviso_envios.sql"))

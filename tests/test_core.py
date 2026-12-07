@@ -263,8 +263,11 @@ class TestPermanent(unittest.TestCase):
             self.assertIn("FAQPage", promo)
             self.assertIn("rpc/submit_event", promo)          # formulario propio (Supabase), sin Google Forms
             self.assertNotIn("docs.google.com/forms", promo)
-            for price in ("0 €", "5 €", "12 €", "20 €"):
-                self.assertIn(price, promo)
+            for price in ("5 €", "10 €", "9,95 €", "14,95 €", "50 €"):  # eventos y locales (al mes)
+                self.assertIn('class="eur">' + price, promo)
+            self.assertNotIn('class="eur">0 €', promo)         # ya no hay opción de 0 €
+            self.assertIn("gratis hasta nueva fecha", promo)  # oferta de lanzamiento
+            self.assertIn('value="local_bienvenida"', promo)
             self.assertNotIn('value="FR33"', promo)           # el formulario solo admite provincias españolas
             self.assertRegex(promo, r"\d+ planes de \d+ provincias")  # cifras del día, no escritas a mano
             self.assertIn('name="kind" value="lugar"', promo)       # escape rooms, boleras, parques de bolas…
@@ -632,6 +635,9 @@ class TestLocalesDeOcio(unittest.TestCase):
         f = src_organizadores.from_submission(dict(row, featured=True))
         self.assertEqual(f["destacado_hasta"], "2026-12-26")
         self.assertEqual(src_organizadores.problems(f), [])
+        # «Bienvenida» de los locales: 15 días de prueba
+        w = src_organizadores.from_submission(dict(row, featured=True, plan="local_bienvenida"))
+        self.assertEqual(w["destacado_hasta"], "2026-12-11")
 
     def _fetch(self, raws):
         from planes import src_organizadores
