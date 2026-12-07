@@ -2,6 +2,46 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-decoracion-con-globos-desde-cero-con-yidan-xu-1e1c5c.mp4",
+   "poster": "destacado-decoracion-con-globos-desde-cero-con-yidan-xu-1e1c5c.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2027-01-17",
+   "title": "Destacado: Decoración con globos desde cero con Yidan Xu (Alcobendas)",
+   "caption": "⭐ Plan destacado en Alcobendas: Decoración con globos desde cero con Yidan Xu\n\n🗓️ Del 16 al 17 de enero de 2027\n📍 Eurostars Madrid Congress · Alcobendas\n💶 Desde 219 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Alcobendas #PlanesAlcobendas #QueHacerEnAlcobendas #Talleres",
+   "sub": "b73eceed1e1c5c"
+  },
+  {
+   "file": "destacado-los-fantasmas-de-la-comedia-eb977d.mp4",
+   "poster": "destacado-los-fantasmas-de-la-comedia-eb977d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2026-12-27",
+   "title": "Destacado: Los Fantasmas de la Comedia (Villacañas)",
+   "caption": "⭐ Plan destacado en Villacañas: Los Fantasmas de la Comedia\n\n🗓️ Domingo 27 de diciembre · 19:00\n📍 Teatro Municipal Miguel de Cervantes · Villacañas\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Villacanas #PlanesVillacanas #QueHacerEnVillacanas #Teatro",
+   "sub": "cd041b63eb977d"
+  },
+  {
+   "file": "destacado-encuentro-literario-con-saray-simon-arrieta-en-v-ebed38.mp4",
+   "poster": "destacado-encuentro-literario-con-saray-simon-arrieta-en-v-ebed38.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2026-12-23",
+   "title": "Destacado: Encuentro literario con Saray Simón Arrieta en Vive Radio Salamanca",
+   "caption": "⭐ Plan destacado en Salamanca: Encuentro literario con Saray Simón Arrieta en Vive Radio Salamanca\n\n🗓️ Miércoles 23 de diciembre · 11:00\n📍 Centro comercial el tormes · Salamanca\n🆓 Gratis\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Salamanca #PlanesSalamanca #QueHacerEnSalamanca",
+   "sub": "f96204ddebed38"
+  },
+  {
+   "file": "destacado-encuentro-literario-con-saray-simon-arrieta-la-n-fbf6ab.mp4",
+   "poster": "destacado-encuentro-literario-con-saray-simon-arrieta-la-n-fbf6ab.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2026-12-20",
+   "title": "Destacado: Encuentro literario con Saray Simón Arrieta — La niña que aprendió a no necesitar (Salamanca)",
+   "caption": "⭐ Plan destacado en Salamanca: Encuentro literario con Saray Simón Arrieta — La niña que aprendió a no necesitar\n\n🗓️ Domingo 20 de diciembre · 18:30\n📍 Torre de los Anaya · Salamanca\n🆓 Gratis\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Salamanca #PlanesSalamanca #QueHacerEnSalamanca",
+   "sub": "639a5ab0fbf6ab"
+  },
+  {
    "file": "reel-que-hacer-este-finde-en-madrid-11-13-dic.mp4",
    "poster": "reel-que-hacer-este-finde-en-madrid-11-13-dic.jpg",
    "title": "Qué hacer este finde en Madrid (11–13 dic)",
