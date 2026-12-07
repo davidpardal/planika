@@ -92,6 +92,7 @@ El límite gratuito es de 5 000 peticiones al día y 5 por segundo; el script ha
 | Ayuntamiento de Málaga | Málaga ciudad | CSV anual |
 | Junta de Andalucía (agenda de eventos) | las 8 provincias | JSON |
 | Agenda Cultural de Andalucía (Junta, AAIICC; `planes/src_aaiicc.py`) | las 8 provincias: teatros y auditorios públicos y municipales, museos, flamenco, filmotecas, bibliotecas | HTML del listado público, por temática y provincia (sin API ni datos abiertos; no se abre la ficha de cada plan; sin imágenes hasta confirmar con la Agencia que se pueden reutilizar) |
+| Agenda Cultural de Castilla-La Mancha (Junta; `planes/src_clm.py`) | las 5 provincias: Red de Artes Escénicas, museos, bibliotecas y lo que suben ayuntamientos y asociaciones | HTML del listado de cada provincia y de la ficha de cada plan (sin API: su rss.xml solo trae páginas de la web); sin actividades permanentes ni imágenes hasta confirmar con la Junta que se pueden reutilizar |
 | Ajuntament de Barcelona | Barcelona ciudad (agenda cultural completa, con sesiones) | JSON |
 | Axenda de Cultura de Galicia (Xunta) | las 4 provincias gallegas | iCalendar |
 | Ayuntamiento de Cartagena | Cartagena (Murcia) | CSV |
@@ -105,7 +106,7 @@ El límite gratuito es de 5 000 peticiones al día y 5 por segundo; el script ha
 | Ayuntamiento de Vitoria-Gasteiz | Agenda de actividades culturales (sin lugar ni descripción en el feed) | RSS |
 | Salas Jimmy Jazz y Kubik (`planes/src_jimmyjazz.py`) | Vitoria-Gasteiz: conciertos y sesiones de club de las dos salas, con puertas, precios y entradas; los conciertos que ya trae Open Data Euskadi se unen con ellos | API JSON de WordPress (entradas de la categoría «Agenda») |
 | Deporte profesional | Partidos en casa de equipos españoles: LaLiga (openfootball, dominio público), Euroliga y EuroCup (API pública de euroleague.net). openfootball pone cada jornada de LaLiga en su domingo y sin hora: el día y la hora oficiales, cuando LaLiga los fija, salen de `data/horarios_partidos.json` (comprobado a mano cada lunes, con sus fuentes) | JSON / XML |
-| Agendas municipales (`planes/src_municipios.py`) | Mérida, Teruel, Ejea de los Caballeros, Siero, Puertollano, Diputación de Albacete, Elche, Orihuela, Villena y Torrent | API JSON de «The Events Calendar» (WordPress) |
+| Agendas municipales (`planes/src_municipios.py`) | Mérida, Teruel, Ejea de los Caballeros, Siero, Puertollano, Diputación de Albacete, Elche, Orihuela, Villena, Torrent y Estepona | API JSON de «The Events Calendar» (WordPress) |
 | Ticketmaster Discovery API | toda España, con entradas | API JSON (clave) |
 | Visitas permanentes (`data/curated.json`) | todas las provincias con poca agenda: museos, monumentos, espacios naturales y salas, sin fecha única | JSON mantenido a mano |
 | Agendas turísticas (Visit Palma, Visit Elche) | Palma y Elche | API JSON de The Events Calendar (WordPress), sin clave |
@@ -121,7 +122,7 @@ Las visitas permanentes no salen de una agenda. Están en `data/curated.json` y 
 
 Etiqueta navideña: además de la categoría «Navidad», `classify.is_xmas` marca los planes de otros tipos con tema navideño (conciertos de Navidad, talleres de Olentzero, San Silvestre…). Siguen en su tipo, pero también salen con el filtro 🎄 Navidad, en `t/navidad.html`, en las combinaciones provincia × Navidad y en su feed.
 
-Fuentes revisadas y descartadas por estar paradas o no ser accesibles por programa: Canarias (CSV parado en 2021), Gijón (JSON parado en 2025), Terrassa (CSV de 2024), municipios de Córdoba vía Eprinsa (datos de 2022), Alcobendas (bloquea el acceso), Cáceres y Santa Cruz de Tenerife (portales que solo sirven HTML), L'Hospitalet y Región de Murcia Digital (recursos vacíos o caídos), Castilla-La Mancha (sin datos descargables), Vigo (solo publica la agenda del día). Webs comerciales como Fever, entradas.com o Wikiloc no se raspan porque sus condiciones de uso lo prohíben.
+Fuentes revisadas y descartadas por estar paradas o no ser accesibles por programa: Canarias (CSV parado en 2021), Gijón (JSON parado en 2025), Terrassa (CSV de 2024), municipios de Córdoba vía Eprinsa (datos de 2022), Alcobendas (bloquea el acceso), Cáceres y Santa Cruz de Tenerife (portales que solo sirven HTML), L'Hospitalet y Región de Murcia Digital (recursos vacíos o caídos), Vigo (solo publica la agenda del día). Webs comerciales como Fever, entradas.com o Wikiloc no se raspan porque sus condiciones de uso lo prohíben.
 
 Muchos ayuntamientos publican su agenda con WordPress y el plugin «The Events Calendar», que expone una API pública. Si `https://<web>/wp-json/tribe/events/v1/events` devuelve `{"events": [...]}`, añadir ese municipio es una línea en `SITES` de `planes/src_municipios.py`. Revisadas sin esa API (noviembre de 2026): unas 330 webs de ayuntamientos y diputaciones, entre ellas las capitales de Castilla-La Mancha, Extremadura, Asturias, Cantabria, La Rioja, Baleares y Canarias.
 

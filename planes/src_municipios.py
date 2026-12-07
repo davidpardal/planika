@@ -6,9 +6,11 @@ Para añadir un municipio basta una línea en SITES; comprobar antes que
 https://<web>/wp-json/tribe/events/v1/events devuelve {"events": [...]}.
 """
 import html
+import re
+from datetime import date
 
 from .classify import classify
-from .util import event, http_json, iso, today
+from .util import event, http_json, iso, norm, today
 
 NAME = "Agendas municipales"
 HOME = "https://github.com/davidpardal/planika#fuentes"
@@ -24,10 +26,29 @@ SITES = [
     ("Ayuntamiento de Orihuela", "https://www.orihuela.es", "Orihuela", "03"),
     ("Teatro Chapí de Villena", "https://www.teatrochapi.com", "Villena", "03"),
     ("Ajuntament de Torrent", "https://www.torrent.es", "Torrent", "46"),
+    ("Ayuntamiento de Estepona", "https://www.estepona.es", "Estepona", "29"),
 ]
 SOURCE_NAMES = [s[0] for s in SITES]
 PER_PAGE = 50
 MAX_PAGES = 8
+# Algunas agendas municipales cuelgan también avisos (ayudas, plazos de inscripción, bases de concursos) y
+# programas de todo un curso: no son planes con fecha. Las exposiciones sí pueden durar hasta un año.
+MAX_SPAN, MAX_SPAN_EXPO = 180, 365
+_NOTICE = re.compile(r"^(subvenci|ayudas?\b|convocatoria|bases\b|abiert[oa]s? (el plazo|las? inscripci|la matricula)|"
+                     r"plazo de (inscripci|matricula|solicitud)|inscripciones abiertas)")
+
+
+def skip(title, cats, start, end):
+    """Avisos que no son planes y lo que dura más de medio año (salvo exposiciones)."""
+    t = norm(title)
+    if _NOTICE.search(t):
+        return True
+    try:
+        days = (date.fromisoformat(end[:10]) - date.fromisoformat(start[:10])).days
+    except ValueError:
+        return False
+    expo = "exposici" in t or "expo " in t + " " or any("exposici" in norm(c) for c in cats)
+    return days > (MAX_SPAN_EXPO if expo else MAX_SPAN)
 
 
 def parse(label, rows, city, code, home=""):
@@ -41,6 +62,8 @@ def parse(label, rows, city, code, home=""):
         start = str(r.get("start_date") or "")
         tm = "" if r.get("all_day") else start[11:16]
         title = html.unescape(str(r.get("title") or ""))
+        if skip(title, cats, start, str(r.get("end_date") or start)):
+            continue
         cost = html.unescape(str(r.get("cost") or ""))
         ev = event(
             label, r.get("global_id") or r.get("id"), title, start[:10], end=str(r.get("end_date") or "")[:10], time=tm,
