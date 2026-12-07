@@ -228,6 +228,7 @@
 "18|granada|centro federico garcia lorca": {"checked": "2026-11-27", "lat": 37.176632, "lon": -3.600897, "nombre": "Centro Federico García Lorca", "ok": true, "osm": "way/124069127", "q": "Centro Federico García Lorca", "tipo": "amenity=theatre"},
 "18|granada|crucero bajo del hospital real de granada": {"checked": "2026-11-27", "ok": false},
 "18|granada|edificio rey chico": {"checked": "2026-12-04", "ok": false},
+"18|granada|estadio municipal nuevo los carmenes": {"checked": "2026-12-07", "lat": 37.152891, "lon": -3.595894, "nombre": "Estadio Municipal Nuevo Los Cármenes", "ok": true, "osm": "way/123567646", "q": "Estadio Municipal Nuevo Los Cármenes", "tipo": "leisure=stadium"},
 "18|granada|museo arqueologico y etnologico de granada": {"checked": "2026-11-27", "lat": 37.178689, "lon": -3.591648, "nombre": "Museo Arqueológico y Etnológico de Granada", "ok": true, "osm": "node/13584658940", "q": "Museo Arqueológico y Etnológico de Granada", "tipo": "tourism=museum"},
 "18|granada|museo de bellas artes de granada": {"checked": "2026-11-27", "lat": 37.176929, "lon": -3.589678, "nombre": "Museo de Bellas Artes", "ok": true, "osm": "node/1351215450", "q": "Museo de Bellas Artes de Granada", "tipo": "tourism=museum"},
 "18|granada|palacio de congresos y exposiciones de granada": {"checked": "2026-11-27", "ok": false},
