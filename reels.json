@@ -2,6 +2,26 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-presentacion-de-la-nina-que-aprendio-a-no-necesi-5171f2.mp4",
+   "poster": "destacado-presentacion-de-la-nina-que-aprendio-a-no-necesi-5171f2.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2027-01-22",
+   "title": "Destacado: Presentación de «La niña que aprendió a no necesitar» — Saray Simón Arrieta (Salamanca)",
+   "caption": "⭐ Plan destacado en Salamanca: Presentación de «La niña que aprendió a no necesitar» — Saray Simón Arrieta\n\n🗓️ Viernes 22 de enero de 2027 · 19:00\n📍 Biblioteca Pública Casa de las Conchas · Salamanca\n🆓 Gratis\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Salamanca #PlanesSalamanca #QueHacerEnSalamanca #Talleres",
+   "sub": "693883895171f2"
+  },
+  {
+   "file": "destacado-presentacion-de-la-mujer-del-numero-17-saray-sim-553f58.mp4",
+   "poster": "destacado-presentacion-de-la-mujer-del-numero-17-saray-sim-553f58.jpg",
+   "kind": "destacado",
+   "made": "2026-12-07",
+   "until": "2027-01-19",
+   "title": "Destacado: Presentación de «La mujer del número 17» — Saray Simón Arrieta (Salamanca)",
+   "caption": "⭐ Plan destacado en Salamanca: Presentación de «La mujer del número 17» — Saray Simón Arrieta\n\n🗓️ Martes 19 de enero de 2027 · 19:00\n📍 Librería Santos Ochoa · Salamanca\n🆓 Gratis\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Salamanca #PlanesSalamanca #QueHacerEnSalamanca #Talleres",
+   "sub": "c922311f553f58"
+  },
+  {
    "file": "destacado-decoracion-con-globos-desde-cero-con-yidan-xu-1e1c5c.mp4",
    "poster": "destacado-decoracion-con-globos-desde-cero-con-yidan-xu-1e1c5c.jpg",
    "kind": "destacado",
