@@ -227,6 +227,10 @@ class TestArchitecture(unittest.TestCase):
             errors, stats = seo_check.check(tmp, SITE)
             self.assertEqual(errors, [])
             self.assertLessEqual(stats["depth_max"], 3)
+            for metric in ("missing_meta_description_pages", "short_meta_description_pages",
+                           "long_meta_description_pages", "duplicate_meta_description_groups",
+                           "titles_outside_30_70_chars"):
+                self.assertGreaterEqual(stats[metric], 0)
             prov = read(tmp, "p", "bizkaia.html")
             mes = "%s %d" % (publish._MESES[util.today().month - 1], util.today().year)
             # se busca «agenda bizkaia», «actividades bizkaia», «qué hacer en bizkaia hoy»
