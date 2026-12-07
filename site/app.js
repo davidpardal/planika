@@ -1450,6 +1450,12 @@
   function byPlanId(id) { return store.p.filter(function (p) { return p.id === id; })[0] || null; }
   function setActive(p) { plan = p; store.a = p ? p.id : ''; noteEdit = null; dayEdit = null; dayDup = null; }
   function planSize(p) { return p.i.length + p.o.length; }
+  // Lo que aún queda del plan: los planes de la agenda de hoy en adelante que siguen en la agenda y los planes propios de
+  // hoy en adelante. Es lo que cuenta el número de «Mi plan» en el menú de abajo: lo de días que ya pasaron y lo que ya
+  // no está en la agenda se sigue viendo en el plan (no se borra nada), pero no suma.
+  function planLeft(p) {
+    return p.i.filter(function (x) { return x[1] >= TODAY && BY_ID[x[0]]; }).length + p.o.filter(function (x) { return x.d >= TODAY; }).length;
+  }
   function planTitle(p) { return p.n || tr('Plan sin nombre'); }
   function planDays(p) {
     var d = {};
@@ -1497,7 +1503,8 @@
     $('planBarAllT').textContent = tr('Mis planes') + (full > 1 ? ' · ' + full : '');
     document.body.classList.toggle('has-plan', !!full);
     $('menuPlanCount').textContent = full ? String(full) : '';
-    $('tabPlanN').textContent = cur ? String(planSize(cur)) : full ? String(full) : '';  // menú inferior del móvil
+    var left = cur ? planLeft(cur) : 0;
+    $('tabPlanN').textContent = left ? String(left) : !cur && full ? String(full) : '';  // menú inferior del móvil: lo que queda
     return ok;
   }
   function has(p, id) { return p.i.some(function (x) { return x[0] === id; }); }
