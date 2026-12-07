@@ -1,0 +1,460 @@
+{
+ "clm": {
+  "n": 156,
+  "secs": 49,
+  "logs": [
+   "Agenda Cultural de Castilla-La Mancha: 156 planes de 188 tarjetas (32 sin fecha o descartados, 0 fichas sin respuesta)"
+  ],
+  "por_provincia": {
+   "Albacete": 55,
+   "Ciudad Real": 18,
+   "Cuenca": 6,
+   "Guadalajara": 28,
+   "Toledo": 49
+  },
+  "por_categoria": {
+   "expos": 15,
+   "infantil": 29,
+   "musica": 13,
+   "navidad": 7,
+   "escena": 50,
+   "cine": 7,
+   "gastro": 1,
+   "charlas": 27,
+   "deporte": 1,
+   "otros": 4,
+   "fiestas": 2
+  },
+  "con_hora": 137,
+  "con_coords": 139,
+  "ciudades": [
+   [
+    "Guadalajara",
+    22
+   ],
+   [
+    "Ciudad Real",
+    15
+   ],
+   [
+    "Toledo",
+    15
+   ],
+   [
+    "Albacete",
+    13
+   ],
+   [
+    "Illescas",
+    4
+   ],
+   [
+    "Fuentealbilla",
+    3
+   ],
+   [
+    "Elche de la Sierra",
+    2
+   ],
+   [
+    "Caudete",
+    2
+   ],
+   [
+    "Almansa",
+    2
+   ],
+   [
+    "Chinchilla de Monte-Aragón",
+    2
+   ],
+   [
+    "Bonillo (El)",
+    2
+   ],
+   [
+    "Bonete",
+    2
+   ],
+   [
+    "Villapalacios",
+    2
+   ],
+   [
+    "Cenizate",
+    2
+   ],
+   [
+    "Balazote",
+    2
+   ],
+   [
+    "Puertollano",
+    2
+   ],
+   [
+    "Bargas",
+    2
+   ],
+   [
+    "Mora",
+    2
+   ],
+   [
+    "San Martín de Pusa",
+    2
+   ],
+   [
+    "Villa de Don Fadrique (La)",
+    2
+   ],
+   [
+    "Tarazona de la Mancha",
+    1
+   ],
+   [
+    "Hellín",
+    1
+   ],
+   [
+    "Casas-Ibáñez",
+    1
+   ],
+   [
+    "Alcaraz",
+    1
+   ],
+   [
+    "Ossa de Montiel",
+    1
+   ]
+  ],
+  "muestra": [
+   {
+    "id": "7df448da7d55de",
+    "title": "LOS MARTES EN EL MUSEO. JOSÉ LUIS SÁNCHEZ (1926-2018). CENTENARIO DE UN ESCULTOR",
+    "description": "Se inicia nuevo ciclo de conferencias -LOS MARTES EN EL MUSEO- con JOSÉ LUIS SÁNCHEZ (1926-2018). CENTENARIO DE UN ESCULTOR dedicado a la obra artística de este autor nacido en Almansa (Albacete)",
+    "category": "expos",
+    "subtype": "Congresos y Conferencias",
+    "start": "2026-10-13",
+    "end": "2026-12-15",
+    "time": "",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Albacete",
+    "venue": "Museo de Albacete",
+    "address": "Parque Abelardo Sánchez s/n",
+    "lat": null,
+    "lon": null,
+    "price": "Actividad gratuita",
+    "free": true,
+    "url": "https://agendacultural.castillalamancha.es/los-martes-en-el-museo-jose-luis-sanchez-1926-2018-centenario-de-un-escultor",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": "Todos los públicos"
+   },
+   {
+    "id": "9e902134c641bb",
+    "title": "\"Juanita sin Miedo\" de Producciones Teatrales Castilla La Mancha",
+    "description": "Os invitamos a acompañar a Juanita mientras intenta descubrir lo que es el miedo. Juanita y Aretalajo, la hojalatera, tejerán su relación a través de las emocionantes aventuras que Aretalajo orquesta para «enseñarle el…",
+    "category": "infantil",
+    "subtype": "Música Red de Artes Escénicas y Música Teatro",
+    "start": "2026-12-08",
+    "end": "2026-12-08",
+    "time": "18:00",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Elche de la Sierra",
+    "venue": "Casa de la Cultura, Elche de la Sierra, Albacete",
+    "address": "Calle Calderón de la Barca, 6, 02430 Elche de la Sierra, Albacete",
+    "lat": 38.44803,
+    "lon": -2.04623,
+    "price": "",
+    "free": null,
+    "url": "https://agendacultural.castillalamancha.es/juanita-sin-miedo-de-producciones-teatrales-castilla-la-mancha-1",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": "Infantil"
+   },
+   {
+    "id": "bcba97ff5eff9c",
+    "title": "LATIDOS",
+    "description": "El recital plantea un viaje íntimo y profesional a través de la evolución musical del pianista albaceteño Pedro López Salas, reuniendo las obras clave que ha interpretado en algunos de los certámenes internacionales…",
+    "category": "musica",
+    "subtype": "Música",
+    "start": "2026-12-09",
+    "end": "2026-12-09",
+    "time": "20:00",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Albacete",
+    "venue": "Teatro Circo de Albacete",
+    "address": "Calle de Isaac Peral, 1, 02001 Albacete",
+    "lat": 38.99549,
+    "lon": -1.85449,
+    "price": "9 € Socios: 6 € Socios y estudiantes: 1 €",
+    "free": false,
+    "url": "https://agendacultural.castillalamancha.es/latidos",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": ""
+   },
+   {
+    "id": "99b91d6d0aae66",
+    "title": "Taller de postales navideñas",
+    "description": "Los días 9, 10, 15 y 17 tendrá lugar un taller de postales navideñas impartido por la artista Ana Navarro, en el que se darán lugar la caligrafía, la papiroflexia y otras expresiones artísticas.",
+    "category": "navidad",
+    "subtype": "",
+    "start": "2026-12-09",
+    "end": "2026-12-17",
+    "time": "",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Albacete",
+    "venue": "Colección Museográfica de la Infancia Juan Peralta (Museo del Niño)",
+    "address": "C/Amparo, 14, Albacete",
+    "lat": null,
+    "lon": null,
+    "price": "50 euros (material incluido) no socios/as de AMUNI.",
+    "free": false,
+    "url": "https://agendacultural.castillalamancha.es/taller-de-postales-navidenas",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": "Adultos"
+   },
+   {
+    "id": "bacb3fab668c4c",
+    "title": "Camerata Broadway en Navidad",
+    "description": "Camerata Broadway en Navidad es una producción sinfónica especialmente concebida para cele-brar estas fechas a través de la música, el teatro y las grandes melodías del repertorio musical.",
+    "category": "musica",
+    "subtype": "Música",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "time": "20:00",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Albacete",
+    "venue": "Teatro Circo de Albacete",
+    "address": "Calle de Isaac Peral, 1, 02001 Albacete",
+    "lat": 38.99573,
+    "lon": -1.85453,
+    "price": "Zona A: 20 € Zona B: 18 €",
+    "free": false,
+    "url": "https://agendacultural.castillalamancha.es/camerata-broadway-en-navidad",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": ""
+   },
+   {
+    "id": "6426a962fab05d",
+    "title": "\"Insectus\" de la Compañía Telón Corto by Matel Cultura",
+    "description": "\"Insectus” narra las aventuras y desventuras de dos familias de insectos: las hormigas y las mariquitas. Al viejo hormiguero abandonado llegan una familia de hormigas y otra de mariquitas.",
+    "category": "infantil",
+    "subtype": "Red de Artes Escénicas y Música Teatro",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "time": "12:00",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Tarazona de la Mancha",
+    "venue": "Teatro Cine Sanchiz, Tarazona de La Mancha, Albacete",
+    "address": "Calle Canalejas, 25, 02100 Tarazona de La Mancha, Albacete",
+    "lat": 39.26489,
+    "lon": -1.91292,
+    "price": "",
+    "free": null,
+    "url": "https://agendacultural.castillalamancha.es/insectus-de-la-compania-telon-corto-matel-cultura",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": "Infantil"
+   },
+   {
+    "id": "2ed91697e9f4af",
+    "title": "Tempestad y Redención",
+    "description": "La Banda Sinfónica del CSMCLM presenta un programa de una gran intensidad emocional, estructurado como un viaje desde la tormenta hacia la luz.",
+    "category": "musica",
+    "subtype": "Música",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "time": "19:30",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Albacete",
+    "venue": "Teatro Circo de Albacete",
+    "address": "Calle de Isaac Peral, 1, 02001 Albacete",
+    "lat": 38.99566,
+    "lon": -1.85455,
+    "price": "Entrada libre",
+    "free": true,
+    "url": "https://agendacultural.castillalamancha.es/tempestad-y-redencion",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": ""
+   },
+   {
+    "id": "ec32238a0a6818",
+    "title": "\"The Tenor´s Dream\" del Grupo ATV Music",
+    "description": "RIO VOCAL DE ESTILO POP OPERÍSTICO FORMADO POR LOS TENORES VICTOR MARTÍN,ALBERTO FRIAS Y VICTOR DE LAS HERAS TRIO MUSICAL DE POP OPERISTICO QUE APORTA FRESCURA A LOS GRANDES HITS DE TODOS LOS TIEMPOS EMBELLECIDOS CON…",
+    "category": "escena",
+    "subtype": "Música Red de Artes Escénicas y Música",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "time": "21:00",
+    "province": "Albacete",
+    "province_code": "02",
+    "ccaa": "Castilla-La Mancha",
+    "city": "Caudete",
+    "venue": "Auditorio Municipal, Caudete, Albacete",
+    "address": "Calle de las Eras, 33, 02660 Caudete, Albacete",
+    "lat": 38.707,
+    "lon": -0.98824,
+    "price": "",
+    "free": null,
+    "url": "https://agendacultural.castillalamancha.es/tenors-dream-del-grupo-atv-music-0",
+    "tickets_url": "",
+    "image": "",
+    "source": "Agenda Cultural de Castilla-La Mancha",
+    "audience": "Todos los públicos"
+   }
+  ]
+ },
+ "estepona": {
+  "n": 20,
+  "muestra": [
+   [
+    "SUBVENCIONES PARA FORMACIÓN DE JÓVENES",
+    "2026-07-02",
+    "2026-12-31",
+    "charlas"
+   ],
+   [
+    "SENDERISMO ESCOLAR 2026/2027",
+    "2026-09-18",
+    "2027-09-18",
+    "deporte"
+   ],
+   [
+    "CONCURSOS DE NAVIDAD 2026",
+    "2026-11-10",
+    "2026-12-10",
+    "navidad"
+   ],
+   [
+    "EXPO PINTURAS \"GEOMETRIA Y TRANSICIONES CROMATICAS\" DE MARTINA BERTI",
+    "2026-11-19",
+    "2026-12-09",
+    "expos"
+   ],
+   [
+    "Campaña benéfica ‘Ningún Niño sin Juguete’ 2026",
+    "2026-11-24",
+    "2026-12-11",
+    "fiestas"
+   ],
+   [
+    "Muestra Pictórica \"Reflejos en el agua\" de Mónica Aveni",
+    "2026-11-26",
+    "2026-12-16",
+    "expos"
+   ],
+   [
+    "Programa de Actividades Culturales y de Ocio para Navidad",
+    "2026-12-01",
+    "2027-01-05",
+    "navidad"
+   ],
+   [
+    "Taller Infantil y Familiar de Pintura de Bolas Navideñas",
+    "2026-12-05",
+    "2026-12-07",
+    "infantil"
+   ],
+   [
+    "La compañía Imperial Heritage Ballet presenta ‘El Cascanueces’ en el Teatro Auditorio Felipe VI",
+    "2026-12-07",
+    "2026-12-07",
+    "escena"
+   ],
+   [
+    "EXPO PICTORICA \"ANDALUCIA Y EL MAR\" DE LAURA PORPORATTO",
+    "2026-12-10",
+    "2027-01-11",
+    "expos"
+   ],
+   [
+    "VISITA CULTURAL A MÁLAGA",
+    "2026-12-12",
+    "2026-12-12",
+    "otros"
+   ],
+   [
+    "Jornadas de divulgación astronómica en Planetario portátil",
+    "2026-12-12",
+    "2026-12-13",
+    "naturaleza"
+   ],
+   [
+    "Taller de Dibujo \"Pintando la Navidad\"",
+    "2026-12-12",
+    "2026-12-12",
+    "navidad"
+   ],
+   [
+    "Abiertas las inscripciones para el tradicional Torneo de Navidad 2026 de la Escuela Deportiva Municipal de Ajedrez",
+    "2026-12-14",
+    "2026-12-18",
+    "navidad"
+   ],
+   [
+    "PROGRAMACION OTOÑO 2026 - BIBLIOTECA DE CULTURAS CONTEMPORANEAS",
+    "2026-12-16",
+    "2026-12-16",
+    "charlas"
+   ],
+   [
+    "\"La Memoria en Colores\" Expo Benéfica",
+    "2026-12-17",
+    "2027-01-11",
+    "expos"
+   ],
+   [
+    "Jornadas Abiertas \"Salud mamaria sin miedo\"",
+    "2026-12-18",
+    "2026-12-18",
+    "charlas"
+   ],
+   [
+    "PROGRAMACION OTOÑO 2026 - BIBLIOTECA DE CULTURAS CONTEMPORANEAS",
+    "2026-12-18",
+    "2026-12-18",
+    "charlas"
+   ],
+   [
+    "Musical \"Navidad En-Cantada\"",
+    "2026-12-29",
+    "2026-12-29",
+    "escena"
+   ],
+   [
+    "Concierto Extraordinario de Año Nuevo",
+    "2027-01-04",
+    "2027-01-04",
+    "escena"
+   ]
+  ]
+ }
+}
