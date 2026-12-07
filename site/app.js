@@ -548,9 +548,9 @@
       }, function () { /* sin permisos: se sabe al pedirla */ });
     } catch (x) { /* navegador antiguo */ }
   }
-  // Menú inferior del móvil: qué pestaña está activa (mapa, solo guardados o explorar)
+  // Menú inferior del móvil: qué pestaña está activa (calendario, solo guardados o explorar; el mapa va con explorar)
   function syncTabs() {
-    var on = state.view === 'map' ? 'map' : state.favs ? 'favs' : 'explore';
+    var on = state.view === 'cal' ? 'cal' : state.favs ? 'favs' : 'explore';
     document.querySelectorAll('#planBar [data-tab]').forEach(function (b) {
       if (b.dataset.tab === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -1232,7 +1232,7 @@
       if (state.view !== 'list') setView('list'); else refresh();
       window.scrollTo({ top: 0, behavior: 'smooth' }); return;
     }
-    if (key === 'map') { setView('map'); to = 'mapView'; }
+    if (key === 'cal') { setView('cal'); to = 'calendar'; }
     if (key === 'favs') {
       if (!favSet.size) { toast(tr('Aún no tienes guardados: pulsa ☆ en un plan')); return; }
       state.favs = true; $('favs').checked = true; setView('list'); to = 'list';

@@ -137,19 +137,19 @@ def main():
             check(gap >= 0, "la barra de Mi plan no tapa el final de la página (margen %d px)" % gap)
             ctx.close()
 
-            # ---- menú inferior del móvil: Explorar, Mapa, Hazme plan, Guardados y Mi plan
+            # ---- menú inferior del móvil: Explorar, Calendario, Hazme plan, Guardados y Mi plan
             ctx, pg = new_page()
             ready(pg)
             tabs = pg.eval_on_selector_all("#planBar [data-tab], #planPill", "bs => bs.filter(b => b.offsetParent).map(b => b.dataset.tab || 'plan')")
             labels = pg.eval_on_selector_all("#planBar .tb-l", "ls => ls.filter(l => l.offsetParent).map(l => l.textContent.trim())")
-            check(tabs == ["explore", "map", "hazme", "favs", "plan"] and labels == ["Explorar", "Mapa", "Hazme plan", "Guardados", "Mi plan"],
+            check(tabs == ["explore", "cal", "hazme", "favs", "plan"] and labels == ["Explorar", "Calendario", "Hazme plan", "Guardados", "Mi plan"],
                   "menú inferior con cinco botones en orden: %s" % labels)
             check(pg.get_attribute("#planBar [data-tab='explore']", "aria-current") == "page", "al entrar, «Explorar» está marcado")
             fab = pg.eval_on_selector("#planBar .tb-fab", "f => { const r = f.getBoundingClientRect(); return [r.width, r.top]; }")
             bar = pg.eval_on_selector("#planBar", "b => b.getBoundingClientRect().top")
             check(fab[0] >= 54 and fab[1] < bar, "«Hazme plan» es el botón grande del centro y sobresale de la barra")
-            pg.click("#planBar [data-tab='map']"); pg.wait_for_timeout(500)
-            check(pg.is_visible("#mapView") and pg.get_attribute("#planBar [data-tab='map']", "aria-current") == "page", "«Mapa» abre el mapa y queda marcado")
+            pg.click("#planBar [data-tab='cal']"); pg.wait_for_timeout(500)
+            check(pg.is_visible("#calendar") and pg.get_attribute("#planBar [data-tab='cal']", "aria-current") == "page", "«Calendario» abre el calendario y queda marcado")
             pg.click("#planBar [data-tab='favs']"); pg.wait_for_timeout(400)
             check(pg.is_visible(".toast") and "pulsa ☆" in pg.inner_text(".toast"), "«Guardados» sin favoritos explica cómo guardar")
             pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(500)
@@ -327,7 +327,7 @@ def main():
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(900)
             dists = pg.eval_on_selector_all("#list .card .badge.dist", "b => b.map(x => parseFloat(x.textContent.replace(/[^0-9.,]/g, '').replace(',', '.')))")
             check(dists and dists == sorted(dists), "«Cerca de mí»: la lista, de más cerca a más lejos (%s)" % dists[:5])
-            pg.click("#planBar [data-tab='map']"); pg.wait_for_timeout(500)
+            pg.click("#view [data-view='map']"); pg.wait_for_timeout(500)
             check(pg.is_visible("#mapView") and pg.get_attribute("#nearLine", "data-geo") == "on", "el mapa se abre con la ubicación activa")
             pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(400)
             pg.click("#goGrid [data-go='hazme']"); pg.wait_for_timeout(400)

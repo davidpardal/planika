@@ -539,7 +539,7 @@ body.menu-open { overflow: hidden; }
 .pb-all-i { font-size: 20px; }
 @media (min-width: 700px) { .plan-bar { justify-content: center; } .pb-main { flex: 0 1 480px; } }
 body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-/* ---------- Menú inferior (móvil): Explorar, Mapa, Hazme plan (botón central elevado), Guardados y Mi plan.
+/* ---------- Menú inferior (móvil): Explorar, Calendario, Hazme plan (botón central elevado), Guardados y Mi plan.
    Es la misma barra #planBar: en el ordenador solo se ven «Mi plan» y «Mis planes» */
 .plan-bar .tb, .pb-tab, .plan-bar .tb-badge { display: none; }
 @media (max-width: 899px) {
@@ -558,8 +558,9 @@ body.has-bar { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   .plan-bar .tb[aria-current="page"] .tb-l { font-weight: 900; }
   .plan-bar .tb:focus-visible, .plan-bar .pb-main:focus-visible { outline: 3px solid var(--hot); outline-offset: -2px; }
   .tb-l { white-space: nowrap; }
-  /* Pantallas de 320-359 px: las cinco etiquetas caben sin pisarse («Hazme plan» y «Guardados») */
-  @media (max-width: 359px) { .plan-bar .tb, .plan-bar .pb-main { font-size: 10px; letter-spacing: -.02em; } }
+  /* Pantallas estrechas: las cinco etiquetas caben sin pisarse («Calendario», «Hazme plan» y «Guardados») */
+  @media (max-width: 389px) { .plan-bar .tb, .plan-bar .pb-main { font-size: 10.5px; letter-spacing: -.02em; } }
+  @media (max-width: 359px) { .plan-bar .tb, .plan-bar .pb-main { font-size: 10px; letter-spacing: -.03em; } }
   .plan-bar .tb-hazme { margin-top: -26px; }
   .tb-fab { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 27px; background-color: var(--hot);
             border: var(--b); box-shadow: 3px 3px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease;
