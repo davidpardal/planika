@@ -362,7 +362,7 @@
    },
    {
     "date": "2026-12-07",
-    "count": 3299,
+    "count": 3321,
     "error": ""
    }
   ],
@@ -484,7 +484,7 @@
    },
    {
     "date": "2026-12-07",
-    "count": 1176,
+    "count": 1187,
     "error": ""
    }
   ],
@@ -2428,8 +2428,8 @@
    },
    {
     "date": "2026-12-07",
-    "count": 7,
-    "error": ""
+    "count": 3,
+    "error": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.vitoria-gasteiz.org/wb021/was/rssAction.do?idioma=es&accion"
    }
   ],
   "deporte_pro": [
@@ -2729,7 +2729,7 @@
    },
    {
     "date": "2026-12-07",
-    "count": 14,
+    "count": 15,
     "error": ""
    }
   ],
@@ -3044,9 +3044,10 @@
    }
   ]
  },
- "updated_at": "2026-12-07T11:34",
+ "updated_at": "2026-12-07T16:23",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-07",
-  "OpenAgenda Toulouse: 26 eventos, un 61% menos que los últimos días (66)"
+  "OpenAgenda Toulouse: 26 eventos, un 61% menos que los últimos días (66)",
+  "Ayuntamiento de Vitoria-Gasteiz: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-07"
  ]
 }
