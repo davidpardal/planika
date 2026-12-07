@@ -14,11 +14,12 @@ import re
 import sys
 import tempfile
 import threading
+from datetime import date, timedelta
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from agenda_fixture import build_agenda_site, build_portada_site, seed_script  # noqa: E402
+from agenda_fixture import build_agenda_site, build_portada_site, days, seed_script  # noqa: E402
 from e2e_cuentas import free_port  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
@@ -52,7 +53,8 @@ def first_int(text):
 def main():
     tmp = tempfile.mkdtemp()
     site = os.path.join(tmp, "site")
-    build_agenda_site(site)
+    ids = build_agenda_site(site)
+    d0 = days()[0]
     site2 = os.path.join(tmp, "site2")
     ids2 = build_portada_site(site2)
 
@@ -159,6 +161,16 @@ def main():
             if pg.locator("#pickDlg[open]").count():
                 pg.locator("#pickList button").first.click(); pg.wait_for_timeout(300)
             check(pg.inner_text("#tabPlanN") == "1", "el número de «Mi plan» cuenta los planes del plan (%s)" % pg.inner_text("#tabPlanN"))
+            # Lo de días que ya pasaron y lo que ya no está en la agenda se ve en el plan, pero no suma en el número
+            ayer = (date.today() - timedelta(days=1)).isoformat()
+            store = {"a": "p9", "p": [{"id": "p9", "n": "Mi sábado", "o": [{"d": ayer, "t": "10:00", "x": "Desayuno"}],
+                                       "i": [[ids["concierto"], d0], [ids["mercado"], ayer], ["evento-que-ya-no-esta", d0]]}]}
+            ctx2, pg2 = new_page(init=["localStorage.setItem('planika_plans', %s);" % json.dumps(json.dumps(store))])
+            ready(pg2)
+            n_rows = len(pg2.evaluate("JSON.parse(localStorage.getItem('planika_plans')).p[0].i"))
+            check(pg2.inner_text("#tabPlanN") == "1" and n_rows == 3,
+                  "«Mi plan» cuenta solo lo que queda: 1, aunque el plan guarde también lo de ayer y uno que ya no está (%s)" % pg2.inner_text("#tabPlanN"))
+            ctx2.close()
             pg.click("#planPill"); pg.wait_for_timeout(400)
             check(pg.evaluate("document.getElementById('planDlg').open"), "«Mi plan» abre tu plan")
             pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
