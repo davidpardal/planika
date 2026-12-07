@@ -14,6 +14,7 @@ except ImportError:  # pragma: no cover - Python < 3.9
 
 from . import seo, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
+from .marca import evbrand
 from .util import SMALL_WORDS, clean_title, country, display_title, is_permanent, iso, norm, series_split, today
 
 SITE_URL = (os.environ.get("PLANIKA_SITE_URL") or "https://planikaapp.com").rstrip("/")
@@ -459,7 +460,7 @@ _EVENT_PAGE = """<!doctype html>
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
-<header class="hero evhero"><div class="wrap"><a class="evbrand" href="../">Planika</a>
+<header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
 <p class="tagline">%(cat)s en %(province)s</p></div></header>
 <main class="wrap">
 %(crumbs)s
@@ -701,7 +702,7 @@ _GONE_PAGE = """<!doctype html>
 <link rel="stylesheet" href="../styles.css"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 %(analytics)s
 </head><body>
-<header class="hero evhero"><div class="wrap"><a class="evbrand" href="../">Planika</a>
+<header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
 <p class="tagline">%(cat)s en %(province)s</p></div></header>
 <main class="wrap">
 <article class="card evpage"><div class="body">

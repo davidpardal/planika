@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import seo, static
 from .classify import CATEGORIES
+from .marca import brand
 from .util import country, display_title, is_permanent, iso, norm
 
 SITE_URL = static.SITE_URL
@@ -263,7 +264,7 @@ _PAGE = """<!doctype html>
 <link rel="alternate" type="application/rss+xml" title="Planika · Boletín «Planes del finde»" href="/feeds/boletin.xml">
 %(analytics)s
 </head><body>
-<header class="hero"><div class="wrap"><div class="brand"><a href="/" style="text-decoration:none;color:inherit"><span class="brandname">Planika</span></a></div>
+<header class="hero"><div class="wrap">""" + brand("/") + """
 <h1 class="tagline">%(h1)s</h1>
 <p class="lead">%(lead)s</p>
 <p class="meta">%(signup)s<a class="btn" href="/planes-este-fin-de-semana.html">Todos los planes del finde</a></p></div></header>
