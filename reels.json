@@ -2,6 +2,14 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "reel-publica-tu-evento-gratis-lanzamiento.mp4",
+   "poster": "reel-publica-tu-evento-gratis-lanzamiento.jpg",
+   "title": "¿Organizas algo? Publícalo gratis (lanzamiento)",
+   "kind": "explicacion",
+   "made": "2026-12-07",
+   "caption": "📣 ¿Organizas algo? Publícalo GRATIS en Planika 👇\n\nConciertos, teatro, ferias y talleres con fecha… o tu local abierto todo el año: escape rooms, parques de bolas, bodegas, spas y aventura.\n\n1️⃣ Rellenas el formulario, sin registrarte\n2️⃣ Lo revisamos a mano\n3️⃣ Publicado en 24–48 h en tu provincia y tu ciudad\n\n⭐ Y por el lanzamiento, destacarlo también es gratis: sale arriba en tu provincia y tu tipo de plan, con botón de entradas, un reel como este para Instagram y, al terminar, cuántas veces salió en Google y cuántos clics tuvo.\n\n👉 planikaapp.com → «Publica tu evento»\n\n#Organizadores #Eventos #EscapeRoom #PlanesConNiños #PublicaTuEvento #Planika"
+  },
+  {
    "file": "destacado-presentacion-de-la-nina-que-aprendio-a-no-necesi-5171f2.mp4",
    "poster": "destacado-presentacion-de-la-nina-que-aprendio-a-no-necesi-5171f2.jpg",
    "kind": "destacado",
