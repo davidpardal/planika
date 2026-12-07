@@ -2,23 +2,23 @@ name: Sondeo de fuentes (temporal)
 on:
   push:
     branches: [sondeo-fuentes]
-    paths: [tools/sondeo_fuentes.py, .github/workflows/sondeo.yml]
+    paths: [tools/sondeo_fuentes.py, .github/workflows/sondeo.yml, planes/src_clm.py]
 permissions:
   contents: write
 jobs:
   sondeo:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests
+      - run: pip install -q -r requirements.txt
       - run: python3 tools/sondeo_fuentes.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sondeo sondeo.json
-          git commit -m "Resultado del sondeo 2"
+          git commit -m "Resultado del sondeo 3"
           git push

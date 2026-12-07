@@ -24,6 +24,7 @@ SITES = [
     ("Ayuntamiento de Orihuela", "https://www.orihuela.es", "Orihuela", "03"),
     ("Teatro Chapí de Villena", "https://www.teatrochapi.com", "Villena", "03"),
     ("Ajuntament de Torrent", "https://www.torrent.es", "Torrent", "46"),
+    ("Ayuntamiento de Estepona", "https://www.estepona.es", "Estepona", "29"),
 ]
 SOURCE_NAMES = [s[0] for s in SITES]
 PER_PAGE = 50
