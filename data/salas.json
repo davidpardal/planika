@@ -65,6 +65,7 @@
 "01|vitoria gasteiz|fundacion sancho el sabio": {"checked": "2026-11-21", "lat": 42.860411, "lon": -2.659369, "nombre": "Fundación Sancho el Sabio", "ok": true, "osm": "way/81102768", "q": "Fundación Sancho el Sabio", "tipo": "amenity=library"},
 "01|vitoria gasteiz|galeria ftg": {"checked": "2026-11-21", "ok": false},
 "01|vitoria gasteiz|helldorado": {"checked": "2026-11-21", "ok": false},
+"01|vitoria gasteiz|kolectivo monstrenko": {"checked": "2026-12-07", "ok": false},
 "01|vitoria gasteiz|labe gazte laborategia": {"checked": "2026-11-21", "ok": false},
 "01|vitoria gasteiz|le coup": {"checked": "2026-11-21", "lat": 42.849872, "lon": -2.680158, "nombre": "Le Coup", "ok": true, "osm": "node/568287993", "q": "Le Coup", "tipo": "amenity=nightclub"},
 "01|vitoria gasteiz|mendizabala": {"checked": "2026-11-21", "ok": false},
