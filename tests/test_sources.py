@@ -588,3 +588,105 @@ class TestAgendaCulturalAndalucia(unittest.TestCase):
     def test_registered(self):
         import fetch_events
         self.assertIn("aaiicc", fetch_events.SOURCES)
+
+
+class TestCastillaLaMancha(unittest.TestCase):
+    """Listado y ficha de la Agenda Cultural de Castilla-La Mancha (HTML de Drupal, recortado)."""
+
+    @staticmethod
+    def card(nid, path, city, when):
+        return ('<article data-history-node-id="%s" about="%s" class="node node--type-actividad node--view-mode-teaser clearfix">'
+                '<a class="article__link" href="%s"><div class="field field--name-field-localidad-actividad field--type-entity-reference '
+                'field--label-hidden field__item">%s</div>\n</div>\n<div class="field field--name-field-fecha-actividad field--type-daterange '
+                'field--label-hidden field__items"><div class="field__item">%s</div>\n</div>\n</div></a></article>') % (nid, path, path, city, when)
+
+    def listing(self, next_page=True):
+        head = '<article data-history-node-id="7564" about="/toledo" class="node node--type-page clearfix"></article>'
+        cards = (self.card("13177", "/xv-festival-de-cortos-de-tembleque", "Tembleque", "11-12-2026 a 12-12-2026")
+                 + self.card("13049", "/marina-producciones-la-folia", "Toledo (capital)", "12-12-2026")
+                 + self.card("7801", "/museo-de-santa-cruz-toledo", "Toledo (capital)", "Actividad permanente"))
+        return head + cards + ('<a href="?page=1">Siguiente</a>' if next_page else "")
+
+    DETAIL = (
+        '<meta name="description" content="Recital del pianista Mart&iacute;n Garc&iacute;a." />'
+        '<div class="field field--name-field-tipo-actividad field--type-entity-reference field--label-hidden field__items">'
+        '<div class="field__item">Música</div>\n</div>\n</div>'
+        '<h1 class="article__title">Recital de piano: Martín García</h1>'
+        '<div class="field field--name-field-fecha-actividad field--type-daterange field--label-hidden field__items">'
+        '<div class="field__item">01 de Diciembre de 2026</div>\n</div>\n</div>'
+        '<div class="field field--name-field-localidad-actividad field--type-entity-reference field--label-inline">'
+        '<div class="field__label">Localidad</div><div class="field__item">Albacete (capital)</div>\n</div>\n</div>'
+        '<div class="field field--name-field-lugar-actividad field--type-string field--label-inline">'
+        '<div class="field__label">Lugar</div><div class="field__item">Teatro Circo de Albacete, Albacete</div>\n</div>\n</div>'
+        '<div class="field field--name-field-direccion-actividad field--type-string field--label-hidden field__item">'
+        'Calle de Isaac Peral, 1, 02001 Albacete</div>\n</div>'
+        '<div class="field field--name-field-horario2-actividad field--type-string-long field--label-hidden field__item">20:00 horas</div>\n</div>'
+        '<div class="field field--name-field-precio2-actividad field--type-string-long field--label-inline">'
+        '<div class="field__label">Precio</div><div class="field__item">Entrada general: 8 euros</div>\n</div>\n</div>'
+        '<script type="application/json" data-drupal-selector="drupal-settings-json">'
+        '{"leaflet": {"leaflet-map-node-actividad-12423-field-geofield": {"features": [{"type": "point", "lat": 38.995609, "lon": -1.854573}]}}}'
+        '</script>')
+
+    def test_cards(self):
+        from planes import src_clm as c
+        cards = c.parse_cards(self.listing())
+        # la cabecera de la provincia no es un plan; la actividad permanente sale sin fecha
+        self.assertEqual([x["nid"] for x in cards], ["13177", "13049", "7801"])
+        self.assertEqual((cards[0]["start"], cards[0]["end"], cards[0]["city"]), ("2026-12-11", "2026-12-12", "Tembleque"))
+        self.assertEqual(cards[1]["city"], "Toledo")
+        self.assertEqual((cards[2]["start"], cards[2]["end"]), (None, None))
+        self.assertTrue(c.has_next(self.listing(), 0))
+        self.assertFalse(c.has_next(self.listing(next_page=False), 0))
+
+    def test_detail(self):
+        from planes import src_clm as c
+        d = c.parse_detail(self.DETAIL)
+        self.assertEqual((d["title"], d["city"], d["venue"], d["address"]),
+                         ("Recital de piano: Martín García", "Albacete", "Teatro Circo de Albacete", "Calle de Isaac Peral, 1, 02001 Albacete"))
+        self.assertEqual((d["price"], d["type"], d["lat"], d["lon"]), ("8 euros", "Música", 38.995609, -1.854573))
+        card = {"nid": "12423", "path": "/recital-de-piano-martin-garcia", "city": "Albacete", "start": "2026-12-01", "end": "2026-12-01"}
+        ev = c.to_event(card, d, "02")
+        self.assertEqual((ev["start"], ev["time"], ev["category"], ev["province"], ev["city"]),
+                         ("2026-12-01", "20:00", "musica", "Albacete", "Albacete"))
+        self.assertEqual(ev["url"], "https://agendacultural.castillalamancha.es/recital-de-piano-martin-garcia")
+        self.assertEqual(ev["image"], "")  # sin imágenes hasta confirmar que se pueden reutilizar
+
+    def test_skip(self):
+        from planes import src_clm as c
+        self.assertTrue(c.skip("Museo de Santa Cruz", "", None, None))  # actividad permanente
+        self.assertTrue(c.skip("Teatro escolar en inglés", "Teatro", "2026-12-10", "2026-12-10"))
+        self.assertTrue(c.skip("Curso de pintura", "Talleres", "2026-10-01", "2027-06-30"))
+        self.assertFalse(c.skip("Toledo romántico", "Exposiciones", "2026-12-04", "2027-02-28"))
+        self.assertEqual(c.dates("04-12-2026 a 28-02-2027"), ("2026-12-04", "2027-02-28"))
+
+    def test_fetch(self):
+        from unittest import mock
+        from planes import src_clm as c
+
+        def fake(url, **kw):
+            if url.endswith("?page=1"):
+                return self.listing(next_page=False).replace("13177", "13178").replace("tembleque\"", "tembleque-2\"")
+            if any(url.endswith("/" + s) for s, _ in c.PROVINCES):
+                return self.listing()
+            return self.DETAIL
+        logs = []
+        with mock.patch.object(c, "http_text", fake), mock.patch.object(c, "PAUSE", 0):
+            evs = c.fetch(logs.append)
+        # 3 rutas con fecha distintas en las 5 provincias (la permanente ni se abre)
+        self.assertEqual(len(evs), 3)
+        self.assertIn("planes de", logs[-1])
+
+    def test_registered(self):
+        import fetch_events
+        self.assertIn("clm", fetch_events.SOURCES)
+
+
+class TestMunicipiosAvisos(unittest.TestCase):
+    def test_skip_notices_and_long_spans(self):
+        from planes import src_municipios as m
+        self.assertTrue(m.skip("SUBVENCIONES PARA FORMACIÓN DE JÓVENES", [], "2026-07-02 00:00:00", "2026-12-31 23:59:59"))
+        self.assertTrue(m.skip("Abiertas las inscripciones para el Torneo de Navidad", [], "2026-12-14", "2026-12-18"))
+        self.assertTrue(m.skip("Senderismo escolar 2026/2027", [], "2026-09-18", "2027-09-18"))  # todo un curso
+        self.assertFalse(m.skip("Expo pictórica «Andalucía y el mar»", [], "2026-12-10", "2027-01-11"))
+        self.assertFalse(m.skip("Colección permanente", ["Exposiciones"], "2026-03-01", "2027-02-01"))
+        self.assertFalse(m.skip("El Cascanueces", ["Teatro"], "2026-12-07 19:00:00", "2026-12-07 21:00:00"))
