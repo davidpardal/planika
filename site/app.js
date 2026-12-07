@@ -763,35 +763,19 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
-  // Fila «⭐ Destacados»: primero los destacados de organizadores que encajan con los filtros (aprobados en el panel,
-  // con su etiqueta «⭐ Destacado»), y después, hasta 10, la selección automática de rank.js: fichas completas
-  // (nota >= 5) de los próximos 7 días (o de las fechas elegidas), del país de la agenda en la portada general y
-  // variadas (fuente, ciudad, provincia, serie, tipo). Sin etiqueta: no son destacados de pago. Con pocos resultados
-  // (menos de 16) no hay selección automática: la lista ya se ve entera.
-  var FEAT_N = 10, FEAT_MIN = 16;
-  function featuredPicks(list) {
-    var ft = list.filter(function (e) { return e.ft; });
-    if (!RANK) return ft;
-    var ctx = rankCtx();
-    if (ft.length > 1) ft = ranked(ft, ctx);
-    if (ft.length >= FEAT_N || list.length < FEAT_MIN) return ft;
-    var horizon = state.from || state.to || state.days.length ? '' : addDays(TODAY, 6), items = [];
-    list.forEach(function (e) {
-      if (e.ft || isPermanent(e)) return;
-      var day = !state.geo && e._rk ? e._rk.day : sortKey(e).slice(0, 10);  // sorted() acaba de calcular el día
-      if (!horizon || day <= horizon) items.push(rankItem(e, day));
-    });
-    return ft.concat(RANK.pick(items, ctx, FEAT_N - ft.length).map(function (it) { return it.e; }));
-  }
+  // Fila «⭐ Destacados» encima de la lista: solo los destacados aprobados de pago que encajan con los filtros (aprobados
+  // en el panel: los 20 primeros del lanzamiento y los que eligen destacado), en orden de fecha, deslizando de lado.
+  // Sin ninguno, la fila no sale.
   function renderFeatured(list) {
     var box = $('featured');
     if (!box) return;
-    var all = state.view === 'list' && !state.favs && !state.planOnly ? featuredPicks(list) : [];
-    if (!all.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
-    need(all);
-    $('featTrack').innerHTML = all.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
+    var ft = state.view === 'list' ? list.filter(function (e) { return e.ft; }) : [];
+    if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
+    ft = ft.map(function (e) { return [sortKey(e), e]; }).sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; }).map(function (x) { return x[1]; });
+    need(ft);
+    $('featTrack').innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
     $('featTrack').scrollLeft = 0;
-    $('featN').textContent = all.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(all.length) });
+    $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
     box.hidden = false;
     featNav();
   }

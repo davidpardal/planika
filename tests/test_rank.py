@@ -123,23 +123,6 @@ class TestOrder(unittest.TestCase):
         es = ev(2, description="", image="")
         self.assertEqual(rank.order(items_for([es, fr]), {"country": "", "national": False})[0]["id"], fr["id"])
 
-    def test_pick(self):
-        tomorrow = (date.fromisoformat(T0) + timedelta(days=1)).isoformat()
-        evs = ([ev(i, source="Ajuntament de Barcelona", city="Barcelona", province_code="08") for i in range(12)]
-               + [ev(100 + i, date=tomorrow) for i in range(8)]
-               + [ev(200, description="", image="", time=""),  # nota 6: entra; con 4 no
-                  ev(201, description="", image="", time="", price="", lat=None, lon=None),
-                  ev(202, province_code="FR31", city="Toulouse", title_es="Plan de fuera")])
-        ctx = {"country": "ES", "national": True, "today": T0, "tomorrow": tomorrow}
-        picks = rank.pick(items_for(evs), ctx, 10)
-        ids = {p["id"] for p in picks}
-        self.assertEqual(len(picks), 10)
-        self.assertNotIn(evs[-2]["id"], ids)  # ficha incompleta
-        self.assertNotIn(evs[-1]["id"], ids)  # de fuera en la portada general
-        self.assertLessEqual(sum(1 for p in picks if p["src"] == "Ajuntament de Barcelona"), 2)
-        self.assertLessEqual(sum(1 for p in picks if p["day"] == T0), 3)
-        self.assertEqual(picks[0]["day"], T0)
-
 
 class TestPipeline(unittest.TestCase):
     def test_core_rows_carry_the_note(self):
@@ -217,14 +200,13 @@ class TestSameOrderInTheBrowser(unittest.TestCase):
                 {"country": "", "national": False, "today": T0, "tomorrow": "2026-12-13"},
                 {"country": "ES", "national": False, "today": "2026-12-13", "tomorrow": "2026-12-14"}]
         js = ("const R = require(%s); const d = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-              "console.log(JSON.stringify(d.ctxs.map(c => [R.order(d.items, c).map(x => x.id), R.pick(d.items, c, 10).map(x => x.id)])));"
+              "console.log(JSON.stringify(d.ctxs.map(c => R.order(d.items, c).map(x => x.id))));"
               % json.dumps(os.path.join(ROOT, "site", "rank.js")))
         r = subprocess.run(["node", "-e", js], input=json.dumps({"items": items, "ctxs": ctxs}), capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         got = json.loads(r.stdout)
-        for ctx, (order_js, pick_js) in zip(ctxs, got):
+        for ctx, order_js in zip(ctxs, got):
             self.assertEqual([it["id"] for it in rank.order(items, ctx)], order_js, ctx)
-            self.assertEqual([it["id"] for it in rank.pick(items, ctx, 10)], pick_js, ctx)
 
 
 if __name__ == "__main__":

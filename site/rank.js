@@ -1,4 +1,4 @@
-/* Planika · relevancia de los planes: el orden de la lista y la selección de «⭐ Destacados».
+/* Planika · relevancia de los planes: el orden de la lista de la portada («⭐ Destacados» es solo de los de pago).
  *
  * La lista sigue yendo por días (el más cercano primero). Dentro de cada día manda la relevancia: la nota de la ficha
  * (q, de 0 a 10, calculada al generar los datos en planes/rank.py: descripción, imagen, hora, lugar, coordenadas,
@@ -18,11 +18,9 @@
   if (typeof module === 'object' && module.exports) module.exports = R; else root.PlanikaRank = R;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var FOREIGN = 20, WINDOW = 12, HEAD = 60, LIMIT = 300, LOOK = 250, PICK_MIN_Q = 5, PICK_POOL = 30;
+  var FOREIGN = 20, WINDOW = 12, HEAD = 60, LIMIT = 300, LOOK = 250;
   // [clave, máximo por tramo, peso de saltárselo]
   var CAPS = [['dup', 1, 4], ['ser', 1, 3], ['src', 3, 2], ['city', 2, 2], ['prov', 3, 1], ['cat', 3, 1]];
-  // En Destacados, además, como mucho 3 del mismo día: la fila enseña los próximos días, no repite la lista de hoy
-  var PICK_CAPS = [['dup', 1, 4], ['ser', 1, 3], ['src', 2, 2], ['city', 2, 2], ['day', 3, 2], ['prov', 2, 1], ['cat', 2, 1]];
   var SERIES = /^(.{6,60}?)\s*(?::|\s[-–|]\s)\s*\S/;
 
   function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
@@ -76,31 +74,5 @@
     });
     return out;
   }
-  // Selección automática para «⭐ Destacados»: los mejores de los próximos días, variados, solo fichas completas.
-  // ctx.today / ctx.tomorrow suben lo de hoy (+2) y mañana (+1).
-  function pick(items, ctx, n) {
-    n = n || 10;
-    var s = function (it) { return score(it, ctx) + (it.day === ctx.today ? 2 : it.day === ctx.tomorrow ? 1 : 0); };
-    var days = {}, keys = [];
-    items.forEach(function (it) {
-      if (it.q < PICK_MIN_Q || it.day >= '9999' || (ctx.country && it.cc !== ctx.country)) return;
-      if (!days[it.day]) { days[it.day] = []; keys.push(it.day); }
-      days[it.day].push(it);
-    });
-    keys.sort();
-    // Primero los mejores y variados de cada día (como en la lista); luego, de entre todos, la fila
-    var pool = [];
-    keys.forEach(function (d) {
-      var b = days[d].map(function (it) { return [s(it), it]; }).sort(cmp).map(function (x) { return x[1]; });
-      pool = pool.concat(diversify(b, CAPS, Math.min(PICK_POOL, b.length), ctx, WINDOW).slice(0, PICK_POOL));
-    });
-    pool = pool.map(function (it) { return [s(it), it]; }).sort(function (a, b) {
-      if (a[0] !== b[0]) return b[0] - a[0];
-      if (a[1].day !== b[1].day) return a[1].day < b[1].day ? -1 : 1;
-      return cmp([0, a[1]], [0, b[1]]);
-    }).map(function (x) { return x[1]; });
-    return diversify(pool, PICK_CAPS, n, ctx, n).slice(0, n);
-  }
-  return { order: order, pick: pick, score: score, series: series, norm: norm, country: country,
-    WINDOW: WINDOW, CAPS: CAPS, PICK_CAPS: PICK_CAPS, FOREIGN: FOREIGN };
+  return { order: order, score: score, series: series, norm: norm, country: country, WINDOW: WINDOW, CAPS: CAPS, FOREIGN: FOREIGN };
 });
