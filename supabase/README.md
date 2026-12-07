@@ -4,10 +4,13 @@
 cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu evento» están resumidas en su estado final en
 `eventos_organizadores.sql`.
 
-- `aviso_envios.sql`: con cada envío de «Publica tu evento», un correo a planikaapp.com@gmail.com (Brevo vía pg_net; la
-  clave y el remitente van en Supabase Vault, nunca aquí). Se prueba con `node tests/js/sql_aviso.mjs`.
-- `correos_organizadores.sql`: correos automáticos a quien usa «Publica tu evento», por Brevo (misma clave y
-  remitente de Vault), en HTML y texto, firmados por David y Ion con el logotipo (`site/email-logo.png`, se genera con
+- `aviso_envios.sql`: `_mail_send()`, que manda los correos de la web por **Resend** (API vía pg_net; la clave
+  `planika_resend_api_key` y el remitente `planika_mail_sender` van en Supabase Vault, nunca aquí), y con cada envío
+  de «Publica tu evento», un correo a planikaapp.com@gmail.com. Se prueba con `node tests/js/sql_aviso.mjs`.
+  Resend es solo para los correos de la web (transaccionales): nunca para escribir a locales ni para boletines. El
+  plan gratis permite 100 correos al día, contando los de inicio de sesión.
+- `correos_organizadores.sql`: correos automáticos a quien usa «Publica tu evento», por Resend (con `_mail_send`), en
+  HTML y texto, firmados por David y Ion con el logotipo (`site/email-logo.png`, se genera con
   `tools/email_logo.py`), la web y el Instagram; «responder a» es el buzón de Planika.
   - «Hemos recibido tu evento», al enviar el formulario (trigger). Contra el abuso (el formulario no comprueba que el
     correo sea de quien lo escribe): uno al día por dirección, 50 al día en total, sin la descripción ni enlaces del
@@ -15,7 +18,7 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
   - «¡Tu evento ya está en Planika!», con el enlace de su ficha, cuando ya está en la web: tras cada publicación,
     `update.yml` (job `avisar-organizadores`) lanza `tools/avisar_publicados.py`, que llama a
     `organizer_published()`. Una vez por envío y solo con el enlace de SU ficha (el archivo acaba en el id del evento,
-    que se calcula igual que en `planes/util.py`); si Brevo falla, se reintenta en la siguiente publicación.
+    que se calcula igual que en `planes/util.py`); si Resend falla, se reintenta en la siguiente publicación.
   - Se prueba con `node tests/js/sql_correos.mjs`.
 - `panel.sql`: el panel de administración (planikaapp.com/panel.html), privado. Añade a `event_submissions` el estado
   (pendiente, aprobado, descartado) y si sale destacado; la tabla `admins` (correos con acceso: se rellena al aplicar,

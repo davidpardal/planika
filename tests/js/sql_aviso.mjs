@@ -54,34 +54,35 @@ const calls = async () => (await db.query('select * from net.calls')).rows;
 await submit({ title: 'Sin clave todavía' });
 assert.equal((await calls()).length, 0);
 assert.equal(await rows(), 2);
-console.log('✓ sin la clave de Brevo en Vault: no se manda nada y el envío se guarda');
+console.log('✓ sin la clave de Resend en Vault: no se manda nada y el envío se guarda');
 
 // 3. Con clave y remitente: un correo a Planika con los datos y el organizador como «responder a»
-await db.exec(`insert into vault.s values ('planika_brevo_api_key', 'xkeysib-prueba'), ('planika_brevo_sender', 'avisos@planikaapp.com')`);
+await db.exec(`insert into vault.s values ('planika_resend_api_key', 're_prueba'), ('planika_mail_sender', 'avisos@planikaapp.com')`);
 ref = await submit();
 let c = await calls();
 assert.equal(c.length, 1);
-assert.equal(c[0].url, 'https://api.brevo.com/v3/smtp/email');
-assert.equal(c[0].headers['api-key'], 'xkeysib-prueba');
+assert.equal(c[0].url, 'https://api.resend.com/emails');
+assert.equal(c[0].headers.Authorization, 'Bearer re_prueba');
 const b = c[0].body;
-assert.deepEqual(b.to, [{ email: 'planikaapp.com@gmail.com', name: 'Planika' }]);
-assert.deepEqual(b.sender, { name: 'Planika', email: 'avisos@planikaapp.com' });
-assert.deepEqual(b.replyTo, { email: 'org@ejemplo.org' });
+assert.deepEqual(b.to, ['planikaapp.com@gmail.com']);
+assert.equal(b.from, 'Planika <avisos@planikaapp.com>');
+assert.equal(b.reply_to, 'org@ejemplo.org');
 assert.equal(b.subject, 'Planika · nuevo envío: Torneo de prueba');
 for (const s of ['referencia ' + ref, 'Tipo: Evento con fecha', 'Opción: Básico (9,95 €/mes)', 'Cuándo: ' + day(10) + ' · 10:00',
   'Dónde: Sala Uno · Calle Mayor 1 · Zamora · provincia 49', 'Tipo de plan: ocio', 'Precio: 5 €', 'Web: https://ejemplo.org/torneo',
   'Organizador: Club de prueba · org@ejemplo.org', 'Un torneo de prueba con más de veinte letras.', 'https://planikaapp.com/panel.html']) {
-  assert.ok(b.textContent.includes(s), 'falta en el correo: ' + s + '\n' + b.textContent);
+  assert.ok(b.text.includes(s), 'falta en el correo: ' + s + '\n' + b.text);
 }
-assert.ok(!b.textContent.includes('Entradas:') && !b.textContent.includes('Imagen:'), 'sin líneas vacías de lo que no hay');
-assert.ok(!('htmlContent' in b), 'solo texto: nada de lo que escribe el organizador se interpreta como HTML');
+assert.ok(!b.text.includes('Entradas:') && !b.text.includes('Imagen:'), 'sin líneas vacías de lo que no hay');
+assert.ok(!('html' in b), 'solo texto: nada de lo que escribe el organizador se interpreta como HTML');
+assert.deepEqual(b.tags, [{ name: 'tipo', value: 'publica-tu-evento' }]);
 console.log('✓ correo a planikaapp.com@gmail.com con los datos, la opción y el organizador como «responder a»');
 
 // 4. Un local abierto todo el año, gratis, con entradas e imagen y tarifa Plus de locales
 await submit({ kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a domingo, de 11:00 a 21:00', plan: 'local_plus',
   free: true, tickets_url: 'https://ejemplo.org/reservas', image: 'https://ejemplo.org/foto.jpg', start: '' });
 c = await calls();
-const t = c[1].body.textContent;
+const t = c[1].body.text;
 for (const s of ['Tipo: Local abierto todo el año', 'Opción: Plus (14,95 €/mes)', 'Horario: De martes a domingo, de 11:00 a 21:00',
   'Precio: Gratis', 'Entradas: https://ejemplo.org/reservas', 'Imagen: https://ejemplo.org/foto.jpg']) {
   assert.ok(t.includes(s), 'falta en el correo del local: ' + s + '\n' + t);
@@ -98,9 +99,9 @@ console.log('✓ bot (campo trampa): ni envío ni correo');
 
 // 6. Si pg_net falla, el envío se guarda igual
 await db.exec(`create or replace function net.http_post(url text, body jsonb default '{}', params jsonb default '{}', headers jsonb default '{}',
-  timeout_milliseconds integer default 5000) returns bigint language plpgsql as $$ begin raise exception 'Brevo caído'; end $$;`);
+  timeout_milliseconds integer default 5000) returns bigint language plpgsql as $$ begin raise exception 'Resend caído'; end $$;`);
 const n0 = await rows();
-ref = await submit({ title: 'Con Brevo caído' });
+ref = await submit({ title: 'Con Resend caído' });
 assert.match(ref, /^[0-9a-f]{8}$/);
 assert.equal(await rows(), n0 + 1);
 console.log('✓ si el aviso falla, el envío se guarda y el organizador recibe su referencia');
@@ -118,8 +119,8 @@ for (let g = 1; g <= 35 - have; g++) {  // uno a uno, como llegan desde la web
 c = await calls();
 assert.equal(await rows(), 35);
 assert.equal(c.length, 30 - have, 'avisos hasta llegar a 30 en el día');
-assert.ok(c[c.length - 1].body.textContent.includes('aviso n.º 30 de hoy'), 'el n.º 30 avisa de que no hay más hasta mañana');
-assert.ok(!c[0].body.textContent.includes('aviso n.º 30'));
+assert.ok(c[c.length - 1].body.text.includes('aviso n.º 30 de hoy'), 'el n.º 30 avisa de que no hay más hasta mañana');
+assert.ok(!c[0].body.text.includes('aviso n.º 30'));
 console.log('✓ tope de 30 avisos al día (el 30 lo dice) y los envíos se siguen guardando');
 
 // 8. Nadie puede llamarlo desde la web, y está colgado de la tabla
@@ -127,5 +128,19 @@ const priv = (await db.query(`select has_function_privilege('anon', 'public._not
   has_function_privilege('authenticated', 'public._notify_submission()', 'execute') as auth,
   (select count(*)::int from pg_trigger where tgname = 'event_submissions_notify') as trg`)).rows[0];
 assert.deepEqual(priv, { anon: false, auth: false, trg: 1 });
+const mailPriv = (await db.query(`select has_function_privilege('anon', 'public._mail_send(text, text, text, text, text, text)', 'execute') as anon,
+  has_function_privilege('authenticated', 'public._mail_send(text, text, text, text, text, text)', 'execute') as auth`)).rows[0];
+assert.deepEqual(mailPriv, { anon: false, auth: false }, '_mail_send no se puede llamar desde la web');
+
+// 9. Sin planika_mail_sender vale el remitente de antes; las etiquetas raras se limpian
+await db.exec(`delete from net.calls; delete from vault.s where name = 'planika_mail_sender';
+  insert into vault.s values ('planika_brevo_sender', 'viejo@planikaapp.com')`);
+assert.equal((await db.query(`select public._mail_send('x@ejemplo.org', 'Asunto', null, 'Texto', 'eñe y espacios') as ok`)).rows[0].ok, true);
+const m9 = (await calls())[0].body;
+assert.equal(m9.from, 'Planika <viejo@planikaapp.com>');
+assert.deepEqual(m9.tags, [{ name: 'tipo', value: 'e_e_y_espacios' }]);
+assert.equal(m9.reply_to, 'planikaapp.com@gmail.com', 'por defecto, responder al buzón de Planika');
+assert.ok(!('html' in m9));
+console.log('✓ _mail_send: remitente de antes si falta el nuevo, etiqueta limpia y «responder a» por defecto');
 console.log('✓ solo lo ejecuta el trigger (anon y authenticated no pueden llamarlo)');
 console.log('SQL aviso OK');
