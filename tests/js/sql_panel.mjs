@@ -135,6 +135,16 @@ const gone = (await db.query(`select to_regprocedure('public.event_submissions_p
 assert.equal(gone, null, 'lo pendiente ya no es público');
 console.log('✓ se publica solo lo aprobado y sin correos; lo pendiente deja de ser público');
 
+// 4b. Instagram del organizador (opcional): se guarda sin «@» y en minúsculas, también desde el enlace al perfil
+const igOf = async (v) => (await db.query(`select data->>'instagram' i from public.event_submissions where id = $1`, [await submit('Con Instagram ' + v, 'local_basico', { instagram: v, email: 'ig@ejemplo.org' })])).rows[0].i;
+assert.equal(await igOf('@Utopian.Getxo'), 'utopian.getxo');
+assert.equal(await igOf('https://www.instagram.com/epikana_bilbao/?hl=es'), 'epikana_bilbao');
+assert.equal(await igOf(''), '');
+for (const bad of ['mal usuario', '@a..b', 'abcdefghijklmnopqrstuvwxyz012345'])
+  await fails('anon', `select public.submit_event('${JSON.stringify({ title: 'Mal ig', start: day(10), province_code: '01', city: 'Vitoria-Gasteiz', venue: 'Sala', url: 'https://ejemplo.org/x', description: 'Descripción de más de veinte letras.', email: 'ig2@ejemplo.org', kind: 'evento', instagram: bad })}'::jsonb)`, /instagram no válido/, bad);
+await db.exec(`delete from public.event_submissions where email in ('ig@ejemplo.org', 'ig2@ejemplo.org')`);
+console.log('✓ Instagram del organizador: limpio, sin «@», y se rechaza si no es un usuario');
+
 // 5. Retención: a los 6 meses se borra todo salvo lo aprobado que sigue publicado, que se queda sin correo
 const cmd = (await db.query(`select command from cron.jobs where name = 'planika-envios-organizadores-6-meses'`)).rows[0].command;
 await db.exec(`insert into public.event_submissions (created_at, email, plan, status, data) values

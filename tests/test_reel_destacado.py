@@ -76,6 +76,17 @@ class TestReelDestacado(unittest.TestCase):
         self.assertEqual((r["kind"], r["until"], r["made"]), ("destacado", "2026-12-11", "2026-12-07"))
         self.assertTrue(r["file"].startswith("destacado-orgasmos-2-la-comedia-") and r["file"].endswith(".mp4"))
         self.assertEqual(R.entry(place("p"), TODAY, "x")["until"], "2027-01-06")  # un local: 30 días
+        self.assertEqual(r["tag"], "")
+
+    def test_instagram_del_organizador(self):
+        e = dict(ev("a"), instagram="utopian.getxo")
+        self.assertEqual(R.config(e, TODAY)["rows"][-1], dict(em="📸", tx="@utopian.getxo", t=R.config(e, TODAY)["rows"][-1]["t"]))
+        self.assertIn("🙌 Organiza: @utopian.getxo", R.caption(e, TODAY))
+        self.assertEqual(R.entry(e, TODAY, "x")["tag"], "@utopian.getxo")
+        self.assertLess(R.config(e, TODAY)["rows"][-1]["t"] + 1.5, R.T_END)  # con cinco filas también da tiempo
+        from planes import instagram
+        page = instagram.index_page([], {}, "hoy", [dict(R.entry(e, TODAY, "x"), file="reels/x.mp4")])
+        self.assertIn("etiqueta a <b>@utopian.getxo</b>", page)
 
     def test_page(self):
         cfg = dict(R.config(ev("a"), TODAY), title="</script><script>alert(1)</script>")

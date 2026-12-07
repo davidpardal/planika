@@ -52,7 +52,7 @@ end $$;
 create or replace function public.submit_event(p jsonb)
 returns text language plpgsql security definer set search_path = '' as $$
 declare
-  e text; s date; en date; t text; pc text; cat text; pl text; newid uuid; d jsonb; k text; hor text := ''; addr text;
+  e text; s date; en date; t text; pc text; cat text; pl text; newid uuid; d jsonb; k text; hor text := ''; addr text; ig text;
 begin
   if p is null or jsonb_typeof(p) <> 'object' or octet_length(p::text) > 12000 then
     raise exception 'datos no válidos' using errcode = '22023';
@@ -105,6 +105,14 @@ begin
                 'local_basico', 'local_plus', 'local_premium', 'local_bienvenida') then
     raise exception 'opción no válida' using errcode = '22023';
   end if;
+  -- Instagram (opcional), para etiquetar al organizador en el reel y el post: se guarda sin «@» y en minúsculas;
+  -- también vale el enlace al perfil (https://www.instagram.com/usuario/)
+  ig := lower(public._sub_text(p, 'instagram', 120));
+  ig := regexp_replace(ig, '^(https?://)?(www\.)?(instagram\.com/)?@?', '');
+  ig := regexp_replace(ig, '[/?#].*$', '');
+  if ig <> '' and (ig !~ '^[a-z0-9._]{1,30}$' or ig ~ '^\.|\.$|\.\.') then
+    raise exception 'instagram no válido' using errcode = '22023';
+  end if;
   if p ? 'free' and jsonb_typeof(p -> 'free') not in ('boolean', 'null') then
     raise exception 'free no válido' using errcode = '22023';
   end if;
@@ -123,7 +131,8 @@ begin
     'tickets_url', public._sub_url(p, 'tickets_url', false),
     'image', public._sub_url(p, 'image', false),
     'description', public._sub_text(p, 'description', 2000, 20),
-    'organizer', public._sub_text(p, 'organizer', 120));
+    'organizer', public._sub_text(p, 'organizer', 120),
+    'instagram', ig);
   if (select count(*) from public.event_submissions where email = e and created_at > now() - interval '1 day') >= 5
      or (select count(*) from public.event_submissions where created_at > now() - interval '1 day') >= 300 then
     raise exception 'demasiados envíos, prueba mañana' using errcode = 'P0001';

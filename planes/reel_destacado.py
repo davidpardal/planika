@@ -101,6 +101,12 @@ def price(e):
     return p
 
 
+def handle(e):
+    """«@usuario» de Instagram del organizador (lo escribe en el formulario), para etiquetarlo; si no lo dio, nada."""
+    ig = re.sub(r"[^a-z0-9._]", "", str(e.get("instagram") or "").lower())
+    return "@" + ig if ig else ""
+
+
 def title_size(t):
     n = len(t)
     return 118 if n <= 16 else 104 if n <= 26 else 92 if n <= 40 else 80 if n <= 60 else 70
@@ -124,6 +130,8 @@ def config(e, today):
         rows.append({"em": "📍", "tx": where(e).replace(" · ", ", ")})
     if price(e):
         rows.append({"em": "🆓" if e.get("free") else "💶", "tx": price(e)})
+    if handle(e):
+        rows.append({"em": "📸", "tx": handle(e)})
     t0 = T_CARD + 0.95
     for k, r in enumerate(rows):
         r["t"] = round(t0 + 0.55 * k, 3)
@@ -152,6 +160,8 @@ def caption(e, today):
         lines.append("📍 " + where(e))
     if price(e):
         lines.append(("🆓 " if e.get("free") else "💶 ") + price(e))
+    if handle(e):
+        lines.append("🙌 Organiza: " + handle(e))
     lines += ["", "Toda la información%s en planikaapp.com" % (" y las entradas" if e.get("tickets_url") else ""),
               "📌 Guárdalo y compártelo con quien se venga.", ""]
     tags = ["#Planika"]
@@ -177,7 +187,7 @@ def entry(e, today, base):
     city = short_city(e.get("city") or "")
     return {"file": base + ".mp4", "poster": base + ".jpg", "kind": KIND, "made": iso(today), "until": until,
             "title": "Destacado: %s%s" % (display_title(e), " (%s)" % city if city and city.lower() not in display_title(e).lower() else ""),
-            "caption": caption(e, today), "sub": e.get("id")}
+            "caption": caption(e, today), "sub": e.get("id"), "tag": handle(e)}
 
 
 def page(cfg):
