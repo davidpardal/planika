@@ -324,7 +324,7 @@ def index_page(eds, files, updated, reels=()):
         '<button type="button" class="btn" data-copy>📋 Copiar el texto</button></p>'
         '<pre class="cap">%(cap)s</pre></section>'
         % dict(file=html.escape(r["file"]), poster=html.escape(r.get("poster") or ""), title=html.escape(r.get("title") or r["file"]),
-               kind=html.escape({"viral": "Viral", "explicacion": "Explicación de la web"}.get(r.get("kind"), "")),
+               kind=html.escape({"viral": "Viral", "explicacion": "Explicación de la web", "destacado": "⭐ Destacado"}.get(r.get("kind"), "")),
                cap=html.escape(r.get("caption") or ""))
         for r in reels)
     rng = {k: date_range(next(e for e in eds if e.get("kind", "finde") == k)) for k in KIND_ORDER
