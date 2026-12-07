@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 
 from . import legal, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
+from .marca import brand
 from .util import PROVINCIAS, country, display_title, is_permanent, iso, norm, now_madrid, stamp, today
 
 SITE_URL = static.SITE_URL  # configurable con la variable de entorno PLANIKA_SITE_URL
@@ -168,7 +169,7 @@ _PAGE = """<!doctype html>
 %(rss_link)s<script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
-<header class="hero"><div class="wrap"><div class="brand"><a href="%(home)s" style="text-decoration:none;color:inherit"><span class="brandname">Planika</span></a></div>
+<header class="hero"><div class="wrap">""" + brand("%(home)s") + """
 <h1 class="tagline">%(h1)s</h1><p class="lead">%(lead)s</p>
 <p class="meta"><a class="btn primary" href="%(home)s?%(params)s">Abrir en la app con filtros y calendario</a>%(rss_btn)s%(updated)s</p></div></header>
 <main class="wrap">%(crumbs)s
@@ -228,7 +229,7 @@ _PROMO = """<!doctype html>
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
-<header class="hero"><div class="wrap"><div class="brand"><a href="./" style="text-decoration:none;color:inherit"><span class="brandname">Planika</span></a></div>
+<header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Publica tu evento gratis</h1>
 <p class="lead">¿Organizas conciertos, teatro, fiestas o talleres? ¿Tienes un escape room, una bolera o un parque de bolas? Publícalo en Planika y llega a la gente que está buscando planes en tu provincia.</p>
 <p class="meta"><a class="btn primary" href="#publicar">Publicar mi evento</a> &nbsp; <a class="btn" href="?tipo=lugar#publicar">Publicar mi local</a> &nbsp; <a class="btn" href="#precios">Ver precios</a></p>
@@ -400,7 +401,7 @@ _SOURCES = """<!doctype html>
 <link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml">
 %(analytics)s
 </head><body>
-<header class="hero"><div class="wrap"><div class="brand"><a href="./" style="text-decoration:none;color:inherit"><span class="brandname">Planika</span></a></div>
+<header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Fuentes de datos</h1>
 <p class="lead">Los datos proceden de portales de datos abiertos y APIs públicas, más una selección de visitas permanentes (museos, monumentos, espacios naturales y salas) con enlace a su web oficial y unas pocas grandes citas con fecha comprobada a mano en webs públicas («Selección Planika»).</p>
 <p class="meta"><a class="btn primary" href="./">Explorar Planika</a>%(updated)s</p></div></header>
