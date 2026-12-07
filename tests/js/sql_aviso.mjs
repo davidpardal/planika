@@ -24,7 +24,7 @@ const ev = (extra) => JSON.stringify(Object.assign({
   title: 'Torneo de prueba', start: day(10), time: '10:00', province_code: '49', city: 'Zamora', venue: 'Sala Uno',
   address: 'Calle Mayor 1', category: 'ocio', price: '5 €', url: 'https://ejemplo.org/torneo', tickets_url: '',
   image: '', description: 'Un torneo de prueba con más de veinte letras.', organizer: 'Club de prueba',
-  email: 'Org@Ejemplo.org', plan: 'destacado', kind: 'evento', hp: '' }, extra || {}));
+  email: 'Org@Ejemplo.org', plan: 'local_basico', kind: 'evento', hp: '' }, extra || {}));
 async function submit(extra) {  // como la web: con el rol anon
   await db.exec('set role anon;');
   try { return (await db.query('select public.submit_event($1::jsonb) as ref', [ev(extra)])).rows[0].ref; } finally { await db.exec('reset role;'); }
@@ -68,7 +68,7 @@ assert.deepEqual(b.to, [{ email: 'planikaapp.com@gmail.com', name: 'Planika' }])
 assert.deepEqual(b.sender, { name: 'Planika', email: 'avisos@planikaapp.com' });
 assert.deepEqual(b.replyTo, { email: 'org@ejemplo.org' });
 assert.equal(b.subject, 'Planika · nuevo envío: Torneo de prueba');
-for (const s of ['referencia ' + ref, 'Tipo: Evento con fecha', 'Opción: Destacado (5 €)', 'Cuándo: ' + day(10) + ' · 10:00',
+for (const s of ['referencia ' + ref, 'Tipo: Evento con fecha', 'Opción: Básico (9,95 €/mes)', 'Cuándo: ' + day(10) + ' · 10:00',
   'Dónde: Sala Uno · Calle Mayor 1 · Zamora · provincia 49', 'Tipo de plan: ocio', 'Precio: 5 €', 'Web: https://ejemplo.org/torneo',
   'Organizador: Club de prueba · org@ejemplo.org', 'Un torneo de prueba con más de veinte letras.', 'https://planikaapp.com/panel.html']) {
   assert.ok(b.textContent.includes(s), 'falta en el correo: ' + s + '\n' + b.textContent);
@@ -82,7 +82,7 @@ await submit({ kind: 'lugar', title: 'Escape Room Prueba', horario: 'De martes a
   free: true, tickets_url: 'https://ejemplo.org/reservas', image: 'https://ejemplo.org/foto.jpg', start: '' });
 c = await calls();
 const t = c[1].body.textContent;
-for (const s of ['Tipo: Local abierto todo el año', 'Opción: Local Plus (14,95 €/mes)', 'Horario: De martes a domingo, de 11:00 a 21:00',
+for (const s of ['Tipo: Local abierto todo el año', 'Opción: Plus (14,95 €/mes)', 'Horario: De martes a domingo, de 11:00 a 21:00',
   'Precio: Gratis', 'Entradas: https://ejemplo.org/reservas', 'Imagen: https://ejemplo.org/foto.jpg']) {
   assert.ok(t.includes(s), 'falta en el correo del local: ' + s + '\n' + t);
 }

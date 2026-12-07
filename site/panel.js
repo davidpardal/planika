@@ -19,9 +19,9 @@
   var SELF = location.origin + location.pathname;
   var $ = function (id) { return document.getElementById(id); };
   var auth = load(LS), data = null, tab = 'envios', filter = 'pending', asking = null, visits = null;
-  var PLANES = { destacado: 'Destacado (5 €)', destacado_instagram: 'Destacado + Instagram (10 €)',
-    local_basico: 'Local Básico (9,95 €/mes)', local_plus: 'Local Plus (14,95 €/mes)', local_premium: 'Local Premium (50 €/mes)',
-    local_bienvenida: 'Local Bienvenida (15 días gratis)', gratis: 'Publicar gratis (antiguo)', bono: 'Bono de 5 destacados (antiguo)' };
+  var PLANES = { local_basico: 'Básico (9,95 €/mes)', local_plus: 'Plus (14,95 €/mes)', local_premium: 'Premium (50 €/mes)',
+    destacado: 'Destacado (5 €, antiguo)', destacado_instagram: 'Destacado + Instagram (10 €, antiguo)',
+    local_bienvenida: 'Bienvenida (15 días gratis, antiguo)', gratis: 'Publicar gratis (antiguo)', bono: 'Bono de 5 destacados (antiguo)' };
   var CATS = { musica: '🎵 Música', escena: '🎭 Teatro y escena', expos: '🖼️ Exposiciones', cine: '🎬 Cine', deporte: '⚽ Deporte',
     gastro: '🍷 Gastronomía y mercados', infantil: '🧸 Infantil', navidad: '🎄 Navidad', fiestas: '🎉 Fiestas', naturaleza: '🌿 Naturaleza',
     charlas: '📚 Charlas y talleres', ocio: '🔐 Escape rooms y ocio', parques: '🛝 Parques infantiles', aventura: '🧗 Aventura',

@@ -122,7 +122,7 @@ def legal_page(cfg=None):
 <p>Los textos, imágenes y datos de cada plan pertenecen a sus organizadores o a las fuentes que los publican, y se reutilizan citando la fuente en cada ficha. El diseño, el código y la agrupación de datos de Planika son de su titular; el código está publicado en <a href="https://github.com/davidpardal/planika" target="_blank" rel="noopener">GitHub</a>. Si eres titular de un contenido y quieres que se corrija o se retire, escríbenos a %(contact)s y lo atenderemos lo antes posible.</p>
 
 <h2>Eventos enviados por organizadores</h2>
-<p>Quien envía un evento declara que tiene derecho a difundir su información e imágenes. Planika puede rechazar o retirar cualquier envío que sea inexacto, engañoso o ilegal. Los eventos destacados se identifican con la etiqueta «Destacado» y salen primero en la lista; durante la oferta de lanzamiento, destacar un evento no tiene coste hasta nueva fecha.</p>
+<p>Quien envía un evento declara que tiene derecho a difundir su información e imágenes. Planika puede rechazar o retirar cualquier envío que sea inexacto, engañoso o ilegal. Los eventos destacados se identifican con la etiqueta «Destacado» y salen primero en la lista; por la oferta de lanzamiento, publicar y destacar un evento o un local no tiene coste hasta nueva fecha.</p>
 
 <h2>Enlaces externos</h2>
 <p>Planika enlaza a webs de terceros sobre cuyo contenido no tiene control ni responsabilidad.</p>

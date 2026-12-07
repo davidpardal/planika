@@ -2,7 +2,7 @@
 -- eventos_organizadores.sql y panel.sql, y usa la misma clave y remitente de Brevo (Vault) que aviso_envios.sql.
 --
 -- 1. «Hemos recibido tu evento»: al guardar un envío (trigger). Qué ha enviado (título, cuándo, dónde, opción), que lo
---    revisamos a mano y en cuánto se suele publicar, y lo que cuesta su opción (lanzamiento: destacar es gratis).
+--    revisamos a mano y en cuánto se suele publicar, y la oferta de lanzamiento (publicar y destacar, gratis).
 -- 2. «Tu evento ya está en Planika»: cuando su ficha ya está en la web. Tras cada publicación, la actualización de la
 --    web (tools/avisar_publicados.py, en update.yml) llama a organizer_published() con los envíos aprobados que han
 --    salido y la ruta de su ficha. Va con el enlace, si sale destacado (y si es gratis por el lanzamiento) o cómo
@@ -161,15 +161,13 @@ begin
         || case when coalesce(d ->> 'time', '') ~ '^\d{2}:\d{2}$' then ', a las ' || (d ->> 'time') else '' end;
     end if;
     donde := concat_ws(', ', nullif(public._mail_safe(d ->> 'venue', 120), ''), nullif(public._mail_safe(d ->> 'city', 80), ''));
-    -- Eventos: oferta de lanzamiento, destacar es gratis hasta nueva fecha. Locales: tarifa al mes o 15 días de prueba.
+    -- Oferta de lanzamiento: publicar y destacar es gratis hasta nueva fecha (tarifas al mes, las mismas para todos)
     lanz := case
       when new.plan = 'local_bienvenida'
         then 'Has elegido la bienvenida: 15 días de prueba gratis, con un Reel y una story en Instagram. No tendrás que pagar nada.'
-      when new.plan like 'local\_%'
-        then 'Sobre la tarifa: todavía no se cobra desde la web. Antes de activarla te escribimos para contarte cómo pagarla.'
       when pagado
-        then 'Sobre el pago: estamos de lanzamiento y destacar un evento es gratis hasta nueva fecha, así que no tendrás que pagar nada.'
-      else 'Además, estamos de lanzamiento: destacar un evento es gratis hasta nueva fecha.' end;
+        then 'Sobre el pago: por la oferta de lanzamiento, publicar y destacar es gratis hasta nueva fecha, así que no tendrás que pagar nada.'
+      else 'Además, por la oferta de lanzamiento, destacar es gratis hasta nueva fecha.' end;
     pie := 'Te llega este correo porque se ha enviado un evento con tu dirección en «Publica tu evento» de Planika. Si no has sido tú, ignóralo: no publicamos nada sin revisarlo.';
 
     body := concat_ws(E'\n',
@@ -242,12 +240,10 @@ begin
       || case when r.plan = 'local_bienvenida' then 'durante 15 días' when lugar then 'durante 30 días' else 'hasta el día del evento' end
       || ': arriba en las listas de su provincia y de su tipo de plan, con la etiqueta «Destacado».'
       || case when r.plan = 'local_bienvenida' then ' Es tu prueba de bienvenida: no tienes que pagar nada.'
-              when r.plan like 'local\_%' then ' Para el pago de la tarifa te escribimos aparte.'
               else ' Es gratis por la oferta de lanzamiento.' end;
   else
     dest_t := 'Ya sale en las listas de su provincia y de su tipo de plan. Si quieres que salga arriba, con la etiqueta «Destacado», '
-      || 'responde a este correo y te contamos cómo'
-      || case when lugar then '.' else ' (ahora, por el lanzamiento, es gratis).' end;
+      || 'responde a este correo y te contamos cómo (ahora, por el lanzamiento, es gratis).';
   end if;
   pie := 'Te llega este correo porque enviaste ' || case when lugar then 'este local' else 'este evento' end || ' a Planika con esta dirección.';
 
