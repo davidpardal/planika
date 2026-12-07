@@ -263,11 +263,14 @@ class TestPermanent(unittest.TestCase):
             self.assertIn("FAQPage", promo)
             self.assertIn("rpc/submit_event", promo)          # formulario propio (Supabase), sin Google Forms
             self.assertNotIn("docs.google.com/forms", promo)
-            for price in ("5 €", "10 €", "9,95 €", "14,95 €", "50 €"):  # eventos y locales (al mes)
-                self.assertIn('class="eur">' + price, promo)
-            self.assertNotIn('class="eur">0 €', promo)         # ya no hay opción de 0 €
-            self.assertIn("gratis hasta nueva fecha", promo)  # oferta de lanzamiento
-            self.assertIn('value="local_bienvenida"', promo)
+            for price in ("9,95 €", "14,95 €", "50 €"):        # tarifas al mes, las mismas para eventos y locales
+                self.assertIn('class="eur">' + price + ' <small>/mes', promo)
+            for gone in ('class="eur">0 €', 'class="eur">5 €', 'class="eur">10 €', 'class="eur">Gratis', "31/01/2027",
+                         'value="destacado"', 'value="local_bienvenida"'):
+                self.assertNotIn(gone, promo)                  # ni 0 €, ni precio por evento, ni fecha de la bienvenida
+            # oferta de lanzamiento, arriba del todo (en la cabecera, antes del contenido)
+            self.assertIn("publicar y destacar es gratis hasta nueva fecha", promo)
+            self.assertLess(promo.index('class="launch"'), promo.index("<main"))
             self.assertNotIn('value="FR33"', promo)           # el formulario solo admite provincias españolas
             self.assertRegex(promo, r"\d+ planes de \d+ provincias")  # cifras del día, no escritas a mano
             self.assertIn('name="kind" value="lugar"', promo)       # escape rooms, boleras, parques de bolas…

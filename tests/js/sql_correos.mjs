@@ -92,7 +92,7 @@ assert.deepEqual(b.replyTo, { email: 'planikaapp.com@gmail.com', name: 'Planika'
 assert.equal(b.subject, 'Hemos recibido tu evento en Planika');
 let t = b.textContent;
 for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prueba» a Planika!', '- Cuándo: domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
-  '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'Además, estamos de lanzamiento: destacar un evento es gratis hasta nueva fecha.',
+  '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'Además, por la oferta de lanzamiento, destacar es gratis hasta nueva fecha.',
   'responde a este correo', 'solo te llega una vez al día', 'David y Ion\nPlanika · https://planikaapp.com\nInstagram: @planikaapp · https://www.instagram.com/planikaapp/',
   'Si no has sido tú, ignóralo']) {
   assert.ok(t.includes(s), 'falta en la confirmación: ' + s + '\n' + t);
@@ -120,7 +120,7 @@ await submit({ email: 'local@ejemplo.org', kind: 'lugar', title: 'Escape Room Pr
 c = await confirmations();
 t = c[1].body.textContent;
 assert.ok(t.startsWith('Hola:\n'), 'sin nombre de organizador: «Hola:»');
-assert.ok(t.includes('- Opción: Destacado + Instagram') && t.includes('destacar un evento es gratis hasta nueva fecha, así que no tendrás que pagar nada'), t);
+assert.ok(t.includes('- Opción: Destacado + Instagram') && t.includes('publicar y destacar es gratis hasta nueva fecha, así que no tendrás que pagar nada'), t);
 assert.equal(c[2].body.subject, 'Hemos recibido tu local en Planika');
 assert.ok(c[2].body.textContent.includes('- Horario: De martes a domingo, de 11:00 a 21:00') && !c[2].body.textContent.includes('Cuándo:'));
 assert.ok(c[2].body.textContent.includes('- Opción: Bienvenida (15 días de prueba gratis)') && c[2].body.textContent.includes('15 días de prueba gratis, con un Reel y una story'), c[2].body.textContent);
@@ -254,8 +254,8 @@ assert.ok(t.includes('Ya sale en las listas de su provincia') && t.includes('(ah
 t = c.at(-2).body.textContent;
 assert.ok(t.includes('⭐ Sale DESTACADO hasta el día del evento') && t.includes('Es gratis por la oferta de lanzamiento.'), t);
 t = c.at(-1).body.textContent;
-assert.ok(t.includes('⭐ Sale DESTACADO durante 30 días') && t.includes('Para el pago de la tarifa te escribimos aparte.'), t);
-console.log('✓ publicado: pasados los 20, gratis (antiguo) sin destacar; eventos destacados gratis por el lanzamiento; locales con tarifa, el pago aparte');
+assert.ok(t.includes('⭐ Sale DESTACADO durante 30 días') && t.includes('Es gratis por la oferta de lanzamiento.'), t);
+console.log('✓ publicado: pasados los 20, gratis (antiguo) sin destacar; eventos destacados gratis por el lanzamiento; locales con tarifa, también gratis');
 
 // Título con HTML y enlaces: escapado y sin enlaces
 const html = await subId('<img src=x onerror=alert(1)> Fiesta "rara" & más');

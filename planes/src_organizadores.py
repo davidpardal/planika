@@ -14,7 +14,7 @@ Destacados: una entrada con "destacado": true (y opcionalmente "destacado_hasta"
 listas de su provincia y su categoría con la etiqueta «Destacado» hasta esa fecha (o hasta el día del evento). Un local
 no tiene día del evento: necesita destacado_hasta (30 días desde que se aprueba). Los de Supabase llegan con el
 destacado que decide el panel al aprobar: los 20 primeros aprobados, y después los que eligieron destacado (hoy, todas las
-opciones lo son). Los locales salen destacados 30 días (15 con la prueba de «Bienvenida»).
+opciones lo son: tarifas al mes). Los locales salen destacados 30 días (15 con la antigua prueba de «Bienvenida»).
 """
 import json
 import os
@@ -35,13 +35,13 @@ _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # donde PLANIKA_ORGANIZADORES_SUPABASE=1 (la actualización de la web); las pruebas y las copias locales no salen a la red.
 API = "https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/"
 KEY = "sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF"  # clave pública de la web
-PLANES = {"destacado": "Destacado (5 €)", "destacado_instagram": "Destacado + Instagram (10 €)",
-          "local_basico": "Local Básico (9,95 €/mes)", "local_plus": "Local Plus (14,95 €/mes)",
-          "local_premium": "Local Premium (50 €/mes)", "local_bienvenida": "Local Bienvenida (15 días gratis)",
-          "gratis": "Publicar gratis (antiguo)", "bono": "Bono de 5 destacados (antiguo)"}
+PLANES = {"local_basico": "Básico (9,95 €/mes)", "local_plus": "Plus (14,95 €/mes)", "local_premium": "Premium (50 €/mes)",
+          "destacado": "Destacado (5 €, antiguo)", "destacado_instagram": "Destacado + Instagram (10 €, antiguo)",
+          "local_bienvenida": "Bienvenida (15 días gratis, antiguo)", "gratis": "Publicar gratis (antiguo)",
+          "bono": "Bono de 5 destacados (antiguo)"}
 PROV = {c: n for c, n, _ in PROVINCIAS}
 PLACE_FEATURED_DAYS = 30
-WELCOME_DAYS = 15  # «Bienvenida» de los locales: 15 días de prueba
+WELCOME_DAYS = 15  # «Bienvenida» (envíos anteriores): 15 días de prueba
 
 
 def approved():

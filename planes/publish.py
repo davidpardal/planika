@@ -187,31 +187,25 @@ _PAGE = """<!doctype html>
 # aprueban en el panel, planikaapp.com/panel.html), precios de los destacados, un ejemplo real y cifras del día.
 PROMO_API = "https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/submit_event"
 PROMO_KEY = "sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF"  # clave pública: solo llama a funciones con validación
-# Precios (diciembre de 2026). Eventos con fecha: por evento, con oferta de lanzamiento gratis hasta nueva fecha.
-# Locales (escape rooms, boleras, parques…): al mes, y «Bienvenida» (15 días de prueba gratis con Reel + story) para
-# quien se apunte hasta WELCOME_UNTIL; desde el día siguiente esa opción deja de salir sola.
-# Las claves («destacado», «local_basico»…) son las que admite submit_event (supabase/eventos_organizadores.sql).
-LAUNCH_FREE = True  # oferta de lanzamiento: destacar un evento es gratis hasta nueva fecha (poner False cuando acabe)
-WELCOME_UNTIL = "2027-01-31"
-PRICES_EVENT = [  # (opción del formulario, nombre, precio, qué incluye)
-    ("destacado", "Destacado", "5 €", "Arriba en tu provincia y tu categoría (y en «Hoy» y «Este finde» cuando toque) con la etiqueta «Destacado», hasta el día del evento (máx. 30 días). Al final, un informe de cuántas veces salió en Google y cuántos clics tuvo."),
-    ("destacado_instagram", "Destacado + Instagram", "10 €", "Todo lo del destacado y, además, tu evento en el contenido de esa semana de @planikaapp en Instagram."),
-]
-PRICES_LOCAL = [  # al mes
+# Precios (diciembre de 2026): tarifas al mes, las mismas para eventos y locales, y oferta de lanzamiento arriba del
+# todo: publicar y destacar es gratis hasta nueva fecha (LAUNCH_FREE = False cuando acabe). Las claves («local_basico»…)
+# son las que admite submit_event (supabase/eventos_organizadores.sql); «destacado», «destacado_instagram»,
+# «local_bienvenida», «gratis» y «bono» quedan de envíos anteriores.
+LAUNCH_FREE = True
+PRICES = [  # (opción del formulario, nombre, precio al mes, qué incluye)
     ("local_basico", "Básico", "9,95 €", "1 evento promocionado, destacado en cabecera de los planes de vuestra ciudad."),
     ("local_plus", "Plus", "14,95 €", "1 evento promocionado + Reel de Instagram + story."),
     ("local_premium", "Premium", "50 €", "5 eventos promocionados, con un Reel y una story por evento."),
-    ("local_bienvenida", "Bienvenida", "Gratis", "15 días de prueba gratis con Reel + story, para quien se apunte hasta el 31/01/2027."),
 ]
 
 _PROMO = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Publica tu evento o tu local de ocio gratis · Planika</title><meta name="description" content="¿Organizas conciertos, teatro o talleres, o tienes un escape room, una bolera o un parque de bolas? Publícalo en Planika: ficha propia, destacada en tu provincia y tu categoría, con enlace a tu web. Desde 5 € por evento; ahora, gratis por el lanzamiento.">
+<title>Publica tu evento o tu local de ocio gratis · Planika</title><meta name="description" content="¿Organizas conciertos, teatro o talleres, o tienes un escape room, una bolera o un parque de bolas? Publícalo en Planika: ficha propia, destacada en tu provincia y tu categoría, con enlace a tu web. Ahora, gratis por el lanzamiento; después, desde 9,95 € al mes.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="%(site)s/promociona-tu-evento.html">
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
-<meta property="og:title" content="Publica tu evento o tu local de ocio gratis en Planika"><meta property="og:description" content="Ficha propia, destacada en tu provincia y tu categoría, con enlace a tus entradas. Gratis por lanzamiento; después, desde 5 € por evento."><meta property="og:url" content="%(site)s/promociona-tu-evento.html">
-<meta property="og:image" content="%(site)s/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Publica tu evento gratis · Planika"><meta name="twitter:description" content="Ficha propia, en tu provincia y tu categoría, con enlace a tus entradas. Gratis y sin registro; destácalo desde 5 €."><meta name="twitter:image" content="%(site)s/og.jpg"><meta name="theme-color" content="#ffd23f">
+<meta property="og:title" content="Publica tu evento o tu local de ocio gratis en Planika"><meta property="og:description" content="Ficha propia, destacada en tu provincia y tu categoría, con enlace a tus entradas. Gratis por el lanzamiento; después, desde 9,95 € al mes."><meta property="og:url" content="%(site)s/promociona-tu-evento.html">
+<meta property="og:image" content="%(site)s/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Publica tu evento gratis · Planika"><meta name="twitter:description" content="Ficha propia, en tu provincia y tu categoría, con enlace a tus entradas. Gratis por el lanzamiento y sin registro."><meta name="twitter:image" content="%(site)s/og.jpg"><meta name="theme-color" content="#ffd23f">
 <link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
@@ -219,7 +213,7 @@ _PROMO = """<!doctype html>
 .pr.on{background:var(--yellow)}
 .pr h3{margin:0 0 2px;font-size:18px}.pr .eur{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:2px 0 6px}.pr .eur small{font-size:16px;font-weight:700;letter-spacing:0}
 .pr p{margin:0;font-size:14px;line-height:1.45}
-.launch{margin:18px 0 0;padding:12px 14px;border:var(--b);border-radius:var(--r-in);background:#e3faf6;font-weight:800}
+.launch{margin:12px 0 4px;padding:12px 14px;border:var(--b);border-radius:var(--r-in);background:#e3faf6;font-weight:800}
 .pf{display:grid;gap:14px;background:var(--white);border:var(--b);border-radius:var(--r);box-shadow:6px 6px 0 var(--ink);padding:18px}
 .pf label{display:grid;gap:5px;font-weight:800;font-size:14px}
 .pf label small{font-weight:600;color:#5b556d}
@@ -241,6 +235,7 @@ _PROMO = """<!doctype html>
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Publica tu evento gratis</h1>
+%(launch)s
 <p class="lead">¿Organizas conciertos, teatro, fiestas o talleres? ¿Tienes un escape room, una bolera o un parque de bolas? Publícalo en Planika y llega a la gente que está buscando planes en tu provincia.</p>
 <p class="meta"><a class="btn primary" href="#publicar">Publicar mi evento</a> &nbsp; <a class="btn" href="?tipo=lugar#publicar">Publicar mi local</a> &nbsp; <a class="btn" href="#precios">Ver precios</a></p>
 <p class="meta">%(n_events)s planes de %(n_provs)d provincias · Actualización diaria · Sin registro</p></div></header>
@@ -249,20 +244,16 @@ _PROMO = """<!doctype html>
 <p>Una ficha propia que Google entiende (fecha, lugar y entradas), y tu evento en los listados de su provincia, su ciudad y su tipo de plan. Este es un plan publicado hoy:</p>
 %(example)s
 <h2 id="locales" style="margin:26px 0 10px">¿Tienes un local de ocio?</h2>
-<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios-locales">tarifas para locales</a>:</p>
+<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios">tarifas</a>:</p>
 <p>%(local_cats)s</p>
 <p><a class="btn primary" href="?tipo=lugar#publicar">Publicar mi local</a></p>
 <h2 style="margin:26px 0 10px">¿Tu evento ya está en Planika?</h2>
 <p>Muchos eventos llegan solos desde las agendas de ayuntamientos y diputaciones. Búscalo antes de enviarlo: si ya está y ves algo mal, mándanos la corrección con el formulario.</p>
 <form class="find" action="./" method="get" role="search"><input type="search" name="q" placeholder="Nombre del evento o del local" aria-label="Buscar tu evento" required><button class="btn" type="submit">Buscar</button></form>
-<h2 id="precios" style="margin:26px 0 10px">Precios</h2>
-<h3 style="margin:6px 0 8px">Eventos <small style="font-weight:600">(por evento)</small></h3>
+<h2 id="precios" style="margin:26px 0 10px">Precios <small style="font-weight:600">(al mes)</small></h2>
+<p>Para eventos y para locales. Si queréis destacar, estas son nuestras tarifas:</p>
 <div class="pr-grid">%(prices)s</div>
-%(launch)s
-<h3 id="precios-locales" style="margin:22px 0 8px">Locales: escape rooms, boleras, parques… <small style="font-weight:600">(al mes)</small></h3>
-<p>Si queréis destacar, estas son nuestras tarifas:</p>
-<div class="pr-grid">%(prices_local)s</div>
-<p class="src">Precios con IVA incluido. El pago todavía no se hace en la web: antes de cobrar nada, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
+<p class="src">Precios con IVA incluido. Mientras dure la oferta de lanzamiento no se cobra nada; antes de cobrar, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
 <h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
 <form class="pf" id="pf" novalidate>
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué publicas?</legend><div class="opts">
@@ -310,9 +301,6 @@ _PROMO = """<!doctype html>
     var lu = kind() === 'lugar';
     f.querySelectorAll('[data-ev]').forEach(function (el) { el.hidden = lu; });
     f.querySelectorAll('[data-lu]').forEach(function (el) { el.hidden = !lu; });
-    // Opciones de precio: las de eventos o las de locales; si la elegida queda oculta, la primera de las que se ven
-    var cur = f.querySelector('input[name=plan]:checked');
-    if (!cur || cur.closest('[hidden]')) { var first = f.querySelector((lu ? '[data-lu]' : '[data-ev]') + ' input[name=plan]'); if (first) first.checked = true; }
     f.elements.start.required = !lu; f.elements.venue.required = !lu;
     f.elements.address.required = lu; f.elements.address.minLength = lu ? 5 : 0; f.elements.category.required = lu;
   }
@@ -321,17 +309,14 @@ _PROMO = """<!doctype html>
   setKind();
   function show(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   var plan = new URLSearchParams(location.search).get('opcion'), pin = plan && f.querySelector('input[name=plan][value="' + plan + '"]');
-  if (pin) {
-    if (pin.closest('[data-lu]')) { f.querySelector('input[name=kind][value=lugar]').checked = true; setKind(); }
-    pin.checked = true;
-  }
+  if (pin) pin.checked = true;
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!f.checkValidity()) { f.reportValidity(); return; }
     var p = {};
     KEYS.forEach(function (k) { p[k] = (f.elements[k].value || '').trim(); });
     p.free = f.elements.free.checked;
-    p.plan = (f.querySelector('input[name=plan]:checked') || {}).value || (kind() === 'lugar' ? 'local_basico' : 'destacado');
+    p.plan = (f.querySelector('input[name=plan]:checked') || {}).value || 'local_basico';
     p.kind = kind();
     if (p.kind === 'lugar') { p.start = p.end = p.time = ''; p.venue = p.title; } else p.horario = '';
     if (p.end && p.end < p.start) { show('El último día no puede ser anterior a la fecha de inicio.', false); return; }
@@ -363,11 +348,11 @@ _PROMO = """<!doctype html>
 
 _FAQ = [
     ("¿Cuánto cuesta publicar un evento en Planika?",
-     "Un evento sale destacado, con ficha propia, en los listados de su provincia y su categoría, por 5 € (10 € con Instagram). Ahora, por el lanzamiento, es gratis hasta nueva fecha."),
+     "Ahora, por la oferta de lanzamiento, publicar y destacar es gratis hasta nueva fecha. Después, las tarifas son al mes, las mismas para eventos y locales: Básico (9,95 €, 1 evento promocionado), Plus (14,95 €, con Reel de Instagram y story) y Premium (50 €, 5 eventos con Reel y story cada uno)."),
     ("¿Qué es un evento destacado?",
      "Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento. Al terminar te mandamos cuántas veces apareció en Google y cuántos clics tuvo."),
     ("¿Puedo publicar mi escape room, parque de bolas, spa o bodega?",
-     "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar o bodegas y experiencias. Para destacarlo, las tarifas son al mes: Básico (9,95 €), Plus (14,95 €, con Reel de Instagram y story) y Premium (50 €, 5 eventos con Reel y story cada uno). Quien se apunte hasta el 31/01/2027 tiene 15 días de prueba gratis con Reel y story."),
+     "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar o bodegas y experiencias. Para destacarlo, las tarifas son las mismas que para los eventos, y ahora, por el lanzamiento, es gratis hasta nueva fecha."),
     ("¿Cuándo se publica mi evento?",
      "Revisamos cada envío a mano para evitar spam. Un evento aprobado suele estar publicado en 24–48 horas."),
     ("¿Puedo poner mi enlace de venta de entradas?",
@@ -391,23 +376,16 @@ def _promo_page(events=(), t0=None):
     good = [e for e in dated if t0 <= max(e["start"], t0) <= soon and seo.quality_score(e) >= 5 and e.get("description")]
     good.sort(key=lambda e: (e["start"] < t0, e["start"], e["id"]))
     example = ('<div class="list" style="max-width:420px">%s</div>' % _card(good[0], "", t0)) if good else ""
-    local = [x for x in PRICES_LOCAL if x[0] != "local_bienvenida" or t0 <= WELCOME_UNTIL]  # «Bienvenida»: hasta su fecha
-
-    def card(k, n, p, d, per, lugar):
-        top = k in ("destacado", "local_bienvenida")
-        return ('<div class="pr%s"><h3>%s</h3><div class="eur">%s%s</div><p>%s</p><p style="margin-top:10px"><a class="btn%s" href="?%sopcion=%s#publicar">Lo quiero</a></p></div>'
-                % (" on" if top else "", html.escape(n), html.escape(p), (" <small>%s</small>" % per) if per and p != "Gratis" else "",
-                   html.escape(d), " primary" if top else "", "tipo=lugar&amp;" if lugar else "", k))
-    prices = "".join(card(k, n, p, d, "", False) for k, n, p, d in PRICES_EVENT)
-    prices_local = "".join(card(k, n, p, d, "/mes", True) for k, n, p, d in local)
-    launch = ('<p class="launch">🚀 Oferta de lanzamiento: destacar tu evento es gratis hasta nueva fecha, elijas la opción que elijas.</p>'
+    def card(k, n, p, d):
+        top = k == "local_basico"
+        return ('<div class="pr%s"><h3>%s</h3><div class="eur">%s <small>/mes</small></div><p>%s</p><p style="margin-top:10px"><a class="btn%s" href="?opcion=%s#publicar">Lo quiero</a></p></div>'
+                % (" on" if top else "", html.escape(n), html.escape(p), html.escape(d), " primary" if top else "", k))
+    prices = "".join(card(*x) for x in PRICES)
+    launch = ('<p class="launch">🚀 Oferta de lanzamiento: publicar y destacar es gratis hasta nueva fecha.</p>'
               if LAUNCH_FREE else "")
-    # En el formulario, las opciones de eventos o las de locales según lo que se publique (la primera, marcada)
-    plan_opts = "".join('<label class="opt" data-ev><input type="radio" name="plan" value="%s"%s> %s · %s</label>'
-                        % (k, " checked" if i == 0 else "", html.escape(n), html.escape(p)) for i, (k, n, p, _) in enumerate(PRICES_EVENT))
-    plan_opts += "".join('<label class="opt" data-lu hidden><input type="radio" name="plan" value="%s"> %s · %s</label>'
-                         % (k, html.escape(n), html.escape(p if p == "Gratis" else p + " al mes") + (" 15 días" if p == "Gratis" else ""))
-                         for k, n, p, _ in local)
+    # En el formulario, las mismas opciones para un evento o un local (la primera, marcada)
+    plan_opts = "".join('<label class="opt"><input type="radio" name="plan" value="%s"%s> %s · %s al mes</label>'
+                        % (k, " checked" if i == 0 else "", html.escape(n), html.escape(p)) for i, (k, n, p, _) in enumerate(PRICES))
     prov_opts = "".join('<option value="%s">%s</option>' % (c, html.escape(n))
                         for c, n, _ in sorted(PROVINCIAS, key=lambda x: norm(x[1])) if c.isdigit())
     cat_opts = "".join('<option value="%s">%s %s</option>' % (k, icon, html.escape(name))
@@ -415,7 +393,7 @@ def _promo_page(events=(), t0=None):
     local_cats = " · ".join("<strong>%s %s</strong>" % (CAT_ICON[k], html.escape(CAT_NAME[k])) for k in ORGANIZER_ONLY) + \
         " (los parques también salen en el filtro «Con niños»)."
     return _PROMO % dict(site=SITE_URL, analytics=static.BEACON, faq=faq_html, example=example, prices=prices, local_cats=local_cats,
-                         prices_local=prices_local, launch=launch,
+                         launch=launch,
                          plan_opts=plan_opts, prov_opts=prov_opts, cat_opts=cat_opts, today=t0,
                          n_events=fmt_n(len(dated)), n_provs=len({e["province_code"] for e in dated}),
                          api=json.dumps(PROMO_API), key=json.dumps(PROMO_KEY),
