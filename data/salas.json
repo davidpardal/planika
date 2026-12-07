@@ -486,6 +486,7 @@
 "29|malaga|paraninfo de la universidad de malaga": {"checked": "2026-11-27", "lat": 36.716979, "lon": -4.491293, "nombre": "Paraninfo", "ok": true, "osm": "way/1115810227", "q": "Paraninfo de la Universidad de Málaga", "tipo": "building=public"},
 "29|malaga|parque natural de los montes de malaga": {"checked": "2026-11-21", "ok": false},
 "29|malaga|recinto eduardo ocon": {"checked": "2026-11-21", "ok": false},
+"29|malaga|recinto ferial cortijo de torres malaga": {"checked": "2026-12-07", "ok": false},
 "29|malaga|rectorado de la universidad de malaga": {"checked": "2026-11-27", "lat": 36.719931, "lon": -4.416152, "nombre": "Yacimiento Arqueológico del Rectorado de la Universidad de Málaga", "ok": true, "osm": "relation/13010538", "q": "rectorado universidad", "tipo": "historic=archaeological_site"},
 "29|malaga|sala la cochera cabaret": {"checked": "2026-11-27", "lat": 36.692318, "lon": -4.45096, "nombre": "La Cochera Cabaret", "ok": true, "osm": "way/583253819", "q": "cochera cabaret", "tipo": "amenity=theatre"},
 "29|malaga|sala la trinchera": {"checked": "2026-11-27", "lat": 36.701262, "lon": -4.467558, "nombre": "Sala Trinchera", "ok": true, "osm": "node/5657477021", "q": "trinchera", "tipo": "amenity=nightclub"},
