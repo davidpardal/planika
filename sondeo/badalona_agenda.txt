@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ca" xml:lang="ca"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Cultura - Ajuntament de Badalona</title>
+	<meta name="description" content="Lloc web oficial de l'Ajuntament de Badalona, amb informació genèrica de la ciutat i de la corporació, permet realitzar gestions i tràmits via Internet." />  
+
+	<!-- Favicons -->
+	<link rel="preload icon" as="image" type="image/vnd.microsoft.icon" href="/++theme++badalona/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/++theme++badalona/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/++theme++badalona/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/++theme++badalona/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="/++theme++badalona/favicons/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#007BC0" />
+    <meta name="theme-color" content="#ffffff" />
+
+	<!-- import google fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="https://use.typekit.net/erf6rfv.css" />
+
+	<!-- css links -->
+	<link rel="stylesheet" type="text/css" href="/++theme++badalona/styles/theme.min.css" />
+	<!-- css links end -->
+	<link rel="stylesheet" type="text/css" href="/++theme++badalona/styles/custom.css?v=08042026" />
+
+	 
+  <meta name="twitter:card" content="summary" /><meta property="og:site_name" content="Ajuntament de Badalona" /><meta property="og:title" content="Cultura" /><meta property="og:type" content="website" /><meta name="twitter:site" content="@AjBadalona" /><meta property="og:article:publisher" content="https://www.facebook.com/AjBadalonaBDN" /><meta property="og:url" content="https://www.badalona.cat/ca/serveis-ajuntament/cultura" /><meta property="og:description" content="" /><meta property="og:image" content="https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/large" /><meta property="og:image:type" content="image/jpeg" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Plone - https://plone.org/" /><link href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/RSS" rel="alternate" title="Cultura - b'RSS 1.0'" type="application/rss+xml" /><link href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/rss.xml" rel="alternate" title="Cultura - b'RSS 2.0'" type="application/rss+xml" /><link href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/atom.xml" rel="alternate" title="Cultura - b'Atom'" type="application/rss+xml" /><link rel="canonical" href="https://www.badalona.cat/ca/serveis-ajuntament/cultura" /><link rel="mask-icon" href="https://www.badalona.cat/ca/favicon.ico?name=favicon.ico" /><link href="https://www.badalona.cat/ca/@@search" rel="search" title="Cerca en aquest lloc" /><link data-bundle="cioppino.twothumbs" href="https://www.badalona.cat/++webresource++fa1bbab4-6f20-52bb-a320-59b5372095d5/++resource++cioppino.twothumbs.stylesheets/twothumbs.css" media="all" rel="stylesheet" type="text/css" /><link data-bundle="easyform" href="https://www.badalona.cat/++webresource++b6e63fde-4269-5984-a67a-480840700e9a/++resource++easyform.css" media="all" rel="stylesheet" type="text/css" /><link data-bundle="mosaic-css" href="https://www.badalona.cat/++webresource++5411e25a-bb6c-52c9-9764-e193dd1bdeb9/++plone++mosaic/mosaic.min.css" media="all" rel="stylesheet" type="text/css" /><link data-bundle="multilingual" href="https://www.badalona.cat/++webresource++4b25ebfe-4288-5cbe-b3d2-cfa66e33cd82/++resource++plone.app.multilingual.stylesheet/multilingual.css" media="all" rel="stylesheet" type="text/css" /><link data-bundle="plone-fullscreen" href="https://www.badalona.cat/++webresource++ac83a459-aa2c-5a45-80a9-9d3e95ae0847/++plone++static/plone-fullscreen/fullscreen.css" media="all" rel="stylesheet" type="text/css" /><style id="customStyle">
+    /* JGG para que las biografias de autores se muestren bien */
+
+authorPage__content{
+   margin-top:20px;
+}
+</style><style id="colorsMinisite">
+    body.landing {        
+        --bdn-landing-primary: #007BC0;
+        --bdn-landing-primary-rgb: 0, 123, 192;
+        --bdn-landing-secondary: #6c757d; 
+        --bdn-landing-contrast: 255;  
+        --bs-link-color: #6c757d;
+    }
+</style><script data-bundle="plone-fullscreen" integrity="sha384-yAbXscL0aoE/0AkFhaGNz6d74lDy9Cz7PXfkWNqRnFm0/ewX0uoBBoyPBU5qW7Nr" src="https://www.badalona.cat/++webresource++6aa4c841-faf5-51e8-8109-90bd97e7aa07/++plone++static/plone-fullscreen/fullscreen.js"></script><script data-bundle="plone" integrity="sha384-pExHBg7Ji4PFj70D7nvaIFEfsA9stE6nJO4JzQJxfPO1QNXBh9BUF6BxKZLb1rTF" src="https://www.badalona.cat/++webresource++353ff1ca-8918-5276-8900-213c58d6ad7e/++plone++static/bundle-plone/bundle.min.js"></script><script data-bundle="datagridfield-bundle" integrity="sha384-CupmH1l10j4HILc9peq1rJ5TDuI8AGHC2PQYtElQCgcWaT26GH/ZBvuSKbvHhBiU" src="https://www.badalona.cat/++webresource++47c571b1-488f-51b1-bd64-dc096f9f5d6b/++resource++collective.z3cform.datagridfield/datagridfield-remote.min.js"></script><script data-bundle="cioppino.twothumbs" integrity="sha384-tRhut31c+TCSmQVle1K3FgOpt2ErNa2xbSu3yCvL8dFeHulYNM6PqIcb/xxkehP5" src="https://www.badalona.cat/++webresource++7ceb0fc4-2db7-5ba3-aa0f-9b1f05e3fff1/++resource++cioppino.twothumbs.javascripts/twothumbs.js"></script><script data-bundle="badalona.livesearch" integrity="sha384-e0ATS0a4ci97xSKqq7mCae08rA4cndUdHc1XotMY35v5bEx3GYoHgXusi41RxOMa" src="https://www.badalona.cat/++webresource++732dbfd4-bd07-582d-962f-fe23338614b6/++plone++product.badalona/livesearch/livesearch.min.js"></script></head>
+
+  <body id="visual-portal-wrapper" class="col-content col-one frontend icons-off portaltype-minisite section-serveis-ajuntament site-ca subsection-cultura template-minisite_view thumbs-off userrole-anonymous viewpermission-view  minisite" dir="ltr" data-base-url="https://www.badalona.cat/ca/serveis-ajuntament/cultura" data-view-url="https://www.badalona.cat/ca/serveis-ajuntament/cultura" data-portal-url="https://www.badalona.cat" data-i18ncatalogurl="https://www.badalona.cat/plonejsi18n" data-pat-pickadate="{&quot;date&quot;: {&quot;selectYears&quot;: 200}, &quot;time&quot;: {&quot;interval&quot;: 5 } }" data-pat-plone-modal="{&quot;actionOptions&quot;: {&quot;displayInModal&quot;: false}}"><nav id="skipLinks" class="skiplinks-wrapper mb-0" aria-label="Enllaços de salt">
+      <a class="skiplink visually-hidden-focusable btn btn-primary" href="#main-container">Saltar al contingut</a>
+      <a class="skiplink visually-hidden-focusable btn btn-primary" href="#navigation">Saltar a la navegació principal</a>
+      <a class="skiplink visually-hidden-focusable btn btn-primary" href="#portalFooterWrapper">Saltar a la informacó de contacte</a>
+    </nav>
+      
+
+
+    <header id="portal-top-content" class="portalHeader  ">
+
+        <!-- HEADER WEB-->
+            <div class="headerBar bg-white">
+                <div class="container">
+                    <div class="row flex-nowrap">
+                        <figure class="col-auto col-sm justify-content-end py-2 flex-shrink-1 mb-0">
+                            <a href="https://www.badalona.cat?set_language=ca" class="logo__link  py-1">
+                                <img id="portalLogo" src="https://www.badalona.cat/++theme++badalona/img/logo-aj-badalona.svg" alt="Ajuntament de Badalona." class="logo__img" />
+                            </a>
+                        </figure>
+                        <div class="col-auto align-items-center d-flex d-print-none">
+                            <nav id="direct-links-navigation" class="dropdown zindex-fixed" aria-label="Enllaços directes">
+                                <button class="btn btn-link text-decoration-none" data-bs-toggle="dropdown" type="button" aria-expanded="false"><!-- Obrir accessos directes -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-5 text-blue-dark me-lg-2 bi bi-grid-3x2-gap-fill" viewbox="0 0 16 16">
+  <path d="M1 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1zM1 9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"></path>
+</svg>
+                                    <span class="visually-hidden visually-visible-lg">Accessos directes</span>
+                                </button>
+                                <ul class="directLinks dropdown-menu ">
+                                    <li class="">
+                                        <a href="https://citaprevia.badalona.cat" target="_blank" rel="noopener" class="dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-5 text-primary bi bi-calendar3" viewbox="0 0 16 16">
+  <path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"></path>
+  <path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"></path>
+</svg>
+                                            <span class="font-heading text-blue-dark ms-3">Cita prèvia</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    </li>
+                                    <li class="">
+                                        <a href="https://www.badalona.cat/ca/oficina-virtual/tramits-i-gestions" target="_blank" rel="noopener" class="dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-5 text-primary bi bi-hand-index" viewbox="0 0 16 16">
+  <path d="M6.75 1a.75.75 0 0 1 .75.75V8a.5.5 0 0 0 1 0V5.467l.086-.004c.317-.012.637-.008.816.027.134.027.294.096.448.182.077.042.15.147.15.314V8a.5.5 0 1 0 1 0V6.435l.106-.01c.316-.024.584-.01.708.04.118.046.3.207.486.43.081.096.15.19.2.259V8.5a.5.5 0 0 0 1 0v-1h.342a1 1 0 0 1 .995 1.1l-.271 2.715a2.5 2.5 0 0 1-.317.991l-1.395 2.442a.5.5 0 0 1-.434.252H6.035a.5.5 0 0 1-.416-.223l-1.433-2.15a1.5 1.5 0 0 1-.243-.666l-.345-3.105a.5.5 0 0 1 .399-.546L5 8.11V9a.5.5 0 0 0 1 0V1.75A.75.75 0 0 1 6.75 1M8.5 4.466V1.75a1.75 1.75 0 1 0-3.5 0v5.34l-1.2.24a1.5 1.5 0 0 0-1.196 1.636l.345 3.106a2.5 2.5 0 0 0 .405 1.11l1.433 2.15A1.5 1.5 0 0 0 6.035 16h6.385a1.5 1.5 0 0 0 1.302-.756l1.395-2.441a3.5 3.5 0 0 0 .444-1.389l.271-2.715a2 2 0 0 0-1.99-2.199h-.581a5 5 0 0 0-.195-.248c-.191-.229-.51-.568-.88-.716-.364-.146-.846-.132-1.158-.108l-.132.012a1.26 1.26 0 0 0-.56-.642 2.6 2.6 0 0 0-.738-.288c-.31-.062-.739-.058-1.05-.046zm2.094 2.025"></path>
+</svg>
+                                            <span class="font-heading text-blue-dark ms-3">Tràmits</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    </li>
+                                    <li class="">
+                                        <a href="https://opendata.ajuntament-badalona.cat/" target="_blank" rel="noopener" class="dropdown-item">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-5 text-primary bi bi-bar-chart" viewbox="0 0 16 16">
+  <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"></path>
+</svg>
+                                            <span class="font-heading text-blue-dark ms-3">Dades obertes</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            
+                            </nav>
+
+                            <div class="dropdown" aria-describedby="language-picker-description"><!-- Idiomes-->
+                                
+
+                                <p class="visually-hidden" id="language-picker-description">Selecciona el teu idioma</p>
+                                <button class="btn btn-link text-decoration-none dropdown-toggle" type="button" id="dropdownLanguageBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                                   <span aria-hidden="true">🌐</span> Idioma
+                                </button>
+                                <ul class="dropdown-menu" role="listbox">
+                                    
+                                        <li><button data-lang="ca" class="language-switch-btn language dropdown-item notranslate">Català</button></li>
+                                    
+                                        <li><button data-lang="es" class="language-switch-btn language dropdown-item notranslate">Castellano</button></li>
+                                    
+                                        <li><button data-lang="en" class="language-switch-btn language dropdown-item notranslate">English</button></li>
+                                    
+                                        <li><button data-lang="fr" class="language-switch-btn language dropdown-item notranslate">Français</button></li>
+                                    
+                                </ul>
+
+                                <div id="google_translate_element" class="d-none me-4" data-languages="ca,es,en,fr"></div>
+                                
+                                
+
+
+                            </div>
+                            <div class="headerBar__extraButtons d-none  bg-primary px-3 align-self-stretch d-lg-flex align-items-center">
+                                
+
+                                <p class="fs-6 d-flex mb-0  xxssList">
+                                    
+                                        <a class="d-block text-white p-2" href="https://twitter.com/AjBadalona" target="_blank" rel="noopener">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-twitter-x" viewbox="0 0 16 16">
+  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
+</svg>
+                                            <span class="visually-hidden">Twitter</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    
+                                        <a class="d-block text-white p-2" href="https://www.facebook.com/AjBadalonaBDN" target="_blank" rel="noopener">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-facebook" viewbox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path>
+</svg>
+                                            <span class="visually-hidden">Facebook</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    
+                                        <a class="d-block text-white p-2" href="https://www.instagram.com/badalona_cat" target="_blank" rel="noopener">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-instagram" viewbox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
+</svg>
+                                            <span class="visually-hidden">Instagram</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    
+                                        <a class="d-block text-white p-2" href="https://www.youtube.com/channel/UCK943Z-kjpjI8PJlecrbgRw" target="_blank" rel="noopener">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-youtube" viewbox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"></path>
+</svg>
+                                            <span class="visually-hidden">Youtube</span>
+                                            <span class="visually-hidden">Obre en una nova finestra</span>
+                                        </a>
+                                    
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-blue-light d-print-none ">
+                <div class="container">
+                    <nav id="navigation" aria-label="Navegació principal" class="mnPrincipal navbar navbar-expand-lg d-flex-lg ">
+                        <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                            <span class="visually-hidden">Menú</span>
+                        </button>
+                        <button id="btn-searchbox" class="btn btn-link text-decoration-none order-lg-2" type="button" data-bs-toggle="modal" data-url="https://www.badalona.cat/ca/@@search" data-bs-target="#portal-searchbox-header" aria-controls="portal-searchbox-header">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-5 text-blue-dark bi bi-search" viewbox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"></path>
+</svg>
+                            <span class="visually-hidden">Cercar</span>
+                        </button>
+                        <!-- Primer nivell -->
+                        <div class="collapse navbar-collapse order-lg-1" id="navbarNavDropdown">
+                            <ul class="navbar-nav mb-6 d-md-flex justify-content-between flex-lg-grow-1">
+                                
+                                    <li id="mnItem__ajuntament" class="nav-item ajuntament  dropdown border-lg">
+                                        
+                                        <a class="nav-link dropdown-toggle" href="https://www.badalona.cat/ca/ajuntament" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ajuntament</a>
+                                        <!-- Segon nivell -->
+                                        <div id="sgnv-ajuntament" class="mnPrincipal__segon dropdown-menu mnPrincipal__segon--noBanner">
+                                            <ul class="list-unstyled mnPrincipal__segon__list">
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/lalcalde">L'alcalde</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/organitzacio-politica">Organització política</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/accio-de-govern">Acció de govern</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/normativa">Normativa</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/informacio-economica">Gestió econòmica</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/defensa-de-la-ciutadania">Defensa de la ciutadania</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/atencio-a-la-ciutadania">Atenció ciutadana</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/eleccions">Processos electorals</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/projectes-estrategics">Projectes estratègics</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/promocio-economica-i-recursos-humans">Promoció econòmica i Recursos humans</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/fons-europeus-ngeu">Fons Europeus</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/subvencions">Subvencions, ajuts i premis literaris</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/ajuntament/ptrimoni" target="_blank">Patrimoni</a>
+                                                </li>
+                                            </ul>
+                                            
+                                        </div>
+                                    </li>
+                                
+                                    <li id="mnItem__serveis-ajuntament" class="nav-item serveis-ajuntament current dropdown border-lg">
+                                        
+                                        <a class="nav-link dropdown-toggle" href="https://www.badalona.cat/ca/serveis-ajuntament" role="button" data-bs-toggle="dropdown" aria-expanded="false">Serveis Ajuntament</a>
+                                        <!-- Segon nivell -->
+                                        <div id="sgnv-serveis-ajuntament" class="mnPrincipal__segon dropdown-menu mnPrincipal__segon--noBanner">
+                                            <ul class="list-unstyled mnPrincipal__segon__list">
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/acollida-i-nova-ciutadania">Acollida i nova ciutadania</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/mascotes-i-animals">Benestar animal</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/cementiris-1">Cementiris</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/activitat-economica">Comerç i Consum</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/cultura">Cultura</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/educacio-i-formacio">Educació</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/esport">Esport</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/gent-gran">Gent Gran</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/igualtat-feminismes">Igualtat/feminismes</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/joventut">Joventut</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/llicencies-dobres-i-activitats">Llicències d'obres i activitats</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/civisme-convivencia-i-mediacio">Mediació i convivència</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/mediambient-i-sostenibilitat">Medi ambient</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/transports-i-mobilitat">Mobilitat</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/participacio-ciutadana-i-associacions">Participació ciutadana i associacions</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/projectes-i-obres">Projectes i obres</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/proteccio-civil-i-seguretat-ciutadana">Protecció civil i seguretat ciutadana</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/sanitat-i-salut">Salut</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/serveis-a-les-persones">Serveis a les persones</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/solidaritat-i-cooperacio">Solidaritat i cooperació</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/ocupacio">Treball i emprenedoria</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/tributs">Tributs</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/turisme">Turisme</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/urbanisme">Urbanisme</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/serveis-ajuntament/via-publica">Via Pública</a>
+                                                </li>
+                                            </ul>
+                                            
+                                        </div>
+                                    </li>
+                                
+                                    <li id="mnItem__viure-bdn" class="nav-item viure-bdn  dropdown border-lg">
+                                        
+                                        <a class="nav-link dropdown-toggle" href="https://www.badalona.cat/ca/viure-bdn" role="button" data-bs-toggle="dropdown" aria-expanded="false">Viure BDN</a>
+                                        <!-- Segon nivell -->
+                                        <div id="sgnv-viure-bdn" class="mnPrincipal__segon dropdown-menu mnPrincipal__segon--noBanner">
+                                            <ul class="list-unstyled mnPrincipal__segon__list">
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/apps">APP</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/informacio-dinteres">Informació d'interès</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/arxiu-municipal">Arxiu municipal</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/centres-civics">Centres cívics</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/planols">Plànols</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/dades-ibertes" target="_blank">Dades obertes</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/biblioteca-xarxa" target="_blank">Biblioteques</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/viure-bdn/terme-municipal-i-poblacio" target="_blank">Terme municipal i població</a>
+                                                </li>
+                                            </ul>
+                                            
+                                        </div>
+                                    </li>
+                                
+                                    <li id="mnItem__oficina-virtual" class="nav-item oficina-virtual  dropdown border-lg">
+                                        
+                                        <a class="nav-link dropdown-toggle" href="https://www.badalona.cat/ca/oficina-virtual" role="button" data-bs-toggle="dropdown" aria-expanded="false">Oficina virtual</a>
+                                        <!-- Segon nivell -->
+                                        <div id="sgnv-oficina-virtual" class="mnPrincipal__segon dropdown-menu mnPrincipal__segon--noBanner">
+                                            <ul class="list-unstyled mnPrincipal__segon__list">
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/seu-electronica" target="_blank">Seu electrònica</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/tramits-i-gestions" target="_blank">Tràmits i gestions</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/transparencia" target="_blank">Transparència</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/tauler-danuncis" target="_blank">Tauler d'anuncis</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/contractacio-de-serveis-subministraments-i-obres">Contractació d'obres, serveis i subministraments</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/oferta-publica-docupacio" target="_blank">Oferta pública d'ocupació</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/proveidors" target="_blank">Proveïdors</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/cita-previa">Cita prèvia</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/ordenances-municipals" target="_blank">Ordenances fiscals</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/oficina-virtual/queixes-i-suggeriments" target="_blank">Queixes i suggeriments</a>
+                                                </li>
+                                            </ul>
+                                            
+                                        </div>
+                                    </li>
+                                
+                                    <li id="mnItem__actualitat" class="nav-item actualitat  dropdown border-lg">
+                                        
+                                        <a class="nav-link dropdown-toggle" href="https://www.badalona.cat/ca/actualitat" role="button" data-bs-toggle="dropdown" aria-expanded="false">Actualitat</a>
+                                        <!-- Segon nivell -->
+                                        <div id="sgnv-actualitat" class="mnPrincipal__segon dropdown-menu mnPrincipal__segon--noBanner">
+                                            <ul class="list-unstyled mnPrincipal__segon__list">
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/agenda">Agenda</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/noticies">Notícies</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/avisos">Avisos</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/sala-de-premsa">Sala de premsa</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/mitjans-de-comunicacio-locals">Mitjans de comunicació locals</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/badalona-en-directe">El Ple en directe</a>
+                                                </li>
+                                                <li class="dropdown-item">
+                                                    <a class="mnPrincipal__segon__link" href="https://www.badalona.cat/ca/actualitat/directori-xarxes-socials.2">Directori xarxes socials</a>
+                                                </li>
+                                            </ul>
+                                            
+                                        </div>
+                                    </li>
+                                
+                            </ul>
+                            <div class=" mnPrincipal__buttons bg-blue-dark   ">
+
+                                
+                            </div>
+                            <p class="fs-5 d-flex mb-0 xxss mnPrincipal__buttons bg-blue-dark justify-content-center">
+                                <!-- TODO: posar links reals -->
+                                <a class="d-block text-white py-2 px-3" href="https://twitter.com/AjBadalona" target="_blank" rel="noopener">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon ms-2 bi bi-twitter" viewbox="0 0 16 16">
+  <path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15"></path>
+</svg>
+                                    <span class="visually-hidden">Twitter</span>
+                                </a>
+                                <a class="d-block text-white py-2 px-3" href="https://www.facebook.com/AjBadalonaBDN" target="_blank" rel="noopener">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon ms-2 bi bi-facebook" viewbox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path>
+</svg>
+                                    <span class="visually-hidden">Facebook</span>
+                                </a>
+                                <a class="d-block text-white py-2 px-3" href="https://www.instagram.com/badalona_cat" target="_blank" rel="noopener">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon ms-2 bi bi-instagram" viewbox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
+</svg>
+                                    <span class="visually-hidden">Instagram</span>
+                                </a>
+                                <a class="d-block text-white py-2 px-3" href="https://www.youtube.com/channel/UCK943Z-kjpjI8PJlecrbgRw" target="_blank" rel="noopener">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon ms-2 bi bi-youtube" viewbox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"></path>
+</svg>
+                                    <span class="visually-hidden">Youtube</span>
+                                </a>
+                            </p>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+        
+
+        
+
+        
+
+
+        <!-- Header Image -->
+        
+
+    </header>
+    
+
+
+    <div id="portal-searchbox-header" class="modal searchModal" tabindex="-1" aria-labelledby="btn-searchbox" role="dialog"><!-- MODAL SEARCH -->
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="visually-hidden">Close</span>
+                    </button>
+                </div>
+                <div class="modal-body pt-xl-5">
+                    <div class="searchModal__wrapper position-relative">
+                        <form id="searchGadget_form" data-pat-livesearch="ajaxUrl:https://www.badalona.cat/ca/@@ajax-search" class=" " action="https://www.badalona.cat/ca/@@search#gsc.tab=0" role="search">
+                            <div class="LSBox">
+                                
+                                    <label class="h2 d-block mb-4 text-center text-white" for="searchGadget">En què et podem ajudar?</label>
+                                
+                                <div class="input-group ">
+                                    <input name="gsc.q" type="text" size="18" id="searchGadget" title="Cerca en el lloc" placeholder="Cerca en el lloc" class="searchField form-control" />
+                                    <button class="searchButton btn btn-primary" type="submit" title="Cerca">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon    bi bi-search" viewbox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"></path>
+</svg>
+                                        <span class="visually-hidden">Cerca</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+      <div id="portal-header">
+        
+      </div>
+
+    <main id="main-section">
+
+ 	  <div id="above-content-wrapper" class="d-print-none">		 
+		  <div id="above-content"></div>
+	  </div>
+
+	  <div class="container">
+		<div class="row">
+		  <aside id="global_statusmessage" aria-label="Missatges">
+      
+
+      <div>
+      </div>
+    </aside>
+		</div>
+	  </div>
+
+	  <div id="fluid-content">
+		<div id="main-container">
+
+      
+    
+    <!-- Slides -->
+    
+    
+ 
+    <div class="minisiteHeader minisiteHeader--hasImage minisiteHeader-noSlide">
+        
+        <img src="https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/large" alt="" class="minisiteHeader__image" srcset="https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/slide 1920w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/huge 1600w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/great 1200w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/larger 1000w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/@@images/image/large 800w " sizes="100vw" />
+        
+        <div class="container">
+            <div class="d-flex flex-wrap py-3 justify-content-center align-items-center mt-3">
+                <h1 class="minisiteHeader__title fs-2  my-0 text-center text-light">
+                    <span>Cultura</span>
+                </h1>
+                <ul class="minisiteHeader__xxss d-flex align-items-center list-unstyled ps-3 my-0 position-relative zindex-dropdown">
+                    <li>
+                        <a class="link-blue-light me-2 fs-5" target="_blank" rel="noopener" href="https://www.instagram.com/culturabdn/"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-instagram" viewbox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
+</svg>
+                                       
+                                
+                            <!-- Slideshare icon -->
+                            
+                            <span class="visually-hidden">instagram</span>
+                            <span class="visually-hidden">Obre en una nova finestra</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link-blue-light me-2 fs-5" target="_blank" rel="noopener" href="https://twitter.com/culturaBDN"> 
+                            
+                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512">
+                                <!-- Twitter icon -->
+                                <path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" fill="currentColor"></path>
+                            </svg>           
+                                
+                            <!-- Slideshare icon -->
+                            
+                            <span class="visually-hidden">twitter</span>
+                            <span class="visually-hidden">Obre en una nova finestra</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link-blue-light me-2 fs-5" target="_blank" rel="noopener" href="https://www.facebook.com/culturaBDN"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-facebook" viewbox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path>
+</svg>
+                                       
+                                
+                            <!-- Slideshare icon -->
+                            
+                            <span class="visually-hidden">facebook</span>
+                            <span class="visually-hidden">Obre en una nova finestra</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link-blue-light me-2 fs-5" target="_blank" rel="noopener" href="https://www.youtube.com/@ajbadalonacultura"> 
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon  bi bi-youtube" viewbox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"></path>
+</svg>
+                                       
+                                
+                            <!-- Slideshare icon -->
+                            
+                            <span class="visually-hidden">youtube</span>
+                            <span class="visually-hidden">Obre en una nova finestra</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+                
+            
+        </div>
+    </div> 
+    
+
+    
+	<!-- Menu -->
+	
+    
+        <nav id="minisite-nav" class="minisiteNav container py-5 d-print-none">
+            <ul class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-3">
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/festes" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Festes i tradicions</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/lletres-i-lectura" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Lletres i biblioteques</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/arts-plastiques-visuals" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Arts plàstiques i visuals</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/arts-esceniques" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Arts escèniques</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/museu-de-badalona" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Museu de Badalona</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/centre-cultural-nau-3" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Centre Cultural L'Escorxador - Nau 3</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/badabiblios" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Badabiblios</a></li>                
+                
+                    <li class="col mb-4">
+                        <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/sala-destudi-centre-cultural-el-carme-1" class="minisiteNav__link d-flex h-100 align-items-center justify-content-center   text-decoration-none shadow text-center p-3 fs-6 text-bg-blue-medium">Sala d'Estudis Centre Cultural El Carme</a></li>                
+                
+            </ul>
+        </nav>
+    
+
+
+
+	
+
+	<!-- Info -->
+    
+
+<div class="text-bg-primary">
+    <div class="container-md">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-6 col-lg-4 col-xxl-3">
+                <div class="p-3 text-bg-blue-medium p-xl-4 h-100">
+                    <h2 class="visually-hidden">Informació de contacte</h2>
+                    <p><strong>Àrea de Cultura</strong></p>
+<p><strong> </strong></p>
+<p><svg class="plone-icon fs-3 bi bi-geo-alt" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z"></path> <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path> </svg><span> <a href="https://www.badalona.cat/equipaments/600">Adreça: Pl. Assemblea de Catalunya, 9-12</a></span></p>
+<p><span>      2a planta</span></p>
+<hr />
+<p><br /> <svg class="plone-icon fs-3 bi bi-telephone" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"></path> </svg> <span> </span><a href="tel:934832829">Truca a 93 483 28 29</a></p>
+<hr />
+<p><em><br /></em> <svg class="plone-icon fs-3 bi bi-envelope-at" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M2 2a2 2 0 0 0-2 2v8.01A2 2 0 0 0 2 14h5.5a.5.5 0 0 0 0-1H2a1 1 0 0 1-.966-.741l5.64-3.471L8 9.583l7-4.2V8.5a.5.5 0 0 0 1 0V4a2 2 0 0 0-2-2H2Zm3.708 6.208L1 11.105V5.383l4.708 2.825ZM1 4.217V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v.217l-7 4.2-7-4.2Z"></path> <path d="M14.247 14.269c1.01 0 1.587-.857 1.587-2.025v-.21C15.834 10.43 14.64 9 12.52 9h-.035C10.42 9 9 10.36 9 12.432v.214C9 14.82 10.438 16 12.358 16h.044c.594 0 1.018-.074 1.237-.175v-.73c-.245.11-.673.18-1.18.18h-.044c-1.334 0-2.571-.788-2.571-2.655v-.157c0-1.657 1.058-2.724 2.64-2.724h.04c1.535 0 2.484 1.05 2.484 2.326v.118c0 .975-.324 1.39-.639 1.39-.232 0-.41-.148-.41-.42v-2.19h-.906v.569h-.03c-.084-.298-.368-.63-.954-.63-.778 0-1.259.555-1.259 1.4v.528c0 .892.49 1.434 1.26 1.434.471 0 .896-.227 1.014-.643h.043c.118.42.617.648 1.12.648Zm-2.453-1.588v-.227c0-.546.227-.791.573-.791.297 0 .572.192.572.708v.367c0 .573-.253.744-.564.744-.354 0-.581-.215-.581-.8Z"></path> </svg> <span> </span><span id="tinymce-icon-id"> <a href="mailto:cultura@badalona.cat">Correu a cultura</a></span><a href="mailto:cultura@badalona.cat">@badalona.cat</a><a href="mailto:immigracio@badalona.cat"></a><br /><br /></p>
+<hr />
+<p></p>
+                </div>
+            </div>
+            <div class="col-12 py-3 col-md-6 col-lg-8  col-xxl-7 offset-xxl-1">
+                <div id="parent-fieldname-text">
+                    <div>
+<p align="justify">L’Àrea de Cultura facilita l’accés de la població a la cultura. Les seves línies estratègiques per aconseguir-ho són la divulgació i la protecció del patrimoni artístic i cultural, així com la promoció, la programació i la difusió de la cultura.</p>
+<p align="justify">Com a via de cohesió social, organitza i coordina festes i esdeveniments culturals arrelats a la ciutat, com les Festes de Maig o la Festa Major, així com altres tradicions. A més, també coordina festivals per fomentar totes les disciplines artístiques: lletres i literatura, arts escèniques o arts plàstiques. Entre els festivals i cicles destacats es troben, per exemple, el Festival Blues &amp; Ritmes Badalona, el Festival Internacional de Màgia - Memorial Li-Chang o el Festival de Música del Gran Sol. També coordina i organitza les activitats de la Xarxa Municipal de Biblioteques de Badalona o els actes i exposicions a l'Espai Betúlia, Centre de la Paraula i les Lletres.</p>
+<p align="justify">L'Àrea de Cultura, doncs, fomenta la formació, la creació i la pràctica de les arts i la seva projecció a tota la ciutat, de forma compartida amb el teixit cultural de Badalona, tenint en compte tant les propostes de ciutat com les territorials de proximitat.</p>
+<p align="justify"></p>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+	
+	<!-- News -->
+	
+
+    
+    <section id="home-news" class="container pt-4 pb-5">
+        <h2 class="border-bottom border-primary text-center pb-3 mb-4">
+            Notícies
+            <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/noticies/noticies/RSS" class="text-decoration-none link-primary d-print-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-4   bi bi-rss-fill" viewbox="0 0 16 16">
+  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2m0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2m.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"></path>
+</svg>
+                <span class="visually-hidden">RSS</span>
+            </a> 
+        </h2>
+        <ul class="list-unstyled row row-cols-1 row-cols-md-2 row-cols-xl-4 justify-content-center">
+            <li class="col mb-5">
+                <article class="newsItem position-relative shadow-sm h-100 d-md-flex flex-md-column">
+                    <figure class="overflow-hidden mb-0">
+                        
+                            <img sizes="(max-width: 767px) 768px, 400px" src="https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona/@@images/image/preview" srcset="https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona/@@images/image/preview 400w, https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona/@@images/image/teaser 600w, https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona/@@images/image/larger 1000w, https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona/@@images/image/great 1200w" alt="" class="newsItem__image image-43 " />
+                        
+                        
+                    </figure>
+                    <div class="newsItem__text p-2 bg-white flex-md-grow-1 d-flex flex-column">
+                        <h3 class="newsItem__title fs-5 pb-2 border-bottom border-blue-light flex-md-grow-1">
+                            <a href="https://www.badalona.cat/ca/actualitat/noticies/larribada-dels-reis-dorient-al-mati-al-passeig-maritim-i-un-nou-recorregut-de-la-cavalcada-a-causa-de-les-obres-a-la-ciutat-principals-novetats-de-la-campanya-de-reis-de-badalona" class="newsItem__link link-blue-medium stretched-link text-decoration-none">L’arribada dels Reis d’Orient al matí al passeig Marítim i un nou recorregut de la Cavalcada a causa de les obres a la ciutat, principals novetats de la campanya de Reis de Badalona</a>
+                        </h3>
+                        <div class="mb-0 d-flex fs-sm">
+                            
+                            <time class="ms-auto" datetime="2026-12-04">04/12/2026</time>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li class="col mb-5">
+                <article class="newsItem position-relative shadow-sm h-100 d-md-flex flex-md-column">
+                    <figure class="overflow-hidden mb-0">
+                        
+                            <img sizes="(max-width: 767px) 768px, 400px" src="https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal/@@images/image/preview" srcset="https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal/@@images/image/preview 400w, https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal/@@images/image/teaser 600w, https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal/@@images/image/larger 1000w, https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal/@@images/image/great 1200w" alt="" class="newsItem__image image-43 " />
+                        
+                        
+                    </figure>
+                    <div class="newsItem__text p-2 bg-white flex-md-grow-1 d-flex flex-column">
+                        <h3 class="newsItem__title fs-5 pb-2 border-bottom border-blue-light flex-md-grow-1">
+                            <a href="https://www.badalona.cat/ca/actualitat/noticies/inauguracio-de-larbre-de-nadal-monumental-amb-lespectacle-visual-de-gran-format-badalona-la-llum-de-nadal" class="newsItem__link link-blue-medium stretched-link text-decoration-none">Encesa de l’arbre de Nadal monumental amb l’espectacle visual de gran format “Badalona: la llum de Nadal!”</a>
+                        </h3>
+                        <div class="mb-0 d-flex fs-sm">
+                            
+                            <time class="ms-auto" datetime="2026-11-17">17/11/2026</time>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li class="col mb-5">
+                <article class="newsItem position-relative shadow-sm h-100 d-md-flex flex-md-column">
+                    <figure class="overflow-hidden mb-0">
+                        
+                            <img sizes="(max-width: 767px) 768px, 400px" src="https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat/@@images/image/preview" srcset="https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat/@@images/image/preview 400w, https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat/@@images/image/teaser 600w, https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat/@@images/image/larger 1000w, https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat/@@images/image/great 1200w" alt="" class="newsItem__image image-43 " />
+                        
+                        
+                    </figure>
+                    <div class="newsItem__text p-2 bg-white flex-md-grow-1 d-flex flex-column">
+                        <h3 class="newsItem__title fs-5 pb-2 border-bottom border-blue-light flex-md-grow-1">
+                            <a href="https://www.badalona.cat/ca/actualitat/noticies/badalona-ret-homenatge-a-jan-grau-una-de-les-figures-clau-de-la-cultura-popular-catalana-en-reconeixement-a-la-seva-contribucio-al-patrimoni-cultural-de-la-ciutat" class="newsItem__link link-blue-medium stretched-link text-decoration-none">Badalona ret homenatge a Jan Grau, una de les figures clau de la cultura popular catalana, en reconeixement a la seva contribució al patrimoni cultural de la ciutat</a>
+                        </h3>
+                        <div class="mb-0 d-flex fs-sm">
+                            
+                            <time class="ms-auto" datetime="2026-11-15">15/11/2026</time>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li class="col mb-5">
+                <article class="newsItem position-relative shadow-sm h-100 d-md-flex flex-md-column">
+                    <figure class="overflow-hidden mb-0">
+                        
+                            <img sizes="(max-width: 767px) 768px, 400px" src="https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros/@@images/image/preview" srcset="https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros/@@images/image/preview 400w, https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros/@@images/image/teaser 600w, https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros/@@images/image/larger 1000w, https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros/@@images/image/great 1200w" alt="" class="newsItem__image image-43 " />
+                        
+                        
+                    </figure>
+                    <div class="newsItem__text p-2 bg-white flex-md-grow-1 d-flex flex-column">
+                        <h3 class="newsItem__title fs-5 pb-2 border-bottom border-blue-light flex-md-grow-1">
+                            <a href="https://www.badalona.cat/ca/actualitat/noticies/badalona-aposta-per-continuar-essent-un-referent-del-nadal-amb-mes-il-luminacio-als-carrers-una-oferta-cultural-ampliada-i-una-inversio-de-prop-de-2-5-milions-deuros" class="newsItem__link link-blue-medium stretched-link text-decoration-none">Badalona aposta per continuar essent un referent del Nadal amb més il·luminació als carrers, una oferta cultural ampliada i una inversió de prop de 2,5 milions d’euros</a>
+                        </h3>
+                        <div class="mb-0 d-flex fs-sm">
+                            
+                            <time class="ms-auto" datetime="2026-11-10">10/11/2026</time>
+                        </div>
+                    </div>
+                </article>
+            </li>
+        </ul>
+
+        <p class="text-center  d-print-none">
+            <a class=" btn btn-primary" href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/noticies"> 
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon me-2 bi bi-plus-square" viewbox="0 0 16 16">
+  <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"></path>
+  <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"></path>
+</svg>
+                Veure més notícies 
+            </a>
+        </p>
+   
+    </section>
+    
+
+
+
+	<!-- Events -->
+	
+
+    
+        <section id="events-section" class="events container py-5">
+            <h2 class="text-center pb-3 mb-4">
+                Agenda
+                <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/agenda/RSS" class="text-decoration-none d-print-none link-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-4   bi bi-rss-fill" viewbox="0 0 16 16">
+  <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2m0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2m.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"></path>
+</svg>
+                    <span class="visually-hidden">RSS</span>
+                </a>
+            </h2>
+            
+            <ul class="list-unstyled row row-cols-1 row-cols-md-2 row-cols-xl-4 justify-content-center">
+                <li class="col mb-5">
+                    <figure class="eventItem position-relative shadow-sm ">
+                        <time class="eventItem__date position-absolute top-0 left-0 py-2 px-3 text-center bg-blue-medium text-white" datetime="2026-09-26">
+                            <span class="eventItem__date__day fs-5">26</span>
+                            <span class="eventItem__date__month text-uppercase d-block fs-sm">de set.</span>
+                        </time>
+                        <div class="overflow-hidden mb-0"> 
+                            
+                                <img class="eventItem__image image-43 " sizes="(max-width: 767px) 80vw, 768px" src="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-dema-hi-haura-una-lluna-nova-de-michael-lawton/@@images/image/preview" srcset="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-dema-hi-haura-una-lluna-nova-de-michael-lawton/@@images/image/preview 400w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-dema-hi-haura-una-lluna-nova-de-michael-lawton/@@images/image/large 768w" alt="" />
+                            
+                            
+                        </div>
+                        <figcaption class="eventItem__text p-2 bg-white">
+                            <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-dema-hi-haura-una-lluna-nova-de-michael-lawton" class="eventItem__link eventItem__title h5 mb-2 d-block stretched-link link-blue-medium text-decoration-none">Exposició «Demà hi haurà una lluna nova» de Michael Lawton</a>                            
+                            <p class="">Michael Lawton presenta una sèrie de pintures abstractes protagonitzades per símbols i formes que exploren nous llenguatges visuals</p>
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="col mb-5">
+                    <figure class="eventItem position-relative shadow-sm ">
+                        <time class="eventItem__date position-absolute top-0 left-0 py-2 px-3 text-center bg-blue-medium text-white" datetime="2026-10-06">
+                            <span class="eventItem__date__day fs-5">06</span>
+                            <span class="eventItem__date__month text-uppercase d-block fs-sm">d’oct.</span>
+                        </time>
+                        <div class="overflow-hidden mb-0"> 
+                            
+                                <img class="eventItem__image image-43 " sizes="(max-width: 767px) 80vw, 768px" src="https://www.badalona.cat/ca/serveis-ajuntament/sanitat-i-salut/agenda/cami-de-salut-cicle-llefia-tardor-2026/@@images/image/preview" srcset="https://www.badalona.cat/ca/serveis-ajuntament/sanitat-i-salut/agenda/cami-de-salut-cicle-llefia-tardor-2026/@@images/image/preview 400w, https://www.badalona.cat/ca/serveis-ajuntament/sanitat-i-salut/agenda/cami-de-salut-cicle-llefia-tardor-2026/@@images/image/large 768w" alt="" />
+                            
+                            
+                        </div>
+                        <figcaption class="eventItem__text p-2 bg-white">
+                            <a href="https://www.badalona.cat/ca/serveis-ajuntament/sanitat-i-salut/agenda/cami-de-salut-cicle-llefia-tardor-2026" class="eventItem__link eventItem__title h5 mb-2 d-block stretched-link link-blue-medium text-decoration-none">Camí de Salut. Cicle Llefià. Tardor 2026</a>                            
+                            
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="col mb-5">
+                    <figure class="eventItem position-relative shadow-sm ">
+                        <time class="eventItem__date position-absolute top-0 left-0 py-2 px-3 text-center bg-blue-medium text-white" datetime="2026-10-22">
+                            <span class="eventItem__date__day fs-5">22</span>
+                            <span class="eventItem__date__month text-uppercase d-block fs-sm">d’oct.</span>
+                        </time>
+                        <div class="overflow-hidden mb-0"> 
+                            
+                                <img class="eventItem__image image-43 " sizes="(max-width: 767px) 80vw, 768px" src="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/club-de-lectura-escriure-el-desig-conduit-per-sebastia-portell-1/@@images/image/preview" srcset="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/club-de-lectura-escriure-el-desig-conduit-per-sebastia-portell-1/@@images/image/preview 400w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/club-de-lectura-escriure-el-desig-conduit-per-sebastia-portell-1/@@images/image/large 768w" alt="" />
+                            
+                            
+                        </div>
+                        <figcaption class="eventItem__text p-2 bg-white">
+                            <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/club-de-lectura-escriure-el-desig-conduit-per-sebastia-portell-1" class="eventItem__link eventItem__title h5 mb-2 d-block stretched-link link-blue-medium text-decoration-none">Club de lectura «Escriure el desig» conduït per Sebastià Portell</a>                            
+                            
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="col mb-5">
+                    <figure class="eventItem position-relative shadow-sm ">
+                        <time class="eventItem__date position-absolute top-0 left-0 py-2 px-3 text-center bg-blue-medium text-white" datetime="2026-11-19">
+                            <span class="eventItem__date__day fs-5">19</span>
+                            <span class="eventItem__date__month text-uppercase d-block fs-sm">de nov.</span>
+                        </time>
+                        <div class="overflow-hidden mb-0"> 
+                            
+                                <img class="eventItem__image image-43 " sizes="(max-width: 767px) 80vw, 768px" src="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-i-de-sobte-latzar-incerteses-destins-i-casualitats-a-la-col-leccio-macba/@@images/image/preview" srcset="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-i-de-sobte-latzar-incerteses-destins-i-casualitats-a-la-col-leccio-macba/@@images/image/preview 400w, https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-i-de-sobte-latzar-incerteses-destins-i-casualitats-a-la-col-leccio-macba/@@images/image/large 768w" alt="" />
+                            
+                            
+                        </div>
+                        <figcaption class="eventItem__text p-2 bg-white">
+                            <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda/exposicio-i-de-sobte-latzar-incerteses-destins-i-casualitats-a-la-col-leccio-macba" class="eventItem__link eventItem__title h5 mb-2 d-block stretched-link link-blue-medium text-decoration-none">Exposició «I, de sobte, l'atzar. Incerteses, destins i casualitats a la Col·lecció MACBA»</a>                            
+                            <p class="">La mostra vol apropar l’art contemporani a la ciutadania, facilitar-ne l’accés i fomentar la reflexió, la creativitat i el pensament crític.</p>
+                        </figcaption>
+                    </figure>
+                </li>
+            </ul>
+
+            <p class="text-center mb-5 d-print-none">
+                <a href="https://www.badalona.cat/ca/serveis-ajuntament/cultura/agenda" class=" btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon    bi bi-plus-square" viewbox="0 0 16 16">
+  <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"></path>
+  <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"></path>
+</svg>
+                    Veure tota l'agenda
+                </a>
+            </p>
+
+        </section>
+
+    
+
+
+
+	<!-- Tramits -->
+	
+
+    <section id="tramits-section" class="tramits bg-blue-light pt-4">
+        <h2 class="visually-hidden">Tràmits</h2>
+        <div class="container">
+            <div class="row justify-content-center d-print-none">
+                <div class="col-12">
+                    <h3 class="h5 mb-4 text-center text-blue-dark">Tràmits destacats</h3>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <ul class="tramits__list text-primary">
+                        <li class="mb-2">
+                            <a class="link-blue-dark text-decoration-none" target="_blank" rel="noopener" href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_CATSERV&amp;DETALLE=6269000171155586699500&amp;lang=ca">
+                                Carnet de préstec de llibres <span class="visually-hidden">Obre en una nova finestra</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="link-blue-dark text-decoration-none" target="_blank" rel="noopener" href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_CATSERV&amp;DETALLE=6269000171155587499500&amp;lang=ca">
+                                Préstec de llibres <span class="visually-hidden">Obre en una nova finestra</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="link-blue-dark text-decoration-none" target="_blank" rel="noopener" href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_CATSERV&amp;DETALLE=6269000188582332807753&amp;lang=ca">
+                                Sol·licitud de subvencions per projectes i activitats culturals <span class="visually-hidden">Obre en una nova finestra</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="link-blue-dark text-decoration-none" target="_blank" rel="noopener" href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_CATSERV&amp;DETALLE=6269000227650867507753&amp;lang=ca">
+                                Sorteig per escollir els infants que aniran a dalt de les carrosses de la Cavalcada de Reis <span class="visually-hidden">Obre en una nova finestra</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <p class="text-center mb-5 d-print-none">
+                        <a href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_CATSERV" target="_blank" rel="noopener" class=" btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon me-2  bi bi-lock-fill" viewbox="0 0 16 16">
+  <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"></path>
+</svg>
+                            Portal de tràmits <span class="visually-hidden">Obre en una nova finestra</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+	
+
+
+    </div>
+	  </div>
+
+	  
+	</main><aside id="portal-footer-banners" class="w-100 overflow-hidden" aria-labelledby="bannersFooterTitle">
+    <div class="bannersFooter py-5 container"> <!-- BANNERS -->
+        <div class="d-flex align-items-center mb-4">
+            <h2 id="bannersFooterTitle" class="h4 text-blue-dark text-start  my-0">També et pot interessar</h2>
+            <div id="bannersNavWrapper" class="ms-auto owlBtn-links  "></div>
+        </div>
+
+        <div class="row">
+            <div class="col-8 col-md-12">
+                <div id="bannersCarousel" class=" owl-carousel owl-theme">
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/cita-previa/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://citaprevia.badalona.cat" target="_blank" class="link-blue-dark stretched-link font-heading text-decoration-none" rel="noopener">Cita prèvia <span class="visually-hidden">Obre en una nova finestra</span></a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/open-data/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://seu.badalona.cat/" target="_blank" class="link-blue-dark stretched-link font-heading text-decoration-none" rel="noopener">Seu Electrònica <span class="visually-hidden">Obre en una nova finestra</span></a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/cras-ultricies-ligula-sed-magna-dictum-porta/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://www.badalona.cat/ca/serveis-ajuntament/tributs" target="_self" class="link-blue-dark stretched-link font-heading text-decoration-none">Tributs </a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/donec-rutrum-congue-leo-eget-malesuada/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://www.badalona.cat/ca/viure-bdn/planols/guia-de-la-ciutat" target="_self" class="link-blue-dark stretched-link font-heading text-decoration-none">Guia de la ciutat </a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/canal-intern-dinformacio/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://www.seu-e.cat/ca/web/badalona/govern-obert-i-transparencia/accio-de-govern-i-normativa/normativa-plans-i-programes/canal-intern-d-informacio-218" target="_blank" class="link-blue-dark stretched-link font-heading text-decoration-none" rel="noopener">Canal Intern d'Informació <span class="visually-hidden">Obre en una nova finestra</span></a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                        <div class="p-2 h-100">
+                            <figure class="bannersFooter__item card h-100 mb-0 position-relative text-center flex-column">
+                                <div class="overflow-hidden">
+                                    <img alt="" class="card-img-top image-43" src="https://www.badalona.cat/ca/portada/banners/opendata/@@images/image/preview" />
+                                </div>
+                                <figcaption class="card-body flex-grow-1">
+                                    <a href="https://opendata.ajuntament-badalona.cat/" target="_blank" class="link-blue-dark stretched-link font-heading text-decoration-none" rel="noopener">Dades obertes <span class="visually-hidden">Obre en una nova finestra</span></a>
+                                </figcaption>
+                                
+                            </figure>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</aside><footer id="portalFooterWrapper" class="">
+	  <div class=" " id="portal-footer">
+
+		<div id="portlets-footer" class="container"></div>
+
+		
+	<div class="portalFooter container-fluid bg-blue-medium text-white pt-4 pb-lg-4">
+		<div class="row align-items-md-center">
+			<div class="col-12 mb-3 col-md-auto mb-lg-0">
+				<div class="portalFooter__logo text-center mx-auto d-md-flex">
+					<a href="https://www.badalona.cat?set_language=ca" class="d-block mb-3 me-md-4 mb-md-0">
+						<img src="https://www.badalona.cat/++theme++badalona/img/logo-aj-badalona-negatiu.svg" width="258" height="50" alt="Ajuntament de Badalona." />
+					</a>
+					<p class="mb-0 d-flex flex-wrap flex-md-column align-items-md-start justify-content-center">
+						<a href="tel:+34934832600" class="link-light text-nowrap text-decoration-none fs-sm">
+							<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 me-2 bi bi-telephone-fill" viewbox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"></path>
+</svg></span> 93 483 26 00</a>
+						<a href="mailto:correu@badalona.cat" class="link-light text-nowrap text-decoration-none fs-sm ms-sm-auto ms-md-0">
+							<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 me-2 bi bi-envelope-fill" viewbox="0 0 16 16">
+  <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"></path>
+</svg></span> correu@badalona.cat</a>							
+					</p>
+				</div>
+			</div>
+			<p class="col-12 d-flex justify-content-center fs-4 col-md-auto ms-md-auto ms-lg-3 mb-lg-0">
+				
+					<a class="link-light ms-4" target="_blank" rel="noopener" href="https://twitter.com/AjBadalona" title="Twitter"> 
+						<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 bi bi-twitter-x" viewbox="0 0 16 16">
+  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
+</svg></span>
+						<span class="visually-hidden">Twitter Obre en una nova finestra</span>
+					</a>
+				
+					<a class="link-light ms-4" target="_blank" rel="noopener" href="https://www.facebook.com/AjBadalonaBDN" title="Facebook"> 
+						<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 bi bi-facebook" viewbox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path>
+</svg></span>
+						<span class="visually-hidden">Facebook Obre en una nova finestra</span>
+					</a>
+				
+					<a class="link-light ms-4" target="_blank" rel="noopener" href="https://www.instagram.com/badalona_cat" title="Instagram"> 
+						<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 bi bi-instagram" viewbox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
+</svg></span>
+						<span class="visually-hidden">Instagram Obre en una nova finestra</span>
+					</a>
+				
+					<a class="link-light ms-4" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCK943Z-kjpjI8PJlecrbgRw" title="Youtube"> 
+						<span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="plone-icon fs-6 bi bi-youtube" viewbox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"></path>
+</svg></span>
+						<span class="visually-hidden">Youtube Obre en una nova finestra</span>
+					</a>
+							
+			</p>
+			<div class="col-12 col-lg-auto ms-lg-auto d-print-none">
+				<nav class="navbar navbar-expand navbar-dark" aria-label="Peu">
+					<ul class="navbar-nav flex-wrap justify-content-center justify-content-lg-end align-items-lg-center">
+						<li class="nav-item">
+							<a class="nav-link " href="https://www.badalona.cat/ca/sitemap">Mapa del lloc</a>
+						</li>
+      <li class="nav-item">
+							<a class="nav-link " href="https://www.badalona.cat/accessibilitat/">Accessibilitat</a>
+						</li>
+      <li class="nav-item">
+							<a class="nav-link " href="https://www.badalona.cat/ca/contact-info">Contacte</a>
+						</li>
+      <li class="nav-item">
+							<a class="nav-link " href="https://www.badalona.cat/ca/avis-legal/@@redirect_language?set_language=ca">Avís legal</a>
+						</li>
+      <li class="nav-item">
+							<a class="nav-link " href="https://seu.badalona.cat/sta/CarpetaPublic/doEvent?APP_CODE=STA&amp;PAGE_CODE=PTS_PROTECDATA">Política de privacitat</a>
+						</li>
+      <li class="nav-item">
+							<a class="nav-link " href="https://www.badalona.cat/ca/politica-de-cookies/@@redirect_language?set_language=ca">Política de galetes</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</div>
+	<div class="container-fluid bg-blue-dark py-2 text-white d-md-flex justify-content-between fs-sm align-items-center">
+		<p class="mb-2 mb-md-0">©2023 Ajuntament de Badalona</p>
+		
+	</div>
+
+
+	  </div>
+	</footer><!-- js tags --><script src="/++theme++badalona/scripts/theme.min.js"></script><!-- js tags end --><script src="/++theme++badalona/modules/cookieklaro/config.js"></script><script src="/++theme++badalona/modules/cookieklaro/cookieklaro.min.js"></script><script src="/++theme++badalona/scripts/custom.js?v=22042026"></script><script>
+                                    function googleTranslateElementInit() {
+                                        new google.translate.TranslateElement(
+                                            {
+                                                pageLanguage: 'ca',
+                                                includedLanguages: $('#google_translate_element').data('languages'),
+                                                layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,
+                                            },
+                                            'google_translate_element'
+                                        );
+                                    }
+
+                                    function deleteCookie(name) {
+                                        document.cookie = name + '=; Path=/; max-age=0;domain=.badalona.cat';
+                                        document.cookie = name + '=; Path=/; max-age=0;domain=www.badalona.cat';
+                                        document.cookie = name + '=; Path=/; max-age=0;domain=badalona.cat';
+                                        document.cookie = name + '=; Path=/; max-age=0';
+                                    }
+
+                                    $(function () {
+                                        $('.language-switch-btn').on('click', function () {
+                                            // $('#dropdownLanguageBtn').text($(this).text())
+                                            const lang = $(this).data('lang')
+
+                                            if (lang === 'ca') {
+                                                document.cookie.split(";").forEach(function (c) {
+                                                    if (c.includes('googtrans')) {
+                                                        document.cookie = c
+                                                            .replace(/^ +/, "")
+                                                            .replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+                                                    }
+                                                });
+                                                deleteCookie('googtrans');
+                                                location.reload();
+                                                return;
+                                            }
+
+                                            const select = document.querySelector("select.goog-te-combo");
+                                            if (select) {
+                                                select.value = lang;
+                                                select.dispatchEvent(new Event("change"));
+                                            }
+                                        })
+                                    })
+                                </script><script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script><script>
+            window.onload = function () {
+                const bmvScript = document.createElement('script');
+                bmvScript.src = 'https://widget.bemyvega.com/build/bmvPlugin.js';
+                bmvScript.addEventListener('load', () => {
+                    const settings = {
+                        color: "white",
+                        mode: "dark",
+                        autoDeploy: false,
+                        iconType: "blackSquareIcon",
+                        defaultLanguage: "ca",
+                    };
+                    BmvPlugin.setConfig(settings);
+                });
+                document.head.appendChild(bmvScript);
+            };
+        </script><script>
+                            $(function () {
+                                const form = document.getElementById("searchGadget_form");
+                                form.addEventListener("submit", function (e) {
+                                    e.preventDefault();
+                                    const query = document.getElementById("searchGadget").value;
+                                    const baseUrl = form.getAttribute("action").split("#")[0];
+                                    const finalUrl = baseUrl + '#gsc.tab=0&gsc.q=' + encodeURIComponent(query) + '&gsc.sort=';
+                                    if (window.location.href === finalUrl) {
+                                        window.location.reload();
+                                    } else {
+                                        window.location.href = finalUrl;
+                                    }
+                                });
+                            })
+                        </script><script>
+        $(document).ready(function () {
+            var previous = 'Previous';
+            var next = 'Next';
+            var owlBanban = $('#bannersCarousel');
+
+            switch (document.documentElement.lang) {
+                case 'ca': previous = 'anterior'; next = 'següent'; break;
+                case 'es': previous = 'anterior'; next = 'siguiente'; break;
+                default:
+                    break;
+            }
+
+            owlBanban.owlCarousel({
+                items: 1,
+                margin: 4,
+                nav: true,
+                navContainer: '#bannersNavWrapper',
+                navText: [
+                    '<span class="carousel-control-prev-icon" title="' + previous + '" aria-hidden="true"></span><span class="visually-hidden">' + previous + '</span>',
+                    '<span class="carousel-control-next-icon" title="' + next + '" aria-hidden="true"></span><span class="visually-hidden">' + next + '</span>'
+                ],
+                dots: false,
+                responsive: {
+                    // breakpoint from 768 up
+                    768: {
+                        items: 2,
+                        margin: 8
+                    },
+                    // breakpoint from 992 up
+                    992: {
+                        items: 4,
+                        margin: 8
+                    }
+                }
+            });
+
+            setTimeout(function () {
+                $('#bannersNavWrapper').find('button').each(function (i) {
+                    $(this).attr('aria-controls', 'bannersCarousel');
+                });
+            }, 500);
+        });
+    </script><script type="text/plain" data-type="application/javascript" data-name="google-analytics" data-src="https://www.googletagmanager.com/gtag/js?id=G-JP6M1G7CVY"></script><script type="text/plain" data-type="application/javascript" data-name="google-analytics">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JP6M1G7CVY');
+</script><script></script></body>
+</html>

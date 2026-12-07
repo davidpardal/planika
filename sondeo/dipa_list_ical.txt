@@ -1,0 +1,454 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Agenda Cultural - ECPv6.17.4.1//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Agenda Cultural
+X-ORIGINAL-URL:https://agendacultural.diputacionalicante.es
+X-WR-CALDESC:Eventos para Agenda Cultural
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-Robots-Tag:noindex
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20190331T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20191027T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20200329T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20201025T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20210328T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20211031T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20220327T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20221030T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20230326T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20231029T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20240331T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20241027T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20250330T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20251026T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20260329T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20261025T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20270328T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20271031T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20280326T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20281029T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20290325T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20291028T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20300331T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20301027T010000
+END:STANDARD
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:20310330T010000
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:20311026T010000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20200101
+DTEND;VALUE=DATE:20310101
+DTSTAMP:20250903T105829Z
+CREATED:20241219T090741Z
+LAST-MODIFIED:20250903T105829Z
+UID:10002912-1577836800-1924991999@agendacultural.diputacionalicante.es
+SUMMARY:Patrimonio bibliográfico y documental del Instituto Alicantino de Cultura Juan Gil-Albert (IAC)
+DESCRIPTION:Patrimonio bibliográfico y documental del Instituto Alicantino de Cultura Juan Gil-Albert es un portal institucional que ofrece una selección de sus publicaciones y fondos documentales de este organismo de la Diputación de Alicante. \nEn esta web se puede acceder a libros de investigación en Humanidades y Ciencias Sociales\, actas de congresos\, revistas\, catálogos de arte y otras exposiciones\, así como a documentos de distintos legados\, hemeroteca\, audiovisuales y enlaces de interés.
+URL:https://agendacultural.diputacionalicante.es/event/patrimonio-bibliografico-y-documental-del-instituto-alicantino-de-cultura-juan-gil-albert-iac/
+LOCATION:Casa Bardín\, Calle San Fernando\, 44\, Alicante\, 03005
+CATEGORIES:Exposición Permanente,Gil-Albert,Patrimonio Bibliográfico y Documental
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/12/instituto_de_cultura_juan_gil_albert_iac.jpg
+ORGANIZER;CN="IAC Juan Gil Albert":MAILTO:galbert@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20200901T100000
+DTEND;TZID=Europe/Madrid:20301231T190000
+DTSTAMP:20260923T073713Z
+CREATED:20240911T095932Z
+LAST-MODIFIED:20260923T073713Z
+UID:10002664-1598954400-1924974000@agendacultural.diputacionalicante.es
+SUMMARY:EXPOSICIÓN PERMANENTE MARQ
+DESCRIPTION:El MARQ apuesta por la renovación del sistema expositivo tradicional\, entendido como una colección de hallazgos debidamente clasificados y catalogados. Cuenta con salas dedicadas a la Prehistoria\, la Cultura Romana\, los Iberos\, la Edad Media y la Cultura Moderna y Contemporánea\, así como con las salas temáticas ‘Excavando una iglesia’\, ‘Excavando bajo el agua’ y ‘Excavando en una cueva’. Además\, incluye la visita a los sótanos para conocer las interesantes instalaciones del Museo. \nHorario \n\nLunes cerrado\nMartes a sábado de 10:00 a 19:00 horas\nDomingos y festivos de 10:00 a 14:00 horas\n\n  \n\nVisitas guiadas castellano. Sábados: 12:30 horas ( solo venta en taquillas del MARQ)\nVisitas teatralizadas. Domingo: 12:00 horas\n\n  \n  \n  \n 
+URL:https://agendacultural.diputacionalicante.es/event/horario-de-invierno-en-el-marq-y-sus-centros/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades familiares,Área de Cultura,Arquitectura,Didáctica,Exposición Permanente,Exposiciones,Marq,Museos,Patrimonio,Talleres,Teatro,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/09/DINASTIAS-LOS-PRIMEROS-REINOS-DE-LA-EUROPA-PREHISTORICA-DISENO-POR-ROCAMORA-DISENO-Y-ARQUITECTURA-sala1-1-scaled.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20220101T110000
+DTEND;TZID=Europe/Madrid:20301231T180000
+DTSTAMP:20251120T080309Z
+CREATED:20240201T112517Z
+LAST-MODIFIED:20251120T080309Z
+UID:10002291-1641034800-1924970400@agendacultural.diputacionalicante.es
+SUMMARY:Yacimiento El Santuario de Pla de Petracos
+DESCRIPTION:Situado en Castell de Castells\, el Pla de Petracos es uno de los mejores yacimientos con arte rupestre de la Comunidad Valenciana. Era un santuario de Arte Macroesquemático\, declarado Bien de Interés Cultural y Patrimonio de la Humanidad\, y se encuentra en un paraje espléndido. La visita al paraje es libre y una magnífica oportunidad para disfrutar de la naturaleza en un entorno privilegiado. \nEl Centro de Interpretación ubicado en el municipio se puede visitar de lunes a jueves\, previa cita telefónica 965518067. \n\nViernes y sábado: de 11:00 a 13:30 y de 17:00 a 19:30 horas\nDomingos: de 11:00 y 13:30 horas\n\n  \n 
+URL:https://agendacultural.diputacionalicante.es/event/yacimiento-el-santuario-de-pla-de-petracos/
+LOCATION:Santuario de Pla de Petracos\, Camí a la Vall d´Ebo\, Castell de Castells\, Alicante\, 03793\, España
+CATEGORIES:Actividades familiares,Exposición Permanente,Historia,Lectura,Patrimonio,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2020/10/Pla-de-Petracos.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20220201
+DTEND;VALUE=DATE:20310101
+DTSTAMP:20250903T105819Z
+CREATED:20240201T105255Z
+LAST-MODIFIED:20250903T105819Z
+UID:10002289-1643673600-1924991999@agendacultural.diputacionalicante.es
+SUMMARY:Cava Gran de Agres
+DESCRIPTION:Se trata de un nevero ubicado en el Parque Natural de la Serra Mariola\, a 1.120 metros de altitud\, que cuenta con la declaración de Bien de Relevancia Local. Se puede visitar tanto por el exterior\, con paneles explicativos\, como por el interior\, con unas gradas metálicas que llegan hasta el fondo del pozo\, donde se encuentra un ejemplar de tejo con más de 30 años de historia. \nLa visita es libre\, sujeta a la normativa del Parque Natural de Serra Mariola.
+URL:https://agendacultural.diputacionalicante.es/event/cava-gran-de-agres/
+LOCATION:Cava Gran de Agres\, Agres\, Alicante\, 03837\, España
+CATEGORIES:Actividades familiares,Exposición Permanente,Historia
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/02/cava-gran-de-agres.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20220201T100000
+DTEND;TZID=Europe/Madrid:20301231T130000
+DTSTAMP:20260915T095732Z
+CREATED:20220823T093127Z
+LAST-MODIFIED:20260915T095732Z
+UID:10001538-1643709600-1924952400@agendacultural.diputacionalicante.es
+SUMMARY:TORRE ALMOHADE DE ALMUDAINA
+DESCRIPTION:Almudaina se encuentra en el interior de la provincia de Alicante\, en la montañosa comarca del Comtat\, a 587 metros sobre el nivel del mar. El visitante que se acerque a esta tranquila y amable localidad podrá descubrir su singular torre\, señal de identidad de la población\, cuadrada y ruda\, como la describe Gabriel Miró en su novela Las cerezas del cementerio (1910). \nConstruida en época islámica medieval\, la torre formaba parte del recinto fortificado (cortig) de la pequeña alquería existente. La población era entonces conocida como ‘al-Mudayyina’: la ciudadela\, nombre del que procede la actual Almudaina. \nHorario \nLunes cerrado \nMartes a sábado: 10:00 a 13:00 y de 16:00 a 19:00 horas \nDomingos y festivos de 10:00 a 13:00 horas \n  \nHorarios especiales: \n\nMartes 24\, diciembre: de 10:00 a 13:00 horas con tarifa reducida festivo\nMiércoles\, 25 diciembre: cerrado\n\nVisitas Guiadas \n\nDe martes a viernes: 11:30h\nSábado: 11:30h y 16:30h\nDomingo: 11:30h\n\n 
+URL:https://agendacultural.diputacionalicante.es/event/torre-de-almudaina-2/
+LOCATION:Torre Almohade de Almudaina\, Carrer de l'Abadia\, Almudaina\, Alicante\, 03827\, España
+CATEGORIES:Actividades familiares,Área de Cultura,Didáctica,Exposición Permanente,Exposiciones,Lectura,Marq,Patrimonio,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2021/08/AEREA-ALMUIDAINA-scaled.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20220201T100000
+DTEND;TZID=Europe/Madrid:20301231T160000
+DTSTAMP:20260915T095638Z
+CREATED:20240201T134812Z
+LAST-MODIFIED:20260915T095638Z
+UID:10002282-1643709600-1924963200@agendacultural.diputacionalicante.es
+SUMMARY:Muboma
+DESCRIPTION:El Muboma\, ubicado en Alcoi\, ofrece un espacio de contenido innovador destinado a dar a conocer la importancia de esta profesión. El visitante\, a través de las diferentes salas y vitrinas\, observará las herramientas y los recursos técnicos y humanos que han permitido el desarrollo de este oficio a lo largo del tiempo. El horario de apertura del MuBoma es de 10:00 a 16:00 horas de lunes a jueves\, de 10:00 a 14:00 horas y de 16:00 a 18:00 horas los viernes\, de 10:00 a 14:00 horas los sábados y de 11:00 a 14:00 horas los domingos y festivos.
+URL:https://agendacultural.diputacionalicante.es/event/muboma/
+LOCATION:Muboma\, Carrer Alcassares\, Alcoy\, Alicante\, 03801\, España
+CATEGORIES:Actividades familiares,Exposición Permanente,Museos,Visitas guiadas
+ATTACH;FMTTYPE=image/png:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/02/muboma.png
+ORGANIZER;CN="Muboma":MAILTO:info@muboma.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20220331T100000
+DTEND;TZID=Europe/Madrid:20301231T200000
+DTSTAMP:20250903T124817Z
+CREATED:20220401T121238Z
+LAST-MODIFIED:20250903T124817Z
+UID:10001408-1648720800-1924977600@agendacultural.diputacionalicante.es
+SUMMARY:Exposición Permanente. El siglo XIX. La colección a la luz
+DESCRIPTION:El siglo XIX. La colección a la luz \nExposición permanente. A partir del 31 de marzo de 2022. \nComisariado: Mª José Gadea Capó\, María Gazabat Barbado y Jorge A. Soler Díaz \nEn el veinte aniversario del MUBAG\, la exposición El siglo XIX. La colección a la luz rinde homenaje a los artistas vinculados a Alicante\, cuyas obras marcaron el inicio de la colección artística. De Antonio Gisbert\, Joaquín Agrasot\, Emilio Sala\, Lorenzo Casanova o Fernando Cabrera\, se ha incrementado el fondo expuesto gracias a la colaboración con la Colección de Arte Banco Sabadell y del Museo Nacional del Prado\, institución que ha permitido enriquecer la muestra con pinturas relevantes de otros artistas como Cecilio Pla\, Manuel Benedito o Luis García\, que se muestra por vez primera en el MUBAG. \nA través de más de ochenta obras\, entre pinturas\, esculturas y arte suntuario de una treintena de artistas\, esta exposición plantea un amplio recorrido por las numerosas y diversas temáticas que se desarrollan en el panorama artístico español del siglo XIX\, reflejo de las tendencias estéticas internacionales y del gusto de la sociedad del momento\, entre las que predomina el género de historia\, el realismo social\, el retrato\, el costumbrismo y la culminación de una pintura moderna pintada al aire libre. \nEl discurso se divide en siete ámbitos: La imagen de Alicante\, el puerto; El viaje como aprendizaje; El pasado rescatado; La pintura\, testigo social; El retrato como símbolo social; Hacia el cambio de siglo; y\, La emoción entorno al rostro. Temáticas que se completan con piezas audiovisuales que ahondan en la evolución de la ciudad\, las pensiones de pintura\, el trabajo\, la mujer y la fascinación por Oriente. \nEl fondo permanente expuesto se ha incrementado gracias a la colaboración con la Colección de Arte Banco Sabadell y en especial del Museo Nacional del Prado\, institución que ha permitido enriquecer la muestra con pinturas relevantes de otros artistas como Cecilio Pla\, Manuel Benedito o Luis García\, que se muestra por vez primera en el MUBAG. \nLa muestra ‘Del trazo neoclásico al espíritu romántico’ completa la exposición permanente ‘El siglo XIX. La colección a la luz’. Situada en la zona del gabinete\, sus más de sesenta piezas\, transportan al visitante a dos importantes momentos culturales que marcaron el Alicante del siglo XIX. Por un lado\, la creación de la Escuela de Dibujo del Consulado Marítimo y Terrestre\, el primer centro oficial de bellas artes por el que pasaron figuras de renombre que introdujeron a principios del siglo XIX el neoclasicismo en tierras alicantinas. Por el otro\, el coleccionismo de arte de familias burguesas que surgieron a mediados de siglo debido a la bonanza del comercio y vieron en los románticos el estilo ideal para ser retratados. \nHorario \n\nLunes cerrado\nMartes a sábado de 10:00 a 20:00 horas\nDomingos y festivos de 10:00 a 14:00 horas\n\n  \n\nPases guiados: sábados a las 12:00 horas\nPases guiados a grupos: El servicio es gratuito. Imprescindible reserva previa. Para más información y reservas mubag.es. También se pueden concertar las visitas a través de formularios web\, en el teléfono 663.568.834 o en el correo electrónico mubag@esatur.com\n\n  \nVisitas guiadas: \nVISITAS EDUCATIVAS\, de martes a viernes de 10:00 a 14:00 horas. \nEl Museo de Bellas Artes de Alicante\, MUBAG\, presenta el renovado programa educativo para el curso 2024/2025 centrado en la exposición permanente El siglo XIX. La colección a la luz. Las actividades están adaptadas al currículo de cada nivel educativo y pretenden acercar a los escolares la colección de arte del museo desde una perspectiva lúdica y formativa. El servicio es gratuito y estará disponible hasta el 15 de junio de 2025. Además\, las visitas se ofrecen en castellano y valenciano. Las reservas deben realizarse con dos semanas de antelación en mubag@esatur.com \nPara más información y reservas www.mubag.es. También se pueden concertar las visitas a través de formularios web\, en el teléfono 663.568.834 o en el correo electrónico mubag@esatur.com \nVISITAS GUIADAS A GRUPOS\, de martes a domingo en el horario del museo. \nVISITA GUIADA FIN DE SEMANA: domingo 12:00 horas\, ‘La obra comentada. El siglo XIX. La colección a la luz’. \nPara más información y reservas www.mubag.es. También se puede concertar las visitas a través de formularios web\, en el teléfono 663.568.834 o en el correo electrónico mubag@esatur.com \n  \n  \n  \n 
+URL:https://agendacultural.diputacionalicante.es/event/el-siglo-xix-la-coleccion-a-la-luz/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Exposición Permanente,Exposiciones,Mubag
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2022/04/imagen-permanente.jpg
+ORGANIZER;CN="Mubag":MAILTO:mubag@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20240117T100000
+DTEND;TZID=Europe/Madrid:20301231T200000
+DTSTAMP:20250903T124807Z
+CREATED:20240711T094147Z
+LAST-MODIFIED:20250903T124807Z
+UID:10002613-1705485600-1924977600@agendacultural.diputacionalicante.es
+SUMMARY:Del trazo neoclásico al espíritu romántico
+DESCRIPTION:Horario \n\nLunes cerrado\nMartes a sábado de 10:00 a 20:00 horas\nDomingos y festivos de 10:00 a 14:00 horas\n\nLa muestra ‘Del trazo neoclásico al espíritu romántico’ completa la exposición permanente ‘El siglo XIX. La colección a la luz’. Situada en la zona del gabinete\, sus más de sesenta piezas\, transportan al visitante a dos importantes momentos culturales que marcaron el Alicante del siglo XIX. Por un lado\, la creación de la Escuela de Dibujo del Consulado Marítimo y Terrestre\, el primer centro oficial de bellas artes por el que pasaron figuras de renombre que introdujeron a principios del siglo XIX el neoclasicismo en tierras alicantinas. Por el otro\, el coleccionismo de arte de familias burguesas que surgieron a mediados de siglo debido a la bonanza del comercio y vieron en los románticos el estilo ideal para ser retratados.
+URL:https://agendacultural.diputacionalicante.es/event/del-trazo-neoclasico-al-espiritu-romantico/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Arte,Exposición Permanente,Exposiciones,Mubag,Museos
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/07/imagen-expo.jpg
+ORGANIZER;CN="Mubag":MAILTO:mubag@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20240201
+DTEND;VALUE=DATE:20310101
+DTSTAMP:20260205T105307Z
+CREATED:20240405T073107Z
+LAST-MODIFIED:20260205T105307Z
+UID:10002400-1706745600-1924991999@agendacultural.diputacionalicante.es
+SUMMARY:VISITAS GUIADAS A GRUPOS/PUBLICACIONES DIGITALES DEL MUBAG
+DESCRIPTION:VISITAS GUIADAS A GRUPOS: \nEl servicio de visitas guiadas del MUBAG ofrece la oportunidad de acudir al museo con un grupo cerrado y disfrutar de una visita guiada hasta junio de 2026. Exposiciones disponibles actualmente para visitas de grupo: \n\nExposición permanente: El siglo XIX. La colección a la luz\nExposición temporal: Modernidad y valentía. La colección más íntima de Lorenzo Aguirre\n\nPUBLICACIONES DIGITALES \nLas siguientes publicaciones se pueden consultar en la página web del MUBAG www.mubag.es \nCatálogo Exposiciones temporales del MUBAG \n\n\n\nCatálogo exposición ‘Milán. Vitrina de la modernidad’\n\n         El catálogo de la exposición\, editado en castellano e italiano\, es un reflejo de las distintas secciones de la muestra ‘Milán y la Esposizione Universale de 1906’\, ‘La transición del Divisionismo al Futurismo’\, ‘Futurismo’\, ‘El Retorno al orden y el Novecento Italiano’\, ‘Modigliani y los Italiens de Paris’\, ‘Abstraccionismo histórico italiano’ y ‘Los años de Corrente’. Comisariado por Nicoletta Colombo\, Danka Giacon y Serena Redaelli\, con un texto de Guicciardo Sassoli de’ Bianchi Strozzi y publicado por Franco Cosimo Panini Editore\, el catálogo está profusamente ilustrado con imágenes de las obras expuestas\, incluyendo piezas maestras de gran valor artístico e histórico. \n\n La mirada pictórica de Navarro Ramón\n\nEl catálogo de la exposición\, editado por el Consorcio de Museos de la Comunidad Valenciana\, es un reflejo de la muestra Mujeres. La mirada pictórica de Navarro Ramón. La comisaria\, junto a las investigadoras invitadas\, pone de relieve a esta importante figura que oscila entre la figuración y la abstracción.\n\n  \nRevista divulgativa: Cuadernos del MUBAG \n\nCuadernos del MUBAG 03: incluye artículos de veinte especialistas que recorren los cuadernos Dosier\, Restauración\, Memoria\, A escena\, En tiempo\, Pinacoteca\, La ventana del arte\, En público\, Panorama y Perspectivas y Memoria de Actividades. Así como una mirada exhaustiva a la producción de Julie Charpentier\, José Peyret Alcañiz\, Emilio Varela\, Eusebio Sempere\, Juana Francés\, Rafael Fernández y Dionisio Gázquez.\nCuadernos del MUBAG Extra 03: suplemento monográfico dedicado a ‘Miguel Abad Miró. Una colección inédita de dibujos’ con nuevas visiones sobre el artista alcoyano.
+URL:https://agendacultural.diputacionalicante.es/event/publicaciones-digitales-del-mubag/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Exposición Permanente,Mubag,Revistas y Catálogos
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2020/09/mubag-1.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20240201T100000
+DTEND;TZID=Europe/Madrid:20301231T200000
+DTSTAMP:20250903T124749Z
+CREATED:20240205T104504Z
+LAST-MODIFIED:20250903T124749Z
+UID:10002271-1706781600-1924977600@agendacultural.diputacionalicante.es
+SUMMARY:Abstracción geométrica. Pioneros del ilusionismo óptico en la colección
+DESCRIPTION:Horario \n\nLunes cerrado\nMartes a sábado de 10:00 a 20:00 horas\nDomingos y festivos de 10:00 a 14:00 horas\n\nCon motivo del centenario del nacimiento de Eusebio Sempere esta muestra\, que se sitúa previa a la exposición dedicada al artista alicantino\, ofrece una selección de las figuras más relevantes del movimiento geométrico que se conservan en la colección. Artistas que a mediados del siglo XX revolucionaron la vanguardia plástica desarrollando obras con colores planos en las que se analiza la geometría en busca de una nueva representación del movimiento y la luz\, y en las que la visión del espectador completa el resultado final de las mismas.
+URL:https://agendacultural.diputacionalicante.es/event/abstraccion-geometrica-pioneros-del-ilusionismo-optico-en-la-coleccion/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Exposición Permanente,Exposiciones,Mubag,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/02/planta-baja-3a-scaled.jpg
+ORGANIZER;CN="Mubag":MAILTO:mubag@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20240901T090000
+DTEND;TZID=Europe/Madrid:20301231T140000
+DTSTAMP:20261126T105216Z
+CREATED:20240710T115658Z
+LAST-MODIFIED:20261126T105216Z
+UID:10002599-1725181200-1924956000@agendacultural.diputacionalicante.es
+SUMMARY:La Cova de L'Or de Beniarrés MARQ (CERRADO TEMPORALMENTE)
+DESCRIPTION:Ubicada en Beniarrés\, el enclave se abre a 675 metros sobre el nivel del mar en la vertiente meridional de la Sierra del Benicadell y recoge en su interior un yacimiento arqueológico de enorme importancia para el conocimiento y la investigación del Neolítico.  Venta de entradas en www.marqalicante.com \nVisitas guiadas al yacimiento y al centro de interpretación (previa concertación): \n\nSábados\, domingos y festivos: de 09:00 a 14:00 horas\nSalidas a la cueva: 09:00 y 11:30 horas
+URL:https://agendacultural.diputacionalicante.es/event/la-cova-de-lor-de-beniarres-marq/
+LOCATION:Sierra del Benicadell\, Beniarrés\, Alicante\, 03850\, España
+CATEGORIES:Actividades familiares,Área de Cultura,Arquitectura,Exposición Permanente,Marq,Museos,Patrimonio,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/07/Cova-delor1.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20241211T080000
+DTEND;TZID=Europe/Madrid:20261211T170000
+DTSTAMP:20241211T134947Z
+CREATED:20241211T134947Z
+LAST-MODIFIED:20241211T134947Z
+UID:10002881-1733904000-1797008400@agendacultural.diputacionalicante.es
+SUMMARY:Convenio de colaboración cultural MARQ
+DESCRIPTION:JOVEMPA Federación y JOVEMPA Alicante acuerdan colaborar con la Fundación MARQ en la difusión de la cultura y el patrimonio de Alicante y su provincia \nLa Fundación CV MARQ\, la Federación de Asociaciones de Jóvenes Empresarios de la provincia de Alicante\, JOVEMPA Federación\, y la Asociación de Jóvenes Empresarios de Alicante\, JOVEMPA Alicante\, han suscrito recientemente Convenio de Colaboración para trabajar conjuntamente en la difusión de la cultura y el patrimonio arqueológico de Alicante y su provincia. \nToda la información en https://acortar.link/ENN5Ql
+URL:https://agendacultural.diputacionalicante.es/event/convenio-de-colaboracion-cultural-marq/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades familiares,Actividades On Line,Área de Cultura,Conferencias,Congresos,Didáctica,Exposiciones,Lectura,Marq,Museos,Patrimonio
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2024/12/2.jpeg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20250213T100000
+DTEND;TZID=Europe/Madrid:20301231T200000
+DTSTAMP:20260923T074218Z
+CREATED:20250210T114709Z
+LAST-MODIFIED:20260923T074218Z
+UID:10002980-1739440800-1924977600@agendacultural.diputacionalicante.es
+SUMMARY:INSTANTES. La captura del tiempo en la obra de Didier Petit
+DESCRIPTION:El primer vicecónsul francés en Alicante\, Didier Petit de Meurville\, compaginó su carrera diplomática (1848-1857) con su afición por la pintura. Las representaciones de vistas de la capital y parte de su provincia formaron durante su vida parte de su colección personal hasta que\, en 2020\, sus descendientes lo pusieron a la venta en una subasta pública. \nEn 2021 y gracias a la cesión temporal de un coleccionista que había conseguido parte de las pinturas dedicadas a Alicante\, estas se presentaron en el Museo de Bellas Artes de Alicante. Un legado artístico y\, principalmente\, un documento gráfico único y excepcional de la provincia a mediados del siglo XIX que recientemente ha sido adquirido por la Diputación de Alicante para su estudio\, conservación y difusión en el Mubag. \nLa exposición toma como punto de partida la aportación de Didier Petit para mostrarnos la evolución del paisaje cultural. A su mirada pictórica se suman las primeras experiencias fotográficas en la provincia y las interpretaciones artísticas actuales de la fotografía digital de Carlos Balsalobre.
+URL:https://agendacultural.diputacionalicante.es/event/instantes-la-captura-del-tiempo-en-la-obra-de-didier-petit/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Arte,Exposiciones,Mubag,Pintura
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2025/02/didier.jpg
+ORGANIZER;CN="Mubag":MAILTO:mubag@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20260915T080000
+DTEND;TZID=Europe/Madrid:20261228T170000
+DTSTAMP:20260915T082917Z
+CREATED:20260915T082452Z
+LAST-MODIFIED:20260915T082917Z
+UID:10003808-1789459200-1798477200@agendacultural.diputacionalicante.es
+SUMMARY:EL MARQ IMPLANTA EL HORARIO DE INVIERNOS EN SUS CENTROS
+DESCRIPTION:El MARQ\, la Torre de Almudaina y los yacimientos de Lucentum y La Illeta dels Banyets implantan a partir de mañana martes 15 de septiembre su horario habitual de invierno. De este modo\, el museo arqueológico abrirá sus puertas de martes a sábado de forma ininterrumpida\, de 10:00 a 19:00 horas\, mientras que los domingos y festivos lo hará de 10:00 a 14:00 horas. \nEsta temporada estará protagonizada por la exposición internacional “El oro y el universo. Saberes indígenas de Colombia”\, con cerca de 300 piezas\, muchas de ellas de oro y que se exhiben por primera vez en nuestro país\, así como por los contenidos de las distintas salas permanentes del centro. \n \nToda la información en https://acortar.link/4JcS5C
+URL:https://agendacultural.diputacionalicante.es/event/el-marq-implanta-el-horario-de-inviernos-en-sus-centros/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades familiares,Actividades On Line,Área de Cultura,Congresos,Didáctica,Exposición Permanente,Exposiciones,Historia,Marq,Museos,Patrimonio,Talleres,Teatro,Visitas guiadas
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2026/09/DJI_20260624044541_0041_D.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20261006T080000
+DTEND;TZID=Europe/Madrid:20261231T170000
+DTSTAMP:20261006T093849Z
+CREATED:20261006T093810Z
+LAST-MODIFIED:20261006T093849Z
+UID:10003825-1791273600-1798736400@agendacultural.diputacionalicante.es
+SUMMARY:CONGRESO MARQ
+DESCRIPTION:¿Cómo está cambiando la arqueología profesional?\n¿Qué oportunidades ofrecen las nuevas tecnologías?\n¿Qué papel desempeña la arqueología en la sociedad actual?\n\n\nIV Congreso Nacional de Arqueología Profesional\nLos días 16 y 17 de octubre en el MARQ\nReunirá a profesionales\, investigadores y especialistas del patrimonio para reflexionar sobre los retos científicos\, tecnológicos y sociales de la arqueología actual. Una cita consolidada en el ámbito estatal para compartir conocimiento\, debatir nuevas perspectivas y fortalecer la profesión desde una mirada innovadora\, ética y participativa\nToda la información e inscripción en http://www.marqalicante.com
+URL:https://agendacultural.diputacionalicante.es/event/congreso-marq-2/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades On Line,Área de Cultura,Conferencias,Marq,Museos,Patrimonio
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2026/10/Whatsapp_CNAP26_-scaled.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20261006T080000
+DTEND;TZID=Europe/Madrid:20261231T170000
+DTSTAMP:20261006T094259Z
+CREATED:20261006T094216Z
+LAST-MODIFIED:20261006T094259Z
+UID:10003826-1791273600-1798736400@agendacultural.diputacionalicante.es
+SUMMARY:JORNADAS INTERNACIONALES MARQ
+DESCRIPTION:JORNADAS INTERNACIONALES DE ADN ANTIGUO Y ARQUEOLOGÍA \nEntre Genes y Vestigios se presenta como una jornada de carácter internacional y científico para tratar las nuevas vías de investigación que se han generado gracias al desarrollo de los estudios del ADN Antiguo y sus implicaciones en Arqueología. En los últimos años\, la colaboración entre genetistas y arqueólogos ha convertido la península ibérica en uno de los escenarios más fértiles de Europa para comprender el pasado. \nLos días 26 y 27 de octubre en el MARQ \nToda la información e inscripción en http://www.marqalicante.com
+URL:https://agendacultural.diputacionalicante.es/event/jornadas-internacionales-marq-2/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades On Line,Área de Cultura,Conferencias,Congresos,Marq,Museos,Patrimonio
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2026/10/posters-04-scaled.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20261023T080000
+DTEND;TZID=Europe/Madrid:20261231T170000
+DTSTAMP:20261023T115819Z
+CREATED:20261023T115702Z
+LAST-MODIFIED:20261023T115819Z
+UID:10003831-1792742400-1798736400@agendacultural.diputacionalicante.es
+SUMMARY:EL MARQ PARTICIPA EN EL II ENCUENTRO DE MUSEOS ESTATALES
+DESCRIPTION:El II Encuentro de Museos Estatales celebrado los días 21\, 22 y 23 de octubre en el Museo de Almería ha contado con la participación del director del MARQ\, Museo Arqueológico de Alicante\, Manuel Olcina Domenech \nToda la información en https://acortar.link/xvTb0X  \n 
+URL:https://agendacultural.diputacionalicante.es/event/el-marq-participa-en-el-ii-encuentro-de-museos-estatales/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Área de Cultura,Conferencias,Congresos,Marq,Mesa redonda,Museos
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20261120T100000
+DTEND;TZID=Europe/Madrid:20270523T200000
+DTSTAMP:20261126T100516Z
+CREATED:20261126T100516Z
+LAST-MODIFIED:20261126T100516Z
+UID:10003832-1795168800-1811102400@agendacultural.diputacionalicante.es
+SUMMARY:Exposición "Diseño es Libertad"
+DESCRIPTION:Esta exposición propone una relectura única y reveladora de la difusión y valoración de la cultura del diseño en Italia\, estableciendo un diálogo fecundo con el arte español del siglo XX. El proyecto expositivo plantea un encuentro entre dos tradiciones creativas que\, aunque desarrolladas en contextos distintos\, comparten inquietudes estéticas\, sociales e industriales fundamentales para la construcción de la modernidad europea. Las obras procedentes de Italia mostrarán el diseño como signo de su historia. A través de piezas emblemáticas – objetos y mobiliario – se pone de manifiesto cómo el diseño italiano se convirtió en un signo distintivo de innovación\, excelencia técnica y estética. Entre los diseñadores representados se encuentran figuras como Bruno Montari\, Marc Sadler\, Alberto Meda\, Philippe Starck\, Giovanni Bonotto\, Benedetta Mori Ubaldini o Paolo Ulian\, con piezas procedentes del ADI Museo de Diseño de Milán.  La muestra se enriquece con obras maestras de artistas clave como Victor Vasarely\, Julio Leparc\, Antoni Tàpies o Eusebio Sempere\, pertenecientes a la colección del MUBAG.
+URL:https://agendacultural.diputacionalicante.es/event/exposicion-diseno-es-libertad/
+LOCATION:Mubag\, Carrer Gravina\, 13\, 15\, Alacant\, 03002\, España
+CATEGORIES:Arte,Exposiciones,Mubag
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2026/11/diseno-es-liberta.jpg
+ORGANIZER;CN="Mubag":MAILTO:mubag@diputacionalicante.es
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=Europe/Madrid:20261207T080000
+DTEND;TZID=Europe/Madrid:20270110T170000
+DTSTAMP:20261207T094144Z
+CREATED:20261207T094144Z
+LAST-MODIFIED:20261207T094144Z
+UID:10003846-1796630400-1799600400@agendacultural.diputacionalicante.es
+SUMMARY:NAVIDAD EN EL MARQ
+DESCRIPTION:Un año más el ENCENDIDO del ÁRBOL es el acto\, mediante el cual\, felicitamos desde el MARQ las fiestas de Navidad a todos los alicantinos y visitantes\, y se convierte en el punto de partida de la campaña de actividades organizadas por nuestra Fundación para el público infantil y familiar\, que incluye\, en las instalaciones del museo\, la realización de talleres didácticos\, teatro\, etc.\, además del Árbol de los Sueños\, en colaboración con CaixaBank y la Fundación La Caixa\, así como\, en el recinto ferial de IFA con nuestra participación en Exponadal. \n \nEn esta ocasión\, se ha previsto para la tarde del 9 de diciembre desde las 17:30h la realización de distintas actividades para participar en familia junto a nuestra mascota Llumiq\, acompañado de unos simpáticos amigos con los que reír\, bailar\, hacernos fotos… además de talleres\, juegos\, la castañera\, música\, y muchas sorpresas más. \nLLUMIQ\, ELSA\, OLAF\, MICKEY\, MINNIE MOUSE y muchos otros personajes ya han confirmado \n 
+URL:https://agendacultural.diputacionalicante.es/event/navidad-en-el-marq/
+LOCATION:Marq\, Plza. Dr. Gómez Ulla\, s/n\, Alicante\, Alicante\, 03013\, España
+CATEGORIES:Actividades familiares,Área de Cultura,Danza,Didáctica,Marq,Museos,Talleres,Teatro,Villancicos
+ATTACH;FMTTYPE=image/jpeg:https://agendacultural.diputacionalicante.es/wp-content/uploads/2026/12/navidades-marq-scaled.jpg
+ORGANIZER;CN="Marq":MAILTO:info@marqalicante.com
+END:VEVENT
+END:VCALENDAR

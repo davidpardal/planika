@@ -1,0 +1,160 @@
+[
+ {
+  "k": "clm_toledo_p0",
+  "url": "https://agendacultural.castillalamancha.es/toledo",
+  "final": "https://agendacultural.castillalamancha.es/toledo",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 188013
+ },
+ {
+  "k": "clm_toledo_p1",
+  "url": "https://agendacultural.castillalamancha.es/toledo?page=1",
+  "final": "https://agendacultural.castillalamancha.es/toledo?page=1",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 190706
+ },
+ {
+  "k": "clm_albacete",
+  "url": "https://agendacultural.castillalamancha.es/albacete",
+  "final": "https://agendacultural.castillalamancha.es/albacete",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 166725
+ },
+ {
+  "k": "clm_evento_piano",
+  "url": "https://agendacultural.castillalamancha.es/recital-de-piano-martin-garcia",
+  "final": "https://agendacultural.castillalamancha.es/recital-de-piano-martin-garcia",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 120402
+ },
+ {
+  "k": "clm_evento_folia",
+  "url": "https://agendacultural.castillalamancha.es/marina-producciones-la-folia",
+  "final": "https://agendacultural.castillalamancha.es/marina-producciones-la-folia",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 117354
+ },
+ {
+  "k": "clm_evento_sansebastian",
+  "url": "https://agendacultural.castillalamancha.es/san-sebastian-2026",
+  "final": "https://agendacultural.castillalamancha.es/san-sebastian-2026",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 102330
+ },
+ {
+  "k": "clm_proximos7",
+  "url": "https://agendacultural.castillalamancha.es/actividades/proximos-siete-dias",
+  "final": "https://agendacultural.castillalamancha.es/actividades/proximos-siete-dias",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 162846
+ },
+ {
+  "k": "clm_sitemap",
+  "url": "https://agendacultural.castillalamancha.es/sitemap.xml",
+  "final": "https://agendacultural.castillalamancha.es/sitemap.xml",
+  "status": 200,
+  "ctype": "text/xml; charset=utf-8",
+  "len": 309
+ },
+ {
+  "k": "clm_sitemap_p1",
+  "url": "https://agendacultural.castillalamancha.es/sitemap.xml?page=1",
+  "final": "https://agendacultural.castillalamancha.es/sitemap.xml?page=1",
+  "status": 200,
+  "ctype": "text/xml; charset=utf-8",
+  "len": 309
+ },
+ {
+  "k": "aco_todo_jsonapi",
+  "url": "https://www.agendacultural.org/es/todo/jsonapi",
+  "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+ },
+ {
+  "k": "aco_mes_jsonapi",
+  "url": "https://www.agendacultural.org/es/mes/jsonapi",
+  "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+ },
+ {
+  "k": "aco_rss_eventos",
+  "url": "https://www.agendacultural.org/es/rss/eventos.rss",
+  "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+ },
+ {
+  "k": "aco_evento",
+  "url": "https://www.agendacultural.org/es/ayuntamiento-de-alicante/festititeres-39o-festival-internacional-de-titeres-de-alicante",
+  "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+ },
+ {
+  "k": "dipa_month_ical",
+  "url": "https://agendacultural.diputacionalicante.es/events/month/?ical=1",
+  "final": "https://agendacultural.diputacionalicante.es/events/month/?ical=1",
+  "status": 200,
+  "ctype": "text/calendar; charset=UTF-8",
+  "len": 37040
+ },
+ {
+  "k": "dipa_list_ical",
+  "url": "https://agendacultural.diputacionalicante.es/events/list/?ical=1",
+  "final": "https://agendacultural.diputacionalicante.es/events/list/?ical=1",
+  "status": 200,
+  "ctype": "text/calendar; charset=UTF-8",
+  "len": 37040
+ },
+ {
+  "k": "dipa_month_2027_01",
+  "url": "https://agendacultural.diputacionalicante.es/events/month/2027-01/?ical=1",
+  "final": "https://agendacultural.diputacionalicante.es/events/month/2027-01/?ical=1",
+  "status": 200,
+  "ctype": "text/calendar; charset=UTF-8",
+  "len": 30226
+ },
+ {
+  "k": "getafe_tribe",
+  "url": "https://cultura.getafe.es/wp-json/tribe/events/v1/events?per_page=2",
+  "error": "HTTPSConnectionPool(host='cultura.getafe.es', port=443): Max retries exceeded with url: /wp-json/tribe/events/v1/events?per_page=2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cultura.getafe."
+ },
+ {
+  "k": "getafe_ical",
+  "url": "https://cultura.getafe.es/?ical=1",
+  "error": "HTTPSConnectionPool(host='cultura.getafe.es', port=443): Max retries exceeded with url: /?ical=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='cultura.getafe.es', port=443) at 0x706ea04ed340>,"
+ },
+ {
+  "k": "toledo_tribe",
+  "url": "https://www.toledo.es/wp-json/tribe/events/v1/events?per_page=2",
+  "final": "https://www.toledo.es/wp-json/tribe/events/v1/events?per_page=2",
+  "status": 401,
+  "ctype": "application/json; charset=UTF-8",
+  "len": 108
+ },
+ {
+  "k": "toledo_ical",
+  "url": "https://www.toledo.es/?ical=1",
+  "final": "https://www.toledo.es/?ical=1",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "len": 178594
+ },
+ {
+  "k": "lpa_cultura",
+  "url": "https://www.lpacultura.com/programs/actividades-culturales-2026",
+  "final": "https://www.lpacultura.com/programs/actividades-culturales-2026",
+  "status": 200,
+  "ctype": "text/html; charset=utf-8",
+  "len": 39104
+ },
+ {
+  "k": "badalona_agenda",
+  "url": "https://agendacultural.badalona.cat/",
+  "final": "https://www.badalona.cat/ca/serveis-ajuntament/cultura",
+  "status": 200,
+  "ctype": "text/html;charset=utf-8",
+  "len": 115346
+ }
+]

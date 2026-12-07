@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<!--[if IE 9]> <html lang="es" class="ie9"> <![endif]-->
+<!--[if !IE]><!--><html lang="es"><!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <title>
+                Ayuntamiento de Toledo
+    </title>
+    <meta name="description" content="Frío, niebla y un buen libro
+❤️Desde la “La Cultura”, en el exterior de la BPM Almudena Grandes, te recomendamos “Despedidas”, escrita por el ganador del Premio Princesa de Asturias de las Letras 2026.
+Barnes celebra sus ochenta años con una obra deslumbrante sobre la memoria y la vejez, el amor y l">
+    <meta name="author" content="cmit 2017">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color_NO" content="#a50050">
+    <link rel="shortcut icon" href="https://www.toledo.es/wp-content/themes/toledo/images/favicon.png">
+
+    <!-- Web Fonts -->
+    <link href='//fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic' rel='stylesheet'>
+    <link href='//fonts.googleapis.com/css?family=Raleway:700,400,300' rel='stylesheet'>
+    <link href='//fonts.googleapis.com/css?family=Pacifico' rel='stylesheet'>
+    <link href='//fonts.googleapis.com/css?family=PT+Serif' rel='stylesheet'>
+    <link href="https://www.toledo.es/wp-content/themes/toledo/fonts/font-awesome/css/font-awesome.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/fonts/fontello/css/fontello.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/magnific-popup/magnific-popup.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/rs-plugin/css/settings.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/owl-carousel/owl.carousel.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/owl-carousel/owl.transitions.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/hover/hover-min.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/range-calendar/css/jquery-ui-1.10.3.custom.min.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/range-calendar/css/rangecalendar.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/plugins/range-calendar/css/style.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/css/addtohomescreen.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/css/animations.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/css/style.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/css/magenta.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/css/custom.css" rel="stylesheet">
+    <link href="https://www.toledo.es/wp-content/themes/toledo/style.css" rel="stylesheet">
+    
+    <meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//cdn.jsdelivr.net' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='360 jsv-css' href='https://www.toledo.es/wp-content/plugins/360deg-javascript-viewer/public/css/jsv.css?ver=1.7.32' media='all' />
+<link rel='stylesheet' id='contact-form-7-css' href='https://www.toledo.es/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.7' media='all' />
+<link rel='stylesheet' id='cf7msm_styles-css' href='https://www.toledo.es/wp-content/plugins/contact-form-7-multi-step-module/resources/cf7msm.css?ver=4.7' media='all' />
+<link rel='stylesheet' id='contact-form-7-bootstrap-style-css' href='https://www.toledo.es/wp-content/plugins/bootstrap-for-contact-form-7/assets/dist/css/style.min.css?ver=7.0.3' media='all' />
+<link rel='stylesheet' id='bookly-tailwind.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/backend/resources/tailwind/tailwind.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-ladda.min.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/ladda.min.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-frontend-reset.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/frontend-reset.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-modern-booking-form-calendar.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/modern-booking-form-calendar.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-bootstrap-icons.min.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/bootstrap-icons.min.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-intlTelInput.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/intlTelInput.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-bookly-main.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/css/bookly-main.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-bootstrap.min.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/backend/resources/bootstrap/css/bootstrap.min.css?ver=28.0' media='all' />
+<link rel='stylesheet' id='bookly-customer-profile.css-css' href='https://www.toledo.es/wp-content/plugins/bookly-addon-pro/frontend/modules/customer_profile/resources/css/customer-profile.css?ver=10.3' media='all' />
+<link rel='stylesheet' id='relevanssi-live-search-css' href='https://www.toledo.es/wp-content/plugins/relevanssi-live-ajax-search/assets/styles/style.css?ver=2.5' media='all' />
+<link rel='stylesheet' id='__EPYT__style-css' href='https://www.toledo.es/wp-content/plugins/youtube-embed-plus/styles/ytprefs.min.css?ver=14.2.6' media='all' />
+<style id="__EPYT__style-inline-css">
+
+                .epyt-gallery-thumb {
+                        width: 25%;
+                }
+                
+/*# sourceURL=__EPYT__style-inline-css */
+</style>
+<link rel='stylesheet' id='moove_gdpr_frontend-css' href='https://www.toledo.es/wp-content/plugins/gdpr-cookie-compliance/dist/styles/gdpr-main.css?ver=5.1.0' media='all' />
+<style id="moove_gdpr_frontend-inline-css">
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.moove-gdpr-infobar-settings-btn,
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.moove-gdpr-infobar-settings-btn {
+					background-color: transparent;
+					box-shadow: inset 0 0 0 1px currentColor;
+					opacity: .7;
+					color: #202020;
+				}
+
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.moove-gdpr-infobar-settings-btn:hover,
+				#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.moove-gdpr-infobar-settings-btn:hover {
+					background-color: #202020;
+					box-shadow: none;
+					color: #fff;
+					opacity: 1;
+				}
+
+				#moove_gdpr_cookie_info_bar:not(.gdpr-full-screen-infobar).moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.moove-gdpr-infobar-settings-btn, #moove_gdpr_cookie_info_bar:not(.gdpr-full-screen-infobar).moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.moove-gdpr-infobar-settings-btn {
+					background-color: transparent;
+					box-shadow: inset 0 0 0 1px currentColor;
+					opacity: .7;
+					color: #fff;
+				}
+
+				#moove_gdpr_cookie_info_bar:not(.gdpr-full-screen-infobar).moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.moove-gdpr-infobar-settings-btn:hover, #moove_gdpr_cookie_info_bar:not(.gdpr-full-screen-infobar).moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.moove-gdpr-infobar-settings-btn:hover {
+					box-shadow: none;
+					opacity: 1;
+					color: #202020;
+					background-color: #fff;
+				}
+			#moove_gdpr_cookie_modal,#moove_gdpr_cookie_info_bar,.gdpr_cookie_settings_shortcode_content{font-family:&#039;Nunito&#039;,sans-serif}#moove_gdpr_save_popup_settings_button{background-color:#373737;color:#fff}#moove_gdpr_save_popup_settings_button:hover{background-color:#000}#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton,#moove_gdpr_cookie_info_bar .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton{background-color:#a50050}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton,.gdpr_cookie_settings_shortcode_content .gdpr-shr-button.button-green,.gdpr-blocked-recaptcha .gdpr-shr-button.button-green{background-color:#a50050;border-color:#a50050}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder a.mgbutton:hover,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-footer-content .moove-gdpr-button-holder button.mgbutton:hover,.gdpr_cookie_settings_shortcode_content .gdpr-shr-button.button-green:hover,.gdpr-blocked-recaptcha .gdpr-shr-button.button-green:hover{background-color:#fff;color:#a50050}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close span.gdpr-icon{background-color:#a50050;border:1px solid #a50050}#moove_gdpr_cookie_info_bar span.moove-gdpr-infobar-allow-all.focus-g,#moove_gdpr_cookie_info_bar span.moove-gdpr-infobar-allow-all:focus,#moove_gdpr_cookie_info_bar button.moove-gdpr-infobar-allow-all.focus-g,#moove_gdpr_cookie_info_bar button.moove-gdpr-infobar-allow-all:focus,#moove_gdpr_cookie_info_bar span.moove-gdpr-infobar-reject-btn.focus-g,#moove_gdpr_cookie_info_bar span.moove-gdpr-infobar-reject-btn:focus,#moove_gdpr_cookie_info_bar button.moove-gdpr-infobar-reject-btn.focus-g,#moove_gdpr_cookie_info_bar button.moove-gdpr-infobar-reject-btn:focus,#moove_gdpr_cookie_info_bar span.change-settings-button.focus-g,#moove_gdpr_cookie_info_bar span.change-settings-button:focus,#moove_gdpr_cookie_info_bar button.change-settings-button.focus-g,#moove_gdpr_cookie_info_bar button.change-settings-button:focus{-webkit-box-shadow:0 0 1px 3px #a50050;-moz-box-shadow:0 0 1px 3px #a50050;box-shadow:0 0 1px 3px #a50050}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close i:hover,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close span.gdpr-icon:hover,#moove_gdpr_cookie_info_bar span[data-href]>u.change-settings-button{color:#a50050}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected a span.gdpr-icon,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li.menu-item-selected button span.gdpr-icon{color:inherit}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a span.gdpr-icon,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button span.gdpr-icon{color:inherit}#moove_gdpr_cookie_modal .gdpr-acc-link{line-height:0;font-size:0;color:transparent;position:absolute}#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-close:hover i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li button i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-modal-left-content #moove-gdpr-menu li a i,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .moove-gdpr-tab-main-content a:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content span.change-settings-button:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.change-settings-button:hover,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content u.change-settings-button:hover,#moove_gdpr_cookie_info_bar span[data-href]>u.change-settings-button,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a.mgbutton:focus,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button.mgbutton:focus,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content a:focus,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content button:focus,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content span.change-settings-button.focus-g,span.change-settings-button:focus,button.change-settings-button.focus-g,button.change-settings-button:focus,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content u.change-settings-button.focus-g,#moove_gdpr_cookie_info_bar.moove-gdpr-dark-scheme .moove-gdpr-info-bar-container .moove-gdpr-info-bar-content u.change-settings-button:focus{color:#a50050}#moove_gdpr_cookie_modal .moove-gdpr-branding.focus-g span,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main a.focus-g,#moove_gdpr_cookie_modal .moove-gdpr-modal-content .moove-gdpr-tab-main .gdpr-cd-details-toggle.focus-g{color:#a50050}#moove_gdpr_cookie_modal.gdpr_lightbox-hide{display:none}
+/*# sourceURL=moove_gdpr_frontend-inline-css */
+</style>
+<script id="recaptcha_api-js" src="https://www.google.com/recaptcha/api.js?ver=7.0.3"></script>
+<script id="javascriptviewer-js" src="https://cdn.jsdelivr.net/npm/@3dweb/360javascriptviewer/lib/JavascriptViewer.min.js?ver=1.7.32"></script>
+<script id="jsv360-js" src="https://www.toledo.es/wp-content/plugins/360deg-javascript-viewer/public/js/jsv.js?ver=1.7.32"></script>
+<script id="jquery-core-js" src="https://www.toledo.es/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.toledo.es/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="html5-responsive-faq-js" src="https://www.toledo.es/wp-content/plugins/html5-responsive-faq/js/hrf-script.js?ver=7.0.3"></script>
+<script id="bookly-spin.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/spin.min.js?ver=28.0"></script>
+<script id="bookly-globals-js-extra">
+var BooklyL10nGlobal = {"csrf_token":"184ae206cc","ajax_url_backend":"https://www.toledo.es/wp-admin/admin-ajax.php","ajax_url_frontend":"https://www.toledo.es/wp-admin/admin-ajax.php","mjsTimeFormat":"h:mm a","datePicker":{"format":"D MMMM, YYYY","monthNames":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"daysOfWeek":["Dom","Lun","Mar","Mi\u00e9","Jue","Vie","S\u00e1b"],"firstDay":1,"monthNamesShort":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"dayNames":["domingo","lunes","martes","mi\u00e9rcoles","jueves","viernes","s\u00e1bado"],"dayNamesShort":["Dom","Lun","Mar","Mi\u00e9","Jue","Vie","S\u00e1b"],"meridiem":{"am":"am","pm":"pm","AM":"AM","PM":"PM"}},"dateRange":{"format":"D MMMM, YYYY","applyLabel":"Aplicar","cancelLabel":"Cancelar","fromLabel":"De","toLabel":"Para","customRangeLabel":"Rango personalizado","tomorrow":"Ma\u00f1ana","today":"Hoy","anyTime":"En cualquier momento","yesterday":"Ayer","last_7":"Los \u00faltimos 7 d\u00edas","last_30":"Los \u00faltimos 30 d\u00edas","last_90":"\u00daltimos 90 d\u00edas","next_7":"Pr\u00f3ximos 7 d\u00edas","next_30":"Pr\u00f3ximos 30 d\u00edas","thisWeek":"Esta semana","thisMonth":"Este mes","nextMonth":"El mes que viene","lastMonth":"El mes pasado","thisYear":"Este a\u00f1o","yearToDate":"En lo que va de a\u00f1o","firstDay":1},"l10n":{"apply":"Aplicar","cancel":"Cancelar","areYouSure":"\u00bfEst\u00e1s seguro?"},"addons":["pro","custom-fields"],"data":{}};
+//# sourceURL=bookly-globals-js-extra
+</script>
+<script id="bookly-ladda.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/ladda.min.js?ver=28.0"></script>
+<script id="bookly-moment.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/backend/resources/js/moment.min.js?ver=28.0"></script>
+<script id="bookly-hammer.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/hammer.min.js?ver=28.0"></script>
+<script id="bookly-jquery.hammer.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/jquery.hammer.min.js?ver=28.0"></script>
+<script id="bookly-qrcode.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/qrcode.js?ver=28.0"></script>
+<script id="bookly-bookly.min.js-js-extra">
+var BooklyL10n = {"ajaxurl":"https://www.toledo.es/wp-admin/admin-ajax.php","csrf_token":"184ae206cc","months":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],"days":["domingo","lunes","martes","mi\u00e9rcoles","jueves","viernes","s\u00e1bado"],"daysShort":["Dom","Lun","Mar","Mi\u00e9","Jue","Vie","S\u00e1b"],"monthsShort":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"show_more":"Mostrar m\u00e1s","sessionHasExpired":"Su sesi\u00f3n ha caducado. Por favor presione \"Ok\" para actualizar la p\u00e1gina"};
+//# sourceURL=bookly-bookly.min.js-js-extra
+</script>
+<script id="bookly-bookly.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/bookly.min.js?ver=28.0"></script>
+<script id="bookly-intlTelInput.min.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-responsive-appointment-booking-tool/frontend/resources/js/intlTelInput.min.js?ver=28.0"></script>
+<script id="bookly-customer-profile.js-js-extra">
+var BooklyCustomerProfileL10n = {"csrf_token":"184ae206cc","show_more":"Mostrar m\u00e1s"};
+//# sourceURL=bookly-customer-profile.js-js-extra
+</script>
+<script id="bookly-customer-profile.js-js" src="https://www.toledo.es/wp-content/plugins/bookly-addon-pro/frontend/modules/customer_profile/resources/js/customer-profile.js?ver=10.3"></script>
+<script id="__ytprefs__-js-extra">
+var _EPYT_ = {"ajaxurl":"https://www.toledo.es/wp-admin/admin-ajax.php","security":"8c49720d3e","gallery_scrolloffset":"20","eppathtoscripts":"https://www.toledo.es/wp-content/plugins/youtube-embed-plus/scripts/","eppath":"https://www.toledo.es/wp-content/plugins/youtube-embed-plus/","epresponsiveselector":"[\"iframe.__youtube_prefs__\",\"iframe[src*='youtube.com']\",\"iframe[src*='youtube-nocookie.com']\",\"iframe[data-ep-src*='youtube.com']\",\"iframe[data-ep-src*='youtube-nocookie.com']\",\"iframe[data-ep-gallerysrc*='youtube.com']\"]","epdovol":"1","version":"14.2.6","evselector":"iframe.__youtube_prefs__[src], iframe[src*=\"youtube.com/embed/\"], iframe[src*=\"youtube-nocookie.com/embed/\"]","ajax_compat":"","maxres_facade":"eager","ytapi_load":"light","pause_others":"","stopMobileBuffer":"1","facade_mode":"","not_live_on_channel":""};
+//# sourceURL=__ytprefs__-js-extra
+</script>
+<script id="__ytprefs__-js" src="https://www.toledo.es/wp-content/plugins/youtube-embed-plus/scripts/ytprefs.min.js?ver=14.2.6"></script>
+		<style type="text/css">
+			div.wpcf7 .ajax-loader {
+				background-image: url('https://www.toledo.es/wp-content/plugins/contact-form-7/images/ajax-loader.gif');
+			}
+		</style>
+		
+    <script src="https://www.toledo.es/wp-content/themes/toledo/js/bootstrap.min.js"></script>
+    <script src="https://www.toledo.es/wp-content/themes/toledo/js/worker.js"></script>
+    <script src="https://www.toledo.es/wp-content/themes/toledo/plugins/modernizr.js"></script>
+    <script src="https://www.toledo.es/wp-content/themes/toledo/js/custom.js"></script>
+    <script src="https://www.toledo.es/wp-content/themes/toledo/js/template.js"></script>
+</head>
+
+<body>
+    <style>
+        .grecaptcha-badge {
+            visibility: hidden;
+        }
+        .container-fluid {
+            padding-left: 5% !important;
+            padding-right: 5% !important;
+        }
+        .feature-box:hover {
+            background-color: #efefef;
+            cursor: pointer; /* optional, makes it clear it's interactive */
+            border-radius: 20px;
+        }
+        @media (min-width: 1300px) {
+            .menu-area {
+                width:80%;
+                display:flex;
+                justify-content: center;
+            }
+            .menu-area ul.dropdown-menu {
+                width:75%!important;
+            }
+        }
+    </style>
+    
+    <div class="scrollToTop circle"><i class="icon-up-open-big"></i></div>
+    <h1 class="tituloPagina"> - Ayuntamiento de Toledo</h1>
+    <div class="page-wrapper">
+                    <header class="header-container">
+                <div class="header-top colored" style="padding-top:10px;padding-bottom:10px">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-xs-6 col-md-9" id="navEnlaces">
+                                <div class="header-top-first clearfix" style="margin-top:2px;margin-bottom:0px:height:35px" >
+
+                                                                        <ul class="social-links circle small">
+                                      <li class="facebook">
+                                            <a href="https://www.facebook.com/ayuntamientodetoledo" title="Facebook">
+                                                <span arial-label="Facebook" class="fa fa-facebook"></span>
+                                                <span class="visuallyhidden">Facebook</span>
+                                            </a>
+                                        </li>
+                                        <li class="twitter">
+                                            <a href="https://x.com/toledoayto" title="X - Twitter">
+                                                <span arial-label="Twitter" class="fa fa-x"><strong>X</strong></span>
+                                                <span class="visuallyhidden">Twitter</span>
+                                            </a>
+                                        </li>
+                                        <li class="hidden-xs">
+                                            <a href="/feed/" title="Feeds">
+                                                <span arial-label="Feed" class="fa fa-rss"></span>
+                                                <span class="visuallyhidden">Feed</span>
+                                            </a>
+                                        </li>
+                                       <li class="hidden-xs">
+                                            <a href="https://www.google.com/maps/d/u/1/embed?mid=1M43IW9DE2cYMeZZoSv8u76snbfE3xlTK" title="¿Donde estamos?">
+                                                <span class="fa fa-map"></span>
+                                                <span class="visuallyhidden">Mapa</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/directorio/" title="Directorio, listín telefónico">
+                                                <span class="fa fa-phone"></span>
+                                                <span class="visuallyhidden">Directorio</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="/toledo-responde/" title="Formulario de contacto">
+                                                <span class="fa fa-envelope"></span>
+                                                <span class="visuallyhidden">Conacto</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <ul class="list-inline" style="margin:0">
+                                        <li>
+                                            <a href="https://sede.toledo.es" class="btn btn-default btn-sm" style="border:solid 1px #fff;">
+                                                <strong style="letter-spacing:2px;font-size:10px">SEDE ELECTRÓNICA</strong>
+                                            </a>
+                                            <a href="/cita-previa" class="btn btn-default btn-sm hidden-xs" style="border:solid 1px #fff">
+                                                <span class="fa fa-calendar pl-10" style="font-size:10px;margin-right:6px"></span>
+ 										        <strong style="letter-spacing:2px;font-size:10px">CITA PREVIA</strong>
+                                             </a>
+                                         </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                                                        <div class="col-xs-6 col-md-3" id="navBusqueda" style="margin-top:0px;margin-bottom:0px:height:35px" >
+                                <div id="header-top-second" class="clearfix">
+                                    <form action="/" method="get" role="search" class="search-box margin-clear pull-right">
+                                        <div class="form-group input-group has-feedback">
+                                            <input type="text" name="s" id="s"class="form-control" placeholder="Buscar" title="Buscar">
+                                            <div class="input-group-btn">
+                                                <button class="btn btn-default" style="margin:0;padding:0">
+                                                    <i class="fa fa-search" style="padding:10px"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+                        <header class="header fixed clearfix light-gray-bg" style="height:90px;background-color:#f0f0f0;">
+                <div class="container-fluid">
+
+                                        <div class="header-left clearfix visible-xs" style="margin:;padding:0">
+
+                                                                            <div class="header-dropdown-buttons">
+                                <div class="btn-group dropdown" style="margin-top:-90px;">
+                                    <button type="button" class="btn dropdown-toggle" style="background-color:#A50050;color:#fff" data-toggle="collapse" data-target="#navbar-collapse-1">
+                                        <span class="fa fa-bars"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        
+                                                <div id="logo" class="logo pull-left" style="margin-left:10px">
+                            <a href="/">
+                                <img src="https://www.toledo.es/wp-content/themes/toledo/images/logo-o.png" alt="Logo del Ayuntamiento de Toledo" class="pull-left" style="max-height:40px;margin-top:10px">
+                                <h2 class="padding:0;margin:0">
+                                    <small><small style="color:#a50050">AYUNTAMIENTO DE</small></small>
+                                    <div style="color:#a50050">TOLEDO</div>
+                                </h2>
+                            </a>
+                        </div>
+
+                                                <div style="margin-top:10px;float:right">
+                                                   <a href="https://www.toledo.es/fondos-comunitarios">
+                                <img src="https://www.toledo.es/wp-content/themes/toledo/images/logo-union-europea.png" alt="Logo Unión Europea" class="img-responsive pull-left" style="max-height:30px;border-radius:4px" />
+                            </a>
+                        </div>
+                    </div>
+                
+                                            <div class="main-navigation animated with-dropdown-buttons" style="position: relative;z-index: 9999;">
+                            <nav class="navbar navbar-default">
+                                <div class="collapse navbar-collapse" id="navbar-collapse-1" style="margin:0!important;padding:0!important;width:100%;">
+                                                                            <ul class="nav navbar-nav" style="margin:0!important;padding:0!important;width:100%;display:flex;">
+
+                                                                                        <li style="padding-right:10px;padding-top:6px" class="hidden-xs">
+                                                <div id="logo" class="logo">
+                                                    <a href="/">
+                                                        <img src="https://www.toledo.es/wp-content/themes/toledo/images/logo-o.png" alt="Logo del Ayuntamiento de Toledo" class="img-responsive pull-left">
+                                                        <h2>
+                                                            <small><small style="color:#a50050">AYUNTAMIENTO DE</small></small>
+                                                            <div style="color:#a50050">TOLEDO</div>
+                                                        </h2>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                            
+                                            <li style="flex:1">
+                                                <ul class="nav navbar-nav menu-area">
+                                                    <li class="dropdown mega-menu">
+                                                        <a href="#" class="dropdown-toggle" accesskey="C" data-toggle="dropdown">
+                                                            <span class="hidden-md">LA </span> CIUDAD
+                                                        </a>
+                                                        <ul class="dropdown-menu" style="border:solid 1px #efefef">
+                                                            <li>
+                                                                <div class="row">
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="https://www.toledo-turismo.com/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Visita Toledo
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/la-ciudad/el-tiempo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    El tiempo
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/movilidad-y-transporte/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Movilidad y transporte
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/policia-local/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Policía Local</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/bomberos/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Bomberos</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/proteccion-civil/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Protección Civil</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="https://sescam.jccm.es/portalsalud/#/app/farmacias">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Farmacias de guardia</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/espacio-tajo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Espacio Tajo</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown mega-menu">
+                                                        <a href="#" class="dropdown-toggle" accesskey="U" data-toggle="dropdown">
+                                                            <span class="hidden-md">LA </span>CIUDADANÍA
+                                                        </a>
+                                                        <ul class="dropdown-menu" style="border:solid 1px #efefef">
+                                                            <li>
+                                                                <div class="row">
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/toledo-hoy/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Agenda
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/toledo-responde/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Buzón de la ciudadanía
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/cita-previa/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Oficinas de Atención a la ciudadanía
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/participacion-ciudadana/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Portal de la ciudadanía
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/catalogo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Trámites
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/padron-de-habitantes/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Padrón de Habitantes
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown mega-menu">
+                                                        <a href="#" class="dropdown-toggle" accesskey="A" data-toggle="dropdown">
+                                                            <span class="hidden-md">EL </span>AYUNTAMIENTO
+                                                        </a>
+                                                        <ul class="dropdown-menu" style="border:solid 1px #efefef"
+                                                            <li>
+                                                                <div class="row">
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/alcaldia/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Alcaldía</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/corporacion/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Corporación Municipal</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/actas_pleno_ayto/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Pleno del Ayuntamiento</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/actas_gobierno_local/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Junta de Gobierno Local</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/directorio/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Directorio Municipal</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/empresas-y-organismos/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Empresas y Organismos</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/el-ayuntamiento/normativa/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Normativa Municipal</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/toledo-abierto/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Portal de Transparencia
+                                                                                </a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/empleo-publico/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Empleo Público</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/sala-de-prensa/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Sala de Prensa
+                                                                                </a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/fondos-comunitarios/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Fondos Comunitarios</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/perfil-de-contratante/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Perfil de Contratante</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="dropdown mega-menu">
+                                                        <a href="#" class="dropdown-toggle" accesskey="A" data-toggle="dropdown">
+                                                            SERVICIOS
+                                                        </a>
+                                                        <ul class="dropdown-menu" style="border:solid 1px #efefef">
+                                                            <li>
+                                                                <div class="row">
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/toledo-siempre/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Archivo Municipal</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/bomberos/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Bomberos (SEI)</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/omic/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Consumo - OMIC</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/contratacion/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Contratación</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/cooperacion-y-desarrollo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Cooperación y Desarrollo</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/deporte/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Deporte</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/educacion-y-cultura/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Educación y Cultura</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/empleo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Empleo y empresas</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/festejos/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Festejos</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/servicios-sociales/familia">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Familia</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/servicios-tributarios/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Hacienda y Servicios Tributarios</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/gestion-de-residuos-urbanos/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Gestión de residuos urbanos</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/igualdad/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Igualdad</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/servicios-sociales/atencion-a-la-infancia/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Infancia</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/juventud/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Juventud</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/medioambiente/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Medioambiente y Salud Pública</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/movilidad-y-transporte/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Movilidad y Transporte</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/obras-publicas-y-mantenimiento-urbano/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Obras Públicas y Mant. Urbano</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div class="col-lg-4">
+                                                                        <ul class="menu">
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/participacion-ciudadana/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Participación Ciudadana</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/policia-local/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Policía Local</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/proteccion-civil/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Protección Civil</a>
+                                                                            </li>
+                                                                                                                                                        <li>
+                                                                                <a href="/servicios-municipales/educacion-y-cultura/bibliotecas-municipales/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Red de Bibliotecas Municipales</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/servicios-sociales/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Servicios Sociales</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/sspp-y-sostenibilidad//">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Servicios públicos y sostenibilidad</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/turismo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Turismo</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/servicios-municipales/urbanismo/">
+                                                                                    <span class="fa fa-angle-right"></span>
+                                                                                    Urbanismo</a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="hidden-xs hidden-sm pull-right">
+                                                <div class="hidden-md" style="padding-top:10px">
+                                                                                                    <a href="https://www.toledo.es/fondos-comunitarios" style="display:inline">
+                                                        <img src="https://www.toledo.es/wp-content/themes/toledo/images/logo-union-europea.png" title="Unión Europea - Fondos comunitarios" alt="Logo Unión Europea" class="img-responsive pull-left" style="max-height:50px;border-radius:5px" />
+                                                    </a>
+                                                </div>
+                                                <div class="hidden-lg" style="padding-top:20px">
+                                                                                                    <a href="https://www.toledo.es/fondos-comunitarios">
+                                                        <img src="https://www.toledo.es/wp-content/themes/toledo/images/logo-union-europea.png" alt="Logo Unión Europea" class="img-responsive pull-left" style="max-height:30px;border-radius:4px" />
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                                                    </div>
+                            </nav>
+                                            </div>
+            </header>
+            </div>
+
+    <div id="page-start"></div>
+    	<section>
+		<div class="container-fluid">
+			<div class="row">
+								<div class="col-xs-12 col-lg-9" style="margin-top:20px">
+					    <section class="clearfix banner bg-light border">
+    <style>
+.bannerLegenda {
+    font-size: 28px;               /* Tamaño del texto */
+    color: #000;                /* Color del texto */
+    background-color: rgba(255, 255, 255, 0.7); /* Fondo negro semi-transparente */
+    padding: 10px;            /* Espaciado interno */
+    border-radius: 10px;            /* Bordes redondeados */
+    display: inline-block;         /* Ajusta al tamaño del texto */
+    text-align: center;
+    font-weight:500;
+    margin-bottom: 40px;
+}
+.bannerLegenda-xs {
+    font-size: 16px;               /* Tamaño del texto */
+    color: #fff;                /* Color del texto */
+    background-color: rgba(0, 0, 0, 0.3); /* Fondo negro semi-transparente */
+    padding: 10px;            /* Espaciado interno */
+    border-radius: 10px;            /* Bordes redondeados */
+    display: inline-block;         /* Ajusta al tamaño del texto */
+    text-align: center;
+    font-weight:500;
+    margin-bottom: 40px;
+}
+    </style>
+        <div class="slideshow">
+            <div class="slider-banner-container">
+                <div class="slider-banner-boxedwidth rev_slider">
+                    <ul class="slides">
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="La Constitución el camino para volver a&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/la-constitucion-el-camino-para-volver-a-encontrarnos/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">La Constitución el camino para volver a encontrarnos</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/foto-carlos-velazquez-1200x450.jpeg" alt="La Constitución el camino para volver a&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">La Constitución el camino para volver a<br />
+encontrarnos</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">La Constitución el camino para volver a<br />
+encontrarnos</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Velasco reivindica el patrimonio gastronómico de sus&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/velasco-reivindica-el-patrimonio-gastronomico-de-sus-conventos-con-una-nueva-edicion-de-dulce-toledo-especial-conventos/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Velasco reivindica el patrimonio gastronómico de sus conventos con una nueva edición de ‘Dulce Toledo. Especial Conventos’</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/dulce-toledo-6.04-12-26-1200x450.jpg" alt="Velasco reivindica el patrimonio gastronómico de sus&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Velasco reivindica el patrimonio gastronómico de<br />
+sus conventos con una nueva edición de ‘Dulce<br />
+Toledo. Especial Conventos’</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Velasco reivindica el patrimonio gastronómico de<br />
+sus conventos con una nueva edición de ‘Dulce<br />
+Toledo. Especial Conventos’</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Morcillo reivindica la concordia, la tolerancia y&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/morcillo-reivindica-la-concordia-la-tolerancia-y-el-respeto-que-emanan-de-la-constitucion-ante-mas-de-un-centenar-de-escolares-toledanos/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Morcillo reivindica la concordia, la tolerancia y el respeto que emanan de la Constitución ante más de un centenar de escolares toledanos</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/acto-constitucion-1.04-12-26-1200x450.jpeg" alt="Morcillo reivindica la concordia, la tolerancia y&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Morcillo reivindica la concordia, la tolerancia y<br />
+el respeto que emanan de la Constitución ante<br />
+más de un centenar de escolares toledanos</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Morcillo reivindica la concordia, la tolerancia y<br />
+el respeto que emanan de la Constitución ante<br />
+más de un centenar de escolares toledanos</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Toledo pone en marcha un dispositivo especial&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/toledo-pone-en-marcha-un-dispositivo-especial-de-movilidad-y-seguridad-con-motivo-del-puente-de-la-constitucion-y-de-la-navidad/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Toledo pone en marcha un dispositivo especial de movilidad y seguridad con motivo del Puente de la Constitución y de la Navidad</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/callecomercio06-1200x450.jpg" alt="Toledo pone en marcha un dispositivo especial&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Toledo pone en marcha un dispositivo especial de<br />
+movilidad y seguridad con motivo del Puente de la<br />
+Constitución y de la Navidad</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Toledo pone en marcha un dispositivo especial de<br />
+movilidad y seguridad con motivo del Puente de la<br />
+Constitución y de la Navidad</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Toledo reivindica la plena inclusión de las&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/toledo-reivindica-la-plena-inclusion-de-las-personas-con-discapacidad-y-el-derecho-a-desarrollar-un-proyecto-de-vida-propia/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Toledo reivindica la plena inclusión de las personas con discapacidad y el derecho a desarrollar un proyecto de vida propia</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/img_8257-1200x450.jpg" alt="Toledo reivindica la plena inclusión de las&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Toledo reivindica la plena inclusión de las<br />
+personas con discapacidad y el derecho a<br />
+desarrollar un proyecto de vida propia</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Toledo reivindica la plena inclusión de las<br />
+personas con discapacidad y el derecho a<br />
+desarrollar un proyecto de vida propia</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Programa de Navidad 2026-2027">
+                                <a class="overlay-link" href="https://www.toledo.es/programa-de-navidad-2026-2027/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Programa de Navidad 2026-2027</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/12/navidad-foto-1117x450.jpeg" alt="Programa de Navidad 2026-2027" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Programa de Navidad 2026-2027</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Programa de Navidad 2026-2027</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="El Ayuntamiento reafirma su compromiso con una&hellip;">
+                                <a class="overlay-link" href="https://www.toledo.es/el-ayuntamiento-reafirma-su-compromiso-con-una-ciudad-mas-inclusiva-accesible-y-comprometida-con-la-igualdad-de-oportunidades/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">El Ayuntamiento reafirma su compromiso con una ciudad más inclusiva, accesible y comprometida con la igualdad de oportunidades</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/11/capaces-1-919x450.jpeg" alt="El Ayuntamiento reafirma su compromiso con una&hellip;" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">El Ayuntamiento reafirma su compromiso con una<br />
+ciudad más inclusiva, accesible y comprometida<br />
+con la igualdad de oportunidades</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">El Ayuntamiento reafirma su compromiso con una<br />
+ciudad más inclusiva, accesible y comprometida<br />
+con la igualdad de oportunidades</span>
+                                </div>
+                            </li>
+                                                    <li style="border-radius: 10px;border:solid 1px #ccc" data-transition="slideleft" data-slotamount="7" data-masterspeed="500" data-saveperformance="on" data-title="Convocatoria Premios Elementos Colgantes">
+                                <a class="overlay-link" href="https://www.toledo.es/convocatoria-premios-elementos-colgantes/">
+                                    <i class="fa fa-link"></i>
+                                    <span class="visuallyhidden">Convocatoria Premios Elementos Colgantes</span>
+                                </a>
+                                <img src="https://www.toledo.es/wp-content/uploads/2026/11/imagen-central-2-1200x450.jpg" alt="Convocatoria Premios Elementos Colgantes" data-bgposition="center top" data-bgrepeat="no-repeat" data-bgfit="cover">
+                                <div 
+									class="tp-caption" 
+									data-x="center" 
+									data-y="250" 
+									data-start="300" 
+									data-transform_idle="o:1;" 
+									data-transform_in="o:0;s:600;e:Power2.easeInOut;" 
+									data-transform_out="o:0;s:600;" 
+									data-width="5000" 
+									data-height="200">
+								</div>
+                                <div
+                                    class="tp-caption large_white text-center hidden-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda">Convocatoria Premios Elementos Colgantes</span>
+                                </div>
+                                <div
+                                    class="tp-caption large_white text-center visible-xs"
+                                    data-x="center"
+                                    data-y="bottom"
+                                    data-voffset="-5"
+                                    data-start="500"
+                                    data-transform_idle="o:1;"
+                                    data-transform_in="y:[100%];z:0;rX:0deg;rY:0;rZ:0;sX:1;sY:1;skX:0;skY:0;opacity:0;s:2000;e:Power4.easeInOut;"
+                                    data-transform_out="y:[100%];s:1000;e:Power2.easeInOut;s:1000;e:Power2.easeInOut;"
+                                    data-mask_in="x:0px;y:[100%];s:inherit;e:inherit;"
+                                    data-mask_out="x:inherit;y:inherit;s:inherit;e:inherit;">
+									<span class="bannerLegenda-xs">Convocatoria Premios Elementos Colgantes</span>
+                                </div>
+                            </li>
+                                            </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+				</div>
+
+								<div class="col-xs-12 col-lg-3" style="margin-top:20px">
+					<div class="row">
+													<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+								<div class="feature-box" style="margin:0 0 6px 0;border-radius:12px;font-weight:400;height:75px;border:solid 1px #ccc">
+									<a href="https://www.toledo.es/la-constitucion-el-camino-para-volver-a-encontrarnos/" style="text-decoration:none">
+										<img class="img-responsive" align="left" style="border-top-left-radius: 10px;border-bottom-left-radius: 10px;height:75px;border:solid 1px #ccc" src="https://www.toledo.es/wp-content/uploads/2026/12/foto-carlos-velazquez-300x300.jpeg" alt="La Constitución el camino para volver a encontrarnos">
+										<div style="padding:10px;padding-left:90px;">La Constitución el camino para volver a encontrarnos</div>
+									</a>
+								</div>
+							</div>
+													<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+								<div class="feature-box" style="margin:0 0 6px 0;border-radius:12px;font-weight:400;height:75px;border:solid 1px #ccc">
+									<a href="https://www.toledo.es/velasco-reivindica-el-patrimonio-gastronomico-de-sus-conventos-con-una-nueva-edicion-de-dulce-toledo-especial-conventos/" style="text-decoration:none">
+										<img class="img-responsive" align="left" style="border-top-left-radius: 10px;border-bottom-left-radius: 10px;height:75px;border:solid 1px #ccc" src="https://www.toledo.es/wp-content/uploads/2026/12/dulce-toledo-6.04-12-26-300x300.jpg" alt="Velasco reivindica el patrimonio gastronómico de sus conventos con una nueva edición de ‘Dulce Toledo. Especial Conventos’">
+										<div style="padding:10px;padding-left:90px;">Velasco reivindica el patrimonio gastronómico de sus conventos con una nueva&hellip;</div>
+									</a>
+								</div>
+							</div>
+													<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+								<div class="feature-box" style="margin:0 0 6px 0;border-radius:12px;font-weight:400;height:75px;border:solid 1px #ccc">
+									<a href="https://www.toledo.es/morcillo-reivindica-la-concordia-la-tolerancia-y-el-respeto-que-emanan-de-la-constitucion-ante-mas-de-un-centenar-de-escolares-toledanos/" style="text-decoration:none">
+										<img class="img-responsive" align="left" style="border-top-left-radius: 10px;border-bottom-left-radius: 10px;height:75px;border:solid 1px #ccc" src="https://www.toledo.es/wp-content/uploads/2026/12/acto-constitucion-1.04-12-26-300x300.jpeg" alt="Morcillo reivindica la concordia, la tolerancia y el respeto que emanan de la Constitución ante más de un centenar de escolares toledanos">
+										<div style="padding:10px;padding-left:90px;">Morcillo reivindica la concordia, la tolerancia y el respeto que emanan&hellip;</div>
+									</a>
+								</div>
+							</div>
+													<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+								<div class="feature-box" style="margin:0 0 6px 0;border-radius:12px;font-weight:400;height:75px;border:solid 1px #ccc">
+									<a href="https://www.toledo.es/toledo-pone-en-marcha-un-dispositivo-especial-de-movilidad-y-seguridad-con-motivo-del-puente-de-la-constitucion-y-de-la-navidad/" style="text-decoration:none">
+										<img class="img-responsive" align="left" style="border-top-left-radius: 10px;border-bottom-left-radius: 10px;height:75px;border:solid 1px #ccc" src="https://www.toledo.es/wp-content/uploads/2026/12/callecomercio06-300x300.jpg" alt="Toledo pone en marcha un dispositivo especial de movilidad y seguridad con motivo del Puente de la Constitución y de la Navidad">
+										<div style="padding:10px;padding-left:90px;">Toledo pone en marcha un dispositivo especial de movilidad y seguridad&hellip;</div>
+									</a>
+								</div>
+							</div>
+													<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+								<div class="feature-box" style="margin:0 0 6px 0;border-radius:12px;font-weight:400;height:75px;border:solid 1px #ccc">
+									<a href="https://www.toledo.es/toledo-reivindica-la-plena-inclusion-de-las-personas-con-discapacidad-y-el-derecho-a-desarrollar-un-proyecto-de-vida-propia/" style="text-decoration:none">
+										<img class="img-responsive" align="left" style="border-top-left-radius: 10px;border-bottom-left-radius: 10px;height:75px;border:solid 1px #ccc" src="https://www.toledo.es/wp-content/uploads/2026/12/img_8257-300x300.jpg" alt="Toledo reivindica la plena inclusión de las personas con discapacidad y el derecho a desarrollar un proyecto de vida propia">
+										<div style="padding:10px;padding-left:90px;">Toledo reivindica la plena inclusión de las personas con discapacidad y&hellip;</div>
+									</a>
+								</div>
+							</div>
+												<div class="col-xs-12 col-sm-6 col-md-6 col-lg-12">
+							<a href="/toledo-hoy/" title="Agenda" class="btn btn-light" style="margin:0;border-radius:10px;padding:10px;border:0">
+								TOLEDO HOY <i class="fa fa-arrow-right"></i>
+							</a>
+							<a href="/sala-de-prensa/" title="Más noticias" class="btn pull-right" style="margin:0;border-radius:10px;padding:10px">
+								SALA DE PRENSA <i class="fa fa-arrow-right"></i>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+        		<section style="margin-top:30px">
+		<div class="container-fluid">
+			<div class="row">
+				<a href="/toledo-hoy/" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box border text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-calendar-o"></span>
+						</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong>AGENDA</strong>
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>La agenda de eventos de la ciudad a tu disposición.</p>
+					</div>
+				</a>
+				<a href="https://sede.toledo.es" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-desktop"></span>
+						</span>
+						<span class="visuallyhidden">Toledo Gestiona</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong>SEDE<span class="hidden-xs"> ELECTRÓNICA</span></strong>
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>Tus gestiones y trámites todos los días a cualquier hora.</p>
+					</div>
+				</a>
+				<a href="/servicios-municipales/servicios-tributarios/" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box border  text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-euro"></span>
+						</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong><span class="hidden-xs">SERV. </span>TRIBUTARIOS</strong>
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>Oficina Virtual tributaria, pago de tasas, gestiona tus recibos.</p>
+					</div>
+				</a>
+				<a href="/toledo-abierto/" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box border text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-search"></span>
+						</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong>TRANSPARENCIA</strong> 
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>Toda la información del Ayuntamiento a tu disposición.</p>
+					</div>
+				</a>
+				<a href="/toledo-siempre/" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box border  text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-archive"></span>
+						</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong>ARCHIVO<span class="hidden-xs"> MUNICIPAL</span></strong>
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>Conoce la historia de Toledo y de los toledanos y toledanas.</p>
+					</div>
+				</a>
+				<a href="/movilidad-y-transporte/" class="nodecoration">
+					<div class="col-xs-6 col-sm-4 col-lg-2 p-20 feature-box border text-center animated fadeInDownSmall" style="height:240px;" data-animation-effect="fadeInDownSmall" data-effect-delay="100">
+						<span class="icon default-bg circle">
+							<span class="fa fa-bus"></span>
+						</span>
+						<h2 class="h4Size" style="margin-top:5px">
+							<strong>MOVILIDAD</strong>
+						</h2>
+						<div class="separator clearfix"></div>
+						<p>Toda la información para desplazarte por la ciudad.</p>
+					</div>
+				</a>
+			</div>
+		</div>
+	</section>
+
+		<section class="" style="margin-bottom:10px">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>TURISMO</strong><br>
+					<a href="https://turismo.toledo.es">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/turismo1.png" title="Turismo - Toledo Patrimonio Mundial de la Humanidad" alt="Turismo Toledo" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>DEPORTE</strong><br>
+					<a href="https://www.patronatodeportivotoledo.com/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/deporte.png" title=" Deporte - Patronato Municipal" alt="Patronato Municipal de Deportes" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>TEATRO</strong><br>
+					<a href="https://www.teatroderojas.es/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/teatro.png" title="Teatro de Rojas" alt="Teatro de Rojas" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>MÚSICA</strong><br>
+					<a href="https://www.diego-ortiz.com/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/musica.png" title="Escuela Municipal de Música - Diego Ortiz" alt="Escuela de Música" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>IDIOMAS</strong><br>
+					<a href="https://escuelamunicipaldeidiomas.toledo.es/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/idiomas.png" title="Escuela Municipal de Idiomas" alt="Escuela Municipal de Idiomas" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>VIVIENDA</strong><br>
+					<a href="https://emsvtoledo.es/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/emsv.png" title="Empresa Municipal de Suelo y Vivienda" alt="Empresa Municipal de Suelo y Vivienda" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+				<div class="col-xs-6 col-lg-2 text-center">
+					<strong>TOLEDO EMERGE</strong><br>
+					<a href="https://toledoemerge.es/">
+						<img src="https://www.toledo.es/wp-content/themes/toledo/images/toledoemerge.png" title="Toledo Emerge" alt="Toledo Emerge" class="feature-box img-responsive img-thumbnail rounded">
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+                        <footer id="footer" class="clearfix">
+                <div class="footer light-gray-bg" style="margin-top:30px;">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-lg-3 hidden-xs">
+                                <div class="footer-content">
+                                    <span class="text-default">
+                                        <strong>AYUNTAMIENTO DE TOLEDO</strong>
+                                    </span>
+                                    <div class="separator-2" style="margin-bottom:10px"></div>
+                                    <nav>
+                                        <ul class="nav nav-pills nav-stacked list-style-icons">
+                                            <li>
+                                                <a href="/toledo-hoy/" accesskey="A">
+                                                    AGENDA
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/catalogo/" accesskey="G">
+                                                    SEDE ELECTRÓNICA
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/servicios-municipales/servicios-tributarios/" accesskey="S">
+                                                    SERVICIOS TRIBUTARIOS
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/toledo-abierto/" accesskey="T">
+                                                    PORTAL DE TRANSPARENCIA
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/toledo-siempre/" accesskey="M">
+                                                    ARCHIVO MUNICIPAL
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/directorio/" accesskey="D">
+                                                    DIRECTORIO
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="footer-content">
+                                    <span class="text-default">
+                                        <span class="fa fa-info-circle pr-10"></span>
+                                        <strong>EMPRESAS, ORGANISMOS, OTROS SITIOS WEB</strong>
+                                    </span>
+                                    <div class="separator-2" style="margin-bottom:10px"></div>
+                                    <nav>
+                                        <ul class="nav nav-pills nav-stacked list-style-icons">
+                                            <li>
+                                                <a href="https://turismo.toledo.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Turismo</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.patronatodeportivotoledo.com/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Patronato Deportivo Municipal</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.teatroderojas.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Teatro de Rojas</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.diego-ortiz.com/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Escuela de Música "Diego Ortiz"</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.toledo.es/servicios-municipales/educacion-y-cultura/escuela-municipal-de-idiomas/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Escuela Municipal de Idiomas</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://emsvtoledo.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Empresa Municipal de Suelo y Vivienda</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.consorciotoledo.com/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Consorcio de Toledo</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://agendaurbana.toledo.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Agenda urbana</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://pom.toledo.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Pom Toledo</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://toledoemerge.es/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Toledo Emerge</a>
+                                            </li>
+											
+											
+											
+											
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="footer-content">
+                                    <span class="text-default">
+                                        <span class="fa fa-search pr-10"></span>
+                                        <strong>A UN CLICK</strong>
+                                    </span>
+                                    <div class="separator-2" style="margin-bottom:10px"></div>
+                                    <nav>
+                                        <ul class="nav nav-pills nav-stacked list-style-icons">
+                                            <li>
+                                                <a href="https://sescam.jccm.es/portalsalud/#/app/farmacias" accesskey="F">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Farmacias de guardía
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/servicios-municipales/movilidad-y-transporte/" accesskey="T">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Movilidad y transporte
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/el-tiempo/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; El tiempo
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/servicios-municipales/policia-local/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Policia Local
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/proteccion-civil/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Protección Civil
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="/bomberos/">
+                                                    <span class="fa fa-chevron-circle-right"></span>
+                                                    &nbsp; Bomberos
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="footer-content">
+                                    <span class="text-default">
+                                        <span class="fa fa-whatsapp pr-10"></span>
+                                        <strong>CANALES WHATSAPP</strong>
+                                    </span>
+                                    <div class="separator-2" style="margin-bottom:10px"></div>
+                                    <nav>
+                                        <ul class="nav nav-pills nav-stacked list-style-icons">
+                                            <li>
+                                                <a href="https://whatsapp.com/channel/0029VbBnFz390x2xeQjIiS3o">
+                                                    <span class="fa fa-whatsapp"></span>
+                                                    &nbsp; Ayuntamiento de Toledo
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://whatsapp.com/channel/0029VaxhhpYGpLHXrclu9r3M">
+                                                    <span class="fa fa-whatsapp"></span>
+                                                    &nbsp; Concejalía de Educación
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://whatsapp.com/channel/0029Vas5bgWBVJl2w54L0O3g">
+                                                    <span class="fa fa-whatsapp"></span>
+                                                    &nbsp; Toledo es Social
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dark-bg">
+                    <div class="container-fluid p-20">
+                        <ul class="text-center hidden-xs">
+                            <li class="footer-link">
+                                <a class="link-light" style="font-weight:400" href="/aviso-legal/">Aviso legal</a>
+                            </li>
+                            <li class="footer-link">-</li>
+                            <li class="footer-link">
+                                <a class="link-light" style="font-weight:400" href="/politica-de-privacidad/">Política de privacidad</a>
+                            </li>
+                            <li class="footer-link">-</li>
+                            <li class="footer-link">
+                                <a class="link-light" style="font-weight:400" href="/accesibilidad-web/">Accesibilidad Web</a>
+                            </li>
+                            <li class="footer-link">-</li>
+                            <li class="footer-link">
+                                <a class="link-light" style="font-weight:400" href="/toledo-responde/">Contactar</a>
+                            </li>
+                        </ul>
+                        <ul class="visible-xs">
+                            <li class="footer-link">
+                                <a style="font-weight:400" href="/aviso-legal/">Aviso legal</a>
+                            </li>
+                            <li class="footer-link">
+                                <a style="font-weight:400"href="/politica-de-privacidad/">Privacidad</a>
+                            </li>
+                             <li class="footer-link">
+                                <a style="font-weight:400" href="/accesibilidad-web/">Accesibilidad</a>
+                            </li>
+                            <li class="footer-link">
+                                <a style="font-weight:400" href="/toledo-responde/">Contactar</a>
+                            </li>
+                        </ul>
+                        <div class="image-footer-wrapper">
+                            <div class="image-footer">
+                                <img src="/wp-content/uploads/2016/12/html5.png" title="HTML5 Válido" alt="HTML5 Válido" />
+                            </div>
+                            <div class="image-footer">
+                                <img src="/wp-content/uploads/2016/12/css3.png" title="CSS3 Válido" alt="CSS3 Válido" />
+                            </div>
+                            <div class="image-footer">
+                                <img src="/wp-content/uploads/2016/12/ensure-compliance-and-accessibility-1-3.png" class="hidden-xs" title="Accesibilidad WCAG 2.0" alt="Accesibilidad WCAG 2.0" />
+                            </div>
+                            <div class="image-footer">
+                                <img src="/wp-content/uploads/2016/12/bro_responsivedesign_main3.png" title="Responsive" alt="Responsive" />
+                            </div>
+                        </div>
+                        <div class="text-center" style="font-weight:400;color:#777">
+                            <abbr title="Centro Municipal de Informática">CMI</abbr> Ayuntamiento de Toledo © 2017 - 2025<br>
+                        </div>
+                     </div>
+                </div>
+            </footer>
+            </body>
+</html>
+
+<!-- jQuery Revolution Slider  -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/rs-plugin/js/jquery.themepunch.tools.min.js"></script>
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+<!-- Magnific Popup javascript -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/magnific-popup/jquery.magnific-popup.min.js"></script>
+<!-- Appear javascript -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/waypoints/jquery.waypoints.min.js"></script>
+<!-- Isotope -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/isotope/isotope.pkgd.min.js"></script>
+<!-- Owl carousel javascript -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/owl-carousel/owl.carousel.js"></script>
+<!-- SmoothScroll javascript -->
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/jquery.browser.js"></script>
+<script src="https://www.toledo.es/wp-content/themes/toledo/plugins/SmoothScroll.js?v1"></script>
+
+<script src="https://www.toledo.es/wp-content/themes/toledo/js/addtohomescreen.min.js"></script>
+<script>addToHomescreen({skipFirstVisit: true, maxDisplayCount: 1, icon: false});</script>
+
+<!-- Registro del Service Worker -->
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/worker.js').then(function () {
+            console.log("Service Worker Registered");
+        });
+    }
+</script>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/toledo/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<style type="text/css">
+            h2.frq-main-title{
+               font-size: 18px;
+            }
+            .hrf-entry{
+               border:none !important;
+               margin-bottom: 0px !important;
+               padding-bottom: 0px !important;
+            }
+            .hrf-content{
+               display:none;
+               color: #444444;
+               background: ffffff;
+               font-size: 16px;
+               padding: 10px;
+               padding-left: 50px;
+               word-break: normal;
+            }
+            h3.hrf-title{
+               font-size: 18px ;
+               color: #444444;
+               background: #ffffff;
+               padding: 10px ;
+               padding-left: 50px;
+               margin: 0;
+               -webkit-touch-callout: none;
+               -webkit-user-select: none;
+               -khtml-user-select: none;
+               -moz-user-select: none;
+               -ms-user-select: none;
+               user-select: none;
+               outline-style:none;
+            }
+            .hrf-title.close-faq{
+               cursor: pointer;
+            }
+            .hrf-title.close-faq span{
+               width: 30px;
+               height: 30px;
+               display: inline-block;
+               position: relative;
+               left: 0;
+               top: 8px;
+               margin-right: 12px;
+               margin-left: -42px;
+               background: #444444 url(https://www.toledo.es/wp-content/plugins/html5-responsive-faq/images/open.png) no-repeat center center;
+            }
+            }.hrf-title.open-faq{
+            
+            }
+            .hrf-title.open-faq span{
+               width: 30px;
+               height: 30px;
+               display: inline-block;
+               position: relative;
+               left: 0;
+               top: 8px;
+               margin-right: 12px;
+               margin-left: -42px;
+               background: #444444 url(https://www.toledo.es/wp-content/plugins/html5-responsive-faq/images/close.png) no-repeat center center;
+            }
+            .hrf-entry p{
+            
+            }
+            .hrf-entry ul{
+            
+            }
+            .hrf-entry ul li{
+            
+            }</style>	<!--copyscapeskip-->
+	<aside id="moove_gdpr_cookie_info_bar" class="moove-gdpr-info-bar-hidden moove-gdpr-align-center moove-gdpr-dark-scheme gdpr_infobar_postion_bottom" aria-label="Banner de cookies RGPD" style="display: none;">
+	<div class="moove-gdpr-info-bar-container">
+		<div class="moove-gdpr-info-bar-content">
+		
+<div class="moove-gdpr-cookie-notice">
+  <p>Utilizamos cookies propias y de terceros para analizar el tráfico en nuestro Sitio Web mediante la obtención de los datos necesarios para estudiar su navegación. Puede obtener más información en la <a href="https://www.toledo.es/politica-de-cookies/">Política de Cookies</a>. Puede aceptar todas las cookies pulsando el botón “Aceptar” o rechazar todas las cookies pulsando el botón “Rechazar” u obtener más información y configurar tus preferencias en el botón “Ajustes”.</p>
+				<button class="moove-gdpr-infobar-close-btn gdpr-content-close-btn" aria-label="Cerrar el banner de cookies RGPD">
+					<span class="gdpr-sr-only">Cerrar el banner de cookies RGPD</span>
+					<i class="moovegdpr-arrow-close"></i>
+				</button>
+			</div>
+<!--  .moove-gdpr-cookie-notice -->
+		
+<div class="moove-gdpr-button-holder">
+			<button class="mgbutton moove-gdpr-infobar-allow-all gdpr-fbo-0" aria-label="Aceptar" >Aceptar</button>
+						<button class="mgbutton moove-gdpr-infobar-reject-btn gdpr-fbo-1 "  aria-label="Rechazar">Rechazar</button>
+							<button class="mgbutton moove-gdpr-infobar-settings-btn change-settings-button gdpr-fbo-2 gdpr-settings-btn-style-2" aria-haspopup="true" data-href="#moove_gdpr_cookie_modal"  aria-label="Ajustes">Ajustes</button>
+							<button class="moove-gdpr-infobar-close-btn gdpr-fbo-3" aria-label="Cerrar el banner de cookies RGPD" >
+					<span class="gdpr-sr-only">Cerrar el banner de cookies RGPD</span>
+					<i class="moovegdpr-arrow-close"></i>
+				</button>
+			</div>
+<!--  .button-container -->
+		</div>
+		<!-- moove-gdpr-info-bar-content -->
+	</div>
+	<!-- moove-gdpr-info-bar-container -->
+	</aside>
+	<!-- #moove_gdpr_cookie_info_bar -->
+	<!--/copyscapeskip-->
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"81e12460434588dcb211fd9bb6c952b6"})});</script>		<style type="text/css">
+			.relevanssi-live-search-results {
+				opacity: 0;
+				transition: opacity .25s ease-in-out;
+				-moz-transition: opacity .25s ease-in-out;
+				-webkit-transition: opacity .25s ease-in-out;
+				height: 0;
+				overflow: hidden;
+				z-index: 9999995; /* Exceed SearchWP Modal Search Form overlay. */
+				position: absolute;
+				display: none;
+			}
+
+			.relevanssi-live-search-results-showing {
+				display: block;
+				opacity: 1;
+				height: auto;
+				overflow: auto;
+			}
+
+			.relevanssi-live-search-no-results, .relevanssi-live-search-didyoumean {
+				padding: 0 1em;
+			}
+		</style>
+		<script id="wp-hooks-js" src="https://www.toledo.es/wp-includes/js/dist/hooks.min.js?ver=7496969728ca0f95732d"></script>
+<script id="wp-i18n-js" src="https://www.toledo.es/wp-includes/js/dist/i18n.min.js?ver=781d11515ad3d91786ec"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://www.toledo.es/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.7"></script>
+<script id="contact-form-7-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2025-12-01 15:45:40+0000","generator":"GlotPress\/4.0.3","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n != 1;","lang":"es"},"This contact form is placed in the wrong place.":["Este formulario de contacto est\u00e1 situado en el lugar incorrecto."],"Error:":["Error:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+//# sourceURL=contact-form-7-js-translations
+</script>
+<script id="contact-form-7-js" src="https://www.toledo.es/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.7"></script>
+<script id="cf7msm-js-extra">
+var cf7msm_posted_data = [];
+var cf7msm_honeypot_field_matchers = [];
+//# sourceURL=cf7msm-js-extra
+</script>
+<script id="cf7msm-js" src="https://www.toledo.es/wp-content/plugins/contact-form-7-multi-step-module/resources/cf7msm.min.js?ver=4.7"></script>
+<script id="page-links-to-js" src="https://www.toledo.es/wp-content/plugins/page-links-to/dist/new-tab.js?ver=3.4.1"></script>
+<script id="relevanssi-live-search-client-js-extra">
+var relevanssi_live_search_params = [];
+relevanssi_live_search_params = {"ajaxurl":"https:\/\/www.toledo.es\/wp-admin\/admin-ajax.php","config":{"default":{"input":{"delay":300,"min_chars":3},"results":{"position":"bottom","width":"auto","offset":{"x":0,"y":5},"static_offset":true}}},"msg_no_config_found":"No se ha encontrado ninguna configuraci\u00f3n v\u00e1lida de la b\u00fasqueda con Ajax en vivo de Relevanssi","msg_loading_results":"Cargando los resultados de b\u00fasqueda.","messages_template":"<div class=\"live-ajax-messages\">\n\t<div id=\"relevanssi-live-ajax-search-spinner\"><\/div>\n<\/div>\n"};;
+//# sourceURL=relevanssi-live-search-client-js-extra
+</script>
+<script id="relevanssi-live-search-client-js" src="https://www.toledo.es/wp-content/plugins/relevanssi-live-ajax-search/assets/javascript/dist/script.min.js?ver=2.5"></script>
+<script id="__ytprefsfitvids__-js" src="https://www.toledo.es/wp-content/plugins/youtube-embed-plus/scripts/fitvids.min.js?ver=14.2.6"></script>
+<script id="moove_gdpr_frontend-js-extra">
+var moove_frontend_gdpr_scripts = {"ajaxurl":"https://www.toledo.es/wp-admin/admin-ajax.php","post_id":"695538","plugin_dir":"https://www.toledo.es/wp-content/plugins/gdpr-cookie-compliance","show_icons":"all","is_page":"","ajax_cookie_removal":"false","strict_init":"2","enabled_default":{"strict":2,"third_party":1,"advanced":0,"performance":0,"preference":0},"geo_location":"false","force_reload":"false","is_single":"","hide_save_btn":"false","current_user":"0","cookie_expiration":"365","script_delay":"2000","close_btn_action":"1","close_btn_rdr":"","scripts_defined":"{\"cache\":true,\"header\":\"\",\"body\":\"\",\"footer\":\"\",\"thirdparty\":{\"header\":\"\\t\\t\\t\\t\\t\\t\\t\\t\u003C!-- Google tag (gtag.js) - Google Analytics 4 --\u003E\\n\\t\\t\\t\\t\u003Cscript data-gdpr src=\\\"https:\\/\\/www.googletagmanager.com\\/gtag\\/js?id=UA-17989621-1\\\" data-type=\\\"gdpr-integration\\\"\u003E\u003C\\/script\u003E\\n\\t\\t\\t\\t\u003Cscript data-gdpr data-type=\\\"gdpr-integration\\\"\u003E\\n\\t\\t\\t\\t\\twindow.dataLayer = window.dataLayer || [];\\n\\t\\t\\t\\t\\tfunction gtag(){dataLayer.push(arguments);}\\n\\t\\t\\t\\t\\tgtag('js', new Date());\\n\\n\\t\\t\\t\\t\\tgtag('config', 'UA-17989621-1');\\n\\t\\t\\t\\t\u003C\\/script\u003E\\n\\t\\t\\t\\t\\t\\t\\t\\t\",\"body\":\"\",\"footer\":\"\"},\"strict\":{\"header\":\"\",\"body\":\"\",\"footer\":\"\"},\"advanced\":{\"header\":\"\",\"body\":\"\",\"footer\":\"\"}}","gdpr_scor":"true","wp_lang":"","wp_consent_api":"false","gdpr_nonce":"30d966382c"};
+//# sourceURL=moove_gdpr_frontend-js-extra
+</script>
+<script id="moove_gdpr_frontend-js" src="https://www.toledo.es/wp-content/plugins/gdpr-cookie-compliance/dist/scripts/main.js?ver=5.1.0"></script>
+<script id="moove_gdpr_frontend-js-after">
+var gdpr_c=document.cookie.match(/(?:^|;\s*)moove_gdpr_popup=([^;]*)/);var gdpr_d=gdpr_c?JSON.parse(decodeURIComponent(gdpr_c[1])):{};var gdpr_consent__strict=gdpr_d.strict==="1"?"true":"false";var gdpr_consent__thirdparty=gdpr_d.thirdparty==="1"?"true":"false";var gdpr_consent__advanced=gdpr_d.advanced==="1"?"true":"false";var gdpr_consent__performance=gdpr_d.performance==="1"?"true":"false";var gdpr_consent__preference=gdpr_d.preference==="1"?"true":"false";var _cc=[];if(gdpr_d.strict==="1")_cc.push("strict");if(gdpr_d.thirdparty==="1")_cc.push("thirdparty");if(gdpr_d.advanced==="1")_cc.push("advanced");if(gdpr_d.performance==="1")_cc.push("performance");if(gdpr_d.preference==="1")_cc.push("preference");var gdpr_consent__cookies=_cc.join("|");
+//# sourceURL=moove_gdpr_frontend-js-after
+</script>
+
+	<!--copyscapeskip-->
+	<button data-href="#moove_gdpr_cookie_modal" aria-haspopup="true"  id="moove_gdpr_save_popup_settings_button" style='display: none;' class="" aria-label="Cambiar los ajustes de cookies">
+	<span class="moove_gdpr_icon">
+		<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="max-width: 30px; max-height: 30px;">
+		<g data-name="1">
+			<path d="M293.9,450H233.53a15,15,0,0,1-14.92-13.42l-4.47-42.09a152.77,152.77,0,0,1-18.25-7.56L163,413.53a15,15,0,0,1-20-1.06l-42.69-42.69a15,15,0,0,1-1.06-20l26.61-32.93a152.15,152.15,0,0,1-7.57-18.25L76.13,294.1a15,15,0,0,1-13.42-14.91V218.81A15,15,0,0,1,76.13,203.9l42.09-4.47a152.15,152.15,0,0,1,7.57-18.25L99.18,148.25a15,15,0,0,1,1.06-20l42.69-42.69a15,15,0,0,1,20-1.06l32.93,26.6a152.77,152.77,0,0,1,18.25-7.56l4.47-42.09A15,15,0,0,1,233.53,48H293.9a15,15,0,0,1,14.92,13.42l4.46,42.09a152.91,152.91,0,0,1,18.26,7.56l32.92-26.6a15,15,0,0,1,20,1.06l42.69,42.69a15,15,0,0,1,1.06,20l-26.61,32.93a153.8,153.8,0,0,1,7.57,18.25l42.09,4.47a15,15,0,0,1,13.41,14.91v60.38A15,15,0,0,1,451.3,294.1l-42.09,4.47a153.8,153.8,0,0,1-7.57,18.25l26.61,32.93a15,15,0,0,1-1.06,20L384.5,412.47a15,15,0,0,1-20,1.06l-32.92-26.6a152.91,152.91,0,0,1-18.26,7.56l-4.46,42.09A15,15,0,0,1,293.9,450ZM247,420h33.39l4.09-38.56a15,15,0,0,1,11.06-12.91A123,123,0,0,0,325.7,356a15,15,0,0,1,17,1.31l30.16,24.37,23.61-23.61L372.06,328a15,15,0,0,1-1.31-17,122.63,122.63,0,0,0,12.49-30.14,15,15,0,0,1,12.92-11.06l38.55-4.1V232.31l-38.55-4.1a15,15,0,0,1-12.92-11.06A122.63,122.63,0,0,0,370.75,187a15,15,0,0,1,1.31-17l24.37-30.16-23.61-23.61-30.16,24.37a15,15,0,0,1-17,1.31,123,123,0,0,0-30.14-12.49,15,15,0,0,1-11.06-12.91L280.41,78H247l-4.09,38.56a15,15,0,0,1-11.07,12.91A122.79,122.79,0,0,0,201.73,142a15,15,0,0,1-17-1.31L154.6,116.28,131,139.89l24.38,30.16a15,15,0,0,1,1.3,17,123.41,123.41,0,0,0-12.49,30.14,15,15,0,0,1-12.91,11.06l-38.56,4.1v33.38l38.56,4.1a15,15,0,0,1,12.91,11.06A123.41,123.41,0,0,0,156.67,311a15,15,0,0,1-1.3,17L131,358.11l23.61,23.61,30.17-24.37a15,15,0,0,1,17-1.31,122.79,122.79,0,0,0,30.13,12.49,15,15,0,0,1,11.07,12.91ZM449.71,279.19h0Z" fill="currentColor"/>
+			<path d="M263.71,340.36A91.36,91.36,0,1,1,355.08,249,91.46,91.46,0,0,1,263.71,340.36Zm0-152.72A61.36,61.36,0,1,0,325.08,249,61.43,61.43,0,0,0,263.71,187.64Z" fill="currentColor"/>
+		</g>
+		</svg>
+	</span>
+
+	<span class="moove_gdpr_text">Cambiar los ajustes de cookies</span>
+	</button>
+	<!--/copyscapeskip-->
+    
+	<!--copyscapeskip-->
+	<!-- V1 -->
+		<dialog id="moove_gdpr_cookie_modal" class="gdpr_lightbox-hide" open aria-modal="true" aria-label="Pantalla de ajustes RGPD">
+	<div class="moove-gdpr-modal-content moove-clearfix logo-position-left moove_gdpr_modal_theme_v1">
+		    
+		<button class="moove-gdpr-modal-close" autofocus aria-label="Cerrar los ajustes de cookies RGPD">
+			<span class="gdpr-sr-only">Cerrar los ajustes de cookies RGPD</span>
+			<span class="gdpr-icon moovegdpr-arrow-close"></span>
+		</button>
+				<div class="moove-gdpr-modal-left-content">
+		
+<div class="moove-gdpr-company-logo-holder">
+	<img src="https://www.toledo.es/wp-content/uploads/2025/09/logo-600x600.png" alt="logo"   width="600"  height="600"  class="img-responsive" />
+</div>
+<!--  .moove-gdpr-company-logo-holder -->
+		<ul id="moove-gdpr-menu">
+			
+<li class="menu-item-on menu-item-privacy_overview menu-item-selected">
+	<button data-href="#privacy_overview" class="moove-gdpr-tab-nav" aria-label="Resumen de privacidad">
+	<span class="gdpr-nav-tab-title">Resumen de privacidad</span>
+	</button>
+</li>
+
+	<li class="menu-item-strict-necessary-cookies menu-item-off">
+	<button data-href="#strict-necessary-cookies" class="moove-gdpr-tab-nav" aria-label="Cookies necesarias">
+		<span class="gdpr-nav-tab-title">Cookies necesarias</span>
+	</button>
+	</li>
+
+
+	<li class="menu-item-off menu-item-third_party_cookies">
+	<button data-href="#third_party_cookies" class="moove-gdpr-tab-nav" aria-label="Cookies analíticas">
+		<span class="gdpr-nav-tab-title">Cookies analíticas</span>
+	</button>
+	</li>
+
+
+
+	<li class="menu-item-moreinfo menu-item-off">
+	<button data-href="#cookie_policy_modal" class="moove-gdpr-tab-nav" aria-label="Política de cookies">
+		<span class="gdpr-nav-tab-title">Política de cookies</span>
+	</button>
+	</li>
+		</ul>
+		
+<div class="moove-gdpr-branding-cnt">
+			<a href="https://wordpress.org/plugins/gdpr-cookie-compliance/" rel="noopener noreferrer" target="_blank" class='moove-gdpr-branding'>Powered by&nbsp; <span>GDPR Cookie Compliance</span></a>
+		</div>
+<!--  .moove-gdpr-branding -->
+		</div>
+		<!--  .moove-gdpr-modal-left-content -->
+		<div class="moove-gdpr-modal-right-content">
+		<div class="moove-gdpr-modal-title">
+			 
+		</div>
+		<!-- .moove-gdpr-modal-ritle -->
+		<div class="main-modal-content">
+
+			<div class="moove-gdpr-tab-content">
+			
+<div id="privacy_overview" class="moove-gdpr-tab-main">
+		<span class="tab-title">Resumen de privacidad</span>
+		<div class="moove-gdpr-tab-main-content">
+	<p>Esta web utiliza cookies para que podamos ofrecerte la mejor experiencia de usuario posible. La información de las cookies se almacena en tu navegador y realiza funciones tales como reconocerte cuando vuelves a nuestra web o ayudar a nuestro equipo a comprender qué secciones de la web encuentras más interesantes y útiles.</p>
+		</div>
+	<!--  .moove-gdpr-tab-main-content -->
+
+</div>
+<!-- #privacy_overview -->
+			
+  <div id="strict-necessary-cookies" class="moove-gdpr-tab-main" style="display:none">
+    <span class="tab-title">Cookies necesarias</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>Las cookies estrictamente necesarias tiene que activarse siempre para que podamos guardar tus preferencias de ajustes de cookies.</p>
+<h5>Cookies necesarias</h5>
+<table border="1" cellspacing="0" cellpadding="8">
+<thead>
+<tr>
+<th>Nombre de la cookie</th>
+<th>Tipo / Función</th>
+<th>Duración aproximada</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>move_gdpr_popup</strong></td>
+<td>Aceptación de la política de cookies</td>
+<td>1 año</td>
+<td>Se utiliza para el control aceptación de la política de cookies.</td>
+</tr>
+<tr>
+<td><strong>mc_session_ids</strong></td>
+<td>Recaptcha</td>
+<td>1 año</td>
+<td>Se utiliza para el control del plugin RECAPTCHA de control de no uso por robots.</td>
+</tr>
+<tr>
+<td><strong>PHPSESSID</strong></td>
+<td>Sessión de PHP</td>
+<td>Sesión</td>
+<td>Cookie necesaria para el funcionamiento de PHP.</td>
+</tr>
+<tr>
+<td><strong>cf7msm_check</strong></td>
+<td>Formularios Contact Form</td>
+<td>Sesión</td>
+<td>Se usa para controlar la sesión del usuario entre los pasos del formulario. Permite que el formulario recuerde los datos mientras el usuario avanza de un paso a otro..</td>
+</tr>
+</tbody>
+</table>
+      <div class="moove-gdpr-status-bar gdpr-checkbox-disabled checkbox-selected">
+        <div class="gdpr-cc-form-wrap">
+          <div class="gdpr-cc-form-fieldset">
+            <label class="cookie-switch" for="moove_gdpr_strict_cookies">    
+              <span class="gdpr-sr-only">Activar o desactivar las cookies</span>        
+              <input type="checkbox" aria-label="Cookies necesarias" disabled checked="checked"  value="check" name="moove_gdpr_strict_cookies" id="moove_gdpr_strict_cookies">
+              <span class="cookie-slider cookie-round gdpr-sr" data-text-enable="Activado" data-text-disabled="Desactivado">
+                <span class="gdpr-sr-label">
+                  <span class="gdpr-sr-enable">Activado</span>
+                  <span class="gdpr-sr-disable">Desactivado</span>
+                </span>
+              </span>
+            </label>
+          </div>
+          <!-- .gdpr-cc-form-fieldset -->
+        </div>
+        <!-- .gdpr-cc-form-wrap -->
+      </div>
+      <!-- .moove-gdpr-status-bar -->
+                                              
+    </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+  <!-- #strict-necesarry-cookies -->
+			
+  <div id="third_party_cookies" class="moove-gdpr-tab-main" style="display:none">
+    <span class="tab-title">Cookies analíticas</span>
+    <div class="moove-gdpr-tab-main-content">
+      <p>Esta web utiliza Google Analytics para recopilar información anónima tal como el número de visitantes del sitio, o las páginas más populares.</p>
+<p>Dejar esta cookie activa nos permite mejorar nuestra web.</p>
+<h5>Cookies analíticas</h5>
+<table border="1" cellspacing="0" cellpadding="8">
+<thead>
+<tr>
+<th>Nombre de la cookie</th>
+<th>Tipo / Función</th>
+<th>Duración aproximada</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>_ga</strong></td>
+<td>Identificación de usuarios</td>
+<td>1 año</td>
+<td>Se usa para distinguir a los usuarios únicos asignando un identificador aleatorio (Client ID).</td>
+</tr>
+<tr>
+<td><strong>_ga_&lt;container-id&gt;</strong></td>
+<td>Seguimiento de propiedades específicas (GA4)</td>
+<td>1 año</td>
+<td>Almacena el identificador del contenedor (por ejemplo, <code>_ga_ABC123</code>) para mantener el seguimiento entre páginas.</td>
+</tr>
+<tr>
+<td><strong>_gid</strong></td>
+<td>Identificación temporal de usuarios</td>
+<td>24 horas</td>
+<td>Registra un identificador único para distinguir usuarios en sesiones diferentes.</td>
+</tr>
+<tr>
+<td><strong>_gat</strong> o <strong>_gat_UA-&lt;id&gt;</strong></td>
+<td>Limitador de solicitudes</td>
+<td>1 minuto</td>
+<td>Se utiliza para limitar la tasa de solicitudes y evitar el envío excesivo de datos a Google Analytics.</td>
+</tr>
+</tbody>
+</table>
+      <div class="moove-gdpr-status-bar">
+        <div class="gdpr-cc-form-wrap">
+          <div class="gdpr-cc-form-fieldset">
+            <label class="cookie-switch" for="moove_gdpr_performance_cookies">    
+              <span class="gdpr-sr-only">Activar o desactivar las cookies</span>     
+              <input type="checkbox" aria-label="Cookies analíticas" value="check" name="moove_gdpr_performance_cookies" id="moove_gdpr_performance_cookies" >
+              <span class="cookie-slider cookie-round gdpr-sr" data-text-enable="Activado" data-text-disabled="Desactivado">
+                <span class="gdpr-sr-label">
+                  <span class="gdpr-sr-enable">Activado</span>
+                  <span class="gdpr-sr-disable">Desactivado</span>
+                </span>
+              </span>
+            </label>
+          </div>
+          <!-- .gdpr-cc-form-fieldset -->
+        </div>
+        <!-- .gdpr-cc-form-wrap -->
+      </div>
+      <!-- .moove-gdpr-status-bar -->
+             
+    </div>
+    <!--  .moove-gdpr-tab-main-content -->
+  </div>
+  <!-- #third_party_cookies -->
+			
+									
+	<div id="cookie_policy_modal" class="moove-gdpr-tab-main" style="display:none">
+	<span class="tab-title">Política de cookies</span>
+	<div class="moove-gdpr-tab-main-content">
+		<p>El Ayuntamiento de Toledo, titular de este sitio Web, en cumplimiento del artículo 22 de la Ley de Servicios de la Sociedad de la Información y la normativa vigente en materia de protección de datos personales, le informa de que este sitio Web utiliza Cookies. Usted, al aceptar la Política de Cookies que aparecerá mediante la pestaña correspondiente, consiente expresamente al uso de las cookies que seleccione de acuerdo con los términos de la presente Política.</p>
+<p><strong>¿Qué son las cookies?</strong></p>
+<p>Las Cookies son archivos que se descargan en el equipo del usuario a través de las páginas web, con el fin de almacenar y recuperar información sobre determinados aspectos de su navegación. Estas herramientas desempeñan un papel esencial en la prestación de servicios digitales, ya que permiten, entre otras funciones, conocer los hábitos de navegación, reconocer al usuario y mejorar la experiencia y el servicio ofrecido.</p>
+<p>&nbsp;</p>
+<p><strong>¿Qué tipos de cookies existen y cuál es su uso?</strong></p>
+<p>Según la titularidad o entidad que las gestiona:</p>
+<ul>
+<li>Cookies propias: son las generadas por el propio sitio Web, es decir, aquellas que se envían al equipo terminal del usuario desde un equipo o dominio gestionado por el propio editor y desde el que se presta el servicio solicitado por el usuario.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies de terceros: son aquellas que se envían al equipo terminal del usuario desde un equipo o dominio que no es gestionado por el editor, sino por otra entidad que trata los datos obtenidos a través de las cookies.</li>
+</ul>
+<p>&nbsp;</p>
+<p>Según el plazo que permanecen activadas:</p>
+<ul>
+<li>Cookies de sesión: son aquellas diseñadas para recabar y almacenar datos mientras accedes, en este caso concreto, por acceso al propio Sitio Web. Solo se conservan para durante la sesión y desaparecen al terminar la misma.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies persistentes: son aquellas en las que los datos siguen almacenados en el terminal y pueden ser accedidos y tratados durante un periodo definido por el responsable de la cookie, que puede ir de unos minutos a varios años.</li>
+</ul>
+<p>&nbsp;</p>
+<p>Según su finalidad:</p>
+<ul>
+<li>Cookies técnicas. son aquellas que te permiten la navegación a través del sitio Web y la utilización de las diferentes opciones o servicios que en él existen, incluyendo aquellas que el editor utiliza para permitir la gestión y operativa del sitio Web y habilitar sus funciones y servicios, como, por ejemplo, controlar el tráfico y la comunicación de datos, identificar la sesión, permitir el acceso a determinadas áreas, inscripciones, seguridad, facilitar funcionalidades y permitir que las páginas se carguen más rápido.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies de funcionalidad: estas cookies se utilizan para mejorar el rendimiento y la funcionalidad del Sitio Web, pero no son esenciales para su uso. Sin embargo, sin estas cookies, ciertas funciones (por ejemplo, los vídeos) podrían no estar disponibles.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies analíticas. son aquellas que nos permiten realizar el seguimiento y análisis de tu comportamiento. La información recogida mediante este tipo de cookies se utiliza en la medición de la actividad, en este caso concreto, a través del sitio Web, con el fin de contabilizar el número de visitas, conocer la actividad de los usuarios e introducir mejoras en función del análisis de los datos de uso.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies de preferencias o personalización: son aquellas que permiten recordar información para que el usuario acceda al servicio con determinadas características que pueden diferenciar su experiencia de la de otros usuarios, como, por ejemplo, el idioma, el número de resultados a mostrar cuando el usuario realiza una búsqueda, el aspecto o contenido del servicio en función del tipo de navegador a través del cual el usuario accede al servicio o de la región desde la que accede al servicio, entre otras funcionalidades.</li>
+</ul>
+<p>&nbsp;</p>
+<ul>
+<li>Cookies de publicidad comportamental: son aquellas que almacenan información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación, lo que permite desarrollar un perfil específico para mostrar publicidad en función del mismo.</li>
+</ul>
+<p>&nbsp;</p>
+<p>En la siguiente tabla se identifican las cookies que se utilizan en esta página web:</p>
+<h5>Cookies necesarias</h5>
+<table border="1" cellspacing="0" cellpadding="8">
+<thead>
+<tr>
+<th>Nombre de la cookie</th>
+<th>Tipo / Función</th>
+<th>Duración aproximada</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>move_gdpr_popup</strong></td>
+<td>Aceptación de la política de cookies</td>
+<td>1 año</td>
+<td>Se utiliza para el control aceptación de la política de cookies.</td>
+</tr>
+<tr>
+<td><strong>mc_session_ids</strong></td>
+<td>Recaptcha</td>
+<td>1 año</td>
+<td>Se utiliza para el control del plugin RECAPTCHA de control de no uso por robots.</td>
+</tr>
+<tr>
+<td><strong>PHPSESSID</strong></td>
+<td>Sessión de PHP</td>
+<td>Sesión</td>
+<td>Cookie necesaria para el funcionamiento de PHP.</td>
+</tr>
+<tr>
+<td><strong>cf7msm_check</strong></td>
+<td>Sessión de formularios</td>
+<td>Sesión</td>
+<td>Se usa para controlar la sesión del usuario entre los pasos del formulario. Permite que el formulario recuerde los datos mientras el usuario avanza de un paso a otro..</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<h5>Cookies analíticas</h5>
+<table border="1" cellspacing="0" cellpadding="8">
+<thead>
+<tr>
+<th>Nombre de la cookie</th>
+<th>Tipo / Función</th>
+<th>Duración aproximada</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>_ga</strong></td>
+<td>Identificación de usuarios</td>
+<td>1 año</td>
+<td>Se usa para distinguir a los usuarios únicos asignando un identificador aleatorio (Client ID).</td>
+</tr>
+<tr>
+<td><strong>_ga_&lt;container-id&gt;</strong></td>
+<td>Seguimiento de propiedades específicas (GA4)</td>
+<td>1 año</td>
+<td>Almacena el identificador del contenedor (por ejemplo, <code>_ga_ABC123</code>) para mantener el seguimiento entre páginas.</td>
+</tr>
+<tr>
+<td><strong>_gid</strong></td>
+<td>Identificación temporal de usuarios</td>
+<td>24 horas</td>
+<td>Registra un identificador único para distinguir usuarios en sesiones diferentes.</td>
+</tr>
+<tr>
+<td><strong>_gat</strong> o <strong>_gat_UA-&lt;id&gt;</strong></td>
+<td>Limitador de solicitudes</td>
+<td>1 minuto</td>
+<td>Se utiliza para limitar la tasa de solicitudes y evitar el envío excesivo de datos a Google Analytics.</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+<p><strong>¿</strong><strong>Pueden desactivarse las cookies?</strong></p>
+<p>El uso de cookies puede tener efecto en la privacidad de los usuarios, ya que permite relacionar información como la dirección IP y otros datos personales, incluidos aquellos proporcionados voluntariamente.</p>
+<p>Mediante la aceptación de la presente Política de Cookies, el usuario estará consintiendo la generación de cookies para las finalidades mencionadas previamente en la tabla de Cookies del sitio Web.</p>
+<p>No obstante, lo anterior, en caso de que el usuario desee con posterioridad eliminar las cookies que se hayan almacenado en su dispositivo y que necesariamente precisen de su consentimiento, podrá hacerlo usando las herramientas que le proporcione su navegador a dichos efectos. En este sentido, dependiendo de su navegador, en los siguientes enlaces se detalla el procedimiento para desactivar las cookies:</p>
+<p>(i) <a href="https://support.microsoft.com/es-es/windows/administrar-cookies-en-microsoft-edge-ver-permitir-bloquear-eliminar-y-usar-168dab11-0753-043d-7c16-ede5947fc64d">Microsoft Edge</a></p>
+<ul>
+<li>En el menú de herramientas “Configuración”.</li>
+<li>Haga clic en la pestaña de Cookies y permisos del sitio.</li>
+<li>Podrá configurar las cookies y los datos almacenados en “Administra y elimina cookies y datos del sitio”.</li>
+</ul>
+<p>(ii) <a href="https://support.mozilla.org/es/kb/Deshabilitar%20cookies%20de%20terceros">Mozilla Firefox</a></p>
+<ul>
+<li>Ve al menú ☰ y selecciona “Ajustes”.</li>
+<li>En el panel lateral, haz clic en “Privacidad y seguridad”.</li>
+<li>En la sección “Protección antirrastreo mejorada”, selecciona “Personalizada”.</li>
+<li>Marca “Cookies” y utiliza el menú desplegable para seleccionar los tipos de cookies que deseas bloquear.</li>
+<li>Selecciona el botón “Reload All Tabs” (se muestra cuando hay varias pestañas abiertas) para aplicar tu nueva configuración.</li>
+</ul>
+<p>(iii) <a href="https://support.google.com/accounts/answer/61416?hl=es&amp;co=GENIE.Platform%3DDesktop">Chrome</a></p>
+<ul>
+<li>Abre Google Chrome.</li>
+<li>Haz clic en el menú de tres puntos (⋮) en la esquina superior derecha.</li>
+<li>Selecciona Configuración.</li>
+<li>Ve a Privacidad y seguridad.</li>
+<li>Haz clic en Cookies de terceros.</li>
+<li>Elige una de las siguientes opciones:</li>
+<li>Permitir cookies de terceros.</li>
+<li>Bloquear cookies de terceros.</li>
+</ul>
+<p>(iv) <a href="https://help.apple.com/safari/mac/10.0/es.lproj/sfri11471.html">Safari</a></p>
+<ul>
+<li>En el menú de configuración seleccione la opción de “Preferencias”.</li>
+<li>Abra la pestaña de privacidad.</li>
+<li>En la sección Cookies y datos de sitios web, puedes elegir entre las siguientes opciones:</li>
+<li>Bloquear siempre: No se permiten cookies de ningún sitio.</li>
+<li>Permitir solo del sitio web actual: Solo se permiten cookies del dominio que estás visitando.</li>
+<li>Permitir de los sitios que visitas: Se permiten cookies de sitios que has visitado directamente.</li>
+<li>Permitir siempre: Se permiten todas las cookies, incluidas las de terceros.</li>
+<li>Para eliminar cookies específicas haz clic en Gestionar datos de sitios web para ver y eliminar cookies almacenadas por sitios individuales.</li>
+</ul>
+<p>(v) Ópera</p>
+<ul>
+<li>Abre Opera y haz clic en el icono de menú (O roja).</li>
+<li>Ve a Configuración &gt; Privacidad y seguridad.</li>
+<li>Haz clic en Cookies y otros datos de sitios.</li>
+<li>Selecciona Bloquear cookies de terceros.</li>
+</ul>
+<p>&nbsp;</p>
+<p>Si el usuario no acepta las cookies o las rechaza posteriormente, las funcionalidades del sitio web podrán verse mermadas.</p>
+<p><strong> </strong></p>
+<p><strong>Aceptación de cookies</strong></p>
+<p>El presente Sitio Web no instala cookies en los dispositivos de los usuarios hasta que estos hayan aceptado la instalación de éstas.</p>
+<p>Si el usuario no acepta las cookies o las rechaza posteriormente, las funcionalidades del Sitio Web podrán verse afectadas. En tal sentido, es posible que ciertos servicios no estén disponibles sin la utilización de éstas o que no pueda acceder a determinados servicios ni tampoco pueda probar por completo todo lo que este Sitio Web le ofrece.</p>
+<p>Para más información revisa nuestra Política de Privacidad, donde encontrarás más detalle sobre dónde, cómo y por qué almacenamos tus datos.</p>
+<p><strong> </strong></p>
+<p><strong>Cambios y actualizaciones en la Política de Cookies</strong></p>
+<p>El Ayuntamiento de Toledo puede modificar esta Política de Cookies en función de exigencias legislativas, reglamentarias, o con la finalidad de adaptar dicha política a las instrucciones y recomendaciones dictadas por los reguladores. Se recomienda, por tanto, revisar periódicamente la Política de Cookies.</p>
+		 
+	</div>
+	<!--  .moove-gdpr-tab-main-content -->
+	</div>
+			</div>
+			<!--  .moove-gdpr-tab-content -->
+		</div>
+		<!--  .main-modal-content -->
+		<div class="moove-gdpr-modal-footer-content">
+			<div class="moove-gdpr-button-holder">
+						<button class="mgbutton moove-gdpr-modal-allow-all button-visible" aria-label="Activar todo">Activar todo</button>
+								<button class="mgbutton moove-gdpr-modal-reject-all button-visible" aria-label="Rechazar todo">Rechazar todo</button>
+								<button class="mgbutton moove-gdpr-modal-save-settings button-visible" aria-label="Guardar cambios">Guardar cambios</button>
+				</div>
+<!--  .moove-gdpr-button-holder -->
+		</div>
+		<!--  .moove-gdpr-modal-footer-content -->
+		</div>
+		<!--  .moove-gdpr-modal-right-content -->
+
+		<div class="moove-clearfix"></div>
+
+	</div>
+	<!--  .moove-gdpr-modal-content -->
+	</dialog>
+	<!-- #moove_gdpr_cookie_modal -->
+	<!--/copyscapeskip-->
+
+
+<!-- Carga del widget de Dialogflow Messenger de Valle -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<df-messenger
+    chat-title="Valle – Asistente Virtual"
+    chat-icon="https://www.toledo.es/wp-content/uploads/valle.png"
+    agent-id="e1affc22-c2e1-4d4d-8427-28f052b26065"
+    language-code="es">
+</df-messenger>
+
+<!-- Estilos personalizados de Valle -->
+<style>
+    df-messenger {
+        --df-messenger-bot-message: #f7f7f7;
+        --df-messenger-button-titlebar-color: #A50050;
+        --df-messenger-button-titlebar-font-color: #ffffff;
+        --df-messenger-chat-background-color: #fafafa;
+        --df-messenger-font-color: #000000;
+        --df-messenger-send-icon: #828282;
+        --df-messenger-user-message: #ededed;
+        --df-messenger-minimized-chat-close-icon-color: #ffffff;
+    }
+</style>
+
+<!-- Scripts para mensajes y contenido de Valle -->
+<script>
+    window.addEventListener('dfMessengerLoaded', {
+        handleEvent: function (event) {
+            const dfMessenger = document.querySelector('df-messenger');
+
+            // Mensajes de bienvenida personalizados
+            dfMessenger.renderCustomText('Hola, soy Valle y estoy aquí para ayudarte a resolver tus dudas. ¿En qué te puedo ayudar?');
+            dfMessenger.renderCustomText('Estoy entrenada para informarte sobre los servicios que presta el Ayuntamiento de Toledo.');
+            dfMessenger.renderCustomText('(No es necesario que me facilites ningún tipo de información personal)');
+
+            // Imagen de apoyo
+            const payload = [{
+            "type": "image",
+            "rawUrl": "https://dl.dropbox.com/s/ax3hua0v9n5g8r3/EU%20Next%20Generation.png?dl=0"
+            }];
+            dfMessenger.renderCustomCard(payload);
+        }
+    });
+</script>
+<a href="/config-backup.html" style='display:none'>login</a></body>
+<script src="/fwb_client/05091757_index.js" defer></script></html>

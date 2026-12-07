@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html id="actividades" lang="es">
+    <head>
+        <!-- Google tag (gtag.js) --> 
+         <script async src="https://www.googletagmanager.com/gtag/js?id=G-DGK5R3S9Q7"></script> 
+         <script> 
+            window.dataLayer = window.dataLayer || []; 
+            function gtag(){
+                dataLayer.push(arguments);
+            } 
+            gtag('js', new Date()); 
+            gtag('config', 'G-DGK5R3S9Q7'); 
+        </script>         
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="https://www.lpacultura.com/img/actividades/favicon-32x32.png?v=1" type="image/x-icon" />
+        <meta name="csrf-token" content="wWlqTuG42DvXrIfw7LLntIhksN9UFqXV7TZu89dL">
+        <meta property="og:image" content=""/>
+<meta property="og:image:secure_url" content=""/>
+<meta property="og:title" content="Actividades culturales 2026"/>
+<meta property="og:description" content="" /> 
+<meta property="og:image:width" content="545"/>
+<meta property="og:image:height" content="493"/>
+        <meta property="og:image" itemprop="image" content="/img/actividades/img-share.jpg" />
+        <title>LPA Cultura</title>
+        <!-- Plugins styles -->
+        <link rel="stylesheet" href="/plugins/sweetalert2/sweetalert2.min.css">
+                <!-- App Styles -->
+        <link rel="stylesheet" href="/css/app.css?id=b841f2e0f4ca6b7ca23e">
+        <link rel="stylesheet" href="/css/actividades.css?v=20261207">
+        <!-- Google Font: Montserrat -->
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+         <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+    </head>
+    <body>
+        <div id="app">
+            <div class="min-h-screen flex flex-col bg-gray-200">
+                <div id="top" class="w-full flex flex-col bg-black z-50 items-center justify-center">
+    <div class="text-white text-right  flex xl:flex-row flex-col sm:w-full md:w-full lg:w-3/4 xl:w-3/4 justify-end bg-primary px-2 mt-2">
+        <div class="flex justify-center">
+            <div class="flex items-center my-auto mr-12 space-x-2">
+                                <a target="_blank" href="https://www.facebook.com/LpaCultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/facebook.svg"
+                        alt="Facebook">
+                </a>
+                                                <a target="_blank" href="https://twitter.com/LpaCultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/twitter.svg"
+                        alt="Twitter">
+                </a>
+                                                <a target="_blank" href="https://www.youtube.com/user/lpapromocion/playlists">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/youtube.svg"
+                        alt="Youtube">
+                </a>
+                                                <a target="_blank" href="https://www.instagram.com/lpacultura/">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/instagram.svg"
+                        alt="Instagram">
+                </a>
+                                                <a target="_blank" href="https://www.flickr.com/photos/lpapromocion/albums">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/flickr.png"
+                        alt="Flickr">
+                </a>
+                                                <a target="_blank" href="https://www.linkedin.com/company/lpacultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/linkedin.svg"
+                        alt="LinkedIn">
+                </a>
+                            </div>
+                        <a href="/login" class="flex items-center my-auto mr-12">
+                <img src="https://www.lpacultura.com/img/icons/user.svg" alt="Image" class="mr-2">
+                <span class="hidden sm:inline montserrat-600">Registro / Acceso</span>
+            </a>
+                        <div class="flex">
+                <div class="flex flex-col lg:flex-row lg:space-x-4 text-center">
+    <div x-cloak x-data="{openMenu: false}" class="flex items-center space-x-1 cursor-pointer">
+        <div @click="openMenu = ! openMenu" class="dropdown inline-block relative">
+            <div class="p-2 inline-flex items-center">
+                <span class="flex items-center uppercase montserrat-600">
+                    es
+                </span>
+                <svg class="fill-current h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                </svg>
+            </div>
+            <ul x-show="openMenu" class="dropdown-menu absolute hidden pt-2 bg-white">
+                                                                                                <li>
+                            <a class="hover:bg-gray-200 py-2 px-4 block whitespace-no-wrap montserrat-600" href="?lang=en">
+                                English
+                            </a>
+                        </li>
+                                                </ul>
+        </div>
+    </div>
+</div>
+            </div>
+            <div class="flex-1 my-auto">
+                <div id="open-btn" class="ml-5 my-auto float-right">
+    <button aria-label="Buscador Global" type="button" class="align-middle">
+        <svg id="svg_modal" class="w-4 h-4 zone_modal" fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.1.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path d="M500.3 443.7l-119.7-119.7c27.22-40.41 40.65-90.9 33.46-144.7C401.8 87.79 326.8 13.32 235.2 1.723C99.01-15.51-15.51 99.01 1.724 235.2c11.6 91.64 86.08 166.7 177.6 178.9c53.8 7.189 104.3-6.236 144.7-33.46l119.7 119.7c15.62 15.62 40.95 15.62 56.57 0C515.9 484.7 515.9 459.3 500.3 443.7zM79.1 208c0-70.58 57.42-128 128-128s128 57.42 128 128c0 70.58-57.42 128-128 128S79.1 278.6 79.1 208z"/></svg>    </button>
+</div>
+
+<div class="fixed overflow-y-auto top-0 w-full left-0 hidden" id="my-modal">
+  <div class="flex items-center justify-center  pt-4 px-4 pb-20 text-center">
+    <div class="fixed inset-0 transition-opacity">
+      <div class="absolute inset-0 bg-black opacity-75"></div>
+    </div>
+    <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+    <div class="inline-block align-center bg-transparent text-left transform transition-all w-full sm:my-8 sm:align-middle" role="dialog" aria-modal="true" aria-labelledby="modal-headline">
+      <div id="input-modal" class="bg-transparent px-4 pt-5 pb-4 mx-auto sm:p-6 sm:pb-4 xl-width-lup sm-width-lup">
+        <form action="/global/filter" method="POST" class="flex">
+          <input type="hidden" name="_token" value="wWlqTuG42DvXrIfw7LLntIhksN9UFqXV7TZu89dL" autocomplete="off">        <input id="svg_modal" name="name" type="text" class="w-full bg-transparent border-2 border-white rounded-lg p-2 mt-2 mb-3 font-bold h-20" placeholder="Escribe el texto para buscar ..." />
+          <div class="absolute xl-m-lup sm-m-lup">
+            <button type="submit"><svg id="svg_modal" class="w-4 h-4 zone_modal" fill="white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.1.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. --><path d="M500.3 443.7l-119.7-119.7c27.22-40.41 40.65-90.9 33.46-144.7C401.8 87.79 326.8 13.32 235.2 1.723C99.01-15.51-15.51 99.01 1.724 235.2c11.6 91.64 86.08 166.7 177.6 178.9c53.8 7.189 104.3-6.236 144.7-33.46l119.7 119.7c15.62 15.62 40.95 15.62 56.57 0C515.9 484.7 515.9 459.3 500.3 443.7zM79.1 208c0-70.58 57.42-128 128-128s128 57.42 128 128c0 70.58-57.42 128-128 128S79.1 278.6 79.1 208z"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+    <nav id="site-menu" class="flex xl:flex-row flex-col items-center p-2 justify-between xl:w-10/12 w-full space-x-4 my-3">
+        <div
+            class="w-full lg:w-auto self-start lg:self-center flex flex-row lg:flex-none flex-no-wrap lg:mr-10">
+            <div class="flex flex-row flex-auto justify-center items-center space-x-4">
+                <a class="no-underline" href="/">
+            <img id="img-logo" style="width: 517px; max-width: 100%; height: auto;" src="/img/actividades/logoCabecera1.png" alt="Actividades Ayuntamiento de Las Palmas G.C.">
+        </a>
+                </div>
+            <svg
+                id="menuBtn"
+                class="text-white w-64 hamburger block lg:hidden focus:outline-none"
+                onclick="navToggle();"
+                aria-label="Menú Desplegable"
+                fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        </div>
+        <div id="menu" class="w-full h-full items-center justify-between hidden lg:flex flex-col lg:flex-row flex-1">
+            <div class="flex flex-col space-y-4 lg:space-y-0 lg:flex-row text-center my-8 lg:my-0 gap-6 mx-auto">
+                                    <span>
+                        <a href="/programs"
+                            class="lg:block text-white montserrat-600 menu-link">
+                            Programación
+                        </a>
+                    </span>
+                                    <span>
+                        <a href="/news"
+                            class="lg:block text-white montserrat-600 menu-link">
+                            Noticias
+                        </a>
+                    </span>
+                                    <span>
+                        <a href="/places"
+                            class="lg:block text-white montserrat-600 menu-link">
+                            Espacios
+                        </a>
+                    </span>
+                                    <span>
+                        <a href="/contact"
+                            class="lg:block text-white montserrat-600 menu-link">
+                            Contacto
+                        </a>
+                    </span>
+                            </div>
+            <a href="/events" class="flex lg:flex-row lg:space-x-4 justify-center">
+                <img id="img-buttom-event"
+                    class="float-right"
+                    src="/img/actividades/header/es/btn-events.png" alt="image"/>
+            </a>
+        </div>
+    </nav>
+        <div class="w-full p-2 bg-rose flex justify-center items-center montserrat-600">
+        <a style="background-color:white;" id="item-link-programs" href="#programs" class="text-md font-semibold p-2 pl-8 pr-8 rounded px-8">Programas</a>
+        <a id="item-link-events" href="#events" class="text-md font-semibold p-2 pl-8 pr-8 rounded px-8">Eventos</a>
+        <a id="item-link-notices" href="#notices" class="text-md font-semibold p-2 pl-8 pr-8 rounded px-8">Noticias</a>
+     </div>
+</div>
+
+                    <a class="anchor" id="programs"></a>
+    <div class="min-h-screen-without-header mt-20 lg:mb-32">
+        <div class="container px-4 lg:px-0 lg:mx-auto  show-notice">
+            <div class="lg:block hidden mb-2">
+                <a class="btn flex montserrat-600" href="https://www.lpacultura.com">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+</svg>
+<div>Volver</div>
+                </a>
+            </div>
+            <div class="flex-col mb-10 montserrat-500">
+                <img class="image w-full" src="https://lpacultura.com/storage/seasons/rijmjrXuQjuABiN2xUYFsiUaFYinnqjkn4b3ztrE.jpg"/>
+                <div class="flex flex-wrap md:flex-no-wrap text-white">
+                    <div class="py-5 lg:py-0 w-full md:w-1/2 bg-black flex flex-col space-y-5 lg:space-y-0 lg:flex-row justify-between items-center text-xl px-5">
+                        <div>
+                            <span class="font-semibold">Fecha inicio:</span>
+                            <span>01-01-2026</span>
+                        </div>
+                        <div>
+                            <span class="font-semibold">Fecha fin:</span>
+                            <span>31-12-2026</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-yellow-indicator h-8 justify-center text-center items-center p-5 text-xl flex">
+                        <span class="font-semibold text-gray-700"> 2 Eventos </span>
+                    </div>
+                </div>
+                <div class="description p-8 bg-white">
+                    <div class="flex flex-wrap md:flex-no-wrap text-black">
+                        <div class="w-full  text-md p-5">
+                                                                                                                    <div class="tinymce text-lg overflow-x-scroll montserrat-400 p-4">
+                                    <p>En esta secci&oacute;n el usuario puede acceder a aquellas otras actividades culturales en las que el&nbsp;<strong>Ayuntamiento de Las Palmas de Gran Canaria</strong>&nbsp;est&aacute; involucrado de alguna manera, ya se sea en su impulso, organizaci&oacute;n, producci&oacute;n o en colaboraci&oacute;n con otras instituciones.</p>
+<p>Aqu&iacute; se ofrece&nbsp;informaci&oacute;n sobre eventos, programas y proyectos que promueven la cultura en la capital grancanaria, brindando oportunidades para el disfrute y la participaci&oacute;n de todos los ciudadanos.</p>
+                                </div>
+                                                    </div>
+                                            </div>
+                </div>
+            </div>
+                            <a class="anchor" id="events"></a>
+                <div class="text-2xl leading-8 font-bold mt-12 mb-12 text-center montserrat-500">
+                    Eventos relacionados                </div>
+                <div class="notices grid-personal mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                            <div class="show-event">
+    <div class='flex flex-col flex-grow place w-full break-inside grid-item relative'>
+                        <a href="https://www.lpacultura.com/events/12-noches-de-autor-andres-molina" class="relative">
+            <!-- Imagen del evento -->
+            <div class="relative" style="width: 100%; padding-top: 100%;">
+                <img class="absolute inset-0 w-full h-full " src=" https://lpacultura.com/storage/events/c7b3a17ab3fe9cf98eb31b2d4df6ebb4.jpg " alt="Imagen de un evento 12 noches de autor: Andrés Molina" />
+            </div>
+        </a>
+        <div style="border-left: 3px solid #48C1FD; min-height: 350px;" class="bg-white h-full ">
+            <div class="p-2 pb-0">
+                <!-- Contenedor de las categorías -->
+                <div class="flex flex-wrap">
+                                            <div class="rounded-lg text-black text-sm px-2 py-1 mb-1 mr-1 montserrat-400" style="background-color: rgb(72,193,253);">
+                            Música
+                        </div>
+                                    </div>
+            </div>
+            <div class="px-2">
+                <div class="name leading-7 font-bold mt-2 mb-3">
+                    <a class="text-xl montserrat-600" href="https://www.lpacultura.com/events/12-noches-de-autor-andres-molina">
+                        12 noches de autor: Andrés Molina
+                    </a>
+                </div>
+                <div>
+                    <div class="mt-2">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-black flex-shrink-0" style="flex-shrink: 0; min-width: 1.5rem; min-height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+</svg>
+                            <div class="pl-2 text-sm montserrat-400">
+                                <p>
+                                    mié. 09, diciembre de 19:00 - 20:30
+                                    <small></small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                                            <div class="mt-1">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-black flex-shrink-0" style="flex-shrink: 0; min-width: 1.5rem; min-height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+</svg>
+                                <div class="pl-2 text-sm montserrat-400">
+                                    <p>Palacete Rodríguez Quegles</p>
+                                </div>
+                            </div>
+                        </div>
+                                                                <div class="mt-1">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-black flex-shrink-0" style="flex-shrink: 0; min-width: 1.5rem; min-height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 15.536c-1.171 1.952-3.07 1.952-4.242 0-1.172-1.953-1.172-5.119 0-7.072 1.171-1.952 3.07-1.952 4.242 0M8 10.5h4m-4 3h4m9-1.5a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+                                <div class="pl-2 text-sm montserrat-400">
+                                    Gratuito
+                                </div>
+                            </div>
+                        </div>
+                                    </div>
+                            </div>
+            <div>
+                <form wire:key="3669920687808" wire:snapshot="{&quot;data&quot;:{&quot;event&quot;:[null,{&quot;class&quot;:&quot;App\\Models\\Event&quot;,&quot;key&quot;:1941,&quot;s&quot;:&quot;mdl&quot;}],&quot;reserved_at&quot;:&quot;2026-12-09 19:00:00&quot;,&quot;responses&quot;:null,&quot;validated&quot;:false,&quot;is_show&quot;:false},&quot;memo&quot;:{&quot;id&quot;:&quot;KmdyfHs6nLBtfuJWPBmu&quot;,&quot;name&quot;:&quot;event-registration&quot;,&quot;path&quot;:&quot;programs\/actividades-culturales-2026&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;https:\/\/www.lpacultura.com&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;programs\/{season_token}&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;es&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;aa5cb1788f4341d4e6e61bc85929625f27c467d1b9eb22b7503947261d791204&quot;}" wire:effects="{&quot;listeners&quot;:[&quot;validTicket&quot;,&quot;createTicket&quot;]}" wire:id="KmdyfHs6nLBtfuJWPBmu" wire:name="event-registration" action="/events/39590fb55c646a413836db54319b52d8f487e74a/registration" method="POST" class="w-full absolute bottom-0">
+    <button type="submit" class="hidden" title="enviar"></button>
+    <input type="hidden" name="_token" value="wWlqTuG42DvXrIfw7LLntIhksN9UFqXV7TZu89dL" autocomplete="off">    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->                <div class="p-3">
+                    <a href="https://www.lpacultura.com/events/12-noches-de-autor-andres-molina" class="bg-rose p-3 px-2 text-white text-md font-semibold flex items-center justify-center">
+                        Ver detalles                    </a>
+                </div>
+            <!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]--></form>
+            </div>
+        </div>
+    </div>
+</div>
+                                            <div class="show-event">
+    <div class='flex flex-col flex-grow place w-full break-inside grid-item relative'>
+                        <a href="https://www.lpacultura.com/events/rebel-walls-urban-stories" class="relative">
+            <!-- Imagen del evento -->
+            <div class="relative" style="width: 100%; padding-top: 100%;">
+                <img class="absolute inset-0 w-full h-full " src=" https://lpacultura.com/storage/events/a785020ae1f6ded6ea80d175611c31b8.jpg " alt="Imagen de un evento REBEL WALLS. Urban Stories" />
+            </div>
+        </a>
+        <div style="border-left: 3px solid #E2A9F1; min-height: 350px;" class="bg-white h-full ">
+            <div class="p-2 pb-0">
+                <!-- Contenedor de las categorías -->
+                <div class="flex flex-wrap">
+                                            <div class="rounded-lg text-black text-sm px-2 py-1 mb-1 mr-1 montserrat-400" style="background-color: rgb(226,169,241);">
+                            Museos, exposiciones
+                        </div>
+                                    </div>
+            </div>
+            <div class="px-2">
+                <div class="name leading-7 font-bold mt-2 mb-3">
+                    <a class="text-xl montserrat-600" href="https://www.lpacultura.com/events/rebel-walls-urban-stories">
+                        REBEL WALLS. Urban Stories
+                    </a>
+                </div>
+                <div>
+                    <div class="mt-2">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-black flex-shrink-0" style="flex-shrink: 0; min-width: 1.5rem; min-height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+</svg>
+                            <div class="pl-2 text-sm montserrat-400">
+                                <p>
+                                    sáb. 23, mayo - jue. 31, diciembre
+                                    <small></small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                                            <div class="mt-1">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-black flex-shrink-0" style="flex-shrink: 0; min-width: 1.5rem; min-height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+    <path class="text-black flex-shrink-0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+</svg>
+                                <div class="pl-2 text-sm montserrat-400">
+                                    <p>Castillo de Mata</p>
+                                </div>
+                            </div>
+                        </div>
+                                                        </div>
+                            </div>
+            <div>
+                <form wire:key="789697090106" wire:snapshot="{&quot;data&quot;:{&quot;event&quot;:[null,{&quot;class&quot;:&quot;App\\Models\\Event&quot;,&quot;key&quot;:2143,&quot;s&quot;:&quot;mdl&quot;}],&quot;reserved_at&quot;:null,&quot;responses&quot;:null,&quot;validated&quot;:false,&quot;is_show&quot;:false},&quot;memo&quot;:{&quot;id&quot;:&quot;FknRFnCurKVvu37HDVev&quot;,&quot;name&quot;:&quot;event-registration&quot;,&quot;path&quot;:&quot;programs\/actividades-culturales-2026&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;https:\/\/www.lpacultura.com&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;programs\/{season_token}&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;es&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;1296a8d71019d57f909a449c488b99f1da2bcd8ade9bb4f8e2e6bf9594772167&quot;}" wire:effects="{&quot;listeners&quot;:[&quot;validTicket&quot;,&quot;createTicket&quot;]}" wire:id="FknRFnCurKVvu37HDVev" wire:name="event-registration" action="/events/51259180adb538ed7ead3a92b52710a2c9705918/registration" method="POST" class="w-full absolute bottom-0">
+    <button type="submit" class="hidden" title="enviar"></button>
+    <input type="hidden" name="_token" value="wWlqTuG42DvXrIfw7LLntIhksN9UFqXV7TZu89dL" autocomplete="off">    <!--[if BLOCK]><![endif]-->        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->                <div class="p-3">
+                    <a href="https://www.lpacultura.com/events/rebel-walls-urban-stories" class="bg-rose p-3 px-2 text-white text-md font-semibold flex items-center justify-center">
+                        Ver detalles                    </a>
+                </div>
+            <!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->    <!--[if ENDBLOCK]><![endif]--></form>
+            </div>
+        </div>
+    </div>
+</div>
+                                    </div>
+                                        <a class="anchor" id="notices"></a>
+                <div class="text-2xl leading-8 font-bold mt-12 mb-12 text-center montserrat-500">
+                    Noticias relacionadas                </div>
+                <div class="notices grid-personal mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                            <div class='flex flex-col flex-grow place w-full break-inside p-2 grid-item my-2 px-2 sm:p-2'>
+    <a href="https://www.lpacultura.com/news/el-ayuntamiento-devuelve-la-musica-en-directo-al-entorno-de-las-canteras-con-musica-viva">
+        <img style="max-height: 162px;" class="object-cover  w-full" src="https://lpacultura.com/storage/notices/f532307cbf892f743a496003b120041a-es.png" alt="Imagen de una noticia El Ayuntamiento devuelve la música en directo al entorno de Las Canteras con «Música viva»" />
+    </a>
+    <div class="description2 p-5 bg-white h-full shadow-2xl">
+        <div class="date mt-1 text-sm text-gray-600 montserrat-400">
+            12 / 08 / 2026
+        </div>
+        <div class="name leading-7 text-xl montserrat-600 mt-2">
+            <a href="https://www.lpacultura.com/news/el-ayuntamiento-devuelve-la-musica-en-directo-al-entorno-de-las-canteras-con-musica-viva">
+                El Ayuntamiento devuelve la música en directo al entorno de Las Canteras con «Música viva»
+            </a>
+        </div>
+                <div class="flex flex-wrap mt-2">
+                            <div class="rounded-lg text-sm font-semibold px-2 py-1 mb-1 mr-1 bg-opacity-50" style="background-color: #48C1FD;">
+                    <span class="text-black montserrat-400">Música</span>
+                </div>
+                    </div>
+    </div>
+</div>
+                                            <div class='flex flex-col flex-grow place w-full break-inside p-2 grid-item my-2 px-2 sm:p-2'>
+    <a href="https://www.lpacultura.com/news/el-secreto-de-la-medusa-de-angel-sanchez-de-la-cruz-obra-ganadora-del-v-premio-de-novela-de-misterio-e-intriga">
+        <img style="max-height: 162px;" class="object-cover  w-full" src="https://lpacultura.com/storage/notices/6ae0e3371ce9f00a7f1c2b112981f3c0-es.png" alt="Imagen de una noticia «El secreto de la medusa», de Ángel Sánchez de la Cruz, obra ganadora del V Premio de Novela de Misterio e Intriga" />
+    </a>
+    <div class="description2 p-5 bg-white h-full shadow-2xl">
+        <div class="date mt-1 text-sm text-gray-600 montserrat-400">
+            16 / 09 / 2024
+        </div>
+        <div class="name leading-7 text-xl montserrat-600 mt-2">
+            <a href="https://www.lpacultura.com/news/el-secreto-de-la-medusa-de-angel-sanchez-de-la-cruz-obra-ganadora-del-v-premio-de-novela-de-misterio-e-intriga">
+                «El secreto de la medusa», de Ángel Sánchez de la Cruz, obra ganadora del V Premio de Novela de Misterio e Intriga
+            </a>
+        </div>
+                <div class="flex flex-wrap mt-2">
+                            <div class="rounded-lg text-sm font-semibold px-2 py-1 mb-1 mr-1 bg-opacity-50" style="background-color: #D0D9EA;">
+                    <span class="text-black montserrat-400">Lengua y Literatura</span>
+                </div>
+                    </div>
+    </div>
+</div>
+                                    </div>
+                    </div>
+    </div>
+                <div class="bg-primary w-full h-26 py-5">
+        <div class="mx-auto container text-white flex flex-row justify-center gap-x-3 p-6">
+                                        <a target="_blank" href="https://www.facebook.com/LpaCultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/facebook-white.svg" alt="Facebook">
+                </a>
+                                        <a target="_blank" href="https://twitter.com/LpaCultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/twitter-white.svg" alt="Twitter">
+                </a>
+                                        <a target="_blank" href="https://www.instagram.com/lpacultura/">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/instagram-white.svg" alt="Instagram">
+                </a>
+                                        <a target="_blank" href="https://www.youtube.com/user/lpapromocion/playlists">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/youtube-white.svg" alt="Youtube">
+                </a>
+                                        <a target="_blank" href="https://www.flickr.com/photos/lpapromocion/albums">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/flickr-white.png" alt="Flickr">
+                </a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/lpacultura">
+                    <img class="h-9" src="https://www.lpacultura.com/img/icons/linkedin-white.svg" alt="LinkedIn">
+                </a>
+                        <!--
+                        -->
+            <!--
+            <a target="_blank" href="/feed">
+                <img class="h-9" src="https://www.lpacultura.com/img/rss.svg" alt="RSS">
+            </a>
+            -->
+        </div>
+    </div>
+
+<div class="mx-auto w-full bg-white p-4 montserrat-600">
+    <div class="xl:w-10/12 lg:w-11/12 md:w-11/12 sm:w-full grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-4 mx-auto mt-5 mb-5">
+        <div class="h-32 sm:h-auto">
+            <div class="mb-3"><a href="/pages/about_us" class="font-semibold hover:underline mb-2"> > Quiénes somos</a></div>
+            <div class="mb-3"><a href="/pages/faqs" class="font-semibold hover:underline mb-2"> > Preguntas Frecuentes</a></div>
+            <div class="mb-3"><a href="/pages/send_cultural_proposal" class="font-semibold hover:underline mb-2"> > Propuestas culturales</a></div>
+            <div><a href="/pages/downloads" class="font-semibold hover:underline"> > Descargas</a></div>
+        </div>
+        <div class="h-32 sm:h-auto">
+            <div class="mb-3"><a href="/pages/legal_conditions" class="font-semibold hover:underline mb-2"> > Condiciones legales</a></div>
+            <div class="mb-3"><a href="/pages/policy_privacy" class="font-semibold hover:underline mb-2"> > Política de privacidad</a></div>
+            <div><a href="/pages/policy_cookies" class="font-semibold hover:underline mb-2"> > Política de cookies</a></div>
+        </div>
+        <div class="h-32 flex items-center justify-center mt-4">
+            <img src="https://www.lpacultura.com/img/actividades/logoPie1.png" alt="Logo" style="max-height: 100%; width: auto; max-width: 100%; object-fit: contain;">
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+        <!-- Plugins Scripts -->
+        <script src="/plugins/moment/moment-with-locales.min.js"></script>
+        <script src="/plugins/moment/locale/es.js"></script>
+        <script src="/plugins/sweetalert2/sweetalert2.min.js"></script>
+        <!-- Grid Masonry -->
+        <script src="/plugins/masonry/masonry.min.js"></script>
+                <!-- Plugin Script cookie-script.com -->
+        <script src="//cdn-cookieyes.com/client_data/cd9acaa1aba36e366c89b7a3/script.js"></script>
+        <script defer src="/js/app.js?id=df8e3e598b7b6f605d16"></script>
+        <script>
+    window.addEventListener('scroll', function() {
+        var elements = ['programs', 'events', 'notices'];
+        var positions = [];
+
+        elements.forEach(function(elementId) {
+            var element = document.getElementById(elementId);
+            if (element) {
+                positions.push(element.getBoundingClientRect());
+            } else {
+                positions.push(null); // Agregar un marcador para indicar que el elemento no existe
+            }
+        });
+
+        // Determinar cuál elemento está visible en la pantalla
+        var visibleIndex = positions.findIndex(function(position) {
+            return position.top >= 0 && position.bottom <= window.innerHeight;
+        });
+
+        // Modificar el estilo de los enlaces del encabezado
+        elements.forEach(function(elementId, index) {
+            var linkId = 'item-link-' + elementId;
+            var backgroundColor = (index === visibleIndex) ? 'white' : '';
+            document.getElementById(linkId).style.backgroundColor = backgroundColor;
+        });
+    });
+</script>
+    <script>
+    let modal = document.getElementById("my-modal");
+    let insideModal = document.getElementById("input-modal");
+    let btn = document.getElementById("open-btn");
+
+    window.onclick = function(event) {
+      if(modal.style.display == "block"){ // Nos permite controlar, el cierre de la Ventana Modal
+        if(event.target != insideModal){
+          if(event.target.getAttribute("id") != "svg_modal"){
+            modal.style.display = "none";
+          }
+        }
+      }
+    }
+    btn.onclick = function() { // Nos permite abrir la ventana Modal
+      modal.style.display = "block";
+    }
+    </script>
+<script>
+    var nav = document.getElementById('site-menu');
+    var header = document.getElementById('top');
+    var heightToFixedNavMenu = header.clientHeight;
+
+    header.classList.add('nav-sticky');
+    header.parentElement.classList.add('pt-scroll');
+
+    /* window.addEventListener('scroll', function() {
+        if (window.scrollY >= heightToFixedNavMenu) { // adjust this value based on site structure and header image height
+            header.classList.add('nav-sticky');
+            header.parentElement.classList.add('pt-scroll');
+        } else {
+            header.classList.remove('nav-sticky');
+            header.parentElement.classList.remove('pt-scroll');
+        }
+    }); */
+
+    function navToggle() {
+        var btn = document.getElementById('menuBtn');
+        var nav = document.getElementById('menu');
+
+        btn.classList.toggle('open');
+        nav.classList.toggle('flex');
+        nav.classList.toggle('hidden');
+    }
+
+</script>
+                <script async src="https://www.googletagmanager.com/gtag/js?id=G-K1WCGSTPWJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-K1WCGSTPWJ');
+    </script>
+        <script src="https://www.lpacultura.com/livewire-771e2f41/livewire.min.js?id=eb714c1b"   data-csrf="wWlqTuG42DvXrIfw7LLntIhksN9UFqXV7TZu89dL" data-module-url="https://www.lpacultura.com/livewire-771e2f41" data-update-uri="https://www.lpacultura.com/livewire-771e2f41/update" data-navigate-once="true"></script>
+    </body>
+</html>
