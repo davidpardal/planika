@@ -107,7 +107,7 @@ def check(root, site_url="https://planikaapp.com"):
         can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
         ttl = re.search(r"<title>(.*?)</title>", s, re.S)
-        desc = re.search(r"""<meta\s+name="description"\s+content="([^"]*)"""", s, re.I)
+        desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s, re.I)
         noindex = bool(rob and "noindex" in rob.group(1))
         info[rel] = {"can": can.group(1) if can else None, "noindex": noindex,
                      "title": html.unescape(ttl.group(1)).strip() if ttl else "",
