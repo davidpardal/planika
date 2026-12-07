@@ -74,7 +74,7 @@ def seed_script(store, extra=""):
 def build_portada_site(tmp):
     """Copia site/ a tmp con una agenda pensada para probar la portada: una serie de 16 actos de la misma fuente y
     ciudad (Durangoko Azoka), 14 planes variados de España, 10 de Francia que empiezan antes (la mitad sin traducir),
-    un plan que ya pasó y el mismo plan publicado por dos fuentes. Todo empieza mañana (así ninguna hora «ya pasada»
+    un plan que ya pasó, el mismo plan publicado por dos fuentes y dos destacados de pago. Todo empieza mañana (así ninguna hora «ya pasada»
     de hoy cambia el resultado). Devuelve {clave: id}."""
     skip = {"p", "e", "c", "t", "feeds", "boletin", "capturas", "ig", "data"}
     shutil.copytree(os.path.join(ROOT, "site"), tmp, ignore=lambda d, names: [n for n in names if d == os.path.join(ROOT, "site") and n in skip])
@@ -116,6 +116,9 @@ def build_portada_site(tmp):
     add("dupA", "Ayuntamiento de Bilbao", "Mercado de Navidad de Bilbao", d1, "11:00", "48", "Bilbao", "gastro")
     add("dupB", "Bilbao Kultura", "Mercado de Navidad de Bilbao", d1, "11:00", "48", "Bilbao", "gastro")
     add("finde", "Ayuntamiento de Madrid", "Plan del cuarto día en Madrid", d4, "12:00", "28", "Madrid", "infantil")
+    # Dos destacados aprobados de pago (los únicos que salen en «⭐ Destacados»), el de más tarde primero en la lista
+    for key in ("later4", "later0"):
+        next(e for e in evs if e["id"] == ids[key])["featured"] = True
     payload = {"updated_at": util.stamp(), "from": t.isoformat(), "to": (t + timedelta(days=30)).isoformat(), "days": 30,
                "categories": [{"key": k, "name": n, "icon": i} for k, n, i in CATEGORIES],
                "provinces": [{"code": c, "name": n, "ccaa": a} for c, n, a in util.PROVINCIAS], "sources": []}

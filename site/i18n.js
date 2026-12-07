@@ -3716,6 +3716,60 @@
 "No has donat permís per fer servir la teva ubicació.",
 "Non deches permiso para usar a túa localización.",
 "You haven't allowed access to your location."
+],
+"Texto en {l}, sin traducir": [
+"Testua {l}, itzuli gabe",
+"Text en {l}, sense traduir",
+"Texto en {l}, sen traducir",
+"Text in {l}, not translated"
+],
+"Título en {l}, sin traducir": [
+"Izenburua {l}, itzuli gabe",
+"Títol en {l}, sense traduir",
+"Título en {l}, sen traducir",
+"Title in {l}, not translated"
+],
+"Descripción en {l}, sin traducir": [
+"Deskribapena {l}, itzuli gabe",
+"Descripció en {l}, sense traduir",
+"Descrición en {l}, sen traducir",
+"Description in {l}, not translated"
+],
+"francés": [
+"frantsesez",
+"francès",
+"francés",
+"French"
+],
+"portugués": [
+"portugesez",
+"portuguès",
+"portugués",
+"Portuguese"
+],
+"italiano": [
+"italieraz",
+"italià",
+"italiano",
+"Italian"
+],
+"alemán": [
+"alemanez",
+"alemany",
+"alemán",
+"German"
+],
+"inglés": [
+"ingelesez",
+"anglès",
+"inglés",
+"English"
+],
+"catalán": [
+"katalanez",
+"català",
+"catalán",
+"Catalan"
 ]
 };
   /*END*/

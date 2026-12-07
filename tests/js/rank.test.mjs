@@ -57,21 +57,6 @@ test('el orden no depende del orden de entrada', () => {
   assert.deepEqual(a, b);
 });
 
-test('Destacados: fichas completas, sin visitas permanentes ni de fuera, variadas y de varios días', () => {
-  const items = [
-    ...Array.from({ length: 12 }, () => it({ q: 10, src: 'Ajuntament de Barcelona', city: 'barcelona', prov: '08' })),
-    ...Array.from({ length: 6 }, () => it({ q: 10, day: NEXT })),
-    ...Array.from({ length: 6 }, () => it({ q: 9, day: '2026-12-14' })),
-    it({ q: 4 }), it({ q: 10, day: '9999-12-31' }), it({ q: 10, cc: 'FR', prov: 'FR31' }),
-  ];
-  const picks = R.pick(items, ES, 10);
-  assert.equal(picks.length, 10);
-  assert.ok(picks.every((x) => x.q >= 5 && x.day < '9999' && x.cc === 'ES'));
-  assert.ok(count(picks, 'src', 'Ajuntament de Barcelona') <= 2);
-  assert.ok(count(picks, 'day', DAY) <= 3, 'como mucho 3 de hoy');
-  assert.equal(picks[0].day, DAY, 'hoy va primero');
-});
-
 test('series: el prefijo antes de «:» o « - »', () => {
   assert.equal(R.series('Durangoko Azoka 2026: Presentación de libro'), 'durangoko azoka 2026');
   assert.equal(R.series('Real Madrid - FC Barcelona'), 'real madrid');

@@ -1,4 +1,5 @@
-"""Relevancia de los planes: qué sale primero en la portada y en la fila «⭐ Destacados».
+"""Relevancia de los planes: qué sale primero en la lista de la portada (la fila «⭐ Destacados» es solo de los
+destacados aprobados de pago, en orden de fecha: no pasa por aquí).
 
 Dos piezas, las dos a partir de los datos (sin listas fijas de provincias ni de países):
 
@@ -6,7 +7,7 @@ Dos piezas, las dos a partir de los datos (sin listas fijas de provincias ni de 
   coordenadas, precio, enlace, título descriptivo y, fuera de España, si está traducida). Se calcula al generar los
   datos, que es cuando se tienen la descripción y la imagen, y viaja en core.js (r[19]) para que la web no tenga que
   descargar los detalles para ordenar.
-- order(items, ctx) y pick(items, ctx, n): el orden de la lista y la selección de destacados. La lista sigue yendo por
+- order(items, ctx): el orden de la lista. La lista sigue yendo por
   días (el más cercano primero); dentro de cada día manda la relevancia (nota, plan de un solo día, país del contexto)
   con diversidad: en cada tramo de 12 tarjetas ninguna fuente, ciudad, provincia, serie («Durangoko Azoka 2026: …»),
   tipo de plan ni título repetido acapara la pantalla. Nada se borra: lo de otros países sigue en el catálogo y sale
@@ -29,11 +30,6 @@ LIMIT = 300            # a partir de aquí ya no se diversifica (nadie llega tan
 LOOK = 250             # candidatos que se miran para cada posición
 # Máximo por tramo y peso de saltárselo (se elige el candidato que menos pesa; a igualdad, el más relevante)
 CAPS = (("dup", 1, 4), ("ser", 1, 3), ("src", 3, 2), ("city", 2, 2), ("prov", 3, 1), ("cat", 3, 1))
-# En Destacados, además, como mucho 3 del mismo día: la fila enseña los próximos días, no repite la lista de hoy
-PICK_CAPS = (("dup", 1, 4), ("ser", 1, 3), ("src", 2, 2), ("city", 2, 2), ("day", 3, 2), ("prov", 2, 1), ("cat", 2, 1))
-PICK_MIN_Q = 5         # nota mínima para entrar en Destacados por selección automática
-PICK_POOL = 30         # candidatos de cada día para Destacados (los primeros de ese día, ya variados)
-PICK_DAYS = 7          # sin fechas elegidas, los destacados son de los próximos 7 días
 
 GENERIC_VENUES = {"lieu", "lugar", "varios", "varios lugares", "por determinar", "sin determinar", "a determinar",
                   "tbd", "online", "on line", "consultar", "ver descripcion", "ver programa"}
@@ -79,6 +75,25 @@ def foreign_text(text):
     t = text or ""
     fr, es = len(_FR_WORDS.findall(t)), len(_ES_WORDS.findall(t))
     return fr >= 2 and fr > es
+
+
+# Idioma de los planes de fuera de España según su país (igual que LANG_OF de app.js)
+LANG_OF = {"FR": ("fr", "francés"), "PT": ("pt", "portugués"), "IT": ("it", "italiano"), "DE": ("de", "alemán"),
+           "GB": ("en", "inglés"), "IE": ("en", "inglés"), "AD": ("ca", "catalán")}
+
+
+def text_lang(e):
+    """Textos de un plan de fuera de España que siguen en su idioma: para no presentarlos como texto en español.
+    Devuelve {} o {"code", "t" (título sin traducir), "d" (descripción sin traducir), "note" (aviso para la tarjeta)}."""
+    lang = LANG_OF.get(country(e.get("province_code")))
+    if not lang:
+        return {}
+    t = not e.get("title_es")
+    desc = e.get("description") or ""
+    d = bool(desc) and (foreign_text(desc) if lang[0] == "fr" else t)
+    note = ("Texto en %s, sin traducir" if t and d else "Título en %s, sin traducir" if t else
+            "Descripción en %s, sin traducir" if d else "") % lang[1] if (t or d) else ""
+    return {"code": lang[0], "t": t, "d": d, "note": note}
 
 
 def quality(e, generic=frozenset()):
@@ -173,27 +188,6 @@ def order(items, ctx):
             b = _diversify(b, CAPS, min(HEAD, len(b)), ctx)
         out.extend(b)
     return out
-
-
-def pick(items, ctx, n=10):
-    """Selección automática para «⭐ Destacados»: los mejores de los próximos días, variados. Solo fichas completas
-    (nota >= 5), sin visitas permanentes y, si el contexto tiene país (portada general), solo de ese país."""
-    today = ctx.get("today") or ""
-    tomorrow = ctx.get("tomorrow") or ""
-
-    def s(it):
-        return score(it, ctx) + (2 if it["day"] == today else 1 if it["day"] == tomorrow else 0)
-    days = defaultdict(list)
-    for it in items:
-        if it["q"] >= PICK_MIN_Q and it["day"] < "9999" and (not ctx.get("country") or it["cc"] == ctx["country"]):
-            days[it["day"]].append(it)
-    # Primero los mejores y variados de cada día (como en la lista); luego, de entre todos, la fila
-    pool = []
-    for day in sorted(days):
-        b = sorted(days[day], key=lambda it: (-s(it), it["time"], it["id"]))
-        pool.extend(_diversify(b, CAPS, min(PICK_POOL, len(b)), ctx)[:PICK_POOL])
-    pool.sort(key=lambda it: (-s(it), it["day"], it["time"], it["id"]))
-    return _diversify(pool, PICK_CAPS, n, ctx, window=n)[:n]
 
 
 def qualities(events):
