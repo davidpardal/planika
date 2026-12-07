@@ -165,16 +165,21 @@ def main():
             if pg.locator("#pickDlg[open]").count():
                 pg.locator("#pickList button").first.click(); pg.wait_for_timeout(300)
             check(pg.inner_text("#tabPlanN") == "1", "el número de «Mi plan» cuenta los planes del plan (%s)" % pg.inner_text("#tabPlanN"))
-            # Lo de días que ya pasaron y lo que ya no está en la agenda se ve en el plan, pero no suma en el número
+            # El número cuenta planes (los de «Mis planes» que no han pasado), no lo que hay dentro de cada uno
             ayer = (date.today() - timedelta(days=1)).isoformat()
-            store = {"a": "p9", "p": [{"id": "p9", "n": "Mi sábado", "o": [{"d": ayer, "t": "10:00", "x": "Desayuno"}],
-                                       "i": [[ids["concierto"], d0], [ids["mercado"], ayer], ["evento-que-ya-no-esta", d0]]}]}
-            ctx2, pg2 = new_page(init=["localStorage.setItem('planika_plans', %s);" % json.dumps(json.dumps(store))])
-            ready(pg2)
-            n_rows = len(pg2.evaluate("JSON.parse(localStorage.getItem('planika_plans')).p[0].i"))
-            check(pg2.inner_text("#tabPlanN") == "1" and n_rows == 3,
-                  "«Mi plan» cuenta solo lo que queda: 1, aunque el plan guarde también lo de ayer y uno que ya no está (%s)" % pg2.inner_text("#tabPlanN"))
-            ctx2.close()
+            hace5 = (date.today() - timedelta(days=5)).isoformat()
+            padel = {"id": "p9", "n": "BQV Padel Tournament", "lk": True, "i": [],
+                     "o": [{"d": d0, "t": "10:00", "x": "Partido"}, {"d": d0, "t": "13:00", "x": "Comida"}]}
+            pasado = {"id": "p7", "n": "Plan del puente pasado", "i": [[ids["mercado"], hace5]], "o": [{"d": ayer, "t": "10:00", "x": "Desayuno"}]}
+            otro = {"id": "p6", "n": "Cena", "i": [[ids["concierto"], d0]], "o": []}
+            for plans, want, what in (([padel], "1", "un plan con 2 planes propios"), ([padel, pasado], "1", "un plan vigente y uno pasado"),
+                                      ([padel, pasado, otro], "2", "dos planes vigentes")):
+                store = {"a": "p9", "p": plans}
+                ctx2, pg2 = new_page(init=["localStorage.setItem('planika_plans', %s);" % json.dumps(json.dumps(store))])
+                ready(pg2)
+                got = (pg2.inner_text("#tabPlanN"), pg2.inner_text("#menuPlanCount"))
+                check(got == (want, want), "«Mi plan» cuenta planes: %s → %s (abajo y en el menú: %s)" % (what, want, got))
+                ctx2.close()
             pg.click("#planPill"); pg.wait_for_timeout(400)
             check(pg.evaluate("document.getElementById('planDlg').open"), "«Mi plan» abre tu plan")
             pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
@@ -401,8 +406,7 @@ def main():
             ctx.close()
 
             # ---- menú de abajo: los números no se cortan (2 cifras) en varios anchos
-            notes = [{"d": d0, "t": "1%d:00" % k, "x": "Plan propio %d" % k} for k in range(10)]
-            store = {"a": "p8", "p": [{"id": "p8", "n": "Sábado", "o": notes, "i": [[ids["concierto"], d0], [ids["mercado"], d0]]}]}
+            store = {"a": "q0", "p": [{"id": "q%d" % k, "n": "Plan %d" % k, "i": [], "o": [{"d": d0, "t": "10:00", "x": "Plan propio"}]} for k in range(12)]}
             for w, h in ((320, 640), (390, 844), (430, 932)):
                 ctx, pg = new_page(w, h, init=["localStorage.setItem('planika_plans', %s);" % json.dumps(json.dumps(store))])
                 ready(pg)
