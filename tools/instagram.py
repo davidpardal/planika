@@ -4,7 +4,7 @@ añade los reels de esa carpeta (la rama «reels» del repositorio: reels.json +
 
     python3 tools/instagram.py site [--reels /tmp/reels]
 
-reels.json: {"reels": [{"file": "x.mp4", "poster": "x.jpg", "title": "…", "caption": "…", "kind": "viral|explicacion",
+reels.json: {"reels": [{"file": "x.mp4", "poster": "x.jpg", "title": "…", "caption": "…", "kind": "viral|explicacion|destacado",
 "made": "AAAA-MM-DD", "until": "AAAA-MM-DD" (opcional: a partir del día siguiente ya no sale)}]}
 
 Necesita Playwright con Chromium. En el workflow diario corre después de guardar los datos y no bloquea la
