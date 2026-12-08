@@ -120,6 +120,11 @@
     "date": "2026-12-07",
     "count": 1471,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 1467,
+    "error": ""
    }
   ],
   "barcelona": [
@@ -241,6 +246,11 @@
    {
     "date": "2026-12-07",
     "count": 5221,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 5123,
     "error": ""
    }
   ],
@@ -364,6 +374,11 @@
     "date": "2026-12-07",
     "count": 3321,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 3259,
+    "error": ""
    }
   ],
   "catalunya": [
@@ -485,6 +500,11 @@
    {
     "date": "2026-12-07",
     "count": 1198,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 1191,
     "error": ""
    }
   ],
@@ -608,6 +628,11 @@
     "date": "2026-12-07",
     "count": 357,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 355,
+    "error": ""
    }
   ],
   "gva": [
@@ -728,6 +753,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 70,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 70,
     "error": ""
    }
@@ -852,6 +882,11 @@
     "date": "2026-12-07",
     "count": 16,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 16,
+    "error": ""
    }
   ],
   "andalucia": [
@@ -972,6 +1007,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 22,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 22,
     "error": ""
    }
@@ -1096,6 +1136,11 @@
     "date": "2026-12-07",
     "count": 105,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 105,
+    "error": ""
    }
   ],
   "cartagena": [
@@ -1217,6 +1262,11 @@
    {
     "date": "2026-12-07",
     "count": 37,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 36,
     "error": ""
    }
   ],
@@ -1377,6 +1427,11 @@
     "date": "2026-12-07",
     "count": 2,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 2,
+    "error": ""
    }
   ],
   "sportsdb": [
@@ -1497,6 +1552,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 22,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 22,
     "error": ""
    }
@@ -1621,6 +1681,11 @@
     "date": "2026-12-07",
     "count": 0,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 0,
+    "error": ""
    }
   ],
   "curated": [
@@ -1736,6 +1801,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 173,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 173,
     "error": ""
    }
@@ -1855,6 +1925,11 @@
     "date": "2026-12-07",
     "count": 538,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 536,
+    "error": ""
    }
   ],
   "diba": [
@@ -1971,6 +2046,11 @@
    {
     "date": "2026-12-07",
     "count": 312,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 309,
     "error": ""
    }
   ],
@@ -2089,6 +2169,11 @@
     "date": "2026-12-07",
     "count": 1006,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 994,
+    "error": ""
    }
   ],
   "murcia": [
@@ -2204,6 +2289,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 50,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 50,
     "error": ""
    }
@@ -2323,6 +2413,11 @@
     "date": "2026-12-07",
     "count": 171,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 169,
+    "error": ""
    }
   ],
   "vitoria": [
@@ -2428,6 +2523,11 @@
    },
    {
     "date": "2026-12-07",
+    "count": 7,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
     "count": 7,
     "error": ""
    }
@@ -2537,6 +2637,11 @@
     "date": "2026-12-07",
     "count": 283,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 282,
+    "error": ""
    }
   ],
   "destacados": [
@@ -2639,6 +2744,11 @@
     "date": "2026-12-07",
     "count": 28,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 28,
+    "error": ""
    }
   ],
   "tribe": [
@@ -2730,6 +2840,11 @@
    {
     "date": "2026-12-07",
     "count": 15,
+    "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 14,
     "error": ""
    }
   ],
@@ -2823,6 +2938,11 @@
     "date": "2026-12-07",
     "count": 60,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 59,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -2900,6 +3020,11 @@
     "date": "2026-12-07",
     "count": 99,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 92,
+    "error": ""
    }
   ],
   "organizadores": [
@@ -2962,6 +3087,11 @@
     "date": "2026-12-07",
     "count": 10,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 10,
+    "error": ""
    }
   ],
   "aaiicc": [
@@ -3019,6 +3149,11 @@
     "date": "2026-12-07",
     "count": 547,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 536,
+    "error": ""
    }
   ],
   "toulouse": [
@@ -3041,6 +3176,11 @@
     "date": "2026-12-07",
     "count": 26,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 23,
+    "error": ""
    }
   ],
   "clm": [
@@ -3048,12 +3188,17 @@
     "date": "2026-12-07",
     "count": 156,
     "error": ""
+   },
+   {
+    "date": "2026-12-08",
+    "count": 153,
+    "error": ""
    }
   ]
  },
- "updated_at": "2026-12-07T23:21",
+ "updated_at": "2026-12-08T09:10",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-07",
-  "OpenAgenda Toulouse: 26 eventos, un 61% menos que los últimos días (66)"
+  "OpenAgenda Toulouse: 23 eventos, un 65% menos que los últimos días (66)"
  ]
 }
