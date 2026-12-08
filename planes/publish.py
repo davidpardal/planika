@@ -384,7 +384,7 @@ _FAQ = [
     ("¿Cuánto cuesta publicar un evento en Planika?",
      "Ahora, por la oferta de lanzamiento, publicar y destacar es gratis hasta nueva fecha. Después, las tarifas son al mes, las mismas para eventos y locales: Básico (9,95 €, 1 evento promocionado), Plus (14,95 €, con Reel de Instagram y story) y Premium (50 €, 5 eventos con Reel y story cada uno)."),
     ("¿Qué es un evento destacado?",
-     "Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento. Al terminar te mandamos cuántas veces apareció en Google y cuántos clics tuvo."),
+     "Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento."),
     ("¿Puedo publicar mi escape room, parque de bolas, spa, bodega o glamping?",
      "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar, bodegas y experiencias o escapadas y glamping. Para destacarlo, las tarifas son las mismas que para los eventos, y ahora, por el lanzamiento, es gratis hasta nueva fecha."),
     ("¿Cuándo se publica mi evento?",

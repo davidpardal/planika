@@ -717,3 +717,10 @@ class TestLocalesDeOcio(unittest.TestCase):
             self.assertIn("Hay 1 local abierto todo el año de escape rooms y ocio en España.", page)
             self.assertNotIn("museos, monumentos", page)
             self.assertFalse(os.path.exists(os.path.join(tmp, "t", "parques.html")))
+
+
+def test_faq_no_promete_informe_de_google():
+    """La FAQ no promete un informe de apariciones y clics en Google: no existe."""
+    from planes.publish import _FAQ
+    txt = " ".join(q + " " + a for q, a in _FAQ).lower()
+    assert "clics" not in txt and "apareció en google" not in txt
