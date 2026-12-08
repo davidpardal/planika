@@ -227,6 +227,7 @@ _PROMO = """<!doctype html>
 .pf details{border:var(--b);border-radius:var(--r-in);padding:10px 12px;background:#fffdf3}
 .pf details[open]{display:grid;gap:14px}
 .pf summary{font-weight:900;cursor:pointer;list-style-position:inside}
+#pfAddrMain:empty,#pfAddrMore:empty{display:none}
 .pf summary small{font-weight:600;color:#5b556d}
 .pf .free{margin:0;padding:10px 12px;border:var(--b);border-radius:var(--r-in);background:#e3faf6;font-weight:800}
 .pf .free small{display:block;font-weight:600;margin-top:3px}
