@@ -30,11 +30,12 @@ T_CARD, T_END, TOTAL = 2.6, 8.9, 11.6
 CAT = {k: (n, i) for k, n, i in CATEGORIES}
 CAT_COLOR = {"musica": PINK, "escena": LILAC, "expos": TEAL, "cine": YELLOW, "deporte": TEAL, "gastro": YELLOW,
              "infantil": YELLOW, "navidad": PINK, "fiestas": PINK, "naturaleza": TEAL, "charlas": LILAC, "ocio": LILAC,
-             "parques": YELLOW, "aventura": TEAL, "bienestar": LILAC, "experiencias": PINK, "otros": YELLOW}
+             "parques": YELLOW, "aventura": TEAL, "bienestar": LILAC, "experiencias": PINK, "escapadas": TEAL, "otros": YELLOW}
 CAT_TAG = {"musica": "#Conciertos", "escena": "#Teatro", "expos": "#Exposiciones", "cine": "#Cine", "deporte": "#Deporte",
            "gastro": "#Gastronomia", "infantil": "#PlanesConNiños", "navidad": "#Navidad", "fiestas": "#Fiestas",
            "naturaleza": "#Naturaleza", "charlas": "#Talleres", "ocio": "#EscapeRoom", "parques": "#PlanesConNiños",
-           "aventura": "#TurismoActivo", "bienestar": "#Bienestar", "experiencias": "#Enoturismo"}
+           "aventura": "#TurismoActivo", "bienestar": "#Bienestar", "experiencias": "#Enoturismo",
+           "escapadas": "#Glamping"}
 _DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 _MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 

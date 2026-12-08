@@ -251,7 +251,7 @@ _PROMO = """<!doctype html>
 <p>Una ficha propia que Google entiende (fecha, lugar y entradas), y tu evento en los listados de su provincia, su ciudad y su tipo de plan. Este es un plan publicado hoy:</p>
 %(example)s
 <h2 id="locales" style="margin:26px 0 10px">¿Tienes un local de ocio?</h2>
-<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios">tarifas</a>:</p>
+<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas, glampings… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios">tarifas</a>:</p>
 <p>%(local_cats)s</p>
 <p><a class="btn primary" href="?tipo=lugar#publicar">Publicar mi local</a></p>
 <h2 style="margin:26px 0 10px">¿Tu evento ya está en Planika?</h2>
@@ -266,7 +266,7 @@ _PROMO = """<!doctype html>
 %(plan_block)s
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué publicas?</legend><div class="opts">
 <label class="opt"><input type="radio" name="kind" value="evento" checked> Un evento con fecha</label>
-<label class="opt"><input type="radio" name="kind" value="lugar"> <span>Un local abierto todo el año <small style="font-weight:600">(escape room, parque de bolas, multiaventura, spa, bodega…)</small></span></label></div></fieldset>
+<label class="opt"><input type="radio" name="kind" value="lugar"> <span>Un local abierto todo el año <small style="font-weight:600">(escape room, parque de bolas, multiaventura, spa, bodega, glamping…)</small></span></label></div></fieldset>
 <label><span data-ev>Nombre del evento *</span><span data-lu hidden>Nombre del local *</span><input name="title" required minlength="3" maxlength="140" autocomplete="off"></label>
 <div class="two" data-ev><label>Fecha *<input type="date" name="start" required min="%(today)s"></label><label>Hora<input type="time" name="time"></label></div>
 <label data-lu hidden>Horario <small>(p. ej. de martes a domingo, de 11:00 a 21:00)</small><input name="horario" maxlength="200"></label>
@@ -385,8 +385,8 @@ _FAQ = [
      "Ahora, por la oferta de lanzamiento, publicar y destacar es gratis hasta nueva fecha. Después, las tarifas son al mes, las mismas para eventos y locales: Básico (9,95 €, 1 evento promocionado), Plus (14,95 €, con Reel de Instagram y story) y Premium (50 €, 5 eventos con Reel y story cada uno)."),
     ("¿Qué es un evento destacado?",
      "Sale el primero (como mucho tres destacados a la vez) en los listados de su provincia y su categoría, y en «Hoy» y «Este finde» los días que toca, con la etiqueta «Destacado», hasta el día del evento. Al terminar te mandamos cuántas veces apareció en Google y cuántos clics tuvo."),
-    ("¿Puedo publicar mi escape room, parque de bolas, spa o bodega?",
-     "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar o bodegas y experiencias. Para destacarlo, las tarifas son las mismas que para los eventos, y ahora, por el lanzamiento, es gratis hasta nueva fecha."),
+    ("¿Puedo publicar mi escape room, parque de bolas, spa, bodega o glamping?",
+     "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar, bodegas y experiencias o escapadas y glamping. Para destacarlo, las tarifas son las mismas que para los eventos, y ahora, por el lanzamiento, es gratis hasta nueva fecha."),
     ("¿Cuándo se publica mi evento?",
      "Revisamos cada envío a mano para evitar spam. Un evento aprobado suele estar publicado en 24–48 horas."),
     ("¿Puedo poner mi enlace de venta de entradas?",
@@ -489,12 +489,14 @@ CAT_INTENT = {
     "navidad": "Planes de Navidad", "fiestas": "Fiestas y tradiciones", "naturaleza": "Rutas y visitas guiadas",
     "charlas": "Charlas, libros y talleres", "ocio": "Escape rooms y ocio", "parques": "Parques infantiles y de bolas",
     "aventura": "Aventura y turismo activo", "bienestar": "Spas y bienestar", "experiencias": "Bodegas y experiencias",
+    "escapadas": "Escapadas y glamping",
     "otros": "Otros planes",
 }
 # «¿Tienes …? Publícalo gratis» en las páginas de los tipos que llenan los propios locales
 LOCAL_ASK = {"ocio": "un escape room, una bolera o un karting", "parques": "un parque de bolas o un parque infantil",
              "infantil": "un parque de bolas o un parque infantil", "aventura": "una empresa de multiaventura o turismo activo",
-             "bienestar": "un spa o un balneario", "experiencias": "una bodega o un taller de experiencias"}
+             "bienestar": "un spa o un balneario", "experiencias": "una bodega o un taller de experiencias",
+             "escapadas": "un glamping, unas cabañas o un alojamiento con experiencia"}
 # Atajos al principio de las páginas de provincia y de ciudad: lo que más se busca después de «agenda de X»
 QUICK = [("fin-de-semana", "Este fin de semana"), ("gratis", "Gratis"), ("infantil", "Con niños"), ("musica", "Conciertos"),
          ("escena", "Teatro y danza"), ("expos", "Exposiciones"), ("navidad", "Navidad")]

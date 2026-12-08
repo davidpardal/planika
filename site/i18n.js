@@ -2217,6 +2217,24 @@
 "Adegas e experiencias en {x}",
 "Wineries and experiences in {x}"
 ],
+"Escapadas y glamping": [
+"Ihesaldiak eta glampinga",
+"Escapades i glamping",
+"Escapadas e glamping",
+"Getaways and glamping"
+],
+"Escapadas y glamping en toda España": [
+"Ihesaldiak eta glampinga Espainia osoan",
+"Escapades i glamping a tot Espanya",
+"Escapadas e glamping en toda España",
+"Getaways and glamping across Spain"
+],
+"Escapadas y glamping en {x}": [
+"{x}: ihesaldiak eta glampinga",
+"Escapades i glamping a {x}",
+"Escapadas e glamping en {x}",
+"Getaways and glamping in {x}"
+],
 "Destacado": [
 "Nabarmendua",
 "Destacat",

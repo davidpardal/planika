@@ -155,7 +155,7 @@
   var CUR = null;
   function current() { return CUR || (CUR = EVENTS.filter(function (e) { return !isOver(e); })); }
   // Locales que publican sus dueños (escape rooms, parques de bolas…): abiertos todo el año, no «visitas»
-  var ALL_YEAR = { ocio: 1, parques: 1, aventura: 1, bienestar: 1, experiencias: 1 };
+  var ALL_YEAR = { ocio: 1, parques: 1, aventura: 1, bienestar: 1, experiencias: 1, escapadas: 1 };
   function whenText(e) {
     if (isPermanent(e)) return tr(ALL_YEAR[e.category] ? 'Todo el año' : 'Visita permanente');
     if (e.sessions) {

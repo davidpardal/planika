@@ -641,6 +641,17 @@ class TestLocalesDeOcio(unittest.TestCase):
             self.assertNotIn("%s (" % k, llm.SYSTEM)
         for types, title in ((["escape room"], "Escape room: la cárcel"), (["parque infantil"], "Parque de bolas en Navidad")):
             self.assertNotIn(classify.classify(types, title), classify.ORGANIZER_ONLY)
+        # submit_event (Supabase) admite exactamente los tipos de la web, y cada uno tiene su traducción
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "supabase", "eventos_organizadores.sql"), encoding="utf-8") as fh:
+            sql = fh.read()
+        block = re.search(r"cat not in \(([^)]*)\)", sql).group(1)
+        self.assertEqual(set(re.findall(r"'([a-z]+)'", block)), set(classify.CATEGORY_KEYS))
+        with open(os.path.join(root, "site", "i18n.js"), encoding="utf-8") as fh:
+            i18n = fh.read()
+        for k in classify.ORGANIZER_ONLY:
+            self.assertIn('"%s": [' % static.CAT_NAME[k], i18n)
+        self.assertIn("escapadas", classify.ORGANIZER_ONLY)       # glampings, burbujas, cabañas…
 
     def test_submission_of_a_place_becomes_an_all_year_listing(self):
         from planes import src_organizadores

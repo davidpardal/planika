@@ -1,7 +1,8 @@
 -- Eventos que envían los organizadores desde «Publica tu evento» (proyecto Supabase de Planika, eu-west-1).
 -- Aplicado con las migraciones «eventos_organizadores» y «organizadores_locales» (26/11/2026): la segunda añade los
 -- locales abiertos todo el año (kind = lugar: escape rooms, parques de bolas…) y las categorías ocio y parques;
--- «organizadores_mas_tipos» suma aventura, bienestar y experiencias.
+-- «organizadores_mas_tipos» suma aventura, bienestar y experiencias, y «categoria_escapadas» (8/12/2026), escapadas
+-- (glampings, burbujas, cabañas…).
 --
 -- - La tabla tiene RLS sin políticas y sin permisos para anon: nadie puede leerla ni escribirla directamente.
 -- - submit_event(p): valida y guarda un envío. Límites: 5 envíos al día por correo y 300 al día en total.
@@ -97,7 +98,7 @@ begin
   if (cat = '' and k = 'lugar')
      or (cat <> '' and cat not in ('musica', 'escena', 'expos', 'cine', 'deporte', 'gastro', 'infantil', 'navidad',
                                    'fiestas', 'naturaleza', 'charlas', 'ocio', 'parques', 'aventura', 'bienestar',
-                                   'experiencias', 'otros')) then
+                                   'experiencias', 'escapadas', 'otros')) then
     raise exception 'categoría no válida' using errcode = '22023';
   end if;
   pl := coalesce(nullif(public._sub_text(p, 'plan', 30), ''), 'gratis');

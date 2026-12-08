@@ -25,7 +25,7 @@
   var CATS = { musica: '🎵 Música', escena: '🎭 Teatro y escena', expos: '🖼️ Exposiciones', cine: '🎬 Cine', deporte: '⚽ Deporte',
     gastro: '🍷 Gastronomía y mercados', infantil: '🧸 Infantil', navidad: '🎄 Navidad', fiestas: '🎉 Fiestas', naturaleza: '🌿 Naturaleza',
     charlas: '📚 Charlas y talleres', ocio: '🔐 Escape rooms y ocio', parques: '🛝 Parques infantiles', aventura: '🧗 Aventura',
-    bienestar: '🧖 Bienestar', experiencias: '🍇 Bodegas y experiencias', otros: '✨ Otros' };
+    bienestar: '🧖 Bienestar', experiencias: '🍇 Bodegas y experiencias', escapadas: '🏕️ Escapadas y glamping', otros: '✨ Otros' };
 
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function save(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
