@@ -275,6 +275,21 @@ class TestPermanent(unittest.TestCase):
             self.assertRegex(promo, r"\d+ planes de \d+ provincias")  # cifras del día, no escritas a mano
             self.assertIn('name="kind" value="lugar"', promo)       # escape rooms, boleras, parques de bolas…
             self.assertIn("?tipo=lugar#publicar", promo)
+            # formulario sencillo: lo esencial a la vista y lo opcional en «Añadir más detalles»
+            start = promo.index('<form class="pf"')
+            form = promo[start:promo.index("</form>", start)]
+            more = form.index('<details id="pfMore">')
+            for name in ("title", "start", "province_code", "city", "venue", "category", "url", "description", "email"):
+                self.assertLess(form.index('name="%s"' % name), more, name)
+            for name in ("end", "address", "price", "tickets_url", "image", "organizer", "instagram"):
+                self.assertGreater(form.index('name="%s"' % name), more, name)
+            self.assertNotIn('name="free"', form)              # «Gratis» se escribe en el precio
+            if publish.LAUNCH_FREE:                             # en el lanzamiento no se elige tarifa: es gratis
+                self.assertNotIn('type="radio" name="plan"', form)
+                self.assertIn('<input type="hidden" name="plan" value="local_basico">', form)
+                self.assertIn("Gratis por el lanzamiento", form)
+            for ev_name in ("publica_form_inicio", "publica_form_detalles", "publica_form_error", "publica_evento_enviado"):
+                self.assertIn(ev_name, promo)                  # medición del embudo del formulario
             with open(os.path.join(tmp, "p", "zaragoza.html"), encoding="utf-8") as fh:
                 self.assertIn("../promociona-tu-evento.html", fh.read())
             with _all_sitemaps(tmp) as fh:

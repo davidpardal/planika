@@ -224,6 +224,12 @@ _PROMO = """<!doctype html>
 .pf .opt{display:flex;gap:10px;align-items:center;font-weight:700;border:var(--b);border-radius:var(--r-in);padding:9px 12px;background:#fff}
 .pf .opt input,.pf .chk input{width:auto;margin:0}
 .pf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.pf details{border:var(--b);border-radius:var(--r-in);padding:10px 12px;background:#fffdf3}
+.pf details[open]{display:grid;gap:14px}
+.pf summary{font-weight:900;cursor:pointer;list-style-position:inside}
+.pf summary small{font-weight:600;color:#5b556d}
+.pf .free{margin:0;padding:10px 12px;border:var(--b);border-radius:var(--r-in);background:#e3faf6;font-weight:800}
+.pf .free small{display:block;font-weight:600;margin-top:3px}
 .pf .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .pf .msg{margin:0;padding:12px 14px;border-radius:var(--r-in);font-weight:800}
 .pf .msg.ok{background:#e3faf6;border:2px solid #1fa99b}.pf .msg.err{background:#ffe3ee;border:2px solid #ff3d81}
@@ -256,26 +262,29 @@ _PROMO = """<!doctype html>
 <p class="src">Precios con IVA incluido. Mientras dure la oferta de lanzamiento no se cobra nada; antes de cobrar, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
 <h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
 <form class="pf" id="pf" novalidate>
+%(plan_block)s
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué publicas?</legend><div class="opts">
 <label class="opt"><input type="radio" name="kind" value="evento" checked> Un evento con fecha</label>
 <label class="opt"><input type="radio" name="kind" value="lugar"> <span>Un local abierto todo el año <small style="font-weight:600">(escape room, parque de bolas, multiaventura, spa, bodega…)</small></span></label></div></fieldset>
-<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué quieres?</legend><div class="opts">%(plan_opts)s</div></fieldset>
 <label><span data-ev>Nombre del evento *</span><span data-lu hidden>Nombre del local *</span><input name="title" required minlength="3" maxlength="140" autocomplete="off"></label>
 <div class="two" data-ev><label>Fecha *<input type="date" name="start" required min="%(today)s"></label><label>Hora<input type="time" name="time"></label></div>
-<label data-ev>Último día <small>(solo si dura varios días)</small><input type="date" name="end" min="%(today)s"></label>
 <label data-lu hidden>Horario <small>(p. ej. de martes a domingo, de 11:00 a 21:00)</small><input name="horario" maxlength="200"></label>
 <div class="two"><label>Provincia *<select name="province_code" required><option value="">Elige…</option>%(prov_opts)s</select></label><label>Ciudad o pueblo *<input name="city" required minlength="2" maxlength="80"></label></div>
 <label data-ev>Lugar * <small>(sala, teatro, plaza…)</small><input name="venue" required minlength="2" maxlength="120"></label>
-<label><span data-ev>Dirección</span><span data-lu hidden>Dirección *</span><input name="address" maxlength="160"></label>
-<div class="two"><label><span data-ev>Tipo de plan</span><span data-lu hidden>Tipo de local *</span><select name="category"><option value="">Elige…</option>%(cat_opts)s</select></label><label>Precio <small>(p. ej. 12 €)</small><input name="price" maxlength="80"></label></div>
-<label class="chk"><input type="checkbox" name="free"> Es gratis</label>
+<div id="pfAddrMain"></div>
+<label><span data-ev>Tipo de plan</span><span data-lu hidden>Tipo de local *</span><select name="category"><option value="">Elige…</option>%(cat_opts)s</select></label>
 <label>Web con la información * <small>(empieza por https://)</small><input type="url" name="url" required maxlength="400" placeholder="https://"></label>
-<label>Enlace de entradas<input type="url" name="tickets_url" maxlength="400" placeholder="https://"></label>
-<label>Imagen <small>(enlace a una foto o cartel)</small><input type="url" name="image" maxlength="400" placeholder="https://"></label>
 <label>Descripción * <small>(qué es, para quién, qué lo hace especial)</small><textarea name="description" required minlength="20" maxlength="2000"></textarea></label>
+<label>Tu correo * <small>(solo para avisarte; no se publica)</small><input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+<details id="pfMore"><summary>Añadir más detalles <small>(opcional: precio, entradas, imagen, Instagram…)</small></summary>
+<label data-ev>Último día <small>(solo si dura varios días)</small><input type="date" name="end" min="%(today)s"></label>
+<div id="pfAddrMore"><label id="pfAddr"><span data-ev>Dirección</span><span data-lu hidden>Dirección *</span><input name="address" maxlength="160"></label></div>
+<label>Precio <small>(p. ej. «12 €», «desde 8 €» o «Gratis»)</small><input name="price" maxlength="80"></label>
+<label><span data-ev>Enlace de entradas</span><span data-lu hidden>Enlace de reservas</span><input type="url" name="tickets_url" maxlength="400" placeholder="https://"></label>
+<label>Imagen <small>(enlace a una foto o cartel)</small><input type="url" name="image" maxlength="400" placeholder="https://"></label>
 <label>Organizador<input name="organizer" maxlength="120" autocomplete="organization"></label>
 <label>Instagram <small>(vuestro usuario, para etiquetaros en el reel y el post de Instagram)</small><input name="instagram" maxlength="120" placeholder="@vuestrousuario" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-<label>Tu correo * <small>(solo para avisarte; no se publica)</small><input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+</details>
 <div class="hp" aria-hidden="true"><label>Web<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 <label class="chk"><input type="checkbox" name="ok" required> <span>Confirmo que puedo publicar este evento o local y su imagen, que los datos son correctos y que he leído la <a href="privacidad.html#organizadores">política de privacidad</a>.</span></label>
 <p class="msg" id="pfMsg" hidden></p>
@@ -296,7 +305,11 @@ _PROMO = """<!doctype html>
 (function () {
   var f = document.getElementById('pf'), msg = document.getElementById('pfMsg'), btn = document.getElementById('pfSend');
   var KEYS = ['title', 'start', 'end', 'time', 'horario', 'province_code', 'city', 'venue', 'address', 'category', 'price', 'url', 'tickets_url', 'image', 'description', 'organizer', 'instagram', 'email', 'hp'];
-  // Evento con fecha o local abierto todo el año: cambian los campos obligatorios
+  var Q = new URLSearchParams(location.search), more = document.getElementById('pfMore'), addr = document.getElementById('pfAddr');
+  // Medición (solo si hay consentimiento de analítica): quién empieza el formulario, dónde se queda y quién lo envía
+  function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  // Evento con fecha o local abierto todo el año: cambian los campos obligatorios. La dirección es obligatoria
+  // para un local (va a la vista); para un evento es opcional (va a «Añadir más detalles»).
   function kind() { return (f.querySelector('input[name=kind]:checked') || {}).value || 'evento'; }
   function setKind() {
     var lu = kind() === 'lugar';
@@ -304,37 +317,56 @@ _PROMO = """<!doctype html>
     f.querySelectorAll('[data-lu]').forEach(function (el) { el.hidden = !lu; });
     f.elements.start.required = !lu; f.elements.venue.required = !lu;
     f.elements.address.required = lu; f.elements.address.minLength = lu ? 5 : 0; f.elements.category.required = lu;
+    document.getElementById(lu ? 'pfAddrMain' : 'pfAddrMore').appendChild(addr);
   }
   f.querySelectorAll('input[name=kind]').forEach(function (r) { r.addEventListener('change', setKind); });
-  if (new URLSearchParams(location.search).get('tipo') === 'lugar') f.querySelector('input[name=kind][value=lugar]').checked = true;
+  if (Q.get('tipo') === 'lugar') f.querySelector('input[name=kind][value=lugar]').checked = true;
+  // Desde los correos a locales: el tipo de local ya elegido (escape room, bodega)
+  var CAT_FROM = { escape: 'ocio', bodega: 'experiencias' }, cat0 = CAT_FROM[Q.get('utm_content')];
+  if (cat0 && Q.get('tipo') === 'lugar') f.elements.category.value = cat0;
   setKind();
+  var started = false;
+  f.addEventListener('input', function () { if (!started) { started = true; track('publica_form_inicio', { tipo: kind() }); } });
+  more.addEventListener('toggle', function () { if (more.open) track('publica_form_detalles', { tipo: kind() }); });
   function show(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-  var plan = new URLSearchParams(location.search).get('opcion'), pin = plan && f.querySelector('input[name=plan][value="' + plan + '"]');
-  if (pin) pin.checked = true;
+  var pin = Q.get('opcion') && f.querySelector('input[name=plan][value="' + Q.get('opcion') + '"]');
+  if (pin) { if (pin.type === 'radio') pin.checked = true; }
+  else if (Q.get('opcion') && f.elements.plan && f.elements.plan.type === 'hidden' && /^local_(basico|plus|premium)$/.test(Q.get('opcion'))) f.elements.plan.value = Q.get('opcion');
+  // «Gratis» en el precio marca el plan como gratis (antes era una casilla aparte)
+  var FREE = /^\\s*(gratis|gratuit[oa]s?|entrada (libre|gratuita)|acceso (libre|gratuito)|libre|0\\s*(€|euros?)?)(?!\\w|[,.]\\d)/i;
+  var ONLY_FREE = /^\\s*(gratis|gratuit[oa]s?|entrada (libre|gratuita)|acceso (libre|gratuito)|libre|0\\s*(€|euros?)?)\\s*\\.?\\s*$/i;
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (!f.checkValidity()) {
+      var bad = f.querySelector(':invalid:not(fieldset)');
+      if (bad && more.contains(bad)) more.open = true;  // un campo opcional mal escrito (p. ej. un enlace sin https://)
+      track('publica_form_error', { campo: bad ? bad.name : '', origen: 'navegador', tipo: kind() });
+      f.reportValidity(); return;
+    }
     var p = {};
     KEYS.forEach(function (k) { p[k] = (f.elements[k].value || '').trim(); });
-    p.free = f.elements.free.checked;
-    p.plan = (f.querySelector('input[name=plan]:checked') || {}).value || 'local_basico';
+    p.free = FREE.test(p.price);
+    if (ONLY_FREE.test(p.price)) p.price = '';
+    var pl = f.elements.plan;
+    p.plan = (pl && pl.type === 'hidden' ? pl.value : (f.querySelector('input[name=plan]:checked') || {}).value) || 'local_basico';
     p.kind = kind();
     if (p.kind === 'lugar') { p.start = p.end = p.time = ''; p.venue = p.title; } else p.horario = '';
-    if (p.end && p.end < p.start) { show('El último día no puede ser anterior a la fecha de inicio.', false); return; }
+    if (p.end && p.end < p.start) { more.open = true; track('publica_form_error', { campo: 'end', origen: 'navegador', tipo: p.kind }); show('El último día no puede ser anterior a la fecha de inicio.', false); return; }
     btn.disabled = true; btn.textContent = 'Enviando…';
     fetch(%(api)s, { method: 'POST', headers: { apikey: %(key)s, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: p }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
-        f.reset(); setKind();
+        f.reset(); more.open = false; setKind();
         show('¡Recibido! (referencia ' + r.j + '). Te hemos mandado un correo de confirmación (mira también en Spam). Lo revisamos y normalmente está publicado en 24–48 horas.', true);
-        try { if (window.gtag) gtag('event', 'publica_evento_enviado', { plan: p.plan }); } catch (e) {}
+        track('publica_evento_enviado', { plan: p.plan, tipo: p.kind });
       })
       .catch(function (e) {
         var m = String(e && e.message || ''), F = { title: 'el nombre', url: 'la web', tickets_url: 'el enlace de entradas', image: 'el enlace de la imagen',
           description: 'la descripción (mínimo 20 letras)', email: 'el correo', venue: 'el lugar', city: 'la ciudad', time: 'la hora', 'fechas fuera de rango': 'las fechas',
           address: 'la dirección', horario: 'el horario', 'categoría': 'el tipo de local', instagram: 'el usuario de Instagram' };
         var bad = Object.keys(F).filter(function (k) { return m.indexOf(k) === 0; })[0];
+        track('publica_form_error', { campo: bad || (/demasiados/.test(m) ? 'limite' : 'otro'), origen: 'servidor', tipo: kind() });
         show(/demasiados/.test(m) ? 'Has enviado muchos hoy. Prueba mañana.'
           : bad ? 'Revisa ' + F[bad] + '.'
           : /no válid/.test(m) ? 'Revisa el formulario: ' + m + '.'
@@ -384,9 +416,16 @@ def _promo_page(events=(), t0=None):
     prices = "".join(card(*x) for x in PRICES)
     launch = ('<p class="launch">🚀 Oferta de lanzamiento: publicar y destacar es gratis hasta nueva fecha.</p>'
               if LAUNCH_FREE else "")
-    # En el formulario, las mismas opciones para un evento o un local (la primera, marcada)
-    plan_opts = "".join('<label class="opt"><input type="radio" name="plan" value="%s"%s> %s · %s al mes</label>'
-                        % (k, " checked" if i == 0 else "", html.escape(n), html.escape(p)) for i, (k, n, p, _) in enumerate(PRICES))
+    # En el formulario: durante la oferta de lanzamiento no se elige tarifa (se envía «local_basico», que sale
+    # destacado y no se cobra; con «?opcion=» desde las tarifas, la elegida); cuando acabe, vuelven las opciones.
+    if LAUNCH_FREE:
+        plan_block = ('<input type="hidden" name="plan" value="local_basico">'
+                      '<p class="free">🚀 Gratis por el lanzamiento: se publica y se destaca sin coste.'
+                      '<small>No te pedimos datos de pago. Si algún día hubiera que pagar, te escribimos antes y decides tú.</small></p>')
+    else:
+        plan_block = ('<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué quieres?</legend><div class="opts">%s</div></fieldset>'
+                      % "".join('<label class="opt"><input type="radio" name="plan" value="%s"%s> %s · %s al mes</label>'
+                                % (k, " checked" if i == 0 else "", html.escape(n), html.escape(p)) for i, (k, n, p, _) in enumerate(PRICES)))
     prov_opts = "".join('<option value="%s">%s</option>' % (c, html.escape(n))
                         for c, n, _ in sorted(PROVINCIAS, key=lambda x: norm(x[1])) if c.isdigit())
     cat_opts = "".join('<option value="%s">%s %s</option>' % (k, icon, html.escape(name))
@@ -395,7 +434,7 @@ def _promo_page(events=(), t0=None):
         " (los parques también salen en el filtro «Con niños»)."
     return _PROMO % dict(site=SITE_URL, analytics=static.BEACON, faq=faq_html, example=example, prices=prices, local_cats=local_cats,
                          launch=launch,
-                         plan_opts=plan_opts, prov_opts=prov_opts, cat_opts=cat_opts, today=t0,
+                         plan_block=plan_block, prov_opts=prov_opts, cat_opts=cat_opts, today=t0,
                          n_events=fmt_n(len(dated)), n_provs=len({e["province_code"] for e in dated}),
                          api=json.dumps(PROMO_API), key=json.dumps(PROMO_KEY),
                          jsonld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
