@@ -393,7 +393,8 @@ def event_jsonld(e, canonical, t0=None):
     return ld
 
 
-PLACE_TYPE = {"aventura": "SportsActivityLocation", "bienestar": "DaySpa", "experiencias": "TouristAttraction"}
+PLACE_TYPE = {"aventura": "SportsActivityLocation", "bienestar": "DaySpa", "experiencias": "TouristAttraction",
+              "escapadas": "LodgingBusiness"}
 
 
 def place_jsonld(e, canonical):

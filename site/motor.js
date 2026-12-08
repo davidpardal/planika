@@ -20,15 +20,15 @@
 
   // Duración estimada (min) por tipo de plan: solo para no encadenar dos que se pisan. Se enseña como «≈» y no se guarda.
   var DUR = { musica: 120, escena: 120, cine: 120, deporte: 120, charlas: 90, infantil: 75, expos: 75, gastro: 90, fiestas: 90,
-    navidad: 60, naturaleza: 120, otros: 90, ocio: 75, parques: 90, aventura: 150, bienestar: 120, experiencias: 120 };
+    navidad: 60, naturaleza: 120, otros: 90, ocio: 75, parques: 90, aventura: 150, bienestar: 120, experiencias: 120, escapadas: 120 };
   // Se pueden coger empezados y suelen estar abiertos un rato largo (como OPEN_CATS en app.js)
   var OPEN = { expos: 1, gastro: 1, fiestas: 1, navidad: 1, naturaleza: 1, otros: 1, parques: 1, ocio: 1, bienestar: 1, experiencias: 1, aventura: 1 };
   // Cuánto encaja cada tipo de plan según con quién vas (0: no se propone)
   var WHO = {
-    familia: { infantil: 10, parques: 10, navidad: 8, fiestas: 6, naturaleza: 6, ocio: 6, aventura: 5, gastro: 4, expos: 4, deporte: 4, cine: 3, escena: 3, musica: 2, charlas: 2, otros: 3, experiencias: 2, bienestar: 0 },
-    pareja: { escena: 10, musica: 10, experiencias: 10, bienestar: 10, gastro: 9, expos: 8, cine: 7, naturaleza: 7, navidad: 6, ocio: 6, aventura: 6, fiestas: 5, charlas: 4, deporte: 4, otros: 4, infantil: 0, parques: 0 },
-    amigos: { musica: 10, fiestas: 10, ocio: 10, deporte: 9, gastro: 9, aventura: 9, escena: 7, experiencias: 7, navidad: 6, cine: 5, expos: 4, bienestar: 4, charlas: 3, otros: 4, infantil: 0, parques: 0 },
-    solo: { expos: 10, charlas: 8, cine: 9, musica: 8, escena: 8, naturaleza: 8, deporte: 6, gastro: 5, navidad: 5, fiestas: 4, otros: 4, experiencias: 4, bienestar: 6, ocio: 3, aventura: 5, infantil: 0, parques: 0 }
+    familia: { infantil: 10, parques: 10, navidad: 8, fiestas: 6, naturaleza: 6, ocio: 6, aventura: 5, gastro: 4, expos: 4, deporte: 4, cine: 3, escena: 3, musica: 2, charlas: 2, otros: 3, experiencias: 2, bienestar: 0, escapadas: 0 },
+    pareja: { escena: 10, musica: 10, experiencias: 10, bienestar: 10, gastro: 9, expos: 8, cine: 7, naturaleza: 7, navidad: 6, ocio: 6, aventura: 6, fiestas: 5, charlas: 4, deporte: 4, otros: 4, infantil: 0, parques: 0, escapadas: 0 },
+    amigos: { musica: 10, fiestas: 10, ocio: 10, deporte: 9, gastro: 9, aventura: 9, escena: 7, experiencias: 7, navidad: 6, cine: 5, expos: 4, bienestar: 4, charlas: 3, otros: 4, infantil: 0, parques: 0, escapadas: 0 },
+    solo: { expos: 10, charlas: 8, cine: 9, musica: 8, escena: 8, naturaleza: 8, deporte: 6, gastro: 5, navidad: 5, fiestas: 4, otros: 4, experiencias: 4, bienestar: 6, ocio: 3, aventura: 5, infantil: 0, parques: 0, escapadas: 0 }
   };
   var PACE = { tranquilo: 2, normal: 3, intenso: 4 };
   // Para niños o familias, también en euskera, catalán, gallego e inglés (títulos, subtipo y público)
@@ -276,7 +276,7 @@
   // Tipos de plan parecidos: si no hay otro de la misma categoría, mejor uno de su grupo
   var GROUP = { musica: 'show', escena: 'show', cine: 'show', expos: 'cultura', charlas: 'cultura', infantil: 'peques', parques: 'peques',
     gastro: 'fiesta', fiestas: 'fiesta', navidad: 'fiesta', otros: 'fiesta', naturaleza: 'fuera', deporte: 'fuera', aventura: 'fuera',
-    ocio: 'relax', bienestar: 'relax', experiencias: 'relax' };
+    ocio: 'relax', bienestar: 'relax', experiencias: 'relax', escapadas: 'relax' };
   // Rehace un día con estos planes (los mismos, en el orden que encajen): los de hora fija a su hora, los sin hora en
   // los huecos; null si no caben todos sin pisarse. Es lo que se usa al cambiar uno: horarios, huecos y paseos nuevos.
   function schedule(day, list, o) {
