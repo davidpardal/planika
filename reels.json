@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-emisario-3b992c.mp4",
+   "poster": "destacado-emisario-3b992c.jpg",
+   "kind": "destacado",
+   "made": "2026-12-08",
+   "until": "2027-01-07",
+   "title": "Destacado: Emisario (Bilbao)",
+   "caption": "⭐ Plan destacado en Bilbao: Emisario\n\n🗓️ Abierto todo el año\n📍 Emisario · Bilbao\n💶 15 €/persona\n🙌 Organiza: @epikanabilbao\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Bilbao #PlanesBilbao #QueHacerEnBilbao #EscapeRoom",
+   "sub": "a1f5a39b3b992c",
+   "tag": "@epikanabilbao"
+  },
+  {
    "file": "reel-publica-tu-evento-gratis-lanzamiento.mp4",
    "poster": "reel-publica-tu-evento-gratis-lanzamiento.jpg",
    "title": "¿Organizas algo? Publícalo gratis (lanzamiento)",
