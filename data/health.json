@@ -524,7 +524,7 @@
    },
    {
     "date": "2026-12-09",
-    "count": 1178,
+    "count": 1184,
     "error": ""
    }
   ],
@@ -656,7 +656,7 @@
    },
    {
     "date": "2026-12-09",
-    "count": 355,
+    "count": 360,
     "error": ""
    }
   ],
@@ -3061,7 +3061,7 @@
    },
    {
     "date": "2026-12-09",
-    "count": 59,
+    "count": 60,
     "error": ""
    }
   ],
@@ -3220,7 +3220,7 @@
    },
    {
     "date": "2026-12-09",
-    "count": 14,
+    "count": 15,
     "error": ""
    }
   ],
@@ -3336,12 +3336,12 @@
    },
    {
     "date": "2026-12-09",
-    "count": 149,
+    "count": 148,
     "error": ""
    }
   ]
  },
- "updated_at": "2026-12-09T15:50",
+ "updated_at": "2026-12-09T19:04",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09",
   "Ajuntament de Barcelona: 712 eventos, un 86% menos que los últimos días (5221)",

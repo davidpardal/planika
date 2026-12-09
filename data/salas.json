@@ -178,6 +178,7 @@
 "08|la garriga|teatre de la garriga el patronat": {"checked": "2026-12-06", "ok": false},
 "08|manresa|pavello nou congost": {"checked": "2026-11-21", "ok": false},
 "08|sabadell|estadi de la nova creu alta": {"checked": "2026-11-21", "ok": false},
+"08|sant celoni|las ardenas airsoft y larp": {"checked": "2026-12-09", "ok": false},
 "08|sitges|biblioteca josep roig i raventos": {"checked": "2026-11-21", "lat": 41.241464, "lon": 1.810943, "nombre": "Biblioteca Josep Roig i Raventós", "ok": true, "osm": "node/1582818741", "q": "Biblioteca Josep Roig i Raventós", "tipo": "amenity=library"},
 "08|tiana|observatori astronomic de tiana": {"checked": "2026-11-21", "lat": 41.491684, "lon": 2.262171, "nombre": "Observatori astronòmic de Tiana", "ok": true, "osm": "way/283923847", "q": "Observatori Astronòmic de Tiana", "tipo": "building=civic"},
 "08|viladrau|viladrau": {"checked": "2026-11-21", "ok": false},
