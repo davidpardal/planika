@@ -29,6 +29,12 @@ cuentas y «Mis planes», con el mismo SQL que se aplicó. Las de «Publica tu e
   que eligen una opción de pago. El formulario del panel no crea cuentas (`create_user: false`) ni dice qué correos
   tienen acceso; una cuenta sin permiso se cierra al entrar y la sesión caduca a los 7 días. Se prueba con
   `node tests/js/sql_panel.mjs` y `python3 tests/js/e2e_panel.py`.
+- `contactos.sql`: pestaña «Contactos» del panel. La tabla `outreach_contacts` (a quién hemos escrito para que publique:
+  locales y ayuntamientos, por correo o por su formulario web; correos mandados, si respondió, rebotó o no le
+  interesa, y si hay una respuesta por contestar), cerrada a todos; se lee solo con `admin_outreach()`, que además
+  dice si ya ha enviado su plan por «Publica tu evento» (por su dirección o su dominio). Los datos no están en el
+  repositorio: se cargan desde fuera, sincronizando el Gmail de Planika y la hoja de contactos. Se prueba en
+  `node tests/js/sql_panel.mjs`.
 - `functions/panel-visitas/`: función de Supabase con las cifras de Google Analytics para la pestaña «Visitas» del
   panel. Comprueba el permiso con `is_admin` (se despliega con `verify_jwt = false`). Necesita dos secretos de Edge
   Functions: `GA_SERVICE_ACCOUNT` (la clave JSON de una cuenta de servicio de Google Cloud con la Google Analytics

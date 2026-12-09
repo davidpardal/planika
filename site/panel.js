@@ -8,6 +8,8 @@
  * - La sesión es propia de esta página (no toca «Mis planes») y caduca a los 7 días: después, código otra vez.
  * - Envíos de «Publica tu evento»: aprobar (se publica en la web en la hora siguiente; los 20 primeros y los que
  *   eligen destacado salen DESTACADOS), descartar, quitar de la web o devolver a pendiente.
+ * - Contactos de la campaña de captación (función admin_outreach, supabase/contactos.sql): a quién hemos escrito,
+ *   cuántos correos, quién ha respondido, quién no y quién ha acabado publicando.
  * - Quién publica (por correo), las cuentas registradas (las anónimas, solo en cifras) y las visitas de Google Analytics
  *   (función panel-visitas de Supabase, si está configurada).
  */
@@ -19,6 +21,7 @@
   var SELF = location.origin + location.pathname;
   var $ = function (id) { return document.getElementById(id); };
   var auth = load(LS), data = null, tab = 'envios', filter = 'pending', asking = null, visits = null;
+  var outreach = null, cfilter = 'todos', ckind = 'todos';
   var PLANES = { local_basico: 'Básico (9,95 €/mes)', local_plus: 'Plus (14,95 €/mes)', local_premium: 'Premium (50 €/mes)',
     destacado: 'Destacado (5 €, antiguo)', destacado_instagram: 'Destacado + Instagram (10 €, antiguo)',
     local_bienvenida: 'Bienvenida (15 días gratis, antiguo)', gratis: 'Publicar gratis (antiguo)', bono: 'Bono de 5 destacados (antiguo)' };
@@ -59,7 +62,7 @@
   function expired() { return !auth || !auth.since || Date.now() - auth.since > MAX_AGE; }
   function forget() {
     var t = auth && auth.at;
-    auth = null; save(LS, null); data = null; visits = null;
+    auth = null; save(LS, null); data = null; visits = null; outreach = null;
     if (t) http('POST', '/auth/v1/logout', {}, t).catch(function () { /* da igual */ });
   }
   function token() {
@@ -108,7 +111,7 @@
   $('pnOther').addEventListener('click', function () { save(LS_MAIL, null); $('pnLoginMsg').innerHTML = ''; showLogin(); });
   $('pnOut').addEventListener('click', function () { forget(); showLogin(); });
   $('pnRetry').addEventListener('click', function () { $('pnDenied').hidden = true; showLogin(); });
-  $('pnRefresh').addEventListener('click', function () { visits = null; refresh(); });
+  $('pnRefresh').addEventListener('click', function () { visits = null; outreach = null; refresh(); });
   // Vuelta desde el enlace del correo (#access_token=…): se entra igual que con el código
   function fromLink() {
     if (!/access_token=/.test(location.hash)) return Promise.resolve();
@@ -154,7 +157,7 @@
     $('pnTabs').querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
     var pend = data.submissions.filter(function (s) { return s.status === 'pending'; }).length;
     $('pnPend').hidden = !pend; $('pnPend').textContent = pend;
-    var html = tab === 'envios' ? renderEnvios() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
+    var html = tab === 'envios' ? renderEnvios() : tab === 'contactos' ? renderContactos() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
     $('pnView').innerHTML = html;
   }
 
@@ -227,7 +230,81 @@
       return;
     }
     if (ev.target.closest('[data-load-visits]')) { visits = null; loadVisits(); }
+    var cf = ev.target.closest('[data-cf]');
+    if (cf) { cfilter = cf.dataset.cf; render(); return; }
+    var ck = ev.target.closest('[data-ck]');
+    if (ck) { ckind = ck.dataset.ck; render(); return; }
+    if (ev.target.closest('[data-load-outreach]')) { outreach = null; loadOutreach(); }
   });
+
+  // ---- Contactos de la campaña (admin_outreach)
+  function loadOutreach() {
+    outreach = { loading: true }; render();
+    rpc('admin_outreach').then(function (d) { outreach = d; render(); }, function (e) {
+      if (e.status === 401) { auth = null; save(LS, null); showLogin(); return; }
+      outreach = { error: e.message }; render();
+    });
+  }
+  var CST = { publicado: '✅ Ha publicado', enviado: '📥 Ha enviado (pendiente)', respondio: '💬 Respondió', baja: '🚫 No le interesa',
+    rebote: '↩️ Rebotado', automatica: '🤖 Solo respuesta automática', sin_respuesta: '⏳ Sin respuesta' };
+  function cst(c) { return c.submission === 'approved' ? 'publicado' : c.submission ? 'enviado' : c.status; }
+  function replied(c) { return !!c.submission || c.status === 'respondio' || c.status === 'baja'; }
+  var CF = [['todos', 'Todos', function () { return true; }], ['respondieron', 'Respondieron', replied],
+    ['contestar', 'Por contestar', function (c) { return c.pending_reply && !c.submission; }],
+    ['publicaron', 'Han publicado', function (c) { return !!c.submission; }],
+    ['no', 'No han respondido', function (c) { return !replied(c); }],
+    ['baja', 'No les interesa', function (c) { return c.status === 'baja' && !c.submission; }],
+    ['rebote', 'Rebotados', function (c) { return c.status === 'rebote' && !replied(c); }]];
+  function pct(a, b) { return b ? Math.round((a / b) * 100) + ' %' : '—'; }
+  function renderContactos() {
+    if (!outreach) { setTimeout(loadOutreach, 0); return '<div class="pn-box pn-empty">Cargando contactos…</div>'; }
+    if (outreach.loading) return '<div class="pn-box pn-empty">Cargando contactos…</div>';
+    if (outreach.error) return '<div class="pn-msg err">No se han podido cargar los contactos: ' + esc(outreach.error) + '</div><button type="button" class="btn" data-load-outreach>Reintentar</button>';
+    var all = outreach.contacts || [];
+    if (!all.length) return '<div class="pn-box pn-empty">Todavía no hay contactos sincronizados.</div>';
+    var cs = all.filter(function (c) { return ckind === 'todos' || c.kind === ckind; });
+    var n = cs.length, mails = 0, firsts = 0, rep = 0, pub = 0, pend = 0, baja = 0, sin = 0, auto = 0, reb = 0, form = 0;
+    cs.forEach(function (c) {
+      mails += c.emails_sent | 0; if (c.channel === 'email') firsts++; else form++;
+      if (replied(c)) { rep++; if (c.submission) pub++; else if (c.status === 'baja') baja++; if (c.pending_reply && !c.submission) pend++; }
+      else if (c.status === 'automatica') auto++; else if (c.status === 'rebote') reb++; else sin++;
+    });
+    var kpi = function (v, t, sub) { return '<div class="pn-kpi"><b>' + v + '</b><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
+    var kinds = [['todos', 'Todos'], ['local', 'Locales'], ['ayuntamiento', 'Ayuntamientos']].map(function (x) {
+      var k = all.filter(function (c) { return x[0] === 'todos' || c.kind === x[0]; }).length;
+      return '<button type="button" data-ck="' + x[0] + '"' + (ckind === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + k + ')</button>';
+    }).join('');
+    var f = CF.filter(function (x) { return x[0] === cfilter; })[0] || CF[0];
+    var filt = CF.map(function (x) {
+      return '<button type="button" data-cf="' + x[0] + '"' + (cfilter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + cs.filter(x[2]).length + ')</button>';
+    }).join('');
+    var list = cs.filter(f[2]);
+    return '<div class="pn-filter">' + kinds + '</div>' +
+      '<div class="pn-kpis">' +
+      kpi(n, 'contactos hechos', firsts + ' por correo · ' + form + ' por formulario') +
+      kpi(mails, 'correos mandados', firsts + ' primeros · ' + (mails - firsts) + ' de seguimiento') +
+      kpi(rep, 'han respondido', pct(rep, n) + ' de los contactos') +
+      kpi(n - rep, 'no han respondido', sin + ' sin nada · ' + auto + ' automática · ' + reb + ' rebotados') +
+      kpi(pub, 'han enviado su plan', rep ? pct(pub, rep) + ' de los que respondieron' : '') +
+      kpi(pend, 'por contestar') + kpi(baja, 'no les interesa') + '</div>' +
+      '<div class="pn-filter">' + filt + '</div>' +
+      (list.length ? '<div class="pn-scroll"><table class="pn-table"><thead><tr><th>Contacto</th><th class="pn-nw">Canal</th><th class="pn-nw">Primer contacto</th><th class="pn-nw">Correos</th><th>Estado</th><th class="pn-nw">Última respuesta</th></tr></thead><tbody>' +
+        list.map(function (c) {
+          var where = [c.city, c.province && c.province !== c.city ? c.province : ''].filter(Boolean).map(esc).join(', ');
+          var st = cst(c);
+          return '<tr><td class="pn-c" data-l="Contacto">' + esc(c.name) + (c.tipo ? ' <small>· ' + esc(c.tipo) + '</small>' : '') +
+            (where ? '<span class="pn-small">📍 ' + where + '</span>' : '') +
+            '<span class="pn-small">' + (c.emails || []).map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(' · ') + '</span></td>' +
+            '<td class="pn-nw" data-l="Canal">' + (c.channel === 'email' ? '✉️ Correo' : '📝 Formulario') + '</td>' +
+            '<td class="pn-nw" data-l="Primer contacto">' + esc(when(c.first_at)) + '</td>' +
+            '<td class="pn-nw" data-l="Correos">' + (c.emails_sent | 0) + '</td>' +
+            '<td data-l="Estado"><span class="pn-badge">' + CST[st] + '</span>' + (c.pending_reply && !c.submission ? ' <span class="pn-feat">Por contestar</span>' : '') +
+            (c.note ? '<span class="pn-small">' + esc(c.note) + '</span>' : '') + '</td>' +
+            '<td class="pn-nw" data-l="Última respuesta">' + esc(when(c.last_reply_at)) + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '<div class="pn-box pn-empty">No hay contactos aquí.</div>') +
+      '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(outreach.synced_at)) +
+      '. «Ha publicado» sale de los envíos de «Publica tu evento». Los formularios web solo cuentan si han dejado rastro (acuse o respuesta).</p>';
+  }
 
   // ---- Quién publica (por correo)
   function renderOrgs() {

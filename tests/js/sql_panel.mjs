@@ -157,4 +157,35 @@ const left = (await db.query(`select data->>'title' t, email from public.event_s
 assert.deepEqual(left, [{ t: 'Aprobado futuro', email: '' }, { t: 'Local aprobado', email: '' }]);
 assert.equal((await db.query(`select count(*)::int n from public.event_submissions where created_at > now() - interval '1 day' and email <> ''`)).rows[0].n, 22);
 console.log('✓ retención: a los 6 meses se borra, salvo lo publicado, que se queda sin el correo');
+// 6. Contactos de la campaña (supabase/contactos.sql): cerrados a todos menos a administración; «ha publicado» se
+//    calcula con los envíos (por dirección exacta o por dominio, nunca por un dominio de correo gratuito)
+const contactosSql = readFileSync(join(SB, 'contactos.sql'), 'utf8');
+assert.ok(!/@[a-z0-9-]+\.[a-z]/i.test(contactosSql.replace(/^--.*$/gm, '')), 'contactos.sql no lleva correos');
+await db.exec(contactosSql);
+await db.exec(`insert into public.outreach_contacts (key, name, kind, emails, channel, first_at, emails_sent, status, pending_reply) values
+  ('bar.org', 'Bar Uno', 'local', array['info@bar.org'], 'email', now() - interval '2 days', 2, 'respondio', true),
+  ('sala@gmail.com', 'Sala Dos', 'local', array['sala@gmail.com'], 'formulario', now() - interval '1 day', 1, 'respondio', false),
+  ('otra@gmail.com', 'Otra', 'local', array['otra@gmail.com'], 'email', now() - interval '3 days', 1, 'sin_respuesta', false),
+  ('vitoria.eus', 'Ayuntamiento de Vitoria', 'ayuntamiento', array['cultura@vitoria.eus'], 'email', now(), 1, 'rebote', false)`);
+await db.exec(`insert into public.event_submissions (email, plan, status, data) values
+  ('reservas@bar.org', 'local_basico', 'approved', '{"title":"Bar Uno"}'),
+  ('sala@gmail.com', 'local_basico', 'pending', '{"title":"Sala Dos"}'),
+  ('alguien@gmail.com', 'local_basico', 'approved', '{"title":"Otro de gmail"}')`);
+await fails('anon', 'select * from public.outreach_contacts', /permission denied/, 'la tabla está cerrada (anónimo)');
+await fails('otro', 'select * from public.outreach_contacts', /permission denied/, 'la tabla está cerrada (cuenta normal)');
+await fails('anon', 'select public.admin_outreach()', /permission denied/, 'admin_outreach no es para anónimos');
+await fails('otro', 'select public.admin_outreach()', /solo para administración/, 'admin_outreach solo para administración');
+await fails('sinConfirmar', 'select public.admin_outreach()', /solo para administración/, 'ni con el correo sin confirmar');
+const out = (await as('admin', 'select public.admin_outreach() as o'))[0].o;
+const byKey = Object.fromEntries(out.contacts.map((c) => [c.key, c]));
+assert.equal(out.contacts.length, 4);
+assert.equal(out.contacts[0].key, 'vitoria.eus', 'lo más reciente primero');
+assert.equal(byKey['bar.org'].submission, 'approved', 'publicó desde otra dirección de su dominio');
+assert.equal(byKey['sala@gmail.com'].submission, 'pending', 'envío pendiente desde su dirección de gmail');
+assert.equal(byKey['otra@gmail.com'].submission, null, 'otro correo de gmail no cuenta como suyo');
+assert.equal(byKey['bar.org'].emails_sent, 2);
+assert.ok(out.synced_at, 'fecha de la última sincronización');
+await fails('admin', `insert into public.outreach_contacts (key, name, channel, first_at, status) values ('x.org', 'X', 'email', now(), 'otro')`, /permission denied|violates check/, 'ni la administración escribe desde la web');
+await db.exec(`delete from public.event_submissions where email in ('reservas@bar.org', 'sala@gmail.com', 'alguien@gmail.com')`);
+console.log('✓ contactos: solo administración; «ha publicado» por dirección o dominio, sin mezclar correos gratuitos');
 console.log('SQL panel OK');

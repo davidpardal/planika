@@ -53,6 +53,18 @@ class TestPanelEstatico(unittest.TestCase):
         self.assertIn("create_user: false", js, "el panel no crea cuentas")
         self.assertNotRegex(js, r"create_user: true")
 
+    def test_contacts_are_private_and_without_emails_in_the_repo(self):
+        """Pestaña «Contactos»: los datos se cargan en Supabase desde fuera; aquí solo el esquema, cerrado a todos."""
+        for f in (("supabase", "contactos.sql"), ("supabase", "migrations", "20261209090000_panel_contactos.sql")):
+            sql = read(*f)
+            self.assertNotRegex(re.sub(r"^--.*$", "", sql, flags=re.M), r"[\w.+-]+@[\w-]+\.[a-z]{2,}", "sin correos: el repositorio es público")
+            self.assertIn("enable row level security", sql)
+            self.assertIn("revoke all on public.outreach_contacts from anon, authenticated", sql)
+            self.assertIn("perform public._admin_only()", sql)
+        self.assertIn("rpc('admin_outreach')", read("site", "panel.js"))
+        self.assertIn('data-tab="contactos"', read("site", "panel.html"))
+        self.assertIn("contactos.sql", read("tests", "js", "sql_panel.mjs"))
+
     def test_function_has_no_secrets(self):
         d = os.path.join(ROOT, "supabase", "functions", "panel-visitas")
         for fn in os.listdir(d):
