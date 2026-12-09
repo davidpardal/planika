@@ -5,7 +5,7 @@ si alguna sale.
 Cubre: privacidad (antes de entrar no se ve nada; el formulario no crea cuentas ni dice qué correos tienen acceso; una
 cuenta sin permiso se cierra al momento; la sesión caduca a los 7 días), entrar con código, aprobar (DESTACADO de lanzamiento y por pago), descartar, quitar de la
 web, volver a pendiente, la regla de los 20 primeros, texto de los envíos sin HTML ni enlaces javascript:, «Quién
-publica», «Cuentas», «Visitas» (sin conectar y con datos), sesión que sobrevive a recargar y que se renueva sola, y el
+publica», «Contactos», «Cuentas», «Visitas» (sin conectar y con datos), sesión que sobrevive a recargar y que se renueva sola, y el
 diseño en móvil sin desbordes.
 
 Uso: pip install playwright && python3 tests/js/e2e_panel.py [carpeta_capturas]
@@ -76,7 +76,23 @@ def main():
         {"email": "bar@example.org", "plan": "gratis", "data": ev("Bar del Casco", kind="lugar", category="ocio", horario="L-D 18-02")},
     ]
     # La cuenta de administración y una cuenta normal de «Mis planes» ya existen; el panel no crea cuentas
-    call("/__seed", {"submissions": pend + old, "admins": [ADMIN.upper()], "ga": None,
+    # Contactos de la campaña (pestaña «Contactos»)
+    oc = [
+        {"key": "salabar@gmail.com", "name": "Sala Bar", "kind": "local", "tipo": "Bar", "city": "Bilbao", "province": "Bizkaia", "emails": ["salabar@gmail.com"],
+         "channel": "formulario", "first_at": "2026-12-08T09:00:00Z", "emails_sent": 0, "last_reply_at": "2026-12-08T10:00:00Z", "status": "respondio",
+         "pending_reply": True, "note": "Respondió: ¿Cómo funciona?"},
+        {"key": "comedia@example.org", "name": "Teatro Comedia", "kind": "local", "emails": ["comedia@example.org"], "channel": "email",
+         "first_at": "2026-12-07T09:00:00Z", "emails_sent": 2, "status": "respondio", "pending_reply": False},
+        {"key": "vitoria.example", "name": "Ayuntamiento de Vitoria", "kind": "ayuntamiento", "emails": ["cultura@vitoria.example"], "channel": "email",
+         "first_at": "2026-12-07T08:00:00Z", "emails_sent": 1, "status": "sin_respuesta", "pending_reply": False},
+        {"key": "rebote.example", "name": "Escape Rebote", "kind": "local", "emails": ["info@rebote.example"], "channel": "email",
+         "first_at": "2026-12-07T07:00:00Z", "emails_sent": 1, "status": "rebote", "pending_reply": False, "note": "Rebote: dominio no encontrado"},
+        {"key": "nointeresa.example", "name": "No Interesa", "kind": "local", "emails": ["hola@nointeresa.example"], "channel": "email",
+         "first_at": "2026-12-07T06:00:00Z", "emails_sent": 1, "status": "baja", "pending_reply": False, "note": '<img src=x onerror="window.__xss=9">No, gracias'},
+        {"key": "auto.example", "name": "Solo Auto", "kind": "local", "emails": ["no-reply@auto.example"], "channel": "formulario",
+         "first_at": "2026-12-07T05:00:00Z", "emails_sent": 0, "status": "automatica", "pending_reply": False},
+    ]
+    call("/__seed", {"submissions": pend + old, "admins": [ADMIN.upper()], "ga": None, "outreach": oc,
                      "users": [{"email": ADMIN, "confirmed": True}, {"email": "otra@ejemplo.org", "confirmed": True}]})
     # Una cuenta anónima (copia en la nube sin correo): solo debe salir en cifras
     call("/auth/v1/signup", {})
@@ -238,8 +254,26 @@ def main():
             check("/t/navidad.html" in pg.inner_text("#pnView") and "Vitoria-Gasteiz" in pg.inner_text("#pnView"), "páginas y ciudades")
             pg.screenshot(path=os.path.join(OUT, "panel-7-visitas.png"), full_page=True)
 
+            # ---- 9b. Contactos: cifras, filtros, «ha publicado» por los envíos y texto sin HTML
+            pg.click('[data-tab="contactos"]'); pg.wait_for_selector(".pn-table")
+            kp = pg.eval_on_selector_all(".pn-kpi b", "els => els.map(e => e.textContent)")
+            check(kp == ["6", "5", "3", "3", "1", "1", "1"], "contactos: hechos, correos, respondieron, no, publicaron, por contestar, bajas (%s)" % kp)
+            txt = pg.inner_text("#pnView")
+            check("4 por correo · 2 por formulario" in txt and "4 primeros · 1 de seguimiento" in txt, "contactos: correo/formulario y primeros/seguimiento")
+            check("Ha enviado (pendiente)" in txt or "Ha publicado" in txt, "contactos: «ha publicado» sale de sus envíos")
+            check(pg.evaluate("() => window.__xss") is None and pg.locator("#pnView img[src=x]").count() == 0, "contactos: la nota se muestra como texto")
+            pg.click('[data-cf="contestar"]'); pg.wait_for_timeout(100)
+            rows = pg.eval_on_selector_all(".pn-table tbody tr", "els => els.map(e => e.innerText)")
+            check(len(rows) == 1 and "Sala Bar" in rows[0] and "Por contestar" in rows[0], "contactos: filtro «por contestar» (%d)" % len(rows))
+            pg.click('[data-cf="no"]'); pg.wait_for_timeout(100)
+            check(pg.locator(".pn-table tbody tr").count() == 3, "contactos: no han respondido (nada, automática, rebote)")
+            pg.click('[data-ck="ayuntamiento"]'); pg.wait_for_timeout(100)
+            check(pg.eval_on_selector_all(".pn-kpi b", "els => els[0].textContent") == "1", "contactos: solo ayuntamientos")
+            pg.screenshot(path=os.path.join(OUT, "panel-7b-contactos.png"), full_page=True)
+            pg.click('[data-ck="todos"]'); pg.click('[data-cf="todos"]')
+
             # ---- 10. Diseño en móvil: nada se sale de la pantalla
-            for t in ("envios", "orgs", "cuentas", "visitas"):
+            for t in ("envios", "contactos", "orgs", "cuentas", "visitas"):
                 pg.click('[data-tab="%s"]' % t)
                 pg.wait_for_timeout(150)
                 over = pg.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")

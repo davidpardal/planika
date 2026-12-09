@@ -35,6 +35,7 @@ body.pn-body{background:var(--cream,#fff8ec)}
 .pn-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
 .pn-kpi{background:var(--white);border:var(--b2);border-radius:var(--r-in);padding:10px 12px}
 .pn-kpi b{display:block;font-size:26px;letter-spacing:-.02em}.pn-kpi span{font-size:13px;font-weight:700;color:#5b556d}
+.pn-kpi small{display:block;font-size:12px;font-weight:600;color:#5b556d;margin-top:3px}
 .pn-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--white);border:var(--b2);border-radius:var(--r-in);overflow:hidden}
 .pn-table th,.pn-table td{padding:7px 8px;border-bottom:1px solid #e8e3d6;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .pn-table th{background:#fff3c4;font-size:12.5px}
@@ -47,12 +48,16 @@ body.pn-body{background:var(--cream,#fff8ec)}
   .pn-table td::before{content:attr(data-l);font-weight:800;color:#5b556d;text-align:left;flex:0 0 auto}
   .pn-table td:first-child{font-weight:800;text-align:left}
   .pn-table td:first-child::before{content:none}
+  .pn-table td.pn-c{display:block}
 }
 .pn-empty{padding:18px;text-align:center;font-weight:700;color:#5b556d}
 .pn-msg{padding:10px 12px;border-radius:var(--r-in);font-weight:800;margin:10px 0}
 .pn-msg.err{background:#ffe3ee;border:2px solid #ff3d81}.pn-msg.ok{background:#e3faf6;border:2px solid #1fa99b}
 .pn-chart{width:100%;height:auto;display:block;margin:4px 0 14px}
 .pn-list{margin:0;padding-left:18px;font-size:14px}.pn-list li{margin:3px 0;overflow-wrap:anywhere}
+.pn-small{display:block;font-size:12.5px;font-weight:600;color:#5b556d;overflow-wrap:anywhere}
+.pn-nw{white-space:nowrap}
+.pn-badge{display:inline-block;white-space:nowrap;font-weight:800;font-size:12.5px}
 .pn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 #pnToast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;max-width:92vw;z-index:50;font-size:14px}
 </style>
@@ -84,6 +89,7 @@ body.pn-body{background:var(--cream,#fff8ec)}
 
   <nav class="pn-tabs" id="pnTabs" hidden>
     <button type="button" data-tab="envios" class="on">📥 Envíos <span class="pn-n" id="pnPend" hidden></span></button>
+    <button type="button" data-tab="contactos">📣 Contactos</button>
     <button type="button" data-tab="orgs">👤 Quién publica</button>
     <button type="button" data-tab="cuentas">🔑 Cuentas</button>
     <button type="button" data-tab="visitas">📈 Visitas</button>

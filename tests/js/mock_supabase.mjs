@@ -7,8 +7,8 @@ import { randomUUID } from 'node:crypto';
 
 export function createMock(opts = {}) {
   const S = { users: {}, tokens: {}, refresh: {}, plans: {}, versions: {}, favs: {}, prefs: {}, mail: {}, calls: [], anonymous: opts.anonymous !== false, failNext: 0, reject: [],
-    submissions: [], admins: [], ga: null };
-  // submissions/admins/ga se rellenan con POST /__seed; ga = null es «Analytics sin conectar»
+    submissions: [], admins: [], ga: null, outreach: [] };
+  // submissions/admins/ga/outreach se rellenan con POST /__seed; ga = null es «Analytics sin conectar»
   // reject: respuestas de error para las próximas llamadas a user_plan_save, p. ej. [[422, 'plan no válido']]
   const now = () => new Date().toISOString();
   function session(u) {
@@ -75,6 +75,15 @@ export function createMock(opts = {}) {
         launch_left: Math.max(0, LAUNCH - approvedCount()), now: now(),
       };
     },
+    admin_outreach(uid) {  // supabase/contactos.sql: «ha publicado» por dirección exacta o por dominio (no en correos gratuitos)
+      adminOnly(uid);
+      const sub = (c) => {
+        const m = S.submissions.filter((x) => x.status !== 'discarded' && x.email && (c.emails.includes(x.email.toLowerCase()) || (!c.key.includes('@') && x.email.toLowerCase().split('@')[1] === c.key)));
+        return m.length ? (m.some((x) => x.status === 'approved') ? 'approved' : m[0].status) : null;
+      };
+      return { contacts: [...S.outreach].sort((a, b) => (a.first_at < b.first_at ? 1 : -1)).map((c) => Object.assign({}, c, { submission: sub(c) })),
+        synced_at: S.outreach.length ? now() : null, now: now() };
+    },
     admin_decide(uid, a) {
       adminOnly(uid);
       if (!['pending', 'approved', 'discarded'].includes(a.p_status)) throw [400, 'estado no válido'];
@@ -108,6 +117,7 @@ export function createMock(opts = {}) {
         if (body.admins) S.admins = body.admins.map((e) => e.toLowerCase());
         (body.users || []).forEach((u) => { const id = randomUUID(); S.users[id] = { id, email: u.email, unconfirmed: !u.confirmed }; });
         if ('ga' in body) S.ga = body.ga;
+        if (body.outreach) S.outreach = body.outreach;
         return send(200, { ok: true });
       }
       if (url.pathname === '/__subs') return send(200, S.submissions);  // solo pruebas: estado de los envíos
