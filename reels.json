@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-las-ardenas-airsoft-y-larp-0aee71.mp4",
+   "poster": "destacado-las-ardenas-airsoft-y-larp-0aee71.jpg",
+   "kind": "destacado",
+   "made": "2026-12-09",
+   "until": "2027-01-08",
+   "title": "Destacado: Las Ardenas airsoft y Larp (Sant Celoni)",
+   "caption": "⭐ Plan destacado en Sant Celoni: Las Ardenas airsoft y Larp\n\n🗓️ Abierto todo el año\n📍 Las Ardenas airsoft y Larp · Sant Celoni\n💶 entre 15 a 20e\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #SantCeloni #PlanesSantCeloni #QueHacerEnSantCeloni #EscapeRoom",
+   "sub": "307841a40aee71",
+   "tag": ""
+  },
+  {
    "file": "destacado-bodegas-lozano-19ee7f.mp4",
    "poster": "destacado-bodegas-lozano-19ee7f.jpg",
    "kind": "destacado",
