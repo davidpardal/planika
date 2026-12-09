@@ -2,6 +2,39 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-bodegas-lozano-19ee7f.mp4",
+   "poster": "destacado-bodegas-lozano-19ee7f.jpg",
+   "kind": "destacado",
+   "made": "2026-12-09",
+   "until": "2027-01-08",
+   "title": "Destacado: Bodegas Lozano (Leza)",
+   "caption": "⭐ Plan destacado en Leza: Bodegas Lozano\n\n🗓️ Abierto todo el año\n📍 BODEGAS LOZANO · Leza\n💶 desde 23 €\n🙌 Organiza: @bodegaslozano\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Leza #PlanesLeza #QueHacerEnLeza #Enoturismo",
+   "sub": "e6b3103b19ee7f",
+   "tag": "@bodegaslozano"
+  },
+  {
+   "file": "destacado-party-park-salamanca-33e93d.mp4",
+   "poster": "destacado-party-park-salamanca-33e93d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-09",
+   "until": "2027-01-08",
+   "title": "Destacado: Party Park Salamanca",
+   "caption": "⭐ Plan destacado en Salamanca: Party Park Salamanca\n\n🗓️ Abierto todo el año\n📍 Party Park Salamanca · Salamanca\n🙌 Organiza: @partyparksalamanca\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Salamanca #PlanesSalamanca #QueHacerEnSalamanca #PlanesConNiños",
+   "sub": "bb772f8e33e93d",
+   "tag": "@partyparksalamanca"
+  },
+  {
+   "file": "destacado-flipopark-744d54.mp4",
+   "poster": "destacado-flipopark-744d54.jpg",
+   "kind": "destacado",
+   "made": "2026-12-09",
+   "until": "2027-01-08",
+   "title": "Destacado: FlipoPark (Pontevedra)",
+   "caption": "⭐ Plan destacado en Pontevedra: FlipoPark\n\n🗓️ Abierto todo el año\n📍 FlipoPark · Pontevedra\n💶 Desde 4 €/h\n🙌 Organiza: @flipo_park\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Pontevedra #PlanesPontevedra #QueHacerEnPontevedra #PlanesConNiños",
+   "sub": "5d9cd8dc744d54",
+   "tag": "@flipo_park"
+  },
+  {
    "file": "destacado-emisario-3b992c.mp4",
    "poster": "destacado-emisario-3b992c.jpg",
    "kind": "destacado",
