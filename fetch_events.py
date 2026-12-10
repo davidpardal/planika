@@ -125,7 +125,8 @@ def _fill(keep, lose, keys=None):
 _TITLE_STOP = set("""entradas entrada sala en de del la el los las y con a al por para gira tour concierto
     presenta presentacion fin nuevo nueva show ciclo zikloa cicle vol enero febrero marzo abril mayo junio julio agosto septiembre
     octubre noviembre diciembre""".split())
-_FILL = ("lat", "lon", "image", "description", "tickets_url", "price", "time", "address", "url")
+_FILL = ("lat", "lon", "image", "description", "tickets_url", "price", "time", "address", "url",
+         "featured", "instagram")
 
 
 def _title_words(e):

@@ -43,6 +43,18 @@ class DedupeTest(unittest.TestCase):
         self.assertEqual(e["url"], "https://a.example/kalakan")
         self.assertEqual((e["time"], e["image"]), ("19:00", "https://b.example/k.jpg"))
 
+    def test_featured_survives_dedupe(self):
+        a = ev("Agenda", "El Capitán Elefante + Silicone Head", venue="Azkena", time="21:00",
+               price="18 €", tickets_url="https://tickets.example/elefante", image="https://a.example/e.jpg")
+        b = ev("Organizadores", "El Capitán Elefante + Silicone Head", venue="Azkena Bilbo", time="21:00",
+               url="https://azkena.example/elefante")
+        b["featured"] = True
+        b["instagram"] = "azkenabilbao"
+        out, joined, apart = fe.dedupe([a, b])
+        self.assertEqual((len(out), joined, apart), (1, 1, 0))
+        self.assertTrue(out[0]["featured"])
+        self.assertEqual(out[0]["instagram"], "azkenabilbao")
+
     def test_same_title_other_town_or_venue_is_another_plan(self):
         a = ev("Agenda A", "Cuentacuentos", venue="Biblioteca de Deusto")
         b = ev("Agenda A", "Cuentacuentos", venue="Biblioteca de Otxarkoaga")       # otra sala, misma fuente
