@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-mundi-golf-altea-6d267f.mp4",
+   "poster": "destacado-mundi-golf-altea-6d267f.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2027-01-09",
+   "title": "Destacado: Mundi Golf Altea",
+   "caption": "⭐ Plan destacado en Altea: Mundi Golf Altea\n\n🗓️ Abierto todo el año\n📍 Mundi Golf Altea · Altea\n🙌 Organiza: @mundigolf_altea\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Altea #PlanesAltea #QueHacerEnAltea",
+   "sub": "aa4006eb6d267f",
+   "tag": "@mundigolf_altea"
+  },
+  {
    "file": "destacado-las-ardenas-airsoft-y-larp-0aee71.mp4",
    "poster": "destacado-las-ardenas-airsoft-y-larp-0aee71.jpg",
    "kind": "destacado",
