@@ -133,7 +133,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 1448,
+    "count": 1470,
     "error": ""
    }
   ],
@@ -270,7 +270,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 687,
+    "count": 5343,
     "error": ""
    }
   ],
@@ -407,8 +407,8 @@
    },
    {
     "date": "2026-12-10",
-    "count": 3169,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi"
+    "count": 3383,
+    "error": ""
    }
   ],
   "catalunya": [
@@ -544,7 +544,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 1180,
+    "count": 1226,
     "error": ""
    }
   ],
@@ -681,7 +681,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 350,
+    "count": 352,
     "error": ""
    }
   ],
@@ -1366,7 +1366,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 38,
+    "count": 39,
     "error": ""
    }
   ],
@@ -2210,7 +2210,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 294,
+    "count": 295,
     "error": ""
    }
   ],
@@ -2342,7 +2342,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 988,
+    "count": 1001,
     "error": ""
    }
   ],
@@ -2606,7 +2606,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 174,
+    "count": 190,
     "error": ""
    }
   ],
@@ -3074,7 +3074,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 14,
+    "count": 15,
     "error": ""
    }
   ],
@@ -3181,7 +3181,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 60,
+    "count": 61,
     "error": ""
    }
   ],
@@ -3350,7 +3350,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 16,
+    "count": 22,
     "error": ""
    }
   ],
@@ -3422,7 +3422,7 @@
    },
    {
     "date": "2026-12-10",
-    "count": 523,
+    "count": 528,
     "error": ""
    }
   ],
@@ -3481,17 +3481,28 @@
    },
    {
     "date": "2026-12-10",
-    "count": 143,
+    "count": 154,
+    "error": ""
+   }
+  ],
+  "gijon": [
+   {
+    "date": "2026-12-10",
+    "count": 281,
+    "error": ""
+   }
+  ],
+  "vigo": [
+   {
+    "date": "2026-12-10",
+    "count": 11,
     "error": ""
    }
   ]
  },
- "updated_at": "2026-12-10T06:28",
+ "updated_at": "2026-12-10T19:55",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09",
-  "Ajuntament de Barcelona: 687 eventos, un 87% menos que los últimos días (5221)",
-  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09",
-  "OpenAgenda Toulouse: 14 eventos, un 65% menos que los últimos días (40)",
-  "Open Data Euskadi: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-10",
+  "OpenAgenda Toulouse: 14 eventos, un 65% menos que los últimos días (40)"
  ]
 }
