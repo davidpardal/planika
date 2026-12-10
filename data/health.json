@@ -130,6 +130,11 @@
     "date": "2026-12-09",
     "count": 1460,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 1448,
+    "error": ""
    }
   ],
   "barcelona": [
@@ -261,6 +266,11 @@
    {
     "date": "2026-12-09",
     "count": 712,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 687,
     "error": ""
    }
   ],
@@ -394,6 +404,11 @@
     "date": "2026-12-09",
     "count": 3343,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 3169,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi"
    }
   ],
   "catalunya": [
@@ -525,6 +540,11 @@
    {
     "date": "2026-12-09",
     "count": 1184,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 1180,
     "error": ""
    }
   ],
@@ -658,6 +678,11 @@
     "date": "2026-12-09",
     "count": 360,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 350,
+    "error": ""
    }
   ],
   "gva": [
@@ -790,6 +815,11 @@
     "date": "2026-12-09",
     "count": 68,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 66,
+    "error": ""
    }
   ],
   "malaga": [
@@ -920,6 +950,11 @@
    },
    {
     "date": "2026-12-09",
+    "count": 16,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
     "count": 16,
     "error": ""
    }
@@ -1054,6 +1089,11 @@
     "date": "2026-12-09",
     "count": 21,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 20,
+    "error": ""
    }
   ],
   "galicia": [
@@ -1186,6 +1226,11 @@
     "date": "2026-12-09",
     "count": 114,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 117,
+    "error": ""
    }
   ],
   "cartagena": [
@@ -1317,6 +1362,11 @@
    {
     "date": "2026-12-09",
     "count": 39,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 38,
     "error": ""
    }
   ],
@@ -1487,6 +1537,11 @@
     "date": "2026-12-09",
     "count": 2,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 26,
+    "error": ""
    }
   ],
   "sportsdb": [
@@ -1617,6 +1672,11 @@
    },
    {
     "date": "2026-12-09",
+    "count": 22,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
     "count": 22,
     "error": ""
    }
@@ -1751,6 +1811,11 @@
     "date": "2026-12-09",
     "count": 0,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 0,
+    "error": ""
    }
   ],
   "curated": [
@@ -1876,6 +1941,11 @@
    },
    {
     "date": "2026-12-09",
+    "count": 173,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
     "count": 173,
     "error": ""
    }
@@ -2005,6 +2075,11 @@
     "date": "2026-12-09",
     "count": 533,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 528,
+    "error": ""
    }
   ],
   "diba": [
@@ -2131,6 +2206,11 @@
    {
     "date": "2026-12-09",
     "count": 296,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 294,
     "error": ""
    }
   ],
@@ -2259,6 +2339,11 @@
     "date": "2026-12-09",
     "count": 997,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 988,
+    "error": ""
    }
   ],
   "murcia": [
@@ -2384,6 +2469,11 @@
    },
    {
     "date": "2026-12-09",
+    "count": 50,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
     "count": 50,
     "error": ""
    }
@@ -2513,6 +2603,11 @@
     "date": "2026-12-09",
     "count": 182,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 174,
+    "error": ""
    }
   ],
   "vitoria": [
@@ -2629,6 +2724,11 @@
    {
     "date": "2026-12-09",
     "count": 7,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 8,
     "error": ""
    }
   ],
@@ -2747,6 +2847,11 @@
     "date": "2026-12-09",
     "count": 281,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 280,
+    "error": ""
    }
   ],
   "destacados": [
@@ -2859,6 +2964,11 @@
     "date": "2026-12-09",
     "count": 27,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 27,
+    "error": ""
    }
   ],
   "tribe": [
@@ -2959,6 +3069,11 @@
    },
    {
     "date": "2026-12-09",
+    "count": 14,
+    "error": ""
+   },
+   {
+    "date": "2026-12-10",
     "count": 14,
     "error": ""
    }
@@ -3063,6 +3178,11 @@
     "date": "2026-12-09",
     "count": 60,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 60,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -3150,6 +3270,11 @@
     "date": "2026-12-09",
     "count": 56,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 55,
+    "error": ""
    }
   ],
   "organizadores": [
@@ -3222,6 +3347,11 @@
     "date": "2026-12-09",
     "count": 15,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 16,
+    "error": ""
    }
   ],
   "aaiicc": [
@@ -3289,6 +3419,11 @@
     "date": "2026-12-09",
     "count": 532,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 523,
+    "error": ""
    }
   ],
   "toulouse": [
@@ -3321,6 +3456,11 @@
     "date": "2026-12-09",
     "count": 13,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 14,
+    "error": ""
    }
   ],
   "clm": [
@@ -3338,14 +3478,20 @@
     "date": "2026-12-09",
     "count": 148,
     "error": ""
+   },
+   {
+    "date": "2026-12-10",
+    "count": 143,
+    "error": ""
    }
   ]
  },
- "updated_at": "2026-12-09T19:04",
+ "updated_at": "2026-12-10T06:28",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09",
-  "Ajuntament de Barcelona: 712 eventos, un 86% menos que los últimos días (5221)",
-  "Agenda de Bordeaux Métropole (OpenAgenda): 56 eventos, un 74% menos que los últimos días (212)",
-  "OpenAgenda Toulouse: 13 eventos, un 68% menos que los últimos días (40)"
+  "Ajuntament de Barcelona: 687 eventos, un 87% menos que los últimos días (5221)",
+  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09",
+  "OpenAgenda Toulouse: 14 eventos, un 65% menos que los últimos días (40)",
+  "Open Data Euskadi: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-09"
  ]
 }

@@ -595,6 +595,7 @@
 "37|salamanca|party park salamanca": {"checked": "2026-12-09", "ok": false},
 "37|salamanca|torre de los anaya": {"checked": "2026-12-04", "lat": 40.961955, "lon": -5.664363, "nombre": "Torre de los Anaya", "ok": true, "osm": "way/534987250", "q": "Torre de los Anaya", "tipo": "man_made=tower"},
 "38|guimar|parque deportivo la palmita": {"checked": "2026-11-21", "ok": false},
+"38|santa cruz de tenerife|complejo deportivo de tenerife santa cruz ofra": {"checked": "2026-12-10", "lat": 28.4518, "lon": -16.278199, "nombre": "Complejo Deportivo Insular Santa Cruz-Ofra", "ok": true, "osm": "way/153593894", "q": "Complejo Deportivo de Tenerife Santa Cruz-Ofra", "tipo": "leisure=sports_centre"},
 "38|santa cruz de tenerife|complejo deportivo las delicias": {"checked": "2026-11-21", "lat": 28.4518, "lon": -16.278199, "nombre": "Complejo Deportivo Insular Santa Cruz-Ofra", "ok": true, "osm": "way/153593894", "q": "Complejo Deportivo Las Delicias", "tipo": "leisure=sports_centre"},
 "38|santa cruz de tenerife|recinto ferial de tenerife": {"checked": "2026-11-21", "lat": 28.454605, "lon": -16.25773, "nombre": "Centro Internacional de Ferias y Congresos de Tenerife", "ok": true, "osm": "way/84661279", "q": "Recinto Ferial de Tenerife", "tipo": "tourism=attraction"},
 "41|sevilla|archivo general de andalucia": {"checked": "2026-12-01", "lat": 37.40267, "lon": -6.002944, "nombre": "Pabellón del Futuro", "ok": true, "osm": "way/120263931", "q": "Archivo General de Andalucía", "tipo": "office=government"},
