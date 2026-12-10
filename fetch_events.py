@@ -29,7 +29,7 @@ from planes.util import PROVINCIAS, iso, norm, today  # noqa: E402
 
 SOURCES = ["madrid", "esmadrid", "barcelona", "diba", "euskadi", "catalunya", "cyl", "gva", "malaga", "andalucia", "aaiicc", "clm",
            "galicia", "zaragoza", "cartagena", "murcia", "vitoria", "jimmyjazz", "tribe", "municipios", "tenerife_deporte", "deporte_pro", "sportsdb",
-           "ticketmaster", "burdeos", "toulouse", "organizadores", "destacados", "curated"]
+           "ticketmaster", "burdeos", "toulouse", "gijon", "vigo", "organizadores", "destacados", "curated"]
 
 
 def load_dotenv(path):

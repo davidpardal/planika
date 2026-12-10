@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from planes import src_barcelona, src_deporte_pro, src_jimmyjazz, src_sportsdb, src_diba, src_esmadrid, src_municipios, src_murcia, src_vitoria, src_zaragoza  # noqa: E402
+from planes import src_barcelona, src_deporte_pro, src_gijon, src_jimmyjazz, src_sportsdb, src_diba, src_esmadrid, src_municipios, src_murcia, src_vigo, src_vitoria, src_zaragoza  # noqa: E402
 
 
 class TestBarcelonaTimetable(unittest.TestCase):
@@ -64,6 +64,33 @@ class TestZaragoza(unittest.TestCase):
     def test_missing_pieces(self):
         ev = src_zaragoza.parse([{"id": 9, "title": "Sin lugar", "startDate": "2026-12-01T00:00:00"}])[0]
         self.assertEqual((ev["city"], ev["venue"], ev["lat"], ev["time"]), ("Zaragoza", "", None, ""))
+
+
+class TestGijonVigo(unittest.TestCase):
+    def test_gijon(self):
+        ev = src_gijon.parse([{
+            "id": "44224", "titulo": "Navidad Gijón/Xixón 2026-2027", "materia": "Festivo", "tipo": "",
+            "etiquetas": "Navidad, Festejos", "fechas": "2026-12-27\n | 2027-01-06", "hora_inicio": "18:00",
+            "titulo_directorio": "Plaza Mayor", "direccion_directorio": "Plaza Mayor, 1",
+            "field_lo_address": "lat: 43.544238, lon: -5.692257",
+            "alias": "https://www.gijon.es/navidad", "imagen": "https://www.gijon.es/x.png?a=1&amp;b=2",
+        }, "basura", {"id": 1}])[0]
+        self.assertEqual((ev["start"], ev["end"], ev["time"], ev["province"], ev["city"]),
+                         ("2026-12-27", "2027-01-06", "18:00", "Asturias", "Gijón"))
+        self.assertEqual((ev["lat"], ev["lon"], ev["category"]), (43.54424, -5.69226, "navidad"))
+        self.assertEqual(ev["image"], "https://www.gijon.es/x.png?a=1&b=2")
+
+    def test_vigo_only_dated(self):
+        evs = src_vigo.parse([
+            {"id": 4059, "titulo": "Dulcinea", "permanente": False,
+             "fecha_inicio": "2026-12-10", "fecha_fin": "2026-12-10", "direccion": "Teatro García Barbón"},
+            {"id": 36, "titulo": "Rutas de senderismo", "permanente": True,
+             "fecha_inicio": None, "fecha_fin": None},
+            "basura",
+        ])
+        self.assertEqual(len(evs), 1)
+        self.assertEqual((evs[0]["province"], evs[0]["city"], evs[0]["address"]),
+                         ("Pontevedra", "Vigo", "Teatro García Barbón"))
 
 
 class TestMunicipios(unittest.TestCase):
