@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-brunch-inmobiliario-gipuzkoa-2026-hacia-donde-va-3ac7c5.mp4",
+   "poster": "destacado-brunch-inmobiliario-gipuzkoa-2026-hacia-donde-va-3ac7c5.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2026-12-17",
+   "title": "Destacado: Brunch inmobiliario Gipuzkoa 2026 ¿Hacia dónde va el mercado de la vivienda? (Donostia)",
+   "caption": "⭐ Plan destacado en Donostia: Brunch inmobiliario Gipuzkoa 2026 ¿Hacia dónde va el mercado de la vivienda?\n\n🗓️ Jueves 17 de diciembre · 12:30\n📍 Coworking iad Xirimiri (Plaza Pinares, 1, Edificio Trueba, 3.ª planta, oficina 8, 20004 Donostia). · Donostia / San Sebastián\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Donostia #PlanesDonostia #QueHacerEnDonostia #SanSebastian #PlanesSanSebastian #QueHacerEnSanSebastian",
+   "sub": "5b34b6573ac7c5",
+   "tag": ""
+  },
+  {
+   "file": "destacado-busqueda-del-tesoro-navidena-edicion-barcelona-75f758.mp4",
+   "poster": "destacado-busqueda-del-tesoro-navidena-edicion-barcelona-75f758.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2027-01-19",
+   "title": "Destacado: Búsqueda del Tesoro Navideña: Edición Barcelona",
+   "caption": "⭐ Plan destacado en Barcelona: Búsqueda del Tesoro Navideña: Edición Barcelona\n\n🗓️ Del 12 de diciembre al 19 de enero de 2027\n📍 Centro de Barcelona (punto de inicio indicado en la app) · Barcelona\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Navidad",
+   "sub": "483d643175f758",
+   "tag": ""
+  },
+  {
+   "file": "destacado-escape-room-tenerife-536f74.mp4",
+   "poster": "destacado-escape-room-tenerife-536f74.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2027-01-09",
+   "title": "Destacado: Escape Room Tenerife (Santa Cruz de Tenerife)",
+   "caption": "⭐ Plan destacado en Santa Cruz de Tenerife: Escape Room Tenerife\n\n🗓️ Abierto todo el año\n📍 Escape Room Tenerife · Santa Cruz de Tenerife\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #SantaCruzDeTenerife #PlanesSantaCruzDeTenerife #QueHacerEnSantaCruzDeTenerife #EscapeRoom",
+   "sub": "e417ba28536f74",
+   "tag": ""
+  },
+  {
+   "file": "destacado-adda-fun-escape-room-9f2ef7.mp4",
+   "poster": "destacado-adda-fun-escape-room-9f2ef7.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2027-01-09",
+   "title": "Destacado: Adda Fun Escape Room (A Coruña)",
+   "caption": "⭐ Plan destacado en A Coruña: Adda Fun Escape Room\n\n🗓️ Abierto todo el año\n📍 Adda Fun Escape Room · A Coruña\n💶 A partir de 16 €\n🙌 Organiza: @addafunescaperoom\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #ACoruna #PlanesACoruna #QueHacerEnACoruna #EscapeRoom",
+   "sub": "cea800b29f2ef7",
+   "tag": "@addafunescaperoom"
+  },
+  {
    "file": "destacado-mundi-golf-altea-6d267f.mp4",
    "poster": "destacado-mundi-golf-altea-6d267f.jpg",
    "kind": "destacado",
