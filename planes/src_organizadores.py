@@ -85,7 +85,7 @@ def from_submission(row, checked=None):
         "instagram": d.get("instagram") or "",
         "plan": row.get("plan") or "gratis",
         "destacado": bool(row.get("featured")),
-        "refs": [url] if url else [],
+        "refs": [u for u in (url, d.get("tickets_url") or "") if u.startswith("https://")] or ([url] if url else []),
         "checked": checked or decided or iso(today()),
     }
     if out["destacado"] and lugar and _DATE.match(decided):
