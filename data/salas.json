@@ -501,6 +501,7 @@
 "29|malaga|mucac sede la coracha": {"checked": "2026-11-21", "ok": false},
 "29|malaga|museo carmen thyssen malaga": {"checked": "2026-11-21", "lat": 36.721596, "lon": -4.42289, "nombre": "Museo Carmen Thyssen Málaga", "ok": true, "osm": "way/900776866", "q": "Museo Carmen Thyssen Málaga", "tipo": "tourism=museum"},
 "29|malaga|museo centro de arte contemporaneo malaga mucac sede la coracha": {"checked": "2026-11-21", "lat": 36.714048, "lon": -4.425411, "nombre": "Centro de Arte Contemporáneo", "ok": true, "osm": "node/9809000937", "q": "Museo Centro de Arte Contemporáneo, Málaga", "tipo": "tourism=museum"},
+"29|malaga|museo del automovil y la moda de malaga": {"checked": "2026-12-10", "ok": false},
 "29|malaga|museo felix revello de toro": {"checked": "2026-11-21", "lat": 36.720239, "lon": -4.418276, "nombre": "Museo Revello de Toro", "ok": true, "osm": "way/176384466", "q": "Museo Félix Revello de Toro", "tipo": "tourism=museum"},
 "29|malaga|oxo museo malaga": {"checked": "2026-11-27", "lat": 36.721431, "lon": -4.42007, "nombre": "OXO Museo del Videojuego", "ok": true, "osm": "node/10583987014", "q": "OXO Museo Málaga", "tipo": "tourism=museum"},
 "29|malaga|palacio de deportes jose maria martin carpena": {"checked": "2026-11-27", "lat": 36.682523, "lon": -4.460516, "nombre": "Palacio de Deportes José María Martín Carpena", "ok": true, "osm": "way/1235193701", "q": "Palacio de Deportes José María Martín Carpena", "tipo": "leisure=stadium"},
