@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-torneo-kill-team-ba697f.mp4",
+   "poster": "destacado-torneo-kill-team-ba697f.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2026-12-26",
+   "title": "Destacado: Torneo Kill Team (Zamora)",
+   "caption": "⭐ Plan destacado en Zamora: Torneo Kill Team\n\n🗓️ Sábado 26 de diciembre · 10:00\n📍 Rolhammer Zamora · Zamora\n💶 12 €\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Zamora #PlanesZamora #QueHacerEnZamora",
+   "sub": "85319797ba697f",
+   "tag": ""
+  },
+  {
+   "file": "destacado-cumbia-ska-matumati-tripi-all-stars-la-barraka-s-154e73.mp4",
+   "poster": "destacado-cumbia-ska-matumati-tripi-all-stars-la-barraka-s-154e73.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2026-12-19",
+   "title": "Destacado: Cumbia +Ska: Matumati & Tripi All Stars + La Barraka, Sala Laut (Barcelona)",
+   "caption": "⭐ Plan destacado en Barcelona: Cumbia +Ska: Matumati & Tripi All Stars + La Barraka, Sala Laut\n\n🗓️ Del 18 al 19 de diciembre · 20:00\n📍 SALA LAUT · Barcelona\n💶 14,44 €\n🙌 Organiza: @matumatiok\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Conciertos",
+   "sub": "1333ca2c154e73",
+   "tag": "@matumatiok"
+  },
+  {
+   "file": "destacado-orgasmos-2-la-comedia-en-logrono-5e63b7.mp4",
+   "poster": "destacado-orgasmos-2-la-comedia-en-logrono-5e63b7.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2026-12-11",
+   "title": "Destacado: Orgasmos 2, la comedia en Logroño",
+   "caption": "⭐ Plan destacado en Logroño: Orgasmos 2, la comedia en Logroño\n\n🗓️ Viernes 11 de diciembre · 21:00\n📍 Sala Gonzalo de Berceo · Logroño\n💶 15 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Logrono #PlanesLogrono #QueHacerEnLogrono #Teatro",
+   "sub": "9d736cd85e63b7",
+   "tag": ""
+  },
+  {
+   "file": "destacado-museo-del-automovil-y-la-moda-de-malaga-01d55d.mp4",
+   "poster": "destacado-museo-del-automovil-y-la-moda-de-malaga-01d55d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-10",
+   "until": "2027-01-09",
+   "title": "Destacado: Museo del Automóvil y la Moda de Málaga",
+   "caption": "⭐ Plan destacado en Málaga: Museo del Automóvil y la Moda de Málaga\n\n🗓️ Abierto todo el año\n📍 Museo del Automóvil y la Moda de Málaga · Málaga\n🙌 Organiza: @museoautomovilmoda\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga #Exposiciones",
+   "sub": "93b7ad9901d55d",
+   "tag": "@museoautomovilmoda"
+  },
+  {
    "file": "destacado-brunch-inmobiliario-gipuzkoa-2026-hacia-donde-va-3ac7c5.mp4",
    "poster": "destacado-brunch-inmobiliario-gipuzkoa-2026-hacia-donde-va-3ac7c5.jpg",
    "kind": "destacado",
