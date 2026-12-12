@@ -262,6 +262,7 @@ class TestArchitecture(unittest.TestCase):
         day = util.iso(publish.weekend_window(util.today())[0])
         evs = [rich(i, free=(i % 3 == 0)) if i % 4 else dict(rich(i, free=(i % 3 == 0)), start=day, end=day)
                for i in range(130)] + [thin(1), rich(500, province_code="50", city="Zaragoza")]
+        evs[1] = dict(evs[1], featured=True)
         with tempfile.TemporaryDirectory() as tmp:
             pages = build(tmp, evs)
             for p in ("c/bilbao.html", "p/bizkaia.html", "p/bizkaia-pagina-2.html", "p/bizkaia-gratis.html",
@@ -279,11 +280,20 @@ class TestArchitecture(unittest.TestCase):
             self.assertIn('href="../c/bilbao.html"', prov)
             self.assertIn('href="../p/bizkaia-pagina-2.html"', prov)
             self.assertIn("Hay 131 planes con fecha en Bizkaia", prov)  # texto con datos reales de la página
+            self.assertIn("Próximos planes en Bizkaia (131)", prov)
+            self.assertIn("Destacados en Bizkaia", prov)
+            self.assertIn("Preguntas frecuentes sobre planes en Bizkaia", prov)
+            self.assertIn("¿Qué hacer hoy en Bizkaia?", prov)
+            self.assertIn("¿Hay planes gratis en Bizkaia?", prov)
+            self.assertIn('href="bizkaia-gratis.html">Planes gratis en Bizkaia</a>', prov)
             self.assertIn("Conciertos en España", read(tmp, "t", "musica.html"))
             ld = json.loads(prov.split('<script type="application/ld+json">')[1].split("</script>")[0])
-            self.assertEqual([g["@type"] for g in ld["@graph"]], ["ItemList", "BreadcrumbList"])
+            self.assertEqual([g["@type"] for g in ld["@graph"]], ["ItemList", "FAQPage", "BreadcrumbList"])
+            faq = ld["@graph"][1]["mainEntity"]
+            self.assertTrue(all(q["acceptedAnswer"]["text"] for q in faq))
             ficha = read(tmp, "e", static.event_file(evs[0]))
             self.assertIn('href="../c/bilbao.html"', ficha)  # miga de pan a la ciudad
+            self.assertIn('href="../p/bizkaia-musica.html"', ficha)  # provincia × tipo desde la ficha
             self.assertIn('<span class="upd">Agenda actualizada el 18 nov 2026. </span>', ficha)
 
     def test_city_intent_pages(self):

@@ -647,8 +647,11 @@ def _itemlist(items, limit=20):
     return {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": els}
 
 
-def _jsonld(items, crumbs):
+def _jsonld(items, crumbs, faq=None):
     graph = [_itemlist(items)]
+    if faq:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
     if crumbs:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": SITE_URL + "/" + u}
@@ -761,7 +764,7 @@ def _intro(items, scope, t0, cities=True, soon=True):
     if perm:
         parts.append("%s visitas permanentes (museos, monumentos y espacios naturales)" % fmt_n(perm))
     if places:
-        parts.append("%s %s abiertos todo el año" % (fmt_n(places), "local" if places == 1 else "locales"))
+        parts.append("%s %s" % (fmt_n(places), "local abierto todo el año" if places == 1 else "locales abiertos todo el año"))
     first = "Hay %s %s" % (_join_es(parts), scope)
     if not dated and not perm and places == 1:
         first = "Hay 1 local abierto todo el año %s" % scope
@@ -786,6 +789,67 @@ def _intro(items, scope, t0, cities=True, soon=True):
     return "<p class=\"intro\">%s</p>" % html.escape(" ".join(out))
 
 
+def _examples(items, t0, n=3):
+    """«Título (día, ciudad)» de los primeros planes, para respuestas con datos reales."""
+    out = []
+    for e in sorted(items, key=lambda x: (_first_day(x, t0), x.get("time") or "99", x.get("title") or ""))[:n]:
+        when = static._when(e, t0)
+        out.append("%s (%s%s)" % (display_title(e), when, (", " + e["city"]) if e.get("city") else ""))
+    return _join_es(out)
+
+
+def _prov_faq(name, items, t0, base, has_sub):
+    """Preguntas frecuentes de la página de provincia, como se busca («qué hacer hoy en X», «planes gratis
+    en X»…), respondidas solo con los planes publicados: recuentos y ejemplos con fecha. Devuelve
+    (html, [(pregunta, respuesta en texto plano)]) para pintarlas y declararlas en FAQPage."""
+    dated = [e for e in items if not is_permanent(e)]
+    if len(dated) < 5:
+        return "", []
+    fri, sun = weekend_window(datetime.strptime(t0, "%Y-%m-%d").date())
+    wa, wb = iso(fri), iso(sun)
+    today = [e for e in dated if in_window(e, t0, t0)]
+    weekend = [e for e in dated if in_window(e, wa, wb)]
+    free = [e for e in dated if e.get("free")]
+    kids = [e for e in dated if e["category"] == "infantil"]
+    faq = []
+    if today:
+        faq.append(("¿Qué hacer hoy en %s?" % name,
+                    "Hoy hay %s planes en %s. Entre ellos: %s." % (fmt_n(len(today)), name, _examples(today, t0)), ""))
+    else:
+        faq.append(("¿Qué hacer hoy en %s?" % name,
+                    "Hoy no hay planes con fecha publicados en %s. Los próximos son: %s." % (name, _examples(dated, t0)), ""))
+    if weekend:
+        faq.append(("¿Qué planes hay este fin de semana en %s?" % name,
+                    "Este fin de semana (%s) hay %s planes en %s. Entre ellos: %s."
+                    % (_short_range(wa, wb), fmt_n(len(weekend)), name, _examples(weekend, t0)),
+                    "fin-de-semana" if has_sub("fin-de-semana") else ""))
+    if free:
+        faq.append(("¿Hay planes gratis en %s?" % name,
+                    "Sí: %s planes gratis próximos en %s. Entre ellos: %s."
+                    % (fmt_n(len(free)), name, _examples(free, t0)), "gratis" if has_sub("gratis") else ""))
+    if len(kids) >= 3:
+        faq.append(("¿Qué planes hay con niños en %s?" % name,
+                    "Hay %s planes infantiles y familiares próximos en %s. Entre ellos: %s."
+                    % (fmt_n(len(kids)), name, _examples(kids, t0)), "infantil" if has_sub("infantil") else ""))
+    labels = {"fin-de-semana": "Planes este fin de semana", "gratis": "Planes gratis", "infantil": "Planes con niños"}
+    blocks = []
+    for q, a, sub in faq:
+        link = (' <a href="%s-%s.html">%s en %s</a>.' % (base, sub, labels[sub], html.escape(name))) if sub else ""
+        blocks.append("<h3>%s</h3><p>%s%s</p>" % (html.escape(q), html.escape(a), link))
+    return ('<section class="faq"><h2 style="margin:26px 0 10px">Preguntas frecuentes sobre planes en %s</h2>%s</section>'
+            % (html.escape(name), "".join(blocks))), [(q, a) for q, a, _ in faq]
+
+
+def _featured_section(name, items, t0):
+    """Destacados de la provincia con fecha y enlace a su ficha, antes del listado general. Sin destacados
+    no se pinta: el listado ya va ordenado por fecha y no se inventa un «destacado» que no lo es."""
+    feat = [e for e in items if e.get("featured") and not is_permanent(e)][:6]
+    if not feat:
+        return ""
+    return ('<section class="featured"><h2 style="margin:22px 0 10px">Destacados en %s</h2>%s</section>'
+            % (html.escape(name), _compact(feat, "../", t0)))
+
+
 def _p(links):
     links = [l for l in links if l]
     return ("<p>%s</p>" % " · ".join(links)) if links else ""
@@ -793,7 +857,7 @@ def _p(links):
 
 def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t0, updated,
             intro="", cards=None, list_title=None, more="", links="", rss="", robots="index,follow,max-image-preview:large",
-            tail="", write=True):
+            tail="", write=True, faq=None):
     if rss and not os.path.exists(os.path.normpath(os.path.join(site_dir, os.path.dirname(path), rss))):
         rss = ""  # sin planes en los próximos 30 días no hay feed: no se enlaza
     page = _PAGE % dict(
@@ -802,7 +866,7 @@ def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t
         rss_link=('<link rel="alternate" type="application/rss+xml" title="RSS %s" href="%s">\n' % (html.escape(h1), rss)) if rss else "",
         rss_btn=(' &nbsp; <a class="btn" href="%s">RSS</a>' % rss) if rss else "",
         updated=(' &nbsp; <span class="upd">Actualizado el %s</span>' % html.escape(updated)) if updated else "",
-        jsonld=_jsonld(items, crumbs), analytics=static.BEACON, params=html.escape(params),
+        jsonld=_jsonld(items, crumbs, faq), analytics=static.BEACON, params=html.escape(params),
         crumbs=_crumbs_html(crumbs, up), intro=intro,
         list_title=list_title or "Próximos planes (%s)" % fmt_n(len(items)),
         cards=cards if cards is not None else _cards(items, up, t0), more=more, links=links)
@@ -1138,9 +1202,12 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 for k, _, _ in CATEGORIES if (code, k) in combos]
         seo_t, h1, desc = _hub_texts(name, len(items), mes)
         quick = _quick(base, lambda suf: (code, suf) in extras or (code, suf) in combos)
+        faq_html, faq = _prov_faq(name, items, t0, base, lambda suf: (code, suf) in extras or (code, suf) in combos)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=crumbs, params="prov=%s" % code, t0=t0, updated=upd,
-                       intro=quick + _intro(items, "en %s" % name, t0), more=pager(1, "../"), rss="../feeds/provincia-%s.xml" % code,
+                       intro=quick + _intro(items, "en %s" % name, t0) + _featured_section(name, items, t0),
+                       list_title="Próximos planes en %s (%s)" % (name, fmt_n(len(items))),
+                       more=pager(1, "../") + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq,
                        links=_p(sib) + _p(city_links("../", code)) + _p(nat("../")) + _p(type_links("../")) + _p(prov_links("../")))
         done(fn, page)
         for k, a in enumerate(arch, 2):
@@ -1288,8 +1355,12 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 for k, t, it in secs:
                     byp = {}
                     for e in it:
-                        byp[e.get("province") or "España"] = byp.get(e.get("province") or "España", 0) + 1
-                    provs = " · ".join("%s (%d)" % (html.escape(n), c) for n, c in sorted(byp.items(), key=lambda x: -x[1])[:8])
+                        byp[e["province_code"]] = byp.get(e["province_code"], 0) + 1
+                    provs = " · ".join(
+                        '<a href="../p/%s%s.html">%s</a> (%d)' % (
+                            prov_slug[c], "-navidad" if (c, "navidad") in combos else "",
+                            html.escape(prov_name.get(c, "España")), n)
+                        for c, n in sorted(byp.items(), key=lambda x: -x[1])[:8] if c in prov_slug)
                     sk = {"luces": "luces", "olentzero-y-reyes": "cabalgatas", "nochevieja": "nochevieja"}.get(k)
                     tt = (' · <a href="../%s"><b>Día y hora por ciudad: %s</b></a>' % (temporada.PAGES[sk][0], html.escape(temporada.PAGES[sk][1].lower()))
                           if sk in season_on else "")
@@ -1438,7 +1509,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
                            intro=intro + _timetable(its, t0) + (_by_city(its, t0, SEASON_Q[key]) if key in SEASON_Q else ""),
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
-                           links=_p(others) + _p(nat("")) + _p(type_links("")))
+                           links=_p(others) + _p(nat("")) + _p(type_links("")) + _p(prov_links("")))
             done(fn, page)
         else:
             if temporada.in_season(key, t0):

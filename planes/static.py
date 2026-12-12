@@ -488,7 +488,7 @@ _EVENT_PAGE = """<!doctype html>
 <div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
 </div></article>
 <nav class="foot evnav"><h2 class="sticker">Más planes</h2>%(related)s
-<p>%(season_link)s%(city_link)s<a href="../p/%(prov_file)s">Todos los planes en %(province)s</a> · <a href="../t/%(cat_key)s.html">%(cat)s en toda España</a> · <a href="../promociona-tu-evento.html">Publica tu evento gratis</a> · <a href="../">Buscar en Planika</a> · <a href="../privacidad.html">Privacidad y cookies</a> · <a href="../privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="../aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
+<p>%(season_link)s%(city_link)s<a href="../p/%(prov_file)s">Todos los planes en %(province)s</a> · %(prov_cat_link)s<a href="../t/%(cat_key)s.html">%(cat)s en toda España</a> · <a href="../promociona-tu-evento.html">Publica tu evento gratis</a> · <a href="../">Buscar en Planika</a> · <a href="../privacidad.html">Privacidad y cookies</a> · <a href="../privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="../aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
 </main></body></html>
 """
 
@@ -569,7 +569,7 @@ def meta_description(e, t0):
 
 
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
-               season=None):
+               season=None, prov_cat=False):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
     (se usa la sala cuando hay varios planes con el mismo nombre y fecha en la misma ciudad). title_full: el
     <title> lleva el nombre entero (planes que solo se distinguen por el final del nombre)."""
@@ -632,6 +632,8 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         report=report_link(e, canonical),
         city_link=('<a href="../c/%s.html">Planes en %s</a> · ' % (esc(city[1]), esc(city[0]))) if city else "",
         season_link=('<a href="../%s"><b>%s: día y hora por ciudad</b></a> · ' % (esc(season[0]), esc(season[1]))) if season else "",
+        prov_cat_link=('<a href="../p/%s-%s.html">%s en %s</a> · ' % (esc(prov_slug), esc(e["category"]), esc(cat), esc(e.get("province") or "España")))
+        if prov_cat and prov_slug else "",
         og_image=esc(image or SITE_URL + "/og.jpg"), jsonld=ld, analytics=BEACON, cat=esc(cat), cat_key=esc(e["category"]),
         crumbs=('<nav class="crumbs" aria-label="Migas de pan"><a href="../">Inicio</a> › '
                 + ('<a href="../p/%s.html">%s</a> › ' % (esc(prov_slug), esc(e.get("province") or "Provincia")) if prov_slug else '')
@@ -723,7 +725,7 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
             fh.write(event_page(e, related, t0, prov_slugs.get(e["province_code"], ""), city=city,
                                 title_place=title_place, updated=updated, indexable=indexable, title_full=title_full,
                                 stale_from=(stale or {}).get(e.get("source"), ""),
-                                season=season_of.get(e["id"])))
+                                season=season_of.get(e["id"]), prov_cat=len(same) >= 5))
         pages.append(("e/" + fn, indexable, _event_digest(e, t0, indexable)))
     return pages
 
