@@ -748,3 +748,43 @@ class TestEventTitlesCtr(unittest.TestCase):
         # «feria durango 2026»: «Durangoko» no es «Durango»
         self.assertEqual(static.seo_title(azoka, t0, "Durango"), "Programa Durangoko Azoka 2026 en Durango · 4–8 dic")
         self.assertEqual(static.short_when(azoka, t0), "4–8 dic")
+
+
+class TestSeoExtra(unittest.TestCase):
+    """Puntos extra 12/12/2026: consultas casi en primera página y drenaje de «descubiertas sin indexar»."""
+
+    def test_ficha_answer_when_where_price(self):
+        e = dict(rich(1), start="2026-12-20", end="2026-12-20", free=True)
+        page = static.event_page(e, t0="2026-12-12")
+        self.assertIn('<p class="answer">Concierto número 1 es el', page)
+        self.assertIn("en Sala 1 · Bilbao", page)
+        self.assertIn("Es gratis.", page)
+        sin_hora = dict(rich(2), start="2026-12-20", end="2026-12-20", time="", price="")
+        self.assertNotIn("Precio:", static._answer(sin_hora, "2026-12-12"))
+
+    def test_hub_links_soon_fichas_beyond_cards(self):
+        with _Day("2026-12-12"), tempfile.TemporaryDirectory() as tmp:
+            evs = []
+            for i in range(90):  # más que las 60 tarjetas del hub de ciudad
+                day = "2026-12-%02d" % (13 + i % 18)
+                evs.append(dict(rich(i), start=day, end=day))
+            build(tmp, evs)
+            city = read(tmp, "c", "bilbao.html")
+            self.assertIn("Planes próximos con fecha", city)
+            linked = set(re.findall(r'href="\.\./e/([^"]+)"', city))
+            self.assertGreater(len(linked), publish.FIRST_PAGE)  # fichas enlazadas más allá de las tarjetas
+            self.assertEqual(seo_check.check(tmp, SITE)[0], [])
+
+    def test_season_faq_direct_answer(self):
+        with _Day("2026-12-12"), tempfile.TemporaryDirectory() as tmp:
+            cities = ["Bilbao", "Getxo", "Barakaldo", "Portugalete", "Santurtzi", "Leioa"]
+            evs = [util.event("Agenda", "c%d" % i, "Cabalgata de Reyes de %s" % c, "2027-01-05",
+                              province_code="48", city=c, venue="Plaza", time="18:00", category="navidad",
+                              description="Cabalgata con carrozas, música y caramelos para toda la familia.",
+                              url="https://ayto.example/%d" % i) for i, c in enumerate(cities)]
+            build(tmp, evs)
+            page = read(tmp, "cabalgatas-reyes.html")
+            self.assertIn("¿Qué día es la cabalgata de Reyes 2027?", page)
+            self.assertIn("el día más frecuente es el Martes 5 de enero (6 de 6)", page)
+            self.assertIn("¿A qué hora es la cabalgata de Reyes?", page)
+            self.assertIn('"@type":"FAQPage"', page)

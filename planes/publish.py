@@ -850,6 +850,65 @@ def _featured_section(name, items, t0):
             % (html.escape(name), _compact(feat, "../", t0)))
 
 
+def _soon_links(items, t0, up, limit=60):
+    """Enlaces compactos a las fichas con fecha futura más próximas que no salen ya en las tarjetas.
+
+    Los hubs solo pintan FIRST_PAGE tarjetas; el resto de fichas quedaba enlazado solo desde el listado
+    paginado de provincia (profundo) o desde la app (invisible para Google), y 6.852 páginas constaban
+    «descubiertas sin indexar» en Search Console (12/12/2026). Esta lista ligera, ordenada por fecha,
+    pone las próximas en la página del hub sin sobrecargarla: título, fecha y ciudad, máx. `limit`."""
+    shown = {e["id"] for e in items[:FIRST_PAGE]}
+    dated = [e for e in items if not is_permanent(e) and e["end"] >= t0 and e["id"] not in shown]
+    dated.sort(key=lambda e: (_first_day(e, t0), e.get("time") or "99", e.get("title") or ""))
+    if not dated:
+        return ""
+    return ('<section class="soon"><h2 style="margin:26px 0 10px">Planes próximos con fecha (%s)</h2>%s</section>'
+            % (fmt_n(len(dated)), _compact(dated[:limit], up, t0)))
+
+
+def _season_faq(key, items, t0, yr):
+    """Respuesta directa a lo que se busca en temporada («que dia es la cabalgata de reyes», 103 impresiones
+    en posición 9,2; «encendido luces pamplona 2026», ~1.100 impresiones casi sin clics — GSC 12/12/2026).
+    Solo con los planes publicados: día y hora más frecuentes y rango, sin inventar horarios."""
+    from collections import Counter
+    if len(items) < 5:
+        return "", []
+    days = Counter(_first_day(e, t0) for e in items)
+    day, n_day = days.most_common(1)[0]
+    times = Counter(e["time"] for e in items if e.get("time"))
+    no_time = len(items) - sum(times.values())
+    faq = []
+    if key == "cabalgatas":
+        q_day = "¿Qué día es la cabalgata de Reyes %d?" % yr
+        a_day = ("En las %s cabalgatas publicadas en Planika, el día más frecuente es el %s (%s de %s). "
+                 "El resto se reparten entre el %s y el %s; busca tu ciudad en la lista de arriba."
+                 % (fmt_n(len(items)), _day_long(day), fmt_n(n_day), fmt_n(len(items)),
+                    _day_long(min(days)), _day_long(max(days))))
+        q_time, what = "¿A qué hora es la cabalgata de Reyes?", "cabalgatas"
+    elif key == "luces":
+        q_day = "¿Cuándo se encienden las luces de Navidad %d?" % yr
+        nxt = sorted(items, key=lambda e: (_first_day(e, t0), e.get("time") or "99"))[:3]
+        a_day = ("Los próximos encendidos publicados son: %s. En total hay %s encendidos entre el %s y el %s; "
+                 "busca tu ciudad en la lista de arriba."
+                 % (_examples(nxt, t0), fmt_n(len(items)), _day_long(min(days)), _day_long(max(days))))
+        q_time, what = "¿A qué hora se encienden las luces de Navidad?", "encendidos"
+    else:
+        q_day = "¿Qué hacer en Nochevieja %d?" % yr
+        a_day = ("Hay %s planes de Nochevieja y Año Nuevo publicados, entre ellos: %s."
+                 % (fmt_n(len(items)), _examples(items, t0)))
+        q_time, what = "¿A qué hora empiezan los planes de Nochevieja?", "planes"
+    faq.append((q_day, a_day))
+    if times:
+        hour, n_hour = times.most_common(1)[0]
+        a_time = ("La hora más frecuente es las %s (%s de los %s %s con hora publicada). "
+                  "Las horas van de las %s a las %s%s; cada ciudad tiene la suya en la lista de arriba."
+                  % (hour, fmt_n(n_hour), fmt_n(sum(times.values())), what, min(times), max(times),
+                     (" y %s aún no han publicado la hora" % fmt_n(no_time)) if no_time else ""))
+        faq.append((q_time, a_time))
+    blocks = "".join("<h3>%s</h3><p>%s</p>" % (html.escape(q), html.escape(a)) for q, a in faq)
+    return ('<section class="faq"><h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>%s</section>' % blocks), faq
+
+
 def _p(links):
     links = [l for l in links if l]
     return ("<p>%s</p>" % " · ".join(links)) if links else ""
@@ -857,7 +916,9 @@ def _p(links):
 
 def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t0, updated,
             intro="", cards=None, list_title=None, more="", links="", rss="", robots="index,follow,max-image-preview:large",
-            tail="", write=True, faq=None):
+            tail="", write=True, faq=None, drain=False):
+    if drain:  # enlaces a fichas próximas que no caben en las tarjetas (ver _soon_links)
+        more = more + _soon_links(items, t0, up)
     if rss and not os.path.exists(os.path.normpath(os.path.join(site_dir, os.path.dirname(path), rss))):
         rss = ""  # sin planes en los próximos 30 días no hay feed: no se enlaza
     page = _PAGE % dict(
@@ -1207,7 +1268,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=crumbs, params="prov=%s" % code, t0=t0, updated=upd,
                        intro=quick + _intro(items, "en %s" % name, t0) + _featured_section(name, items, t0),
                        list_title="Próximos planes en %s (%s)" % (name, fmt_n(len(items))),
-                       more=pager(1, "../") + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq,
+                       more=pager(1, "../") + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq, drain=True,
                        links=_p(sib) + _p(city_links("../", code)) + _p(nat("../")) + _p(type_links("../")) + _p(prov_links("../")))
         done(fn, page)
         for k, a in enumerate(arch, 2):
@@ -1243,7 +1304,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        intro=_intro(sub, ("este fin de semana en %s" if suf == "fin-de-semana" else "gratis en %s") % name, t0, soon=suf != "fin-de-semana"),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), html.escape(params))) if len(sub) > FIRST_PAGE else "",
-                       links=_p(links) + _p(city_links("../", code, suf)))
+                       links=_p(links) + _p(city_links("../", code, suf)), drain=True)
         done(fn, page)
 
     # ---- provincia × tipo
@@ -1262,7 +1323,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        params="prov=%s&cat=%s" % (code, key), t0=t0, updated=upd, intro=_intro(sub, "de %s en %s" % (intent.lower(), name), t0),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?prov=%s&amp;cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), code, key)) if len(sub) > FIRST_PAGE else "",
-                       links=_p(sib) + _p(city_links("../", code, key)))
+                       links=_p(sib) + _p(city_links("../", code, key)), drain=True)
         done(fn, page)
 
     # ---- ciudades con mucha agenda y sin provincia del mismo nombre
@@ -1283,7 +1344,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, fn)], params=params,
                        t0=t0, updated=upd, intro=quick + _intro(items, "en %s" % cname, t0, cities=False),
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "",
-                       links=_p(own) + _p(links) + _p([l for l in city_links("../") if 'c/%s.html"' % cfile not in l]))
+                       links=_p(own) + _p(links) + _p([l for l in city_links("../") if 'c/%s.html"' % cfile not in l]), drain=True)
         done(fn, page)
 
     # ---- ciudad: este fin de semana, gratis y por tipo de plan
@@ -1318,7 +1379,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, "c/%s.html" % cfile), (h1, fn)],
                        params=params, t0=t0, updated=upd, intro=_intro(sub, scope, t0, cities=False, soon=suf != "fin-de-semana"),
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), html.escape(params))) if len(sub) > FIRST_PAGE else "",
-                       links=_p(links) + _p(links2))
+                       links=_p(links) + _p(links2), drain=True)
         done(fn, page)
 
     # ---- tipos de plan en toda España
@@ -1372,7 +1433,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=[("Inicio", ""), (intent, fn)], params="cat=%s" % key, t0=t0, updated=upd,
                        intro=intro, rss="../feeds/tipo-%s.xml" % key,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), key)) if len(items) > FIRST_PAGE else "",
-                       links=_p(combo) + _p(city_links("../", None, key)) + _p(type_links("../")) + _p(nat("../")) + _p(prov_links("../")))
+                       links=_p(combo) + _p(city_links("../", None, key)) + _p(type_links("../")) + _p(nat("../")) + _p(prov_links("../")), drain=True)
         done(fn, page)
 
     # ---- páginas nacionales por intención de búsqueda
@@ -1413,7 +1474,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=[("Inicio", ""), (h1, fn)], params=params, t0=day, updated=upd, tail=tail, write=write,
                        intro=_intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html") if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>",
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"./?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "",
-                       links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")))
+                       links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")), drain=True)
         return page
 
     for fn, ttl, h1, items, params, sub, scope in national:
@@ -1502,12 +1563,14 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                     cities_.append(c)
             where = ("%s ciudades" % fmt_n(len(cities_))) if len(cities_) > 4 else _join_es(cities_)
             intro = '<p class="intro">%s Se actualiza cada día: si tu ciudad aún no sale, vuelve en unos días.</p>' % html.escape(lead % (yr, where))
+            faq_html, faq = _season_faq(key, its, t0, yr)
             page = _render(site_dir, fn, "", seo_title=ttl % yr, h1="%s %s %d" % (icon, label, yr),
                            desc="%s %d: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
                                label, yr, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
                                "" if len(cities_) <= 4 else " y %s ciudades más" % fmt_n(len(cities_) - 4)),
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
-                           intro=intro + _timetable(its, t0) + (_by_city(its, t0, SEASON_Q[key]) if key in SEASON_Q else ""),
+                           intro=intro + _timetable(its, t0) + (_by_city(its, t0, SEASON_Q[key]) if key in SEASON_Q else "") + faq_html,
+                           faq=faq,
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
                            links=_p(others) + _p(nat("")) + _p(type_links("")) + _p(prov_links("")))
             done(fn, page)

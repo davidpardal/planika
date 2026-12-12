@@ -483,6 +483,7 @@ _EVENT_PAGE = """<!doctype html>
 <h1>%(title)s</h1>
 <div class="when">📅 %(when)s</div>%(sessions)s
 <div class="where">📍 %(where)s</div>
+%(answer)s
 %(body)s
 <div class="actions">%(actions)s</div>
 <div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
@@ -568,6 +569,22 @@ def meta_description(e, t0):
     return clip(". ".join(p.rstrip(".") for p in parts if p) + ".", 158)
 
 
+def _answer(e, t0):
+    """Respuesta directa «cuándo y dónde», como se busca («cuando es…», «a que hora…» en Search Console):
+    una frase con fecha, hora, lugar y precio solo si constan. Sin inventar: sin hora ni precio, no se dicen."""
+    if is_permanent(e):
+        return ""
+    where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province")) if x)
+    out = "%s es el %s" % (display_title(e), _when(e, t0))
+    if where:
+        out += " en " + where
+    if e.get("free"):
+        out += ". Es gratis"
+    elif e.get("price"):
+        out += ". Precio: " + " ".join(str(e["price"]).split())
+    return out + "."
+
+
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
                season=None, prov_cat=False):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
@@ -642,6 +659,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         province=esc(e.get("province") or "España"), prov_file=esc(prov_slug) + ".html", pop=_pop(e["id"]),
         img=('<img src="%s" alt="%s" fetchpriority="high" decoding="async" onerror="this.remove()">' % (esc(image), esc(title))) if image else "",
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
+        answer=('<p class="answer">%s</p>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
         body=('<p class="desc">%s</p>' % esc(e["description"])) if e.get("description") else "",
         actions="".join(actions), source=esc(e["source"]), related=rel,
         srclink=(' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (
@@ -666,7 +684,7 @@ def _event_digest(e, t0, indexable):
     keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
             "price", "free", "image", "url", "tickets_url", "category", "source")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
-                                       display_title(e), title_when(e, t0), meta_description(e, t0)]
+                                       display_title(e), title_when(e, t0), meta_description(e, t0), _answer(e, t0)]
     return seo.digest(json.dumps(core, ensure_ascii=False, sort_keys=True))
 
 
@@ -698,6 +716,11 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
     groups = {}
     for e in events:
         groups.setdefault((e["province_code"], e["category"]), []).append(e)
+    # Relacionados por fecha próxima, no por orden de llegada de la fuente: así cada ficha enlaza a las
+    # siguientes con fecha futura y Google las descubre antes de que el plan pase («descubiertas sin indexar»).
+    for items in groups.values():
+        items.sort(key=lambda e: (is_permanent(e), next_session(e, t0) if e.get("sessions") else max(e["start"], t0),
+                                  e.get("time") or "99", e.get("title") or ""))
     pos = {}
     for items in groups.values():
         for idx, e in enumerate(items):
