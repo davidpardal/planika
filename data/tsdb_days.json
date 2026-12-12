@@ -1,113 +1,4 @@
 {
-"4408|2026-12-11": {
-"events": [
-{
-"dateEvent": "2026-12-11",
-"dateEventLocal": null,
-"idAPIfootball": "513087",
-"idAwayTeam": "136244",
-"idEvent": "2571822",
-"idHomeTeam": "143918",
-"idLeague": "4408",
-"idVenue": "31025",
-"intAwayScore": null,
-"intAwayScoreExtra": null,
-"intHomeScore": null,
-"intHomeScoreExtra": null,
-"intRound": "11",
-"intScore": null,
-"intScoreVotes": null,
-"intSpectators": null,
-"strAwayTeam": "CB San Pablo Burgos",
-"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/mxxdl61792766118.png",
-"strBanner": "",
-"strCity": null,
-"strCountry": "Spain",
-"strDescriptionEN": null,
-"strEvent": "Bàsquet Girona vs CB San Pablo Burgos",
-"strEventAlternate": "CB San Pablo Burgos @ Bàsquet Girona",
-"strFanart": null,
-"strFilename": "Spanish Liga ACB 2026-12-11 Bàsquet Girona vs CB San Pablo Burgos",
-"strGroup": null,
-"strHomeTeam": "Bàsquet Girona",
-"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/lfmc951632570105.png",
-"strLeague": "Spanish Liga ACB",
-"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
-"strLocked": "unlocked",
-"strMap": null,
-"strOfficial": null,
-"strPoster": "",
-"strPostponed": "no",
-"strResult": " Bàsquet Girona Quarters:<br>    <br><br>CB San Pablo Burgos Quarters:<br>    ",
-"strSeason": "2026-2027",
-"strSport": "Basketball",
-"strSquare": "",
-"strStatus": "NS",
-"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/m41pmr1786723402.jpg",
-"strThumbAlternate": null,
-"strTime": "19:00:00",
-"strTimeLocal": null,
-"strTimestamp": "2026-12-11T19:00:00",
-"strTweet1": null,
-"strVenue": "Palau Girona-Fontajau",
-"strVideo": null,
-"strWeather": null
-},
-{
-"dateEvent": "2026-12-11",
-"dateEventLocal": null,
-"idAPIfootball": "513088",
-"idAwayTeam": "135087",
-"idEvent": "2571823",
-"idHomeTeam": "135086",
-"idLeague": "4408",
-"idVenue": "17591",
-"intAwayScore": null,
-"intAwayScoreExtra": null,
-"intHomeScore": null,
-"intHomeScoreExtra": null,
-"intRound": "11",
-"intScore": null,
-"intScoreVotes": null,
-"intSpectators": null,
-"strAwayTeam": "Basquet Manresa",
-"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vm1il61792765973.png",
-"strBanner": "",
-"strCity": null,
-"strCountry": "Spain",
-"strDescriptionEN": null,
-"strEvent": "CB 1939 Canarias vs Basquet Manresa",
-"strEventAlternate": "Basquet Manresa @ CB 1939 Canarias",
-"strFanart": null,
-"strFilename": "Spanish Liga ACB 2026-12-11 CB 1939 Canarias vs Basquet Manresa",
-"strGroup": null,
-"strHomeTeam": "CB 1939 Canarias",
-"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vpchdl1698244853.png",
-"strLeague": "Spanish Liga ACB",
-"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
-"strLocked": "unlocked",
-"strMap": null,
-"strOfficial": null,
-"strPoster": "",
-"strPostponed": "no",
-"strResult": " CB 1939 Canarias Quarters:<br>    <br><br>Basquet Manresa Quarters:<br>    ",
-"strSeason": "2026-2027",
-"strSport": "Basketball",
-"strSquare": "https://r2.thesportsdb.com/images/media/event/square/l3h9ok1757146171.jpg",
-"strStatus": "NS",
-"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/d49rg91786723404.jpg",
-"strThumbAlternate": null,
-"strTime": "20:00:00",
-"strTimeLocal": null,
-"strTimestamp": "2026-12-11T20:00:00",
-"strTweet1": null,
-"strVenue": "Pabellón Santiago Martín",
-"strVideo": null,
-"strWeather": null
-}
-],
-"fetched": "2026-12-06"
-},
 "4408|2026-12-12": {
 "events": [
 {
@@ -660,9 +551,9 @@
 "events": [],
 "fetched": "2026-12-08"
 },
-"4534|2026-12-11": {
+"4408|2026-12-25": {
 "events": [],
-"fetched": "2026-12-06"
+"fetched": "2026-12-12"
 },
 "4534|2026-12-12": {
 "events": [
@@ -1006,9 +897,9 @@
 "events": [],
 "fetched": "2026-12-08"
 },
-"5486|2026-12-11": {
+"4534|2026-12-25": {
 "events": [],
-"fetched": "2026-12-06"
+"fetched": "2026-12-12"
 },
 "5486|2026-12-12": {
 "events": [
@@ -1457,5 +1348,9 @@
 "5486|2026-12-21": {
 "events": [],
 "fetched": "2026-12-08"
+},
+"5486|2026-12-25": {
+"events": [],
+"fetched": "2026-12-12"
 }
 }

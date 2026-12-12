@@ -135,6 +135,11 @@
     "date": "2026-12-10",
     "count": 1470,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 1378,
+    "error": ""
    }
   ],
   "barcelona": [
@@ -271,6 +276,11 @@
    {
     "date": "2026-12-10",
     "count": 5343,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 5322,
     "error": ""
    }
   ],
@@ -409,6 +419,11 @@
     "date": "2026-12-10",
     "count": 3383,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 3328,
+    "error": ""
    }
   ],
   "catalunya": [
@@ -545,6 +560,11 @@
    {
     "date": "2026-12-10",
     "count": 1226,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 1199,
     "error": ""
    }
   ],
@@ -683,6 +703,11 @@
     "date": "2026-12-10",
     "count": 352,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 343,
+    "error": ""
    }
   ],
   "gva": [
@@ -820,6 +845,11 @@
     "date": "2026-12-10",
     "count": 66,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 58,
+    "error": ""
    }
   ],
   "malaga": [
@@ -955,6 +985,11 @@
    },
    {
     "date": "2026-12-10",
+    "count": 16,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
     "count": 16,
     "error": ""
    }
@@ -1094,6 +1129,11 @@
     "date": "2026-12-10",
     "count": 20,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 27,
+    "error": ""
    }
   ],
   "galicia": [
@@ -1231,6 +1271,11 @@
     "date": "2026-12-10",
     "count": 117,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 126,
+    "error": ""
    }
   ],
   "cartagena": [
@@ -1367,6 +1412,11 @@
    {
     "date": "2026-12-10",
     "count": 39,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 35,
     "error": ""
    }
   ],
@@ -1542,6 +1592,11 @@
     "date": "2026-12-10",
     "count": 26,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 26,
+    "error": ""
    }
   ],
   "sportsdb": [
@@ -1678,6 +1733,11 @@
    {
     "date": "2026-12-10",
     "count": 22,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 21,
     "error": ""
    }
   ],
@@ -1816,6 +1876,11 @@
     "date": "2026-12-10",
     "count": 0,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 0,
+    "error": ""
    }
   ],
   "curated": [
@@ -1946,6 +2011,11 @@
    },
    {
     "date": "2026-12-10",
+    "count": 173,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
     "count": 173,
     "error": ""
    }
@@ -2080,6 +2150,11 @@
     "date": "2026-12-10",
     "count": 528,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 524,
+    "error": ""
    }
   ],
   "diba": [
@@ -2212,6 +2287,11 @@
     "date": "2026-12-10",
     "count": 295,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 264,
+    "error": "RuntimeError: ningún conjunto de datos disponible"
    }
   ],
   "zaragoza": [
@@ -2344,6 +2424,11 @@
     "date": "2026-12-10",
     "count": 1001,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 993,
+    "error": ""
    }
   ],
   "murcia": [
@@ -2474,6 +2559,11 @@
    },
    {
     "date": "2026-12-10",
+    "count": 50,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
     "count": 50,
     "error": ""
    }
@@ -2608,6 +2698,11 @@
     "date": "2026-12-10",
     "count": 191,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 199,
+    "error": ""
    }
   ],
   "vitoria": [
@@ -2729,6 +2824,11 @@
    {
     "date": "2026-12-10",
     "count": 8,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 9,
     "error": ""
    }
   ],
@@ -2852,6 +2952,11 @@
     "date": "2026-12-10",
     "count": 280,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 278,
+    "error": ""
    }
   ],
   "destacados": [
@@ -2969,6 +3074,11 @@
     "date": "2026-12-10",
     "count": 27,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 27,
+    "error": ""
    }
   ],
   "tribe": [
@@ -3075,6 +3185,11 @@
    {
     "date": "2026-12-10",
     "count": 15,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 14,
     "error": ""
    }
   ],
@@ -3183,6 +3298,11 @@
     "date": "2026-12-10",
     "count": 61,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 58,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -3275,6 +3395,11 @@
     "date": "2026-12-10",
     "count": 55,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 51,
+    "error": ""
    }
   ],
   "organizadores": [
@@ -3352,6 +3477,11 @@
     "date": "2026-12-10",
     "count": 23,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 26,
+    "error": ""
    }
   ],
   "aaiicc": [
@@ -3424,6 +3554,11 @@
     "date": "2026-12-10",
     "count": 528,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 503,
+    "error": ""
    }
   ],
   "toulouse": [
@@ -3461,6 +3596,11 @@
     "date": "2026-12-10",
     "count": 14,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 13,
+    "error": ""
    }
   ],
   "clm": [
@@ -3483,12 +3623,22 @@
     "date": "2026-12-10",
     "count": 154,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 137,
+    "error": ""
    }
   ],
   "gijon": [
    {
     "date": "2026-12-10",
     "count": 275,
+    "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 263,
     "error": ""
    }
   ],
@@ -3497,12 +3647,17 @@
     "date": "2026-12-10",
     "count": 11,
     "error": ""
+   },
+   {
+    "date": "2026-12-12",
+    "count": 12,
+    "error": ""
    }
   ]
  },
- "updated_at": "2026-12-10T20:45",
+ "updated_at": "2026-12-12T11:22",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-10",
-  "OpenAgenda Toulouse: 14 eventos, un 65% menos que los últimos días (40)"
+  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-10"
  ]
 }
