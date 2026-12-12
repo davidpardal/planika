@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-emex-musica-tardeo-navideno-en-avenida-de-europa-f5460d.mp4",
+   "poster": "destacado-emex-musica-tardeo-navideno-en-avenida-de-europa-f5460d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-12",
+   "until": "2026-12-20",
+   "title": "Destacado: EMEX Música - Tardeo Navideño en Avenida de Europa (Pozuelo de Alarcón)",
+   "caption": "⭐ Plan destacado en Pozuelo de Alarcón: EMEX Música - Tardeo Navideño en Avenida de Europa\n\n🗓️ Domingo 20 de diciembre · 18:00\n📍 Parking de la Biblioteca Municipal Universitaria ESIC · Pozuelo de Alarcón\n🆓 Gratis\n🙌 Organiza: @escuela_de_musica_emex\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #PozueloDeAlarcon #PlanesPozueloDeAlarcon #QueHacerEnPozueloDeAlarcon #Conciertos",
+   "sub": "228876d9f5460d",
+   "tag": "@escuela_de_musica_emex"
+  },
+  {
+   "file": "destacado-busqueda-del-tesoro-navidena-edicion-malaga-e528ba.mp4",
+   "poster": "destacado-busqueda-del-tesoro-navidena-edicion-malaga-e528ba.jpg",
+   "kind": "destacado",
+   "made": "2026-12-12",
+   "until": "2027-01-19",
+   "title": "Destacado: Búsqueda del Tesoro Navideña: Edición Málaga",
+   "caption": "⭐ Plan destacado en Málaga: Búsqueda del Tesoro Navideña: Edición Málaga\n\n🗓️ Del 16 de diciembre al 19 de enero de 2027\n📍 Plaza de la Constitución 7 · Málaga\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga #Navidad",
+   "sub": "fa11683ce528ba",
+   "tag": ""
+  },
+  {
+   "file": "destacado-busqueda-del-tesoro-navidena-edicion-madrid-010429.mp4",
+   "poster": "destacado-busqueda-del-tesoro-navidena-edicion-madrid-010429.jpg",
+   "kind": "destacado",
+   "made": "2026-12-12",
+   "until": "2027-01-19",
+   "title": "Destacado: Búsqueda del Tesoro Navideña: Edición Madrid",
+   "caption": "⭐ Plan destacado en Madrid: Búsqueda del Tesoro Navideña: Edición Madrid\n\n🗓️ Del 16 de diciembre al 19 de enero de 2027\n📍 Centro de Madrid · Madrid\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #Navidad",
+   "sub": "f9b71b5b010429",
+   "tag": ""
+  },
+  {
+   "file": "destacado-busqueda-del-tesoro-navidena-edicion-sevilla-ef9e1e.mp4",
+   "poster": "destacado-busqueda-del-tesoro-navidena-edicion-sevilla-ef9e1e.jpg",
+   "kind": "destacado",
+   "made": "2026-12-12",
+   "until": "2027-01-19",
+   "title": "Destacado: Búsqueda del Tesoro Navideña: Edición Sevilla",
+   "caption": "⭐ Plan destacado en Sevilla: Búsqueda del Tesoro Navideña: Edición Sevilla\n\n🗓️ Del 16 de diciembre al 19 de enero de 2027\n📍 Calle Imagen 1 · Sevilla\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Sevilla #PlanesSevilla #QueHacerEnSevilla #Navidad",
+   "sub": "242bfc2cef9e1e",
+   "tag": ""
+  },
+  {
    "file": "destacado-el-viaje-chamanico-la-puerta-a-otras-realidades-e6c173.mp4",
    "poster": "destacado-el-viaje-chamanico-la-puerta-a-otras-realidades-e6c173.jpg",
    "kind": "destacado",
