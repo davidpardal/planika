@@ -63,6 +63,8 @@ class TestMarca(unittest.TestCase):
                 if "<body" not in page or 'http-equiv="refresh"' in page:
                     continue  # redirecciones y trozos sin página
                 rel = os.path.relpath(p, tmp)
+                if rel == os.path.join("boletin", "email.html"):
+                    continue  # el correo lleva su propio logotipo de texto (los clientes de email no pintan SVG)
                 self.assertHasLogo(page, rel)
                 self.assertRegex(page, r'<a class="(?:brandlink|evbrand)" href="[^"]*">', rel)
 
