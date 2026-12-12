@@ -382,11 +382,19 @@ def event_jsonld(e, canonical, t0=None):
         ld["description"] = e["description"]
     if safe_url(e.get("image")):
         ld["image"] = [safe_url(e["image"])]
+    official = safe_url(e.get("url"))
+    if official and official != canonical:
+        ld["sameAs"] = official
+    if e.get("organizer"):
+        ld["organizer"] = {"@type": "Organization", "name": e["organizer"]}
+    if e.get("free"):
+        ld["isAccessibleForFree"] = True
     tickets = safe_url(e.get("tickets_url"))
-    if e.get("free") or tickets:
-        # Sin "availability": las fuentes no dicen si quedan entradas y no se inventa.
-        offer = {"@type": "Offer", "url": tickets or safe_url(e.get("url")) or canonical, "priceCurrency": "EUR"}
-        p = price_num(e)
+    p = price_num(e)
+    if e.get("free") or tickets or p is not None:
+        # Sin "availability": las fuentes no dicen si quedan entradas y no se inventa. Con precio conocido
+        # aunque no haya enlace de entradas, la oferta apunta a la web oficial (o a la ficha si no hay).
+        offer = {"@type": "Offer", "url": tickets or official or canonical, "priceCurrency": "EUR"}
         if p is not None:
             offer["price"] = ("%.2f" % p).rstrip("0").rstrip(".") if p else "0"
         ld["offers"] = offer
@@ -459,9 +467,9 @@ _EVENT_PAGE = """<!doctype html>
 <link rel="canonical" href="%(canonical)s">
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
 <meta name="robots" content="%(robots)s">
-<meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s">
+<meta property="og:title" content="%(seo_title)s"><meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(canonical)s"><meta property="og:image" content="%(og_image)s">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(title)s"><meta name="twitter:description" content="%(desc)s"><meta name="twitter:image" content="%(og_image)s"><meta name="theme-color" content="#ffd23f">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(seo_title)s"><meta name="twitter:description" content="%(desc)s"><meta name="twitter:image" content="%(og_image)s"><meta name="theme-color" content="#ffd23f">
 <link rel="stylesheet" href="../styles.css"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
@@ -535,6 +543,31 @@ def _gcal(e, t0):
             % (quote(display_title(e)), s, f, quote(loc)))
 
 
+def meta_description(e, t0):
+    """Meta description de la ficha: nombre, ciudad y fecha completa con año delante (es lo que se busca:
+    «encendido luces pamplona 2026», «cuando es…», «a que hora…»), precio solo si consta y, si queda sitio,
+    el principio de la descripción de la fuente. Sin inventar nada: sin precio no se dice gratis."""
+    title = " ".join(display_title(e).split())
+    place = e.get("city") or e.get("province") or ""
+    head = title
+    if place and not any(norm(p) in norm(title) for p in place.split(" / ")):
+        head += " en " + place
+    parts = [head, _when(e, t0)]
+    venue = " · ".join(x for x in (e.get("venue"), e.get("address")) if x)
+    if venue and norm(venue) not in norm(head):
+        parts.append(venue)
+    if e.get("free"):
+        parts.append("Gratis")
+    elif e.get("price"):
+        parts.append(" ".join(str(e["price"]).split()))
+    desc = " ".join(str(e.get("description") or "").split())
+    if desc and norm(desc[:40]) not in norm(" ".join(parts)):
+        parts.append(desc)
+    elif not desc:
+        parts.append("Fechas, lugar y enlace a la web oficial en Planika.")
+    return clip(". ".join(p.rstrip(".") for p in parts if p) + ".", 158)
+
+
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
                season=None):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
@@ -551,7 +584,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
                                    e.get("province") if e.get("province") != e.get("city") else "") if x)
     when = _when(e, t0)
     place = e.get("city") or e.get("province") or "España"
-    desc = clip("%s. %s. %s" % (when, where or place, e.get("description") or "Fechas, lugar y enlace a la web oficial en Planika."), 158)
+    desc = meta_description(e, t0)
     image = safe_url(e.get("image"))
     tickets, url = safe_url(e.get("tickets_url")), safe_url(e.get("url"))
     actions = []
@@ -631,7 +664,7 @@ def _event_digest(e, t0, indexable):
     keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
             "price", "free", "image", "url", "tickets_url", "category", "source")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
-                                       display_title(e), title_when(e, t0)]
+                                       display_title(e), title_when(e, t0), meta_description(e, t0)]
     return seo.digest(json.dumps(core, ensure_ascii=False, sort_keys=True))
 
 
@@ -701,7 +734,7 @@ GONE_DAYS = 60  # días que sigue publicada (con aviso y noindex) la ficha de un
 
 _GONE_PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title)s (%(state)s) · Planika</title><meta name="description" content="%(desc)s">
+<title>%(seo_title)s (%(state)s) · Planika</title><meta name="description" content="%(desc)s">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="%(canonical)s">%(refresh)s
 <meta name="theme-color" content="#ffd23f">
@@ -796,9 +829,14 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
         links.append('<a href="../p/%s.html">Todos los planes en %s</a>' % (esc(prov_slug), esc(m.get("p") or "la provincia")))
     links.append('<a href="../t/%s.html">%s en toda España</a>' % (esc(m["k"]), esc(cat)))
     links.append('<a href="../">Buscar en Planika</a>')
+    # Título con ciudad y fecha con año, como la ficha viva: quien busca «encendido luces pamplona 2026»
+    # tras el día sigue encontrando qué fue y cuándo, aunque la ficha ya sea noindex.
+    gone_place = m.get("c") or m.get("p") or ""
+    seo_t = title + ((" en " + gone_place) if gone_place and not any(norm(p) in norm(title) for p in gone_place.split(" / ")) else "")
+    seo_t = clip(seo_t, 48) + " · " + _gone_when(m)
     return _GONE_PAGE % dict(
-        title=esc(title), state=state, badge=badge, msg=esc(msg), canonical=esc(canonical), refresh=refresh,
-        desc=esc(clip("%s. %s. %s" % (title, _gone_when(m), msg), 158)), analytics=BEACON, cat=esc(cat),
+        title=esc(title), seo_title=esc(seo_t), state=state, badge=badge, msg=esc(msg), canonical=esc(canonical), refresh=refresh,
+        desc=esc(clip("%s. %s. %s" % (seo_t, where, msg), 158)), analytics=BEACON, cat=esc(cat),
         province=esc(m.get("p") or "España"), when=esc(_gone_when(m)), where=esc(where), actions=actions,
         rel_title="Planes parecidos próximos" if pool else "Más planes", related=related, links=" · ".join(links))
 

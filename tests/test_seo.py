@@ -137,6 +137,23 @@ class TestStructuredData(unittest.TestCase):
         mixed = static.event_jsonld(rich(5, price="De 0 a 18 €", tickets_url="https://entradas.example/5"), SITE + "/e/z.html")
         self.assertEqual(mixed["offers"]["price"], "18")  # no se marca como gratis lo que es de pago
 
+    def test_jsonld_only_real_data(self):
+        # Precio conocido sin enlace de entradas: oferta con ese precio y la web oficial, sin disponibilidad.
+        e = rich(6, price="12 €")
+        ld = static.event_jsonld(e, SITE + "/e/x.html", util.iso(util.today()))
+        self.assertEqual(ld["offers"]["price"], "12")
+        self.assertEqual(ld["offers"]["url"], "https://organizador.example/6")
+        self.assertEqual(ld["sameAs"], "https://organizador.example/6")
+        self.assertNotIn("isAccessibleForFree", ld)
+        self.assertNotIn("organizer", ld)  # no consta: no se inventa
+        free = static.event_jsonld(rich(7, free=True), SITE + "/e/y.html", util.iso(util.today()))
+        self.assertTrue(free["isAccessibleForFree"])
+        self.assertEqual(free["offers"]["price"], "0")
+        org = rich(8)
+        org["organizer"] = "Sala Ejemplo"
+        self.assertEqual(static.event_jsonld(org, SITE + "/e/z.html")["organizer"],
+                         {"@type": "Organization", "name": "Sala Ejemplo"})
+
 
 class TestEventPage(unittest.TestCase):
     def test_title_has_date_and_place(self):
@@ -171,6 +188,32 @@ class TestEventPage(unittest.TestCase):
         justo = util.event("Agenda", "10", "Concierto de Navidad de la Banda Municipal", "2026-12-20", city="Bilbao",
                            province_code="48")  # con el año no cabe: el nombre entero y el día de la semana mandan
         self.assertEqual(static.seo_title(justo, "2026-11-24", "Bilbao"), "Concierto de Navidad de la Banda Municipal en Bilbao · dom 20 dic")
+
+    def test_meta_description_name_city_full_date_and_real_price(self):
+        # Caso Search Console 12/12/2026: «encendido luces pamplona 2026» (1.725 impresiones, CTR 0,17 %).
+        e = util.event("Agenda", "luces", "Encendido de las luces de Navidad de Pamplona en San Saturnino",
+                       "2026-11-29", time="18:30", city="Pamplona / Iruña", province="Navarra", province_code="31",
+                       free=True, description="Encendido navideño con música y chocolate en la plaza.")
+        d = static.meta_description(e, "2026-11-24")
+        self.assertTrue(d.startswith("Encendido de las luces de Navidad de Pamplona en San Saturnino. "
+                                     "dom 29 nov 2026 · 18:30."), d)
+        self.assertIn("Gratis", d)
+        self.assertLessEqual(len(d), 158)
+        paid = rich(9, price="15 €")
+        self.assertIn("15 €", static.meta_description(paid, util.iso(util.today())))
+        unknown = static.meta_description(rich(10), util.iso(util.today()))
+        self.assertNotIn("Gratis", unknown)  # sin precio no se da por gratis
+        self.assertIn("en Bilbao", unknown)
+
+    def test_gone_page_title_keeps_city_and_date(self):
+        m = {"id": "x", "t": "Encendido de las luces de Navidad de Pamplona en San Saturnino",
+             "s": "2026-11-29", "e": "2026-11-29", "k": "navidad", "pc": "31", "p": "Navarra",
+             "c": "Pamplona / Iruña", "v": ""}
+        page = static.gone_page("x.html", m, "2026-12-12")
+        title = re.search("<title>(.*?)</title>", page).group(1)
+        self.assertIn("Pamplona", title)
+        self.assertIn("29 nov 2026", title)
+        self.assertIn("ya pasó", title)
 
     def test_long_name_keeps_priority_over_place(self):
         e = util.event("Agenda", "3", "Taller per a la gent gran: Humanitats", "2026-11-10", end="2026-12-21",
@@ -536,7 +579,7 @@ class TestGoneFichas(unittest.TestCase):
                 self.assertIn('url=%s"' % static.event_file(e2), read(tmp, "e", static.event_file(e)))
                 past = read(tmp, "e", fb)
                 self.assertIn('content="noindex,follow"', past)
-                self.assertIn("<title>Concierto que ya pasó (ya pasó) · Planika</title>", past)
+                self.assertIn("<title>Concierto que ya pasó en Bilbao · vie 20 nov 2026 (ya pasó) · Planika</title>", past)
                 self.assertIn("Planes parecidos próximos", past)
                 self.assertIn(static.event_file(others[0]), past)       # enlaza planes próximos de la misma ciudad
                 self.assertIn('href="../p/bizkaia.html"', past)
