@@ -278,7 +278,10 @@
     var filt = CF.map(function (x) {
       return '<button type="button" data-cf="' + x[0] + '"' + (cfilter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + cs.filter(x[2]).length + ')</button>';
     }).join('');
-    var list = cs.filter(f[2]);
+    var list = cs.filter(f[2]).sort(function (a, b) {
+      function priority(c) { return c.pending_reply && !c.submission && c.status !== 'baja' && c.status !== 'rebote' ? 0 : 1; }
+      return priority(a) - priority(b) || String(a.last_reply_at || a.first_at || '').localeCompare(String(b.last_reply_at || b.first_at || ''));
+    });
     return '<div class="pn-filter">' + kinds + '</div>' +
       '<div class="pn-kpis">' +
       kpi(n, 'contactos hechos', firsts + ' por correo · ' + form + ' por formulario') +
@@ -300,7 +303,8 @@
             '<td class="pn-nw" data-l="Correos">' + (c.emails_sent | 0) + '</td>' +
             '<td data-l="Estado"><span class="pn-badge">' + CST[st] + '</span>' + (c.pending_reply && !c.submission ? ' <span class="pn-feat">Por contestar</span>' : '') +
             (c.note ? '<span class="pn-small">' + esc(c.note) + '</span>' : '') + '</td>' +
-            '<td class="pn-nw" data-l="Última respuesta">' + esc(when(c.last_reply_at)) + '</td></tr>';
+            '<td class="pn-nw" data-l="Última respuesta">' + esc(when(c.last_reply_at)) +
+            ((c.emails || []).length ? '<span class="pn-small"><a target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/u/?authuser=planikaapp.com%40gmail.com#search/' + encodeURIComponent((c.emails || []).map(function (e) { return 'from:' + e + ' OR to:' + e; }).join(' OR ')) + '">Ver conversación en Gmail ↗</a></span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '<div class="pn-box pn-empty">No hay contactos aquí.</div>') +
       '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(outreach.synced_at)) +
       '. «Ha publicado» sale de los envíos de «Publica tu evento». Los formularios web solo cuentan si han dejado rastro (acuse o respuesta).</p>';
