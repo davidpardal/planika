@@ -2,6 +2,15 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "reel-estrella-morente-gratis-madrid.mp4",
+   "poster": "reel-estrella-morente-gratis-madrid.jpg",
+   "title": "Estrella Morente gratis en Madrid (16 dic)",
+   "caption": "🎤 Estrella Morente GRATIS en Madrid 👀\n\n🗓️ Miércoles 16 de diciembre · 18:00\n📍 Iglesia de San Juan de la Cruz (Plaza de San Juan de la Cruz, 2)\n🆓 Gratis hasta completar aforo\n\nMás planes gratis en Madrid, con horarios y mapa, en planikaapp.com\n📲 Mándaselo a quien se viene contigo\n\n#EstrellaMorente #Flamenco #PlanesGratis #Madrid #PlanesMadrid #QueHacerEnMadrid #Navidad #Planika",
+   "kind": "viral",
+   "made": "2026-12-13",
+   "until": "2026-12-16"
+  },
+  {
    "file": "destacado-cartagena-escape-4794da.mp4",
    "poster": "destacado-cartagena-escape-4794da.jpg",
    "kind": "destacado",
