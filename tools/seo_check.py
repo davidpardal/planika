@@ -110,9 +110,11 @@ def check(root, site_url="https://planikaapp.com"):
         can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
         ttl = re.search(r"<title>(.*?)</title>", s, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s, re.I)
         noindex = bool(rob and "noindex" in rob.group(1))
         info[rel] = {"can": can.group(1) if can else None, "noindex": noindex,
-                     "title": html.unescape(ttl.group(1)).strip() if ttl else ""}
+                     "title": html.unescape(ttl.group(1)).strip() if ttl else "",
+                     "description": html.unescape(desc.group(1)).strip() if desc else ""}
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
                 json.loads(block)
@@ -177,6 +179,9 @@ def check(root, site_url="https://planikaapp.com"):
     stats["missing_titles"] = titles.get("", 0)
     if stats["missing_titles"]:
         errors.append("%d URLs del sitemap sin título" % stats["missing_titles"])
+    descriptions = collections.Counter(info[r]["description"] for r in in_sitemap if r in info)
+    stats["missing_descriptions"] = descriptions.get("", 0)
+    stats["duplicate_description_groups"] = sum(1 for t, n in descriptions.items() if t and n > 1)
     return errors, stats
 
 
