@@ -106,6 +106,7 @@
   }
 
   function loadGA() {
+    measureCards();
     if (window.__planikaGA4Loaded) return;
     window.__planikaGA4Loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -139,7 +140,7 @@
     var before = choice();
     save(v);
     closePanel();
-    if (v === "accepted") { loadGA(); measureCards(); }
+    if (v === "accepted") loadGA();
     else {
       clearCookies();
       // GA ya cargado en esta página: se recarga para que deje de medir ahora mismo
@@ -173,7 +174,7 @@
       if (t) { e.preventDefault(); panel(); }
     });
     var v = choice();
-    if (v === "accepted") { loadGA(); measureCards(); }
+    if (v === "accepted") loadGA();
     else if (v !== "rejected") panel();
   }
 
