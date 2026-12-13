@@ -710,6 +710,7 @@
 "46|valencia|pabellon municipal fuente de san luis": {"checked": "2026-11-21", "lat": 39.451628, "lon": -0.366073, "nombre": "Pabellón Fuente de San Luís", "ok": true, "osm": "node/110616292", "q": "pabellon fuente luis", "tipo": "leisure=sports_centre"},
 "46|valencia|roig arena": {"checked": "2026-11-21", "lat": 39.449104, "lon": -0.36435, "nombre": "Roig Arena", "ok": true, "osm": "way/1014385791", "q": "Roig Arena", "tipo": "leisure=stadium"},
 "46|valencia|teatre principal de valencia al teatre martin i soler": {"checked": "2026-11-21", "ok": false},
+"47|valladolid|estadio municipal jose zorrilla": {"checked": "2026-12-13", "lat": 41.644579, "lon": -4.761264, "nombre": "Estadio José Zorrilla", "ok": true, "osm": "way/26947312", "q": "estadio jose zorrilla", "tipo": "leisure=stadium"},
 "48|abadino|amaraun arte fabrika": {"checked": "2026-11-21", "lat": 43.144293, "lon": -2.60498, "nombre": "Amaraun Arte Fabrika", "ok": true, "osm": "node/12504313898", "q": "Amaraun Arte Fabrika", "tipo": "amenity=music_venue"},
 "48|abadino|casa de cultura de txanporta": {"checked": "2026-11-21", "lat": 43.151661, "lon": -2.610434, "nombre": "Txanporta kultur etxea", "ok": true, "osm": "way/452544584", "q": "txanporta", "tipo": "building=public"},
 "48|abadino|errota kultur etxea": {"checked": "2026-11-21", "lat": 43.168761, "lon": -2.608835, "nombre": "Errota kultur etxea", "ok": true, "osm": "way/1229912040", "q": "Errota Kultur Etxea", "tipo": "amenity=community_centre"},
