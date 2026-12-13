@@ -330,7 +330,14 @@
         <button type="button" data-v="tranquilo">🐢 Tranquilo · 2</button><button type="button" data-v="normal">🙂 Normal · 3</button><button type="button" data-v="intenso">⚡ A tope · 4</button>
       </div>
     </div>
-    <label class="exp-free"><input type="checkbox" id="expFree"> Solo planes gratis</label>
+    <div class="exp-limits">
+      <label class="exp-limit" for="expBudget"><span>Entradas por persona y día</span>
+        <input id="expBudget" type="number" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin límite" aria-describedby="expPriceHelp"> €
+      </label>
+      <small id="expPriceHelp" hidden>Contamos el precio más alto de cada rango. Excluimos tarifas sin máximo claro.</small>
+      <label class="exp-free"><input type="checkbox" id="expFree"> Solo planes gratis</label>
+      <label class="exp-free"><input type="checkbox" id="expTimed"> Solo con fecha y hora concretas</label>
+    </div>
     <button type="submit" class="btn primary plans-new">✨ Armar mi plan</button>
   </form>
   <div id="expOut" class="exp-out" hidden></div>

@@ -3255,6 +3255,66 @@
 "A tope · 4",
 "Full on · 4"
 ],
+"Entradas por persona y día": [
+"Sarrerak pertsonako eta eguneko",
+"Entrades per persona i dia",
+"Entradas por persoa e día",
+"Tickets per person per day"
+],
+"Contamos el precio más alto de cada rango. Excluimos tarifas sin máximo claro.": [
+"Tarte bakoitzeko preziorik altuena hartzen dugu. Gehieneko prezio argirik gabeko tarifak baztertzen ditugu.",
+"Comptem el preu més alt de cada interval. Excloem tarifes sense un màxim clar.",
+"Contamos o prezo máis alto de cada intervalo. Excluímos tarifas sen máximo claro.",
+"We use the highest price in each range and exclude prices without a clear maximum."
+],
+"Solo con fecha y hora concretas": [
+"Data eta ordu zehatzak dituztenak soilik",
+"Només amb data i hora concretes",
+"Só con data e hora concretas",
+"Only with a specific date and time"
+],
+"Faltan precios para calcular el total.": [
+"Prezio batzuk falta dira guztizkoa kalkulatzeko.",
+"Falten preus per calcular el total.",
+"Faltan prezos para calcular o total.",
+"Some prices are missing. Total unavailable."
+],
+"Entradas por persona: hasta {x}": [
+"Sarrerak pertsonako: {x} arte",
+"Entrades per persona: fins a {x}",
+"Entradas por persoa: ata {x}",
+"Tickets per person: up to {x}"
+],
+"Hasta {x} de {y} por persona": [
+"Gehienez {x}, pertsonako {y} aurrekontutik",
+"Fins a {x} de {y} per persona",
+"Ata {x} de {y} por persoa",
+"Up to {x} of {y} per person"
+],
+"Según tarifas publicadas. Transporte y extras aparte.": [
+"Argitaratutako prezioen arabera. Garraioa eta gehigarriak aparte.",
+"Segons les tarifes publicades. Transport i extres a part.",
+"Segundo as tarifas publicadas. Transporte e extras á parte.",
+"Based on published prices. Transport and extras excluded."
+],
+"Quitar límite de precio": [
+"Kendu prezio-muga",
+"Treu el límit de preu",
+"Quitar o límite de prezo",
+"Remove price limit"
+],
+"Incluir horarios por confirmar": [
+"Sartu baieztatu gabeko ordutegiak",
+"Inclou horaris per confirmar",
+"Incluír horarios por confirmar",
+"Include unconfirmed times"
+],
+"Tiempo libre ≈ {x}": [
+"Denbora librea ≈ {x}",
+"Temps lliure ≈ {x}",
+"Tempo libre ≈ {x}",
+"Free time ≈ {x}"
+],
 "Solo planes gratis": [
 "Doako planak bakarrik",
 "Només plans gratuïts",

@@ -761,6 +761,25 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .exp-seg button { flex: 1 1 auto; }
 .exp-date { margin-top: 8px; font: inherit; font-weight: 700; border: var(--b2); border-radius: 12px; padding: 8px 10px; background: var(--white); color: var(--ink); min-height: 42px; }
 .exp-free { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.exp-limits { display: grid; gap: 9px; background: #f5f2ff; padding: 12px; border-radius: 14px; }
+.exp-limit { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
+.exp-limit span { flex: 1; }
+.exp-limit input { width: 7em; max-width: 46%; min-width: 0; font: inherit; font-size: 16px; padding: 9px 5px; background: white; border: var(--b2); border-radius: 10px; text-align: center; color: var(--ink); }
+.exp-limit input:disabled { opacity: .6; }
+.exp-limits small { color: var(--ink-2); line-height: 1.4; }
+.exp-limits .exp-free { font-size: 14px; cursor: pointer; min-height: 30px; }
+.exp-cost { background: #d3faf2; padding: 9px 11px; border-left: 4px solid var(--teal); border-radius: 8px; margin: 8px 0; font-size: 14px; font-weight: 800; }
+.exp-cost.unknown { background: #fff3cc; border-color: var(--yellow); }
+.exp-cost small { display: block; font-size: 12px; margin-top: 3px; font-weight: 500; }
+.exp-day .plan-walk strong { display: block; flex: 1 0 100%; color: var(--ink); }
+.exp-form .plans-sub { line-height: 1.3; }
+.exp-form .plans-new { margin-top: 0; }
+@media (max-width: 480px) {
+  .exp-form { gap: 11px; }
+  .exp-dlg .exp-seg { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .exp-dlg #expPace { grid-template-columns: 1.15fr 1fr 1fr; }
+  .exp-dlg .exp-seg button { white-space: normal; font-size: 13px; padding: 6px 3px; line-height: 1.22; }
+}
 .exp-free input { width: 20px; height: 20px; accent-color: var(--hot); }
 .exp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 44px 6px 0; }
 .exp-top .btn { white-space: nowrap; }
