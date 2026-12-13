@@ -26,8 +26,8 @@ def check(ok, label):
         fails.append(label)
 
 
-def weekend():  # lo mismo que setRange('weekend') en app.js
-    t = date.today(); dow = t.weekday()
+def weekend(t):  # lo mismo que setRange('weekend') en app.js
+    dow = t.weekday()
     sat = t + timedelta(days=5 - dow if dow <= 5 else -1)  # el domingo, «este fin de semana» es hoy
     start = t if dow >= 4 else sat
     return [(start + timedelta(days=k)).isoformat() for k in range((sat + timedelta(days=1) - start).days + 1)]
@@ -38,8 +38,10 @@ def main():
     site = os.path.join(tmp, "site")
     build_agenda_site(site)
     d0, d1, d2, d3 = days()
-    today = date.today().isoformat()
-    wk = weekend()
+    # La agenda siempre usa el sábado futuro, incluso si hoy ya es sábado o domingo.
+    reference = date.fromisoformat(d0) - timedelta(days=5) if date.today().weekday() >= 5 else date.today()
+    today = reference.isoformat()
+    wk = weekend(reference)
     port = free_port()
 
     class Quiet(SimpleHTTPRequestHandler):
@@ -54,6 +56,7 @@ def main():
             ctx.add_init_script(seed_script({}))
             ctx.route("**/*", lambda r, *_: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
             pg = ctx.new_page()
+            pg.clock.set_fixed_time(today + "T12:00:00Z")
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.goto("http://127.0.0.1:%d/" % port)
             pg.wait_for_selector(".addplan", timeout=10000)
@@ -100,7 +103,7 @@ def main():
             check(sel() == [] and on() == ["all"] and panel() == "", "«✕ Quitar días» con el fin de semana vuelve a «Todo»")
 
             pg.click("#quickMore"); pg.click("#quick [data-range='7']"); pg.wait_for_timeout(300)
-            want = [(date.today() + timedelta(days=k)).isoformat() for k in range(8)]
+            want = [(reference + timedelta(days=k)).isoformat() for k in range(8)]
             shown = pg.eval_on_selector_all("#calGrid .day", "e => e.map(x => x.dataset.day)")
             check(sel() == [d for d in want if d in shown], "«7 días» marca de hoy a dentro de 7 días")
             pg.click("#quickMore"); pg.click("#quick [data-range='30']"); pg.wait_for_timeout(300)
