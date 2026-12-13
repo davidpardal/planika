@@ -10,6 +10,7 @@ profundidad de clics desde la portada; títulos duplicados. Sale con código 1 s
 """
 import argparse
 import collections
+import datetime
 import html
 import json
 import os
@@ -55,7 +56,9 @@ def _sitemap_urls(root, site_url, errors):
         for url in node.iter(NS + "url"):
             loc = (url.findtext(NS + "loc") or "").strip()
             lm = (url.findtext(NS + "lastmod") or "").strip()
-            if not re.match(r"^\d{4}-\d\d-\d\d", lm):
+            try:
+                datetime.date.fromisoformat(lm)
+            except ValueError:
                 errors.append("sitemap: %s sin lastmod válido" % loc)
             out.append((loc, lm))
     return out
@@ -171,6 +174,9 @@ def check(root, site_url="https://planikaapp.com"):
     stats["noindex_pages"] = sum(1 for i in info.values() if i["noindex"])
     titles = collections.Counter(info[r]["title"] for r in in_sitemap if r in info)
     stats["duplicate_title_groups"] = sum(1 for t, n in titles.items() if n > 1)
+    stats["missing_titles"] = titles.get("", 0)
+    if stats["missing_titles"]:
+        errors.append("%d URLs del sitemap sin título" % stats["missing_titles"])
     return errors, stats
 
 
