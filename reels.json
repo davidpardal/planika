@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-cartagena-escape-4794da.mp4",
+   "poster": "destacado-cartagena-escape-4794da.jpg",
+   "kind": "destacado",
+   "made": "2026-12-13",
+   "until": "2027-01-12",
+   "title": "Destacado: Cartagena Escape",
+   "caption": "⭐ Plan destacado en Cartagena: Cartagena Escape\n\n🗓️ Abierto todo el año\n📍 Cartagena Escape · Cartagena\n🙌 Organiza: @cartagenaescape\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cartagena #PlanesCartagena #QueHacerEnCartagena #Naturaleza",
+   "sub": "1970063d4794da",
+   "tag": "@cartagenaescape"
+  },
+  {
    "file": "destacado-emex-musica-tardeo-navideno-en-avenida-de-europa-f5460d.mp4",
    "poster": "destacado-emex-musica-tardeo-navideno-en-avenida-de-europa-f5460d.jpg",
    "kind": "destacado",
