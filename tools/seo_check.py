@@ -106,6 +106,8 @@ def check(root, site_url="https://planikaapp.com"):
     # ---- páginas
     edges, info = {}, {}
     broken = collections.Counter()
+    event_warnings = collections.Counter()
+    event_types = {"Event", "MusicEvent", "TheaterEvent", "ExhibitionEvent", "ScreeningEvent", "SportsEvent", "FoodEvent", "ChildrensEvent", "Festival", "EducationEvent"}
     for rel, s in pages.items():
         can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
@@ -117,7 +119,12 @@ def check(root, site_url="https://planikaapp.com"):
                      "description": html.unescape(desc.group(1)).strip() if desc else ""}
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
-                json.loads(block)
+                node = json.loads(block)
+                if rel in in_sitemap and isinstance(node, dict) and isinstance(node.get("@type"), str) and node["@type"] in event_types:
+                    event_warnings["events_checked"] += 1
+                    for field in ("name", "startDate", "location", "image", "organizer", "performer", "offers"):
+                        if not node.get(field):
+                            event_warnings["event_missing_" + field] += 1
             except ValueError as ex:
                 errors.append("%s: JSON-LD no válido (%s)" % (rel, ex))
         out = set()
@@ -182,6 +189,7 @@ def check(root, site_url="https://planikaapp.com"):
     descriptions = collections.Counter(info[r]["description"] for r in in_sitemap if r in info)
     stats["missing_descriptions"] = descriptions.get("", 0)
     stats["duplicate_description_groups"] = sum(1 for t, n in descriptions.items() if t and n > 1)
+    stats.update(event_warnings)
     return errors, stats
 
 
