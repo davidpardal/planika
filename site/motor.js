@@ -74,6 +74,24 @@
   }
 
   // ---------- candidatos de un día
+  // Límite diario por persona en céntimos. Solo precios individuales simples o intervalos
+  // cerrados. No deducimos un máximo de «desde», precios de grupo, horas ni abonos.
+  function admission(e) {
+    var text = norm(e.price).trim().replace(/^(?:preus?|precios?|general)\s*:\s*/, '');
+    if (e.free && !/\d\s*(?:€|eur)|€\s*\d/.test(text)) return 0;
+    var m = /^(?:de\s+)?(\d{1,5}(?:[.,]\d{1,2})?)(?:\s*(?:€|eur|euros?)?\s*(?:a|[-–/])\s*(\d{1,5}(?:[.,]\d{1,2})?))?\s*(?:€|eur|euros?)(?:\s+(?:por persona|per persona))?$/.exec(text);
+    if (!m || (/^de /.test(text) && !m[2])) return null;
+    return Math.round(100 * Math.max(Number(m[1].replace(',', '.')), Number((m[2] || '0').replace(',', '.'))));
+  }
+  function cost(list) {
+    return list.reduce(function (total, c) { return total == null || c.cents == null ? null : total + c.cents; }, 0);
+  }
+  function fits(list, budget) {
+    if (budget == null) return true;
+    var total = cost(list);
+    return total != null && total <= budget;
+  }
+
   function candidates(events, day, o) {
     var aff = WHO[o.who] || WHO.pareja, out = [], fam = o.who === 'familia';
     var from = o.now && o.now.day === day ? o.now.min + 20 : 0;
@@ -100,16 +118,20 @@
       }
       if (fixed && (t < from || t < 10 * 60 || t > (fam ? 20 * 60 + 30 : 22 * 60 + 30))) return;
       if (open && o.now && o.now.day === day && o.now.min > 19 * 60) return;  // a última hora no se manda a una expo
+      if (o.timed && (!fixed || perm || span > 1 || !/^([01]?\d|2[0-3])[:.][0-5]\d$/.test(e.time))) return;
+      var cents = admission(e);
+      if (o.free && cents !== 0) return;
+      if (o.budget != null && (cents == null || cents > o.budget)) return;
       var why = [];
       if (fam && kids) why.push('kids');
-      if (e.free) why.push('free');
+      if (e.free && cents === 0) why.push('free');
       if (e.ft) why.push('featured');
       if (!perm && (e.sessions || span === 1)) why.push('oneday');
       else if (!perm && span > 1 && days(day, e.end) <= 3 && span > 7) why.push('lastdays');
       var s = a + (e.ft ? 3 : 0) + (why.indexOf('oneday') >= 0 ? 2 : 0) + (why.indexOf('lastdays') >= 0 ? 1.5 : 0) + (e.tk ? 0.5 : 0) +
         - (span > 45 ? 1 : 0) - (!fam && WORKSHOP.test(txt) ? 2.5 : 0) - (UMBRELLA.test(norm(e.title)) ? 3 : 0) - (perm ? 1.5 : 0) - (exact ? 0 : 2) - (dist != null ? Math.min(dist, 10) * 0.15 : 0);
       var warn = fixed && span > 1 && !e.sessions ? 'checkday' : open ? 'checkhours' : '';
-      out.push({ e: e, id: e.id, cat: e.category, fixed: fixed, t: fixed ? t : null, opens: open ? t : null, dur: DUR[e.category] || 90,
+      out.push({ e: e, id: e.id, cat: e.category, cents: cents, fixed: fixed, t: fixed ? t : null, opens: open ? t : null, dur: DUR[e.category] || 90,
         exact: exact, s: s, why: why, warn: warn });
     });
     return out;
@@ -148,6 +170,7 @@
             if (p.seq.length !== L - 1) return;
             var a = p.seq[p.seq.length - 1], c = fx[j];
             if (a.id === c.id || a.e.title === c.e.title) return;
+            if (o.budget != null && !fits(p.seq.concat(c), o.budget)) return;
             var h = hop(a, c, o); if (!h) return;
             var free = c.t - (a.t + a.dur) - h.min;
             if (free < BUFFER) return;
@@ -176,10 +199,11 @@
   function fill(day, p, fl, want, start, o) {
     var items = p.seq.map(function (c) { return { c: c, t: c.t }; }), s = p.s, cats = p.cats.slice(), used = {};
     items.forEach(function (it) { used[it.c.id] = 1; });
+    var remaining = o.budget == null ? null : o.budget - cost(p.seq);
     for (var guard = 0; items.length < want && guard < 4; guard++) {
       var bestIns = null;
       fl.forEach(function (c) {
-        if (used[c.id]) return;
+        if (used[c.id] || (remaining != null && c.cents > remaining)) return;
         if (items.some(function (it) { return it.c.e.title === c.e.title; })) return;
         // huecos: antes del primero, entre dos, o (solo sin planes con hora) uno detrás de otro
         for (var k = 0; k <= items.length; k++) {
@@ -200,6 +224,7 @@
       });
       if (!bestIns) break;
       items.splice(bestIns.k, 0, { c: bestIns.c, t: null, from: bestIns.from, end: bestIns.from + bestIns.c.dur });
+      if (remaining != null) remaining -= bestIns.c.cents;
       used[bestIns.c.id] = 1; cats.push(bestIns.c.cat); s += bestIns.sc;
     }
     // salida: hora (o franja) de cada uno, por qué, y cómo se llega desde el anterior
@@ -212,7 +237,7 @@
     out.forEach(function (it) { if (it.hop) { if (it.hop.mode === 'walk') walk += it.hop.km; if (it.hop.mode === 'unknown') known = false; } });
     var first = out.length ? (out[0].start != null ? out[0].start : out[0].from) : null;
     var last = out.length ? out[out.length - 1].estEnd : null;
-    return { day: day, items: out, s: s + (new Set(cats).size) * 1.5, first: first, estEnd: last, walkKm: walk, hopsKnown: known };
+    return { day: day, items: out, cents: cost(items.map(function (item) { return item.c; })), s: s + (new Set(cats).size) * 1.5, first: first, estEnd: last, walkKm: walk, hopsKnown: known };
   }
 
   // ---------- varias opciones distintas entre sí
@@ -241,6 +266,7 @@
    */
   function prep(opts) {
     var o = {
+      timed: !!opts.timed, budget: Number.isSafeInteger(opts.budget) && opts.budget >= 0 ? opts.budget : null,
       who: WHO[opts.who] ? opts.who : 'pareja', pace: PACE[opts.pace] ? opts.pace : 'normal', free: !!opts.free,
       center: opts.center && opts.center.lat != null ? opts.center : null, radius: opts.radius || 5, cityKey: opts.cityKey || '', prov: opts.prov || '',
       now: opts.now || null, avail: opts.avail || availDefault, approx: opts.approx || function () { return false; }, exclude: {}
@@ -257,6 +283,14 @@
     var c0 = candidates(events, ds[0], o);
     c0.forEach(function (c) { count[c.fixed ? 'fixed' : 'open']++; });
     first = pickDistinct(composeDay(ds[0], c0, o), max);
+    // Sin propuestas para el sábado, conservar las opciones válidas del domingo.
+    if (!first.length && ds.length > 1) {
+      var later = make(events, Object.assign({}, opts, { days: ds.slice(1) }));
+      later.options.forEach(function (op) {
+        op.days.unshift({ day: ds[0], items: [], s: 0, first: null, estEnd: null, walkKm: 0, hopsKnown: true });
+      });
+      return { options: later.options, count: count, few: true };
+    }
     var options = first.map(function (p) {
       var all = [p], ex = {};
       p.items.forEach(function (it) { ex[it.id] = 1; });
@@ -280,6 +314,7 @@
   // Rehace un día con estos planes (los mismos, en el orden que encajen): los de hora fija a su hora, los sin hora en
   // los huecos; null si no caben todos sin pisarse. Es lo que se usa al cambiar uno: horarios, huecos y paseos nuevos.
   function schedule(day, list, o) {
+    if (!fits(list, o.budget)) return null;
     var fx = list.filter(function (c) { return c.fixed; }).sort(function (a, b) { return a.t - b.t; });
     var fl = list.filter(function (c) { return !c.fixed; }), hops = [null], s = 0, cats = [];
     for (var k = 0; k < fx.length; k++) {

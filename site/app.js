@@ -1744,6 +1744,7 @@
     expSeg('expWhen', exp.when); expSeg('expWho', exp.who); expSeg('expPace', exp.pace);
     $('expDate').hidden = exp.when !== 'dia'; $('expDate').min = TODAY; $('expDate').value = exp.date || '';
     $('expFree').checked = exp.free;
+    expBudgetState();
   }
   function openExp() {
     if (!MOTOR) return;
@@ -1766,14 +1767,21 @@
   });
   $('expDate').addEventListener('change', function () { exp.date = this.value; });
   $('expWhere').addEventListener('change', function () { exp.where = this.value; });
-  $('expFree').addEventListener('change', function () { exp.free = this.checked; });
+  function expBudgetState() {
+    $('expBudget').disabled = exp.free;
+    $('expPriceHelp').hidden = exp.free || $('expBudget').value === '';
+  }
+  $('expBudget').addEventListener('input', expBudgetState);
+  $('expFree').addEventListener('change', function () { exp.free = this.checked; expBudgetState(); });
   $('expForm').addEventListener('submit', function (ev) { ev.preventDefault(); expRun(); });
   $('expClose').addEventListener('click', function () { $('expDlg').close(); });
   $('expDlg').addEventListener('click', function (ev) { if (ev.target === $('expDlg')) $('expDlg').close(); });
   function expRun() {
     var ds = expDays();
     if (!ds.length) { toast(tr('Elige un día a partir de hoy')); return; }
-    var o = { days: ds, who: exp.who, pace: exp.pace, free: exp.free, approx: approxPoint, now: { day: TODAY, min: nowMin() },
+    var amount = $('expBudget').value;
+    var o = { timed: $('expTimed').checked, budget: exp.free || amount === '' ? null : Math.round(Number(amount) * 100),
+      days: ds, who: exp.who, pace: exp.pace, free: exp.free, approx: approxPoint, now: { day: TODAY, min: nowMin() },
       // lo que sale en la web ese día (con lo que ya ha empezado hoy) y, además, las visitas permanentes (sin días fijos)
       avail: function (e, d) { return isPermanent(e) || onDay(e, d); } };
     exp.place = null;
@@ -1787,10 +1795,31 @@
     try { localStorage.setItem(EXP_KEY, JSON.stringify({ where: exp.where, who: exp.who, pace: exp.pace, free: exp.free })); } catch (e) { /* sin almacenamiento */ }
     track('exp_make', { who: exp.who, pace: exp.pace, days: ds.length, options: exp.res.options.length, few: exp.res.few ? 1 : 0 });
     renderExp();
+    $('expDlg').scrollTop = 0;
+  }
+  function expCost(d) {
+    var limit = exp.o.budget;
+    if (d.cents == null) return '<p class="exp-cost unknown">' + esc(tr('Faltan precios para calcular el total.')) + '</p>';
+    function euros(cents) {
+      return (cents / 100).toLocaleString(LOC, {minimumFractionDigits: cents % 100 ? 2 : 0}) + ' €';
+    }
+    var amount = euros(d.cents);
+    var text = limit == null ? tr('Entradas por persona: hasta {x}', { x: amount })
+      : tr('Hasta {x} de {y} por persona', { x: amount, y: euros(limit) });
+    if (d.cents === 0) text = tr('Entradas') + ' · ' + tr('Gratis');
+    return '<p class="exp-cost">' + esc(text) + '<small>' + esc(tr('Según tarifas publicadas. Transporte y extras aparte.')) + '</small></p>';
   }
   function expWhereName() { return exp.place ? exp.place.city : tr('cerca de ti'); }
   function expSlot(m) { return m < 13 * 60 ? tr('Por la mañana') : m < 16 * 60 ? tr('A mediodía') : tr('Por la tarde'); }
   var EXP_WHY = { kids: ['🧒', 'Para niños'], free: ['🎟', 'Gratis'], featured: ['⭐', 'Destacado'], oneday: ['📅', 'Solo ese día'], lastdays: ['⏳', 'Últimos días'] };
+  // Tiempo libre orientativo entre dos sesiones. Redondear hacia abajo a cuartos de hora.
+  function expGap(prev, next) {
+    if (!prev || !prev.fixed || !next.fixed || prev.warn || next.warn || next.hop.mode === 'unknown') return '';
+    var minutes = Math.floor((next.start - prev.estEnd - next.hop.min) / 15) * 15;
+    if (minutes < 60) return '';
+    var length = Math.floor(minutes / 60) + ' h' + (minutes % 60 ? ' ' + minutes % 60 + ' min' : '');
+    return '<strong>' + esc(tr('Tiempo libre ≈ {x}', { x: length })) + '</strong>';
+  }
   function expHop(h) {
     if (!h) return '';
     if (h.mode === 'same') return '📍 ' + tr('En el mismo sitio');
@@ -1817,7 +1846,7 @@
   }
   function expWhen(it) { return it.fixed ? hhmm(it.start) : expSlot(it.from); }
   function expItem(it, k, extra) {
-    var e = it.e, c = CATS[e.category] || {}, price = e.free ? tr('Gratis') : e.price;
+    var e = it.e, c = CATS[e.category] || {}, price = e.free && it.cand.cents === 0 ? tr('Gratis') : e.price;
     var when = it.fixed ? '<span class="tm">' + esc(it.start != null ? hhmm(it.start) : '') + '<small>≈ ' + esc(hhmm(it.estEnd)) + '</small></span>'
       : '<span class="tm exp-flex">' + esc(expSlot(it.from)) + '</span>';
     var why = it.why.map(function (w) { return EXP_WHY[w] ? '<i>' + EXP_WHY[w][0] + ' ' + esc(tr(EXP_WHY[w][1])) + '</i>' : ''; }).join('');
@@ -1825,7 +1854,7 @@
     return '<div class="plan-item pop' + (k % 4) + (extra.isNew ? ' exp-new' : '') + '" data-exp-item="' + esc(e.id) + '">' + when + '<div>' +
       (extra.isNew ? '<span class="exp-newtag">' + esc(tr('Nuevo')) + '</span>' : '') +
       '<b><a href="#" data-exp-ev="' + esc(e.id) + '">' + esc(c.icon || '') + ' ' + esc(title(e)) + '</a></b>' +
-      '<span>' + esc([e.venue || e.city, e.venue && e.city ? e.city : '', price].filter(Boolean).join(' · ')) + '</span>' +
+      '<span>' + esc([e.venue || e.city, e.venue && e.city ? e.city : '', price && price.replace(/ (?:€)/g, '\u00a0€')].filter(Boolean).join(' · ')) + '</span>' +
       (why ? '<span class="exp-why">' + why + '</span>' : '') + (warn ? '<span class="exp-warn">' + esc(warn) + '</span>' : '') +
       (extra.swap ? '<button type="button" class="linklike exp-swap" data-exp-swap="' + extra.swap + '">↻ ' + esc(tr('Cambiar actividad')) + '</button>' : '') +
       '</div></div>';
@@ -1840,7 +1869,7 @@
       h += sw.list.map(function (a, j) {
         var e = a.e, c = CATS[e.category] || {}, tag = a.same === 'cat' ? tr('Mismo tipo') : a.same === 'group' ? tr('Parecido') : tr('Otro tipo');
         return '<button type="button" class="exp-alt-row" data-exp-alt="' + j + '"><span class="tm">' + esc(expWhen(a.item)) + '</span><span class="ea-t"><b>' +
-          esc(c.icon || '') + ' ' + esc(title(e)) + '</b><small>' + esc([e.venue || e.city, e.free ? tr('Gratis') : e.price].filter(Boolean).join(' · ')) + '</small>' +
+          esc(c.icon || '') + ' ' + esc(title(e)) + '</b><small>' + esc([e.venue || e.city, e.free && a.item.cand.cents === 0 ? tr('Gratis') : e.price].filter(Boolean).join(' · ')) + '</small>' +
           '<i class="ea-tag">' + esc(tag) + '</i></span><span class="pr-go" aria-hidden="true">›</span></button>';
       }).join('');
     }
@@ -1858,20 +1887,20 @@
     if (!op) {
       out.push('<div class="empty exp-empty">' + esc(tr('No hemos encontrado planes que encajen en {x} para ese día con lo que has elegido.', { x: expWhereName() })) + '</div>');
     } else {
-      if (r.few && !busy) out.push('<p class="exp-few">' + esc(tr('Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.', { x: expWhereName() })) + '</p>');
+      if (r.few && !busy && op.days[0].items.length) out.push('<p class="exp-few">' + esc(tr('Para ese día hay poco en {x} con lo que has elegido: esto es lo que encaja.', { x: expWhereName() })) + '</p>');
       op.days.forEach(function (d, di) {
         var mine = sw && sw.d === di, alt = mine && sw.pick != null ? sw.list[sw.pick] : null, dd = alt ? alt.day : d;
         out.push('<h3 class="plan-day">' + esc(fmtDayName.format(fromIso(d.day))) + ' · ' + esc(expWhereName()) + '</h3>');
-        if (!d.items.length) { out.push('<p class="exp-few">' + esc(tr('Ese día no hay nada más que encaje sin repetir.')) + '</p>'); return; }
+        if (!d.items.length) { out.push('<p class="exp-few">' + esc(di ? tr('Ese día no hay nada más que encaje sin repetir.') : tr('No hemos encontrado planes que encajen en {x} para ese día con lo que has elegido.', { x: expWhereName() })) + '</p>'); return; }
         if (alt) {
           out.push('<div class="exp-prev" role="status"><p><b>' + esc(tr('Vista previa del cambio')) + '</b> · ' + esc(tr('«{a}» por «{b}». Horarios, huecos y paseos ya recalculados; aún no se ha cambiado nada.', { a: title(d.items[sw.k].e), b: title(alt.e) })) + '</p>' +
             '<span class="ne-b"><button type="button" class="btn primary" data-exp="swapok">✓ ' + esc(tr('Confirmar cambio')) + '</button>' +
             '<button type="button" class="btn" data-exp="swapother">' + esc(tr('Elegir otra')) + '</button>' +
             '<button type="button" class="linklike" data-exp="swapcancel">' + esc(tr('Cancelar')) + '</button></span></div>');
         }
-        out.push('<p class="ag-sum">' + esc(expDaySum(dd)) + '</p><div class="ag-day exp-day">');
+        out.push('<p class="ag-sum">' + esc(expDaySum(dd)) + '</p>' + expCost(dd) + '<div class="ag-day exp-day">');
         dd.items.forEach(function (it, k) {
-          if (it.hop) out.push('<div class="plan-walk">' + esc(expHop(it.hop)) + '</div>');
+          if (it.hop) out.push('<div class="plan-walk">' + esc(expHop(it.hop)) + expGap(dd.items[k - 1], it) + '</div>');
           out.push(expItem(it, k, { isNew: !!alt && it.id === alt.id, swap: busy ? '' : di + ':' + k }));
           if (mine && sw.pick == null && sw.k === k) out.push(expAltsHtml(sw, it));
         });
@@ -1885,6 +1914,8 @@
     if (!busy && (!op || r.few)) {
       var alts = expAlternatives();
       if (alts.length) out.push('<p class="exp-alt">' + esc(tr('Prueba en:')) + ' ' + alts.map(function (p) { return '<button type="button" class="chip" data-exp-where="' + esc(p.key) + '">' + esc(p.city) + '</button>'; }).join(' ') + '</p>');
+      if (exp.o.budget != null) out.push('<p class="exp-alt"><button type="button" class="chip" data-exp="unlimited">' + esc(tr('Quitar límite de precio')) + '</button></p>');
+      if (exp.o.timed) out.push('<p class="exp-alt"><button type="button" class="chip" data-exp="flexible">' + esc(tr('Incluir horarios por confirmar')) + '</button></p>');
       if (exp.free) out.push('<p class="exp-alt"><button type="button" class="chip" data-exp="paid">' + esc(tr('Incluir planes de pago')) + '</button></p>');
     }
     $('expOut').innerHTML = out.join('');
@@ -1934,7 +1965,9 @@
     var act = b.dataset.exp;
     if (act === 'back') { exp.swap = null; exp.save = null; $('expForm').hidden = false; $('expOut').hidden = true; $('expDlg').scrollTop = 0; }
     else if (act === 'next') { exp.swap = null; exp.k = (exp.k + 1) % exp.res.options.length; renderExp(); $('expDlg').scrollTop = 0; track('exp_other'); }
-    else if (act === 'paid') { exp.free = false; $('expFree').checked = false; expRun(); }
+    else if (act === 'paid') { exp.free = false; $('expFree').checked = false; expBudgetState(); expRun(); }
+    else if (act === 'unlimited') { $('expBudget').value = ''; expBudgetState(); expRun(); }
+    else if (act === 'flexible') { $('expTimed').checked = false; expRun(); }
     else if (act === 'swapok') expSwapOk();
     else if (act === 'swapother') { exp.swap.pick = null; renderExp(); }
     else if (act === 'swapcancel') { exp.swap = null; renderExp(); }  // la propuesta, tal y como estaba

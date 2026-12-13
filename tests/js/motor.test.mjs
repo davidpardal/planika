@@ -11,7 +11,7 @@ let n = 0;
 function ev(o) {
   n += 1;
   return Object.assign({ id: 'e' + n, title: 'Plan ' + n, category: 'musica', subtype: '', start: DAY, end: DAY, time: '', province_code: '01',
-    city: 'Vitoria-Gasteiz', venue: 'Sala ' + n, lat: C.lat, lon: C.lon, price: '10 €', free: false, tk: false, ft: false, audience: '', sessions: null }, o);
+    city: 'Vitoria-Gasteiz', venue: 'Sala ' + n, lat: C.lat, lon: C.lon, price: o.free ? '' : '10 €', free: false, tk: false, ft: false, audience: '', sessions: null }, o);
 }
 const at = (m) => ({ lat: C.lat + m / 111000, lon: C.lon });  // m metros al norte
 const base = { center: C, radius: 6, cityKey: 'vitoria-gasteiz', prov: '01' };
@@ -247,7 +247,7 @@ test('cambiar una actividad: no repite nada de la propuesta (otros días ni mism
     ev({ title: 'Del domingo', category: 'escena', time: '12:30', ...at(50) }), ev({ title: 'Teatro', category: 'escena', time: '11:00', ...at(60) }),
     ev({ title: 'De pago', category: 'escena', time: '11:15', ...at(70) }), ev({ title: 'Gratis', category: 'escena', time: '11:45', free: true, ...at(80) }),
     ev({ title: 'Infantil', category: 'infantil', time: '11:30', free: true, ...at(90) })];
-  es[0].free = true; es[1].free = true;
+  es[0].free = true; es[1].free = true; es[0].price = es[1].price = '';
   const opts = { days: [DAY], who: 'pareja', pace: 'tranquilo', free: true, ...base };
   const d = make(es, opts).options[0].days[0];
   assert.deepEqual(d.items.map((x) => x.e.title), ['Teatro', 'Concierto']);
@@ -291,4 +291,53 @@ test('añadir a un plan: si no caben todos, no entra ninguno (o todos o nada)', 
   assert.equal(M.addPreview(plan, [['n1', DAY], ['n2', DAY]], { max: 40, canGo: () => true }).full, false);
   // un plan que ya pasa del máximo (de versiones anteriores): sin sitio
   assert.equal(M.addPreview(Array.from({ length: 41 }, (_, k) => ['y' + k, DAY]), [['n1', DAY]], { max: 40, canGo: () => true }).room, 0);
+});
+
+test('precio máximo por día en céntimos, con intervalos y sin redondear a euros', () => {
+  const events = [ev({time:'11:00', price:'De 0 a 12,25 €'}), ev({time:'18:00', price:'5 / 7,75 €'})];
+  assert.equal(make(events, {budget:2000}).options[0].days[0].cents, 2000);
+  assert.equal(best(make(events, {budget:1999})).length, 1);
+  assert.equal(make(events, {budget:774}).options.length, 0);
+});
+
+test('excluye precios incompletos solo si hay límite y respeta las tarifas condicionales', () => {
+  for (const price of ['', 'Consultar', 'Desde 9 €', 'Preus: des de 3 €', '10 € por equipo', '18:00', '8 € + gastos']) {
+    const e = ev({time:'12:00', price});
+    assert.equal(make([e], {budget:5000}).options.length, 0);
+    assert.equal(make([e]).options[0].days[0].cents, null);
+  }
+  const both = ev({time:'12:00', price:'General: 15 € (menores de 10 años gratis)', free:true});
+  assert.equal(make([both], {free:true}).options.length, 0);
+  assert.equal(make([both], {budget:0}).options.length, 0);
+  assert.equal(best(make([ev({time:'15:00', free:true})], {budget:0})).length, 1);
+});
+
+test('exige fecha y hora específicas también al cambiar actividad', () => {
+  const session = ev({time:'18:00', end:SUN, sessions:[DAY,SUN]});
+  const events = [session, ev({time:'11:00', end:SUN}), ev({time:'12:00', category:'expos', end:SUN}),
+    ev({time:'13:85'}), ev({category:'fiestas'})];
+  const opts = {...base, timed:true, days:[DAY]};
+  const day = make(events,opts).options[0].days[0];
+  assert.deepEqual(day.items.map(i=>i.id),[session.id]);
+  assert.equal(M.alternatives(events,opts,day,0).list.length,0);
+});
+
+test('la suma incluye las actividades flexibles y se recalcula al sustituir', () => {
+  const show = ev({time:'17:00', price:'12 €'}), museum = ev({category:'expos',end:SUN,price:'8 €'});
+  const opts = {...base, days:[DAY], budget:2000};
+  const day = make([show,museum],opts).options[0].days[0];
+  assert.equal(day.cents,2000);
+  assert.equal(best(make([show,museum],{budget:1999})).length,1);
+  const cheaper = ev({time:'18:00',price:'10,90 €'});
+  const alts = M.alternatives([cheaper,ev({time:'18:00',price:'12,01 €'})],opts,day,day.items.findIndex(x=>x.id===show.id));
+  assert.deepEqual(alts.list.map(a=>a.id),[cheaper.id]);
+  assert.equal(alts.list[0].day.cents,1890);
+  assert.equal(day.cents,2000);
+});
+
+test('el presupuesto se reinicia al día siguiente y conserva un domingo válido sin sábado', () => {
+  const events = [ev({time:'11:00', price:'20 €'}),ev({time:'13:00', start:SUN, end:SUN, price:'12 €'})];
+  const result = budget => make(events,{days:[DAY,SUN],budget}).options[0].days;
+  assert.deepEqual(result(2000).map(d=>d.cents),[2000,1200]);
+  assert.deepEqual(result(1200).map(d=>d.items.length),[0,1]);
 });
