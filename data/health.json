@@ -140,6 +140,11 @@
     "date": "2026-12-12",
     "count": 1378,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 1253,
+    "error": ""
    }
   ],
   "barcelona": [
@@ -281,6 +286,11 @@
    {
     "date": "2026-12-12",
     "count": 5322,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 5223,
     "error": ""
    }
   ],
@@ -424,6 +434,11 @@
     "date": "2026-12-12",
     "count": 3328,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 3155,
+    "error": ""
    }
   ],
   "catalunya": [
@@ -565,6 +580,11 @@
    {
     "date": "2026-12-12",
     "count": 1199,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 1129,
     "error": ""
    }
   ],
@@ -708,6 +728,11 @@
     "date": "2026-12-12",
     "count": 343,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 325,
+    "error": ""
    }
   ],
   "gva": [
@@ -849,6 +874,11 @@
    {
     "date": "2026-12-12",
     "count": 58,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 53,
     "error": ""
    }
   ],
@@ -992,6 +1022,11 @@
     "date": "2026-12-12",
     "count": 16,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 14,
+    "error": ""
    }
   ],
   "andalucia": [
@@ -1133,6 +1168,11 @@
    {
     "date": "2026-12-12",
     "count": 27,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 25,
     "error": ""
    }
   ],
@@ -1276,6 +1316,11 @@
     "date": "2026-12-12",
     "count": 121,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 128,
+    "error": ""
    }
   ],
   "cartagena": [
@@ -1417,6 +1462,11 @@
    {
     "date": "2026-12-12",
     "count": 35,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 33,
     "error": ""
    }
   ],
@@ -1597,6 +1647,11 @@
     "date": "2026-12-12",
     "count": 26,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 21,
+    "error": ""
    }
   ],
   "sportsdb": [
@@ -1738,6 +1793,11 @@
    {
     "date": "2026-12-12",
     "count": 20,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 18,
     "error": ""
    }
   ],
@@ -1881,6 +1941,11 @@
     "date": "2026-12-12",
     "count": 0,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 0,
+    "error": ""
    }
   ],
   "curated": [
@@ -2016,6 +2081,11 @@
    },
    {
     "date": "2026-12-12",
+    "count": 173,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
     "count": 173,
     "error": ""
    }
@@ -2155,6 +2225,11 @@
     "date": "2026-12-12",
     "count": 523,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 514,
+    "error": ""
    }
   ],
   "diba": [
@@ -2291,6 +2366,11 @@
    {
     "date": "2026-12-12",
     "count": 264,
+    "error": "RuntimeError: ningún conjunto de datos disponible"
+   },
+   {
+    "date": "2026-12-13",
+    "count": 248,
     "error": "RuntimeError: ningún conjunto de datos disponible"
    }
   ],
@@ -2429,6 +2509,11 @@
     "date": "2026-12-12",
     "count": 993,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 928,
+    "error": ""
    }
   ],
   "murcia": [
@@ -2564,6 +2649,11 @@
    },
    {
     "date": "2026-12-12",
+    "count": 50,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
     "count": 50,
     "error": ""
    }
@@ -2703,6 +2793,11 @@
     "date": "2026-12-12",
     "count": 200,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 186,
+    "error": ""
    }
   ],
   "vitoria": [
@@ -2828,6 +2923,11 @@
    },
    {
     "date": "2026-12-12",
+    "count": 9,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
     "count": 9,
     "error": ""
    }
@@ -2957,6 +3057,11 @@
     "date": "2026-12-12",
     "count": 278,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 274,
+    "error": ""
    }
   ],
   "destacados": [
@@ -3079,6 +3184,11 @@
     "date": "2026-12-12",
     "count": 27,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 26,
+    "error": ""
    }
   ],
   "tribe": [
@@ -3190,6 +3300,11 @@
    {
     "date": "2026-12-12",
     "count": 14,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 12,
     "error": ""
    }
   ],
@@ -3303,6 +3418,11 @@
     "date": "2026-12-12",
     "count": 58,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 55,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -3400,6 +3520,11 @@
     "date": "2026-12-12",
     "count": 51,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 49,
+    "error": ""
    }
   ],
   "organizadores": [
@@ -3482,6 +3607,11 @@
     "date": "2026-12-12",
     "count": 26,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 27,
+    "error": ""
    }
   ],
   "aaiicc": [
@@ -3559,6 +3689,11 @@
     "date": "2026-12-12",
     "count": 503,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 471,
+    "error": ""
    }
   ],
   "toulouse": [
@@ -3601,6 +3736,11 @@
     "date": "2026-12-12",
     "count": 13,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 13,
+    "error": ""
    }
   ],
   "clm": [
@@ -3628,6 +3768,11 @@
     "date": "2026-12-12",
     "count": 137,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 131,
+    "error": ""
    }
   ],
   "gijon": [
@@ -3639,6 +3784,11 @@
    {
     "date": "2026-12-12",
     "count": 260,
+    "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 255,
     "error": ""
    }
   ],
@@ -3652,12 +3802,18 @@
     "date": "2026-12-12",
     "count": 12,
     "error": ""
+   },
+   {
+    "date": "2026-12-13",
+    "count": 11,
+    "error": ""
    }
   ]
  },
- "updated_at": "2026-12-12T20:44",
+ "updated_at": "2026-12-13T17:25",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-12",
-  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-12"
+  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-12",
+  "Ayuntamiento de Málaga: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-12"
  ]
 }

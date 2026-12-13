@@ -900,6 +900,7 @@
 "48|lemoa|casa de cultura kotxepin": {"checked": "2026-11-21", "ok": false},
 "48|lemoiz|casa de cultura de lemoiz armintza": {"checked": "2026-11-22", "ok": false},
 "48|lezama|biblioteca de lezama": {"checked": "2026-11-21", "ok": false},
+"48|mallabia|biblioteca de mallabia": {"checked": "2026-12-13", "ok": false},
 "48|manaria|museo fundacion hontza": {"checked": "2026-11-21", "lat": 43.137617, "lon": -2.661176, "nombre": "Hontza Museoa", "ok": true, "osm": "node/4853505563", "q": "hontza", "tipo": "tourism=museum"},
 "48|markina xemein|uhagon kulturgunea": {"checked": "2026-11-21", "lat": 43.266809, "lon": -2.495228, "nombre": "Casa de la Cultura Uhagón", "ok": true, "osm": "way/427523120", "q": "Uhagon Kulturgunea", "tipo": "building=public"},
 "48|mungia|biblioteca de mungia": {"checked": "2026-11-21", "ok": false},
