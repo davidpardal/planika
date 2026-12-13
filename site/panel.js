@@ -157,8 +157,43 @@
     $('pnTabs').querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
     var pend = data.submissions.filter(function (s) { return s.status === 'pending'; }).length;
     $('pnPend').hidden = !pend; $('pnPend').textContent = pend;
+    if (tab === 'metrics') return loadMetrics();
     var html = tab === 'envios' ? renderEnvios() : tab === 'contactos' ? renderContactos() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
     $('pnView').innerHTML = html;
+  }
+
+  // Métricas agregadas. Solo se piden al abrir la pestaña.
+  var metricDays = 28, metricRequest = 0;
+  $('pnTabs').insertAdjacentHTML('beforeend','<button type="button" data-tab="metrics">Rendimiento</button>');
+  function loadMetrics() {
+    var request = ++metricRequest;
+    var view = $('pnView');
+    view.innerHTML = '<div class="pn-box"><h2>Rendimiento por evento</h2>' +
+      '<label>Últimos <select id="metricDays">' + [7,28,90].map(function (n) {
+        return '<option value="'+n+'"'+(metricDays === n ? ' selected' : '')+'>'+n+' días</option>';
+      }).join('') + '</select></label> <input type="search" id="metricFilter" placeholder="Buscar título o ID" aria-label="Buscar título o ID">' +
+      '<p>Solo con consentimiento. Una acción de cada tipo por evento y carga de página. Impresión si se ve al menos el 50 % durante un segundo. Las fichas incluyen accesos directos. Los botones miden clics, no ventas ni acciones completadas.</p>' +
+      '<div id="metricResult" style="overflow:auto">Cargando…</div></div>';
+    var result = $('metricResult'), search = $('metricFilter');
+    $('metricDays').onchange = function () { metricDays = Number(this.value); loadMetrics(); };
+    rpc('admin_planika_metrics',{p_days:metricDays}).then(function (rows) {
+      if (request !== metricRequest || !result.isConnected || !data) return;
+      var fields = ['visible','detail','ticket','info','favorite','share','calendar'];
+      function draw() {
+        var query = search.value.toLowerCase().trim().replace(/\s+/g,'-');
+        var matches = rows.filter(function (r) { return r.slug.indexOf(query) !== -1; });
+        var totals = {};
+        fields.forEach(function (k) { totals[k] = matches.reduce(function (s,r) {return s+Number(r[k]||0);},0); });
+        function cells(r) { return fields.map(function (k) {return '<td style="text-align:right;padding:8px">'+Number(r[k]||0)+'</td>';}).join(''); }
+        result.innerHTML = matches.length ? '<p>'+matches.length+' eventos · '+(totals.ticket+totals.info)+' clics externos · Primeros 200 por clics</p>' +
+          '<table><thead><tr><th>Evento</th><th>Impresiones</th><th>Fichas</th><th>Entradas</th><th>Info</th><th>Favorito</th><th>Compartir</th><th>Calendario</th></tr></thead><tbody><tr><th>Total</th>'+cells(totals)+'</tr>' +
+          matches.slice(0,200).map(function (r) {
+            return '<tr><td style="min-width:200px"><a target="_blank" rel="noopener" href="/e/'+esc(r.slug)+'.html">'+esc(r.slug.slice(0,-15).replace(/-/g,' ')||r.event_id)+'</a><br><small>'+esc(r.event_id)+'</small></td>'+cells(r)+'</tr>';
+          }).join('')+'</tbody></table>' : 'Sin datos para esta selección.';
+      }
+      search.oninput = draw;
+      draw();
+    }).catch(function () { result.textContent = 'No se pudieron cargar las métricas. Pulsa Actualizar para reintentar.'; });
   }
 
   // ---- Envíos

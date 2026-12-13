@@ -21,7 +21,92 @@
   function choice() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (_) {} }
 
+  // Una acción de cada tipo por ficha y carga, incluso si el listado se redibuja.
+  function measureCards() {
+    if (measureCards.started || choice() !== 'accepted') return;
+    measureCards.started = true;
+    var API = window.PLANIKA_SUPABASE_URL || 'https://rqjrrdtdscvcimwzrwxj.supabase.co';
+    var KEY = window.PLANIKA_SUPABASE_KEY || 'sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF';  // clave pública (RLS)
+    var sent = new Set(), queue = [], timer;
+    function flush() {
+      clearTimeout(timer);
+      if (choice() !== 'accepted') queue.length = 0;
+      if (!queue.length) return;
+      fetch(API + '/rest/v1/rpc/record_planika_metrics', {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({p_batch: queue.splice(0,30)})
+      }).catch(function () {});
+    }
+    function record(card, kind) {
+      if (!card || !kind || choice() !== 'accepted') return;
+      var detail = card.classList.contains('evpage');
+      var link = card.querySelector('h3 a[href*="e/"], a[href*="e/"][href$=".html"]');
+      var url = detail ? location.pathname : link && link.pathname;
+      var m = url && url.match(/^\/e\/((?:[a-z0-9-]{1,60}-)?[a-f0-9]{14})(?:\.html)?$/);
+      if (!m) return;
+      var key = kind + m[1].slice(-14);
+      if (sent.has(key)) return;
+      sent.add(key);
+      queue.push({path:m[1],kind:kind});
+      if (queue.length === 30) flush();
+      else if (queue.length === 1) timer = setTimeout(flush,1500);
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('a,button');
+      if (!b) return;
+      var kind = b.matches('[data-fav]:not(.on)') ? 'favorite' :
+        b.matches('[data-share]') ? 'share' : b.matches('.addcal,a[href^="https://calendar.google.com/"]') ? 'calendar' :
+        b.matches('.actions a.btn[target="_blank"]') ? (b.matches('.primary') ? 'ticket' : 'info') : '';
+      record(b.closest('article.card'),kind);
+      if (kind) flush();
+    },true);
+    var visible = new Set(), timers = new Map();
+    function cancel(el) { clearTimeout(timers.get(el)); timers.delete(el); }
+    function start(el) {
+      cancel(el);
+      if (!document.hidden) timers.set(el,setTimeout(function () {
+        timers.delete(el);
+        if (el.isConnected && !document.hidden) record(el,'visible');
+      },1000));
+    }
+    function resume() {
+      if (document.hidden) { visible.forEach(cancel); flush(); return; }
+      record(document.querySelector('article.evpage'),'detail');
+      visible.forEach(start);
+    }
+    document.addEventListener('visibilitychange',resume);
+    window.addEventListener('pagehide',flush);
+    resume();
+    if (!window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.5 && e.target.isConnected) {
+          visible.add(e.target); start(e.target);
+        } else { visible.delete(e.target); cancel(e.target); }
+      });
+    },{threshold:0.5});
+    var selector = 'article.card:not(.evpage)';
+    function scan(root,add) {
+      if (root.nodeType !== 1) return;
+      function watch(el) {
+        if (add) observer.observe(el);
+        else { observer.unobserve(el); cancel(el); visible.delete(el); }
+      }
+      if (root.matches(selector)) watch(root);
+      root.querySelectorAll(selector).forEach(watch);
+    }
+    scan(document.body,true);
+    new MutationObserver(function (changes) {
+      changes.forEach(function (change) {
+        change.removedNodes.forEach(function (n) { scan(n,false); });
+        change.addedNodes.forEach(function (n) { scan(n,true); });
+      });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+
   function loadGA() {
+    measureCards();
     if (window.__planikaGA4Loaded) return;
     window.__planikaGA4Loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -71,7 +156,7 @@
     p.setAttribute("role", "dialog");
     p.setAttribute("aria-labelledby", "planika-consent-title");
     p.innerHTML = '<p id="planika-consent-title"><strong>Privacidad y analítica</strong></p>' +
-      '<p>Con tu permiso, Planika usa Google Analytics para contar visitas y saber qué planes interesan. ' +
+      '<p>Con tu permiso, Planika usa Google Analytics para contar visitas y Supabase para contar impresiones y clics por evento. ' +
       'Si rechazas, no se carga y la web funciona igual. Puedes cambiarlo cuando quieras en «Configurar cookies», al pie de la página. ' +
       '<a href="/privacidad.html#cookies">Más información</a>.</p>' +
       '<div class="pc-actions"><button type="button" data-choice="accepted">Aceptar</button>' +
