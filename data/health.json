@@ -3788,7 +3788,7 @@
    },
    {
     "date": "2026-12-13",
-    "count": 254,
+    "count": 255,
     "error": ""
    }
   ],
@@ -3810,7 +3810,7 @@
    }
   ]
  },
- "updated_at": "2026-12-13T20:11",
+ "updated_at": "2026-12-13T21:38",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
   "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13"
