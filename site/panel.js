@@ -367,7 +367,7 @@
             esc(c.name) + (c.tipo ? ' <small>· ' + esc(c.tipo) + '</small>' : '') + (where ? '<span class="pn-small">📍 ' + where + '</span>' : '') +
               '<span class="pn-small">' + (c.emails || []).map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(' · ') + '</span>' +
               (c.note ? '<span class="pn-small">' + esc(c.note.length > 110 ? c.note.slice(0, 107) + '…' : c.note) + '</span>' : ''),
-            '<b style="color:' + SN[s].color + '">' + esc(SN[s].label) + '</b>' + (c.pending_reply && s !== 'publicado' && s !== 'rechazado' ? ' <span class="pn-feat">Por contestar</span>' : '') +
+            '<b class="pn-nw" style="color:' + SN[s].color + '">' + esc(SN[s].label) + '</b>' + (c.pending_reply && s !== 'publicado' && s !== 'rechazado' ? '<br><span class="pn-feat">Por contestar</span>' : '') +
               (c.status === 'rebote' ? '<span class="pn-small">↩️ Rebotado</span>' : ''),
             yn(c.accepted), yn(!!c.info_sent), c.replied_after ? 'Sí' : 'No consta', yn(c.wants || (subs(c).length ? 'si' : null)),
             published(c), esc(dmy(c.last_reply_at)), sent(c)];
