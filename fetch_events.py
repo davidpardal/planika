@@ -78,6 +78,25 @@ def load_previous(path):
     return out
 
 
+def recover_events(previous, source, fresh, first, last):
+    """La antigüedad de cada ficha se cuenta desde su descarga real."""
+    ids = {e["id"] for e in fresh}
+    dates = []
+    reused = []
+    for e in previous["by_source"].get(source, []):
+        if e["id"] in ids or e["end"] < first or e["start"] > last:
+            continue
+        stamp = e.get("reused_from") or previous["date"]
+        try:
+            age = (datetime.fromisoformat(first) - datetime.strptime(stamp, "%Y-%m-%d")).days
+        except (TypeError, ValueError):
+            continue
+        if 0 <= age <= 7:
+            reused.append(dict(e, reused_from=stamp))
+            dates.append(stamp)
+    return reused, min(dates, default="")
+
+
 def dedupe(events):
     """Une el mismo plan repetido: mismo título, día y provincia, y además misma localidad y sala compatible
     (la misma, o una de las dos fuentes no la da). Se queda el más completo y se rellenan sus huecos (entradas,
@@ -394,8 +413,14 @@ def main():
         """Descarga una fuente. retry_later: lista donde dejar la fuente si falla por un corte de red pasajero."""
         started = time.time()
         error = ""
+        partial = False
         try:
             evs = mod.fetch(log) if name not in ("ticketmaster", "sportsdb") else mod.fetch(log, days=args.days)
+        except util.PartialFeed as exc:
+            partial = True
+            evs = exc.events
+            error = str(exc)[:120]
+            log("%s: %s" % (mod.NAME, error))
         except Exception as exc:  # noqa: BLE001 - una fuente caída no debe tumbar el resto
             log("%s: ERROR %s: %s" % (mod.NAME, exc.__class__.__name__, exc))
             if retry_later is not None and transient(exc):
@@ -408,14 +433,13 @@ def main():
         stale = ""
         # Una fuente puede agrupar varias webs (SOURCE_NAMES): cada una se cubre por separado si falla
         for src_name in getattr(mod, "SOURCE_NAMES", None) or [mod.NAME]:
-            if any(e["source"] == src_name for e in kept) or not previous["by_source"].get(src_name):
+            if not partial and any(e["source"] == src_name for e in kept):
                 continue
-            # Ha fallado hoy: se conservan los planes de la última descarga buena (máximo 7 días)
-            if previous["age_days"] <= 7:
-                reused = [e for e in previous["by_source"][src_name] if e["end"] >= iso(t0)]
+            reused, stamp = recover_events(previous, src_name, kept, iso(t0), iso(t_max))
+            if reused:
                 kept.extend(reused)
-                stale = previous["date"]
-                log("  -> %s sin datos hoy; se reutilizan %d planes de la descarga del %s" % (src_name, len(reused), stale))
+                stale = min(stale, stamp) if stale else stamp
+                log("  -> %s: se reutilizan %d planes desde %s" % (src_name, len(reused), stamp))
         # Sin provincia resoluble (eventos en línea, sin lugar o fuera de España) no encajan en la web
         no_prov = [e for e in kept if not e["province_code"]]
         if no_prov:
