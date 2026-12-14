@@ -59,9 +59,11 @@ class TestPanelEstatico(unittest.TestCase):
                   ("supabase", "migrations", "20261214120000_panel_contactos_embudo.sql")):
             sql = read(*f)
             self.assertNotRegex(re.sub(r"^--.*$", "", sql, flags=re.M), r"[\w.+-]+@[\w-]+\.[a-z]{2,}", "sin correos: el repositorio es público")
-            self.assertIn("enable row level security", sql)
-            self.assertIn("revoke all on public.outreach_contacts from anon, authenticated", sql)
+            if "embudo" not in f[-1]:  # la del embudo solo añade columnas a la tabla ya cerrada
+                self.assertIn("enable row level security", sql)
+                self.assertIn("revoke all on public.outreach_contacts from anon, authenticated", sql)
             self.assertIn("perform public._admin_only()", sql)
+            self.assertIn("revoke all on function public.admin_outreach() from public, anon", sql)
         self.assertIn("rpc('admin_outreach')", read("site", "panel.js"))
         self.assertIn('data-tab="contactos"', read("site", "panel.html"))
         self.assertIn("contactos.sql", read("tests", "js", "sql_panel.mjs"))
