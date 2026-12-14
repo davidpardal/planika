@@ -167,6 +167,7 @@ await db.exec(`insert into public.outreach_contacts (key, name, kind, emails, ch
   ('sala@gmail.com', 'Sala Dos', 'local', array['sala@gmail.com'], 'formulario', now() - interval '1 day', 1, 'respondio', false),
   ('otra@gmail.com', 'Otra', 'local', array['otra@gmail.com'], 'email', now() - interval '3 days', 1, 'sin_respuesta', false),
   ('vitoria.eus', 'Ayuntamiento de Vitoria', 'ayuntamiento', array['cultura@vitoria.eus'], 'email', now(), 1, 'rebote', false)`);
+await db.exec(`update public.outreach_contacts set accepted = 'si', info_sent = true, info_sent_at = now() where key = 'bar.org'`);
 await db.exec(`insert into public.event_submissions (email, plan, status, data) values
   ('reservas@bar.org', 'local_basico', 'approved', '{"title":"Bar Uno"}'),
   ('sala@gmail.com', 'local_basico', 'pending', '{"title":"Sala Dos"}'),
@@ -185,7 +186,22 @@ assert.equal(byKey['sala@gmail.com'].submission, 'pending', 'envío pendiente de
 assert.equal(byKey['otra@gmail.com'].submission, null, 'otro correo de gmail no cuenta como suyo');
 assert.equal(byKey['bar.org'].emails_sent, 2);
 assert.ok(out.synced_at, 'fecha de la última sincronización');
+// Embudo y «Lo que ha enviado»: qué rellenaron, también lo descartado (pero «submission» solo cuenta lo vigente)
+assert.equal(byKey['bar.org'].submissions.length, 1);
+assert.equal(byKey['bar.org'].submissions[0].data.title, 'Bar Uno');
+assert.equal(byKey['bar.org'].submissions[0].status, 'approved');
+assert.ok(!('email' in byKey['bar.org'].submissions[0]), 'sin el correo del envío');
+assert.equal(byKey['otra@gmail.com'].submissions.length, 0, 'otro correo de gmail no cuenta como suyo');
+assert.equal(byKey['bar.org'].accepted, 'si');
+assert.equal(byKey['bar.org'].info_sent, true);
+assert.equal(byKey['vitoria.eus'].info_sent, false, 'por defecto, sin información enviada');
+await db.exec(`insert into public.event_submissions (email, plan, status, data) values ('sala@gmail.com', 'local_basico', 'discarded', '{"title":"Sala Dos (repetido)"}')`);
+const out2 = (await as('admin', 'select public.admin_outreach() as o'))[0].o.contacts.find((c) => c.key === 'sala@gmail.com');
+assert.equal(out2.submissions.length, 2, 'lo descartado también sale en «Lo que ha enviado»');
+assert.equal(out2.submission, 'pending', 'pero no cuenta como publicado');
+await fails('admin', `update public.outreach_contacts set accepted = 'quizá' where key = 'bar.org'`, /permission denied|violates check/, 'valores del embudo cerrados');
 await fails('admin', `insert into public.outreach_contacts (key, name, channel, first_at, status) values ('x.org', 'X', 'email', now(), 'otro')`, /permission denied|violates check/, 'ni la administración escribe desde la web');
 await db.exec(`delete from public.event_submissions where email in ('reservas@bar.org', 'sala@gmail.com', 'alguien@gmail.com')`);
 console.log('✓ contactos: solo administración; «ha publicado» por dirección o dominio, sin mezclar correos gratuitos');
+console.log('✓ contactos: columnas del embudo y lo que ha enviado cada uno (con lo descartado, sin correos)');
 console.log('SQL panel OK');

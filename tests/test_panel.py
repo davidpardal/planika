@@ -55,7 +55,8 @@ class TestPanelEstatico(unittest.TestCase):
 
     def test_contacts_are_private_and_without_emails_in_the_repo(self):
         """Pestaña «Contactos»: los datos se cargan en Supabase desde fuera; aquí solo el esquema, cerrado a todos."""
-        for f in (("supabase", "contactos.sql"), ("supabase", "migrations", "20261209090000_panel_contactos.sql")):
+        for f in (("supabase", "contactos.sql"), ("supabase", "migrations", "20261209090000_panel_contactos.sql"),
+                  ("supabase", "migrations", "20261214120000_panel_contactos_embudo.sql")):
             sql = read(*f)
             self.assertNotRegex(re.sub(r"^--.*$", "", sql, flags=re.M), r"[\w.+-]+@[\w-]+\.[a-z]{2,}", "sin correos: el repositorio es público")
             self.assertIn("enable row level security", sql)

@@ -80,9 +80,10 @@ def main():
     oc = [
         {"key": "salabar@gmail.com", "name": "Sala Bar", "kind": "local", "tipo": "Bar", "city": "Bilbao", "province": "Bizkaia", "emails": ["salabar@gmail.com"],
          "channel": "formulario", "first_at": "2026-12-08T09:00:00Z", "emails_sent": 0, "last_reply_at": "2026-12-08T10:00:00Z", "status": "respondio",
-         "pending_reply": True, "note": "Respondió: ¿Cómo funciona?"},
+         "pending_reply": True, "note": "Respondió: ¿Cómo funciona?", "accepted": "si"},
         {"key": "comedia@example.org", "name": "Teatro Comedia", "kind": "local", "emails": ["comedia@example.org"], "channel": "email",
-         "first_at": "2026-12-07T09:00:00Z", "emails_sent": 2, "status": "respondio", "pending_reply": False},
+         "first_at": "2026-12-07T09:00:00Z", "emails_sent": 2, "status": "respondio", "pending_reply": False,
+         "accepted": "si", "info_sent": True, "replied_after": True, "wants": "si", "last_reply_at": "2026-12-08T12:00:00Z"},
         {"key": "vitoria.example", "name": "Ayuntamiento de Vitoria", "kind": "ayuntamiento", "emails": ["cultura@vitoria.example"], "channel": "email",
          "first_at": "2026-12-07T08:00:00Z", "emails_sent": 1, "status": "sin_respuesta", "pending_reply": False},
         {"key": "rebote.example", "name": "Escape Rebote", "kind": "local", "emails": ["info@rebote.example"], "channel": "email",
@@ -254,23 +255,31 @@ def main():
             check("/t/navidad.html" in pg.inner_text("#pnView") and "Vitoria-Gasteiz" in pg.inner_text("#pnView"), "páginas y ciudades")
             pg.screenshot(path=os.path.join(OUT, "panel-7-visitas.png"), full_page=True)
 
-            # ---- 9b. Contactos: cifras, filtros, «ha publicado» por los envíos y texto sin HTML
+            # ---- 9b. Contactos: el embudo (como el registro de contactos), filtros y «Lo que ha enviado» desde sus envíos
             pg.click('[data-tab="contactos"]'); pg.wait_for_selector(".pn-table")
             kp = pg.eval_on_selector_all(".pn-kpi b", "els => els.map(e => e.textContent)")
-            check(kp == ["6", "5", "3", "3", "1", "1", "1"], "contactos: hechos, correos, respondieron, no, publicaron, por contestar, bajas (%s)" % kp)
+            check(kp == ["6", "5", "1", "1"], "contactos: contactos, correos, quieren publicar o publicados, por contestar (%s)" % kp)
             txt = pg.inner_text("#pnView")
-            check("4 por correo · 2 por formulario" in txt and "4 primeros · 1 de seguimiento" in txt, "contactos: correo/formulario y primeros/seguimiento")
-            check("Ha enviado (pendiente)" in txt or "Ha publicado" in txt, "contactos: «ha publicado» sale de sus envíos")
+            heads = pg.eval_on_selector_all(".pn-funnel thead th", "els => els.map(e => e.textContent)")
+            check(heads == ["Contacto", "Estado", "Aceptó info", "Info enviada", "Respondió después", "Quiere publicar", "Publicado",
+                            "Última respuesta", "Lo que ha enviado"], "contactos: columnas del registro (%s)" % heads)
+            leg = pg.inner_text("#pnLegend")
+            check("Aceptó la info 1" in leg and "Rechazado 1" in leg and "Contactado 3" in leg, "contactos: leyenda de estados (%s)" % leg)
+            com = pg.locator(".pn-funnel tbody tr", has_text="Teatro Comedia").inner_text()
+            check("Fantasmas de la Comedia" in com and "Orgasmos 2" in com and ("Publicado" in com or "Quiere publicar" in com),
+                  "contactos: lo que ha enviado y su estado salen de sus envíos")
+            first = pg.locator(".pn-funnel tbody tr").first.inner_text()
+            check("Teatro Comedia" in first, "contactos: los más avanzados, primero")
             check(pg.evaluate("() => window.__xss") is None and pg.locator("#pnView img[src=x]").count() == 0, "contactos: la nota se muestra como texto")
             pg.click('[data-cf="contestar"]'); pg.wait_for_timeout(100)
             rows = pg.eval_on_selector_all(".pn-table tbody tr", "els => els.map(e => e.innerText)")
             check(len(rows) == 1 and "Sala Bar" in rows[0] and "Por contestar" in rows[0], "contactos: filtro «por contestar» (%d)" % len(rows))
-            pg.click('[data-cf="no"]'); pg.wait_for_timeout(100)
-            check(pg.locator(".pn-table tbody tr").count() == 3, "contactos: no han respondido (nada, automática, rebote)")
+            pg.click('[data-cf="contactado"]'); pg.wait_for_timeout(100)
+            check(pg.locator(".pn-table tbody tr").count() == 3, "contactos: contactados sin más (nada, automática, rebote)")
             pg.click('[data-ck="ayuntamiento"]'); pg.wait_for_timeout(100)
             check(pg.eval_on_selector_all(".pn-kpi b", "els => els[0].textContent") == "1", "contactos: solo ayuntamientos")
+            pg.click('[data-ck="todos"]'); pg.click('[data-cf="todos"]'); pg.wait_for_timeout(100)
             pg.screenshot(path=os.path.join(OUT, "panel-7b-contactos.png"), full_page=True)
-            pg.click('[data-ck="todos"]'); pg.click('[data-cf="todos"]')
 
             # ---- 10. Diseño en móvil: nada se sale de la pantalla
             for t in ("envios", "contactos", "orgs", "cuentas", "visitas"):
