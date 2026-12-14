@@ -151,6 +151,8 @@ def build_events(rows, log):
                    tickets_url=extra.get("tickets_url") or "",
                    image=ORIGIN + image if image.startswith("/docs/") else "")
         if ev:
+            if language:
+                ev["language"] = language
             out.append(ev)
     return out
 
