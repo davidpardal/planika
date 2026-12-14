@@ -158,6 +158,7 @@
     var pend = data.submissions.filter(function (s) { return s.status === 'pending'; }).length;
     $('pnPend').hidden = !pend; $('pnPend').textContent = pend;
     if (tab === 'metrics') return loadMetrics();
+    document.body.classList.toggle('pn-wide', tab === 'contactos');
     var html = tab === 'envios' ? renderEnvios() : tab === 'contactos' ? renderContactos() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
     $('pnView').innerHTML = html;
   }
@@ -272,7 +273,7 @@
     if (ev.target.closest('[data-load-outreach]')) { outreach = null; loadOutreach(); }
   });
 
-  // ---- Contactos de la campaña (admin_outreach)
+  // ---- Contactos de la campaña (admin_outreach): el embudo, como el registro de contactos
   function loadOutreach() {
     outreach = { loading: true }; render();
     rpc('admin_outreach').then(function (d) { outreach = d; render(); }, function (e) {
@@ -280,17 +281,48 @@
       outreach = { error: e.message }; render();
     });
   }
-  var CST = { publicado: '✅ Ha publicado', enviado: '📥 Ha enviado (pendiente)', respondio: '💬 Respondió', baja: '🚫 No le interesa',
-    rebote: '↩️ Rebotado', automatica: '🤖 Solo respuesta automática', sin_respuesta: '⏳ Sin respuesta' };
-  function cst(c) { return c.submission === 'approved' ? 'publicado' : c.submission ? 'enviado' : c.status; }
-  function replied(c) { return !!c.submission || c.status === 'respondio' || c.status === 'baja'; }
-  var CF = [['todos', 'Todos', function () { return true; }], ['respondieron', 'Respondieron', replied],
-    ['contestar', 'Por contestar', function (c) { return c.pending_reply && !c.submission; }],
-    ['publicaron', 'Han publicado', function (c) { return !!c.submission; }],
-    ['no', 'No han respondido', function (c) { return !replied(c); }],
-    ['baja', 'No les interesa', function (c) { return c.status === 'baja' && !c.submission; }],
-    ['rebote', 'Rebotados', function (c) { return c.status === 'rebote' && !replied(c); }]];
-  function pct(a, b) { return b ? Math.round((a / b) * 100) + ' %' : '—'; }
+  // Estados del embudo, del más avanzado al menos: el orden de la lista y de los filtros
+  var STAGES = [['publicado', 'Publicado', '#13803b'], ['quiere', 'Quiere publicar', '#e0246b'], ['espera', 'En espera', '#b7791f'],
+    ['respondio', 'Respondió tras la info', '#1a1033'], ['acepto', 'Aceptó la info', '#1a1033'], ['conversacion', 'En conversación', '#1a1033'],
+    ['rechazado', 'Rechazado', '#c0262d'], ['info', 'Info enviada', '#1a1033'], ['contactado', 'Contactado', '#5b556d']];
+  var SN = {}; STAGES.forEach(function (s, i) { SN[s[0]] = { i: i, label: s[1], color: s[2] }; });
+  function subs(c) { return (c.submissions || []).filter(function (s) { return s.status !== 'discarded'; }); }
+  function stage(c) {
+    var ss = subs(c);
+    if (ss.some(function (s) { return s.status === 'approved'; })) return 'publicado';
+    if (c.status === 'baja') return 'rechazado';
+    if (ss.length || c.wants === 'si') return 'quiere';
+    if (c.waiting) return 'espera';
+    if (c.replied_after) return 'respondio';
+    if (c.info_sent) return 'info';
+    if (c.accepted === 'si') return 'acepto';
+    if (c.accepted === 'dudoso') return 'conversacion';
+    return 'contactado';
+  }
+  function yn(v) { return v === true || v === 'si' ? 'Sí' : v === 'dudoso' ? 'Dudoso' : v === 'no' || v === false ? 'No' : 'No consta'; }
+  function published(c) {
+    var ss = subs(c);
+    if (ss.some(function (s) { return s.status === 'approved'; })) return 'Sí';
+    if (ss.length) return 'En revisión';
+    return c.status === 'baja' ? 'No' : 'Pendiente';
+  }
+  var fmtDay = new Intl.DateTimeFormat('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Madrid' });
+  function dmy(ts) { return ts ? fmtDay.format(new Date(ts)) : '—'; }
+  var SST = { pending: 'pendiente de aprobar', approved: 'aprobado', discarded: 'descartado' };
+  // Lo que han rellenado en «Publica tu evento»: cuándo, qué, de qué tipo, cuándo es y dónde, y el principio de su texto
+  function sent(c) {
+    var all = c.submissions || [];
+    if (!all.length) return '—';
+    return all.map(function (s) {
+      var d = s.data || {}, lugar = d.kind === 'lugar';
+      var when = lugar ? 'Local · todo el año' : 'Evento · ' + day(d.start) + (d.end && d.end !== d.start ? ' → ' + day(d.end) : '') + (d.time ? ' · ' + d.time : '');
+      var desc = (d.description || '').replace(/\s+/g, ' ').trim();
+      return '<div class="pn-sub"><b>' + esc(dmy(s.created_at)) + ' · ' + esc(d.title || 'Sin título') + '</b>' +
+        '<span class="pn-small">' + esc(when) + (d.city ? ' · ' + esc(d.city) : '') + (CATS[d.category] ? ' · ' + esc(CATS[d.category]) : '') +
+        ' · <i>' + esc(SST[s.status] || s.status) + (s.status === 'approved' && s.featured ? ', destacado' : '') + '</i></span>' +
+        (desc ? '<span class="pn-small">«' + esc(desc.length > 160 ? desc.slice(0, 157) + '…' : desc) + '»</span>' : '') + '</div>';
+    }).join('');
+  }
   function renderContactos() {
     if (!outreach) { setTimeout(loadOutreach, 0); return '<div class="pn-box pn-empty">Cargando contactos…</div>'; }
     if (outreach.loading) return '<div class="pn-box pn-empty">Cargando contactos…</div>';
@@ -298,47 +330,51 @@
     var all = outreach.contacts || [];
     if (!all.length) return '<div class="pn-box pn-empty">Todavía no hay contactos sincronizados.</div>';
     var cs = all.filter(function (c) { return ckind === 'todos' || c.kind === ckind; });
-    var n = cs.length, mails = 0, firsts = 0, rep = 0, pub = 0, pend = 0, baja = 0, sin = 0, auto = 0, reb = 0, form = 0;
+    var n = { todos: cs.length }, mails = 0, firsts = 0, pend = 0;
     cs.forEach(function (c) {
-      mails += c.emails_sent | 0; if (c.channel === 'email') firsts++; else form++;
-      if (replied(c)) { rep++; if (c.submission) pub++; else if (c.status === 'baja') baja++; if (c.pending_reply && !c.submission) pend++; }
-      else if (c.status === 'automatica') auto++; else if (c.status === 'rebote') reb++; else sin++;
+      var s = stage(c); n[s] = (n[s] || 0) + 1; mails += c.emails_sent | 0; if (c.channel === 'email') firsts++;
+      if (c.pending_reply && s !== 'publicado' && s !== 'rechazado') pend++;
     });
-    var kpi = function (v, t, sub) { return '<div class="pn-kpi"><b>' + v + '</b><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
     var kinds = [['todos', 'Todos'], ['local', 'Locales'], ['ayuntamiento', 'Ayuntamientos']].map(function (x) {
       var k = all.filter(function (c) { return x[0] === 'todos' || c.kind === x[0]; }).length;
       return '<button type="button" data-ck="' + x[0] + '"' + (ckind === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + k + ')</button>';
     }).join('');
-    var f = CF.filter(function (x) { return x[0] === cfilter; })[0] || CF[0];
-    var filt = CF.map(function (x) {
-      return '<button type="button" data-cf="' + x[0] + '"' + (cfilter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + cs.filter(x[2]).length + ')</button>';
+    var filt = [['todos', 'Todos']].concat(STAGES).concat([['contestar', 'Por contestar']]).map(function (x) {
+      var k = x[0] === 'contestar' ? pend : n[x[0]] || 0;
+      if (!k && x[0] !== 'todos') return '';
+      return '<button type="button" data-cf="' + x[0] + '"' + (cfilter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + k + ')</button>';
     }).join('');
-    var list = cs.filter(f[2]);
+    var list = cs.filter(function (c) {
+      var s = stage(c);
+      return cfilter === 'todos' || (cfilter === 'contestar' ? c.pending_reply && s !== 'publicado' && s !== 'rechazado' : s === cfilter);
+    }).sort(function (a, b) {
+      var d = SN[stage(a)].i - SN[stage(b)].i;
+      return d || ((b.last_reply_at || b.first_at || '') > (a.last_reply_at || a.first_at || '') ? 1 : -1);
+    });
+    var legend = STAGES.filter(function (s) { return n[s[0]]; }).map(function (s) { return s[1] + ' ' + n[s[0]]; }).join(' · ');
+    var th = ['Contacto', 'Estado', 'Aceptó info', 'Info enviada', 'Respondió después', 'Quiere publicar', 'Publicado', 'Última respuesta', 'Lo que ha enviado'];
     return '<div class="pn-filter">' + kinds + '</div>' +
-      '<div class="pn-kpis">' +
-      kpi(n, 'contactos hechos', firsts + ' por correo · ' + form + ' por formulario') +
-      kpi(mails, 'correos mandados', firsts + ' primeros · ' + (mails - firsts) + ' de seguimiento') +
-      kpi(rep, 'han respondido', pct(rep, n) + ' de los contactos') +
-      kpi(n - rep, 'no han respondido', sin + ' sin nada · ' + auto + ' automática · ' + reb + ' rebotados') +
-      kpi(pub, 'han enviado su plan', rep ? pct(pub, rep) + ' de los que respondieron' : '') +
-      kpi(pend, 'por contestar') + kpi(baja, 'no les interesa') + '</div>' +
+      '<div class="pn-kpis"><div class="pn-kpi"><b>' + cs.length + '</b><span>contactos</span><small>' + firsts + ' por correo · ' + (cs.length - firsts) + ' por formulario</small></div>' +
+      '<div class="pn-kpi"><b>' + mails + '</b><span>correos mandados</span></div>' +
+      '<div class="pn-kpi"><b>' + ((n.publicado || 0) + (n.quiere || 0)) + '</b><span>quieren publicar o ya han publicado</span><small>' + (n.publicado || 0) + ' publicados</small></div>' +
+      '<div class="pn-kpi"><b>' + pend + '</b><span>por contestar</span></div></div>' +
+      '<p class="pn-meta" id="pnLegend">Estados: ' + esc(legend) + '</p>' +
       '<div class="pn-filter">' + filt + '</div>' +
-      (list.length ? '<div class="pn-scroll"><table class="pn-table"><thead><tr><th>Contacto</th><th class="pn-nw">Canal</th><th class="pn-nw">Primer contacto</th><th class="pn-nw">Correos</th><th>Estado</th><th class="pn-nw">Última respuesta</th></tr></thead><tbody>' +
+      (list.length ? '<div class="pn-scroll"><table class="pn-table pn-funnel"><thead><tr>' + th.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
         list.map(function (c) {
-          var where = [c.city, c.province && c.province !== c.city ? c.province : ''].filter(Boolean).map(esc).join(', ');
-          var st = cst(c);
-          return '<tr><td class="pn-c" data-l="Contacto">' + esc(c.name) + (c.tipo ? ' <small>· ' + esc(c.tipo) + '</small>' : '') +
-            (where ? '<span class="pn-small">📍 ' + where + '</span>' : '') +
-            '<span class="pn-small">' + (c.emails || []).map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(' · ') + '</span></td>' +
-            '<td class="pn-nw" data-l="Canal">' + (c.channel === 'email' ? '✉️ Correo' : '📝 Formulario') + '</td>' +
-            '<td class="pn-nw" data-l="Primer contacto">' + esc(when(c.first_at)) + '</td>' +
-            '<td class="pn-nw" data-l="Correos">' + (c.emails_sent | 0) + '</td>' +
-            '<td data-l="Estado"><span class="pn-badge">' + CST[st] + '</span>' + (c.pending_reply && !c.submission ? ' <span class="pn-feat">Por contestar</span>' : '') +
-            (c.note ? '<span class="pn-small">' + esc(c.note) + '</span>' : '') + '</td>' +
-            '<td class="pn-nw" data-l="Última respuesta">' + esc(when(c.last_reply_at)) + '</td></tr>';
+          var s = stage(c), where = [c.city, c.province && c.province !== c.city ? c.province : ''].filter(Boolean).map(esc).join(', ');
+          var cells = [
+            esc(c.name) + (c.tipo ? ' <small>· ' + esc(c.tipo) + '</small>' : '') + (where ? '<span class="pn-small">📍 ' + where + '</span>' : '') +
+              '<span class="pn-small">' + (c.emails || []).map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(' · ') + '</span>' +
+              (c.note ? '<span class="pn-small">' + esc(c.note.length > 110 ? c.note.slice(0, 107) + '…' : c.note) + '</span>' : ''),
+            '<b class="pn-nw" style="color:' + SN[s].color + '">' + esc(SN[s].label) + '</b>' + (c.pending_reply && s !== 'publicado' && s !== 'rechazado' ? '<br><span class="pn-feat">Por contestar</span>' : '') +
+              (c.status === 'rebote' ? '<span class="pn-small">↩️ Rebotado</span>' : ''),
+            yn(c.accepted), yn(!!c.info_sent), c.replied_after ? 'Sí' : 'No consta', yn(c.wants || (subs(c).length ? 'si' : null)),
+            published(c), esc(dmy(c.last_reply_at)), sent(c)];
+          return '<tr>' + cells.map(function (x, i) { return '<td' + (i === 0 ? ' class="pn-c"' : i === 8 ? ' class="pn-c"' : '') + ' data-l="' + th[i] + '">' + x + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>' : '<div class="pn-box pn-empty">No hay contactos aquí.</div>') +
-      '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(outreach.synced_at)) +
-      '. «Ha publicado» sale de los envíos de «Publica tu evento». Los formularios web solo cuentan si han dejado rastro (acuse o respuesta).</p>';
+      '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos, MuSe incluido, y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(outreach.synced_at)) +
+      '. «Publicado» y «Lo que ha enviado» salen en directo de los envíos de «Publica tu evento» (por su correo o su dominio). Los formularios web solo cuentan si han dejado rastro (acuse o respuesta).</p>';
   }
 
   // ---- Quién publica (por correo)

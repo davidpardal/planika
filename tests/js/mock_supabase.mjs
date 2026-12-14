@@ -81,7 +81,12 @@ export function createMock(opts = {}) {
         const m = S.submissions.filter((x) => x.status !== 'discarded' && x.email && (c.emails.includes(x.email.toLowerCase()) || (!c.key.includes('@') && x.email.toLowerCase().split('@')[1] === c.key)));
         return m.length ? (m.some((x) => x.status === 'approved') ? 'approved' : m[0].status) : null;
       };
-      return { contacts: [...S.outreach].sort((a, b) => (a.first_at < b.first_at ? 1 : -1)).map((c) => Object.assign({}, c, { submission: sub(c) })),
+      const mine = (c) => S.submissions.filter((x) => x.email && (c.emails.includes(x.email.toLowerCase()) || (!c.key.includes('@') && x.email.toLowerCase().split('@')[1] === c.key)))
+        .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+        .map((x) => ({ id: x.id, created_at: x.created_at, status: x.status, featured: x.featured, plan: x.plan,
+          data: { title: x.data.title, kind: x.data.kind, start: x.data.start, end: x.data.end, time: x.data.time, city: x.data.city,
+            category: x.data.category, description: (x.data.description || '').slice(0, 400) } }));
+      return { contacts: [...S.outreach].sort((a, b) => (a.first_at < b.first_at ? 1 : -1)).map((c) => Object.assign({}, c, { submission: sub(c), submissions: mine(c) })),
         synced_at: S.outreach.length ? now() : null, now: now() };
     },
     admin_decide(uid, a) {
