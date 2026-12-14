@@ -740,6 +740,18 @@ def _cards(items, up, t0=None):
     return "<div class=\"list\">%s</div>" % "".join(_card(e, up, t0) for e in items[:FIRST_PAGE])
 
 
+def _vitoria_upcoming(items, t0):
+    """Enlaza funciones próximas que quedan fuera del primer listado."""
+    cutoff = iso(datetime.fromisoformat(t0) + timedelta(days=28))
+    candidates = [e for e in items[FIRST_PAGE:]
+                  if t0 <= e["start"] <= cutoff and not is_permanent(e)
+                  and static.safe_url(e.get("tickets_url"))]
+    upcoming = sorted(candidates, key=lambda e: (e["start"], e.get("time") or "", display_title(e)))[:6]
+    if not upcoming:
+        return ""
+    return '<section><h2>Próximos espectáculos con entradas en Vitoria-Gasteiz</h2>%s</section>' % _compact(upcoming, "../", t0)
+
+
 def _compact(items, up, t0):
     """Lista ligera (título, fecha y lugar) para las páginas del listado completo."""
     rows = []
@@ -1340,6 +1352,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                   (("fin-de-semana", "Planes este fin de semana"), ("gratis", "Planes gratis")) if (code, suf) in extras]
         seo_t, h1, desc = _hub_texts(cname, len(items), mes)
         quick = _quick(cfile, lambda suf: (code, ncity, suf) in city_subs)
+        if cfile == "vitoria-gasteiz":
+            seo_t = "Qué hacer en Vitoria-Gasteiz: eventos y agenda (%s)" % mes
+            quick += _vitoria_upcoming(items, t0)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, fn)], params=params,
                        t0=t0, updated=upd, intro=quick + _intro(items, "en %s" % cname, t0, cities=False),
