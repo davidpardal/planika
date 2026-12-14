@@ -452,7 +452,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 3050,
+    "count": 3054,
     "error": ""
    }
   ],
@@ -604,7 +604,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 1061,
+    "count": 1065,
     "error": ""
    }
   ],
@@ -2597,7 +2597,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 894,
+    "count": 897,
     "error": ""
    }
   ],
@@ -2891,7 +2891,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 180,
+    "count": 181,
     "error": ""
    }
   ],
@@ -3916,7 +3916,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 129,
+    "count": 130,
     "error": ""
    }
   ],
@@ -3965,7 +3965,7 @@
    }
   ]
  },
- "updated_at": "2026-12-14T09:31",
+ "updated_at": "2026-12-14T10:03",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14",
   "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
