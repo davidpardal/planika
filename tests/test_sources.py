@@ -356,7 +356,8 @@ class TestVitoriaRetry(unittest.TestCase):
             if len(calls) < 3:
                 raise TimeoutError("sin respuesta")
             return "<rss></rss>"
-        with mock.patch.object(src_vitoria, "http_text", flaky), mock.patch.object(src_vitoria.time, "sleep", lambda s: None):
+        with mock.patch.object(src_vitoria, "http_json", side_effect=TimeoutError), \
+                mock.patch.object(src_vitoria, "http_text", flaky), mock.patch.object(src_vitoria.time, "sleep", lambda s: None):
             self.assertEqual(src_vitoria.fetch(lambda m: None), [])
         self.assertEqual(len(calls), 3)
 
@@ -365,7 +366,8 @@ class TestVitoriaRetry(unittest.TestCase):
 
         def down(*a, **k):
             raise TimeoutError("caída")
-        with mock.patch.object(src_vitoria, "http_text", down), mock.patch.object(src_vitoria.time, "sleep", lambda s: None):
+        with mock.patch.object(src_vitoria, "http_json", side_effect=TimeoutError), \
+                mock.patch.object(src_vitoria, "http_text", down), mock.patch.object(src_vitoria.time, "sleep", lambda s: None):
             with self.assertRaises(TimeoutError):
                 src_vitoria.fetch(lambda m: None)
 
