@@ -5,6 +5,7 @@ import json
 import os
 import re
 import unicodedata
+from urllib.parse import quote, urlsplit
 from datetime import datetime
 
 try:
@@ -93,7 +94,13 @@ def default_order(events, t0=None):
 
 def safe_url(u):
     u = (u or "").strip()
-    return u if re.match(r"^https?://", u, re.I) else ""
+    try:
+        parts = urlsplit(u)
+        if parts.scheme in ("https", "http") and parts.hostname and parts.port != 0 and not re.search(r"\s", parts.netloc):
+            return u
+    except ValueError:
+        pass
+    return ""
 
 
 def _shown_title(e):
@@ -483,9 +490,10 @@ _EVENT_PAGE = """<!doctype html>
 <h1>%(title)s</h1>
 <div class="when">📅 %(when)s</div>%(sessions)s
 <div class="where">📍 %(where)s</div>
-%(answer)s
-%(body)s
+%(facts)s
 <div class="actions">%(actions)s</div>
+%(body)s
+%(answer)s
 <div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
 </div></article>
 <nav class="foot evnav"><h2 class="sticker">Más planes</h2>%(related)s
@@ -606,7 +614,16 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     tickets, url = safe_url(e.get("tickets_url")), safe_url(e.get("url"))
     actions = []
     if tickets:
-        actions.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 Entradas</a>' % esc(tickets))
+        actions.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 Comprar entradas</a>' % esc(tickets))
+    destination = where if e.get("venue") or e.get("address") else ""
+    if e.get("lat") is not None and e.get("lon") is not None:
+        destination = "%s,%s" % (e["lat"], e["lon"])
+    if destination:
+        actions.append('<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%s" '
+                       'target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>' % quote(destination, safe=""))
+    message = "%s · %s · %s\n%s" % (title, when, place, canonical)
+    actions.append('<a class="btn share-wa" href="https://wa.me/?text=%s" target="_blank" '
+                   'rel="noopener noreferrer">Compartir por WhatsApp</a>' % quote(message, safe=""))
     if url and url != tickets:
         actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info ↗</a>' % esc(url))
     actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Google Calendar</a>' % esc(_gcal(e, t0)))
@@ -623,11 +640,24 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         '<span class="badge">%s</span>' % esc(e["price"]) if e.get("price") else '<span class="badge noprice">Precio no indicado</span>')
     if is_permanent(e):
         price += '<span class="badge">Permanente</span>'
-    rel = ""
-    if related:
-        rel = "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a> · %s%s</li>' % (
-            esc(event_file(r)), esc(display_title(r)), esc(_when(r, t0)),
-            (" · " + esc(r["city"])) if r.get("city") else "") for r in related)
+    facts = []
+    description = e.get("description") or ""
+    for label, field in (("Público", "audience"), ("Idioma", "language")):
+        value = (e.get(field) or "").strip()
+        if value:
+            facts.append("<span><b>%s</b> %s</span>" % (label, esc(value)))
+            prefix = value.rstrip(".")
+            if description == prefix or description.startswith(prefix + ". "):
+                description = description[len(prefix):].lstrip(". ")
+    cards = []
+    for r in related:
+        thumb = safe_url(r.get("image"))
+        visual = ('<img src="%s" alt="" loading="lazy" decoding="async" onerror="this.remove()">' % esc(thumb)
+                  if thumb else "")
+        meta = " · ".join(filter(None, (_when(r, t0), r.get("city"), "Gratis" if r.get("free") else "")))
+        cards.append('<li><a href="%s">%s<span>%s<small>%s</small></span></a></li>' %
+                     (esc(event_file(r)), visual, esc(display_title(r)), esc(meta)))
+    rel = '<ul class="nearby">%s</ul>' % "".join(cards) if cards else ""
     ld_event = event_jsonld(e, canonical, t0)
     ld_event.pop("@context", None)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL + "/"}]
@@ -659,8 +689,9 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         province=esc(e.get("province") or "España"), prov_file=esc(prov_slug) + ".html", pop=_pop(e["id"]),
         img=('<img src="%s" alt="%s" fetchpriority="high" decoding="async" onerror="this.remove()">' % (esc(image), esc(title))) if image else "",
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
-        answer=('<p class="answer">%s</p>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
-        body=('<p class="desc">%s</p>' % esc(e["description"])) if e.get("description") else "",
+        answer=('<details><summary>Resumen del plan</summary><p class="answer">%s</p></details>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
+        facts=('<div class="evfacts">%s</div>' % "".join(facts)) if facts else "",
+        body=('<p class="desc">%s</p>' % esc(description)) if description else "",
         actions="".join(actions), source=esc(e["source"]), related=rel,
         srclink=(' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (
             esc(url or tickets), "ver la fuente" if e.get("source") == "Selección Planika" else "ver en la web oficial"))
@@ -682,7 +713,7 @@ def report_link(e, canonical):
 def _event_digest(e, t0, indexable):
     """Huella de lo que muestra la ficha del propio plan (no de la lista de "Más planes", que rota a diario)."""
     keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
-            "price", "free", "image", "url", "tickets_url", "category", "source")
+            "price", "free", "image", "url", "tickets_url", "category", "source", "audience", "language", "lat", "lon")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
                                        display_title(e), title_when(e, t0), meta_description(e, t0), _answer(e, t0)]
     return seo.digest(json.dumps(core, ensure_ascii=False, sort_keys=True))
@@ -721,16 +752,22 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
     for items in groups.values():
         items.sort(key=lambda e: (is_permanent(e), next_session(e, t0) if e.get("sessions") else max(e["start"], t0),
                                   e.get("time") or "99", e.get("title") or ""))
-    pos = {}
+    pos, local, local_pos = {}, {}, {}
     for items in groups.values():
         for idx, e in enumerate(items):
             pos[e["id"]] = idx
+            if e.get("city"):
+                bucket = local.setdefault((e["province_code"], e["category"], norm(e["city"])), [])
+                local_pos[e["id"]] = len(bucket)
+                bucket.append(e)
     pages = []
     for e in events:
         same = groups[(e["province_code"], e["category"])]
         i = pos[e["id"]]
         related, seen = [], {e["id"]}
-        for r in same[i + 1:i + 7] + same[:6]:
+        nearby = local.get((e["province_code"], e["category"], norm(e.get("city") or "")), [])
+        j = local_pos.get(e["id"], 0)
+        for r in nearby[j + 1:j + 7] + nearby[:6] + same[i + 1:i + 7] + same[:6]:
             if r["id"] not in seen:
                 seen.add(r["id"])
                 related.append(r)
