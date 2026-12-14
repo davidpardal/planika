@@ -2450,8 +2450,8 @@
    },
    {
     "date": "2026-12-14",
-    "count": 213,
-    "error": "RuntimeError: ningún conjunto de datos disponible"
+    "count": 230,
+    "error": ""
    }
   ],
   "zaragoza": [
@@ -3965,9 +3965,8 @@
    }
   ]
  },
- "updated_at": "2026-12-14T21:58",
+ "updated_at": "2026-12-14T23:33",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14",
-  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
  ]
 }
