@@ -148,7 +148,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 1186,
+    "count": 1225,
     "error": ""
    }
   ],
@@ -452,7 +452,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 3089,
+    "count": 3094,
     "error": ""
    }
   ],
@@ -604,7 +604,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 1083,
+    "count": 1097,
     "error": ""
    }
   ],
@@ -756,7 +756,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 321,
+    "count": 341,
     "error": ""
    }
   ],
@@ -2450,8 +2450,8 @@
    },
    {
     "date": "2026-12-14",
-    "count": 230,
-    "error": ""
+    "count": 213,
+    "error": "RuntimeError: ningún conjunto de datos disponible"
    }
   ],
   "zaragoza": [
@@ -2597,7 +2597,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 908,
+    "count": 909,
     "error": ""
    }
   ],
@@ -2891,7 +2891,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 185,
+    "count": 193,
     "error": ""
    }
   ],
@@ -3541,7 +3541,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 56,
+    "count": 58,
     "error": ""
    }
   ],
@@ -3740,7 +3740,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 27,
+    "count": 28,
     "error": ""
    }
   ],
@@ -3827,7 +3827,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 466,
+    "count": 469,
     "error": ""
    }
   ],
@@ -3916,7 +3916,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 140,
+    "count": 150,
     "error": ""
    }
   ],
@@ -3938,7 +3938,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 256,
+    "count": 252,
     "error": ""
    }
   ],
@@ -3965,8 +3965,9 @@
    }
   ]
  },
- "updated_at": "2026-12-14T13:03",
+ "updated_at": "2026-12-14T21:58",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14",
+  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
  ]
 }
