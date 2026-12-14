@@ -145,6 +145,11 @@
     "date": "2026-12-13",
     "count": 1253,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 1186,
+    "error": ""
    }
   ],
   "barcelona": [
@@ -291,6 +296,11 @@
    {
     "date": "2026-12-13",
     "count": 5223,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 5182,
     "error": ""
    }
   ],
@@ -439,6 +449,11 @@
     "date": "2026-12-13",
     "count": 3155,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 3042,
+    "error": ""
    }
   ],
   "catalunya": [
@@ -585,6 +600,11 @@
    {
     "date": "2026-12-13",
     "count": 1129,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 1058,
     "error": ""
    }
   ],
@@ -733,6 +753,11 @@
     "date": "2026-12-13",
     "count": 325,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 321,
+    "error": ""
    }
   ],
   "gva": [
@@ -880,6 +905,11 @@
     "date": "2026-12-13",
     "count": 53,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 49,
+    "error": ""
    }
   ],
   "malaga": [
@@ -1025,6 +1055,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 16,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 16,
     "error": ""
    }
@@ -1174,6 +1209,11 @@
     "date": "2026-12-13",
     "count": 25,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 13,
+    "error": ""
    }
   ],
   "galicia": [
@@ -1321,6 +1361,11 @@
     "date": "2026-12-13",
     "count": 128,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 128,
+    "error": ""
    }
   ],
   "cartagena": [
@@ -1466,6 +1511,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 33,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 33,
     "error": ""
    }
@@ -1652,6 +1702,11 @@
     "date": "2026-12-13",
     "count": 21,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 20,
+    "error": ""
    }
   ],
   "sportsdb": [
@@ -1798,6 +1853,11 @@
    {
     "date": "2026-12-13",
     "count": 18,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 16,
     "error": ""
    }
   ],
@@ -1946,6 +2006,11 @@
     "date": "2026-12-13",
     "count": 0,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 0,
+    "error": ""
    }
   ],
   "curated": [
@@ -2086,6 +2151,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 173,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 173,
     "error": ""
    }
@@ -2230,6 +2300,11 @@
     "date": "2026-12-13",
     "count": 514,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 499,
+    "error": ""
    }
   ],
   "diba": [
@@ -2371,6 +2446,11 @@
    {
     "date": "2026-12-13",
     "count": 248,
+    "error": "RuntimeError: ningún conjunto de datos disponible"
+   },
+   {
+    "date": "2026-12-14",
+    "count": 212,
     "error": "RuntimeError: ningún conjunto de datos disponible"
    }
   ],
@@ -2514,6 +2594,11 @@
     "date": "2026-12-13",
     "count": 928,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 895,
+    "error": ""
    }
   ],
   "murcia": [
@@ -2654,6 +2739,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 50,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 50,
     "error": ""
    }
@@ -2798,6 +2888,11 @@
     "date": "2026-12-13",
     "count": 186,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 180,
+    "error": ""
    }
   ],
   "vitoria": [
@@ -2928,6 +3023,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 9,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 9,
     "error": ""
    }
@@ -3062,6 +3162,11 @@
     "date": "2026-12-13",
     "count": 274,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 272,
+    "error": ""
    }
   ],
   "destacados": [
@@ -3189,6 +3294,11 @@
     "date": "2026-12-13",
     "count": 26,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 26,
+    "error": ""
    }
   ],
   "tribe": [
@@ -3304,6 +3414,11 @@
    },
    {
     "date": "2026-12-13",
+    "count": 12,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
     "count": 12,
     "error": ""
    }
@@ -3423,6 +3538,11 @@
     "date": "2026-12-13",
     "count": 56,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 18,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page="
    }
   ],
   "burdeos": [
@@ -3525,6 +3645,11 @@
     "date": "2026-12-13",
     "count": 49,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 46,
+    "error": ""
    }
   ],
   "organizadores": [
@@ -3612,6 +3737,11 @@
     "date": "2026-12-13",
     "count": 27,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 27,
+    "error": ""
    }
   ],
   "aaiicc": [
@@ -3694,6 +3824,11 @@
     "date": "2026-12-13",
     "count": 471,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 464,
+    "error": ""
    }
   ],
   "toulouse": [
@@ -3741,6 +3876,11 @@
     "date": "2026-12-13",
     "count": 13,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 13,
+    "error": ""
    }
   ],
   "clm": [
@@ -3773,6 +3913,11 @@
     "date": "2026-12-13",
     "count": 131,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 129,
+    "error": ""
    }
   ],
   "gijon": [
@@ -3789,6 +3934,11 @@
    {
     "date": "2026-12-13",
     "count": 255,
+    "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 253,
     "error": ""
    }
   ],
@@ -3807,12 +3957,19 @@
     "date": "2026-12-13",
     "count": 11,
     "error": ""
+   },
+   {
+    "date": "2026-12-14",
+    "count": 9,
+    "error": ""
    }
   ]
  },
- "updated_at": "2026-12-13T21:58",
+ "updated_at": "2026-12-14T08:59",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
-  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13"
+  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
+  "Salas Jimmy Jazz y Kubik: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
+  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13"
  ]
 }
