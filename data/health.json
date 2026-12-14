@@ -452,7 +452,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 3042,
+    "count": 3045,
     "error": ""
    }
   ],
@@ -604,7 +604,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 1058,
+    "count": 1059,
     "error": ""
    }
   ],
@@ -2597,7 +2597,7 @@
    },
    {
     "date": "2026-12-14",
-    "count": 895,
+    "count": 894,
     "error": ""
    }
   ],
@@ -3541,8 +3541,8 @@
    },
    {
     "date": "2026-12-14",
-    "count": 18,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page="
+    "count": 56,
+    "error": ""
    }
   ],
   "burdeos": [
@@ -3965,11 +3965,9 @@
    }
   ]
  },
- "updated_at": "2026-12-14T08:59",
+ "updated_at": "2026-12-14T09:08",
  "alerts": [
   "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
-  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
-  "Salas Jimmy Jazz y Kubik: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13",
-  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13"
+  "Diputació de Barcelona: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-13"
  ]
 }
