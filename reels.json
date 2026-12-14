@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-the-best-on-2027-gala-del-certamen-internacional-c9b4f8.mp4",
+   "poster": "destacado-the-best-on-2027-gala-del-certamen-internacional-c9b4f8.jpg",
+   "kind": "destacado",
+   "made": "2026-12-14",
+   "until": "2027-02-20",
+   "title": "Destacado: The Best On 2027 · Gala del certamen internacional de dansa urbana (Lleida)",
+   "caption": "⭐ Plan destacado en Lleida: The Best On 2027 · Gala del certamen internacional de dansa urbana\n\n🗓️ Sábado 20 de febrero de 2027 · 18:00\n📍 Teatre Municipal de La Llotja de Lleida · Lleida\n💶 25 €\n🙌 Organiza: @thebeston_spain\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Lleida #PlanesLleida #QueHacerEnLleida #Teatro",
+   "sub": "d1a6aebcc9b4f8",
+   "tag": "@thebeston_spain"
+  },
+  {
    "file": "reel-estrella-morente-gratis-madrid.mp4",
    "poster": "reel-estrella-morente-gratis-madrid.jpg",
    "title": "Estrella Morente gratis en Madrid (16 dic)",
