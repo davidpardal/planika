@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-iii-carrera-global-humanitaria-4k-8k-por-los-der-8eb7f2.mp4",
+   "poster": "destacado-iii-carrera-global-humanitaria-4k-8k-por-los-der-8eb7f2.jpg",
+   "kind": "destacado",
+   "made": "2026-12-16",
+   "until": "2027-01-17",
+   "title": "Destacado: III Carrera Global Humanitaria 4K 8K por los Derechos de la Infancia (Zaragoza)",
+   "caption": "⭐ Plan destacado en Zaragoza: III Carrera Global Humanitaria 4K 8K por los Derechos de la Infancia\n\n🗓️ Domingo 17 de enero de 2027 · 10:00\n📍 Parque Grande José Antonio Labordeta de Zaragoza · Zaragoza\n🙌 Organiza: @fartlecksport_eventos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Zaragoza #PlanesZaragoza #QueHacerEnZaragoza #Deporte",
+   "sub": "15c53a758eb7f2",
+   "tag": "@fartlecksport_eventos"
+  },
+  {
+   "file": "destacado-xvii-carrera-popular-villa-de-muel-d32179.mp4",
+   "poster": "destacado-xvii-carrera-popular-villa-de-muel-d32179.jpg",
+   "kind": "destacado",
+   "made": "2026-12-16",
+   "until": "2027-01-10",
+   "title": "Destacado: XVII Carrera Popular Villa de Muel",
+   "caption": "⭐ Plan destacado en Muel: XVII Carrera Popular Villa de Muel\n\n🗓️ Domingo 10 de enero de 2027 · 10:30\n📍 Avenida García Giménez (El Aparcadero) · Muel\n🙌 Organiza: @fartlecksport_eventos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Muel #PlanesMuel #QueHacerEnMuel #Deporte",
+   "sub": "95c16c77d32179",
+   "tag": "@fartlecksport_eventos"
+  },
+  {
+   "file": "destacado-talleres-de-navidad-en-familia-en-benidorm-coron-973d7b.mp4",
+   "poster": "destacado-talleres-de-navidad-en-familia-en-benidorm-coron-973d7b.jpg",
+   "kind": "destacado",
+   "made": "2026-12-16",
+   "until": "2026-12-20",
+   "title": "Destacado: Talleres de Navidad en familia en Benidorm: coronas y adornos",
+   "caption": "⭐ Plan destacado en Benidorm: Talleres de Navidad en familia en Benidorm: coronas y adornos\n\n🗓️ Del 19 al 20 de diciembre · 12:00\n📍 Rincón de Arte · Benidorm\n🙌 Organiza: @rincon_de_arte_beni\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Benidorm #PlanesBenidorm #QueHacerEnBenidorm #PlanesConNiños",
+   "sub": "e773fa65973d7b",
+   "tag": "@rincon_de_arte_beni"
+  },
+  {
+   "file": "destacado-really-dream-vr-50df9a.mp4",
+   "poster": "destacado-really-dream-vr-50df9a.jpg",
+   "kind": "destacado",
+   "made": "2026-12-16",
+   "until": "2027-01-15",
+   "title": "Destacado: Really Dream VR (Vitoria-Gasteiz)",
+   "caption": "⭐ Plan destacado en Vitoria-Gasteiz: Really Dream VR\n\n🗓️ Abierto todo el año\n📍 Really Dream VR · Vitoria-Gasteiz\n💶 Desde 18 € por persona\n🙌 Organiza: @reallydreamvr\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #VitoriaGasteiz #PlanesVitoriaGasteiz #QueHacerEnVitoriaGasteiz #EscapeRoom",
+   "sub": "d0f910c950df9a",
+   "tag": "@reallydreamvr"
+  },
+  {
    "file": "destacado-the-best-on-2027-gala-del-certamen-internacional-c9b4f8.mp4",
    "poster": "destacado-the-best-on-2027-gala-del-certamen-internacional-c9b4f8.jpg",
    "kind": "destacado",
