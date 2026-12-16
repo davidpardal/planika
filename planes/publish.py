@@ -1012,6 +1012,15 @@ def _short_range(a, b):
     return "%d %s–%d %s" % (a.day, _MES_CORTO[a.month - 1], b.day, _MES_CORTO[b.month - 1])
 
 
+# Search Console ya muestra esta agenda. Mantener su URL mientras tenga planes locales con fecha.
+IRUN = ("20", "irun")
+CITY_CATEGORY_TITLES = {
+    ("irun", "musica"): "Conciertos en Irún: agenda y próximas fechas",
+    ("vitoria-gasteiz", "escena"): "Cartelera de teatro en Vitoria-Gasteiz: próximas funciones",
+    ("donostia-san-sebastian", "escena"): "Teatro en Donostia / San Sebastián: cartelera y próximas funciones",
+}
+
+
 def find_cities(events):
     """Ciudades con mucha agenda que no tienen una provincia del mismo nombre (Bilbao, Donostia, Vitoria…).
     Devuelve {(código de provincia, ciudad normalizada): (nombre, archivo sin .html)}."""
@@ -1027,10 +1036,11 @@ def find_cities(events):
     out = {}
     for (code, ncity), n in count.items():
         pname = norm(prov.get(code, ""))
-        if n < CITY_MIN or not ncity or ncity == pname or ncity in pname or pname in ncity:
+        minimum = 1 if (code, ncity) == IRUN else CITY_MIN
+        if n < minimum or not ncity or ncity == pname or ncity in pname or pname in ncity:
             continue
         name = names[(code, ncity)].most_common(1)[0][0]
-        out[(code, ncity)] = (name, slug(name))
+        out[(code, ncity)] = ("Irún", "irun") if (code, ncity) == IRUN else (name, slug(name))
     return out
 
 
@@ -1182,7 +1192,12 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 city_subs[k + (suf,)] = sub
         for key, _, _ in CATEGORIES:
             sub = [e for e in items if in_cat(e, key)]
-            if len(sub) >= 5 and key != "otros":  # «Otros planes en Getxo» no es algo que se busque
+            if k == IRUN and key == "musica":
+                sub = [e for e in sub if not is_permanent(e) and e["end"] >= t0]
+                minimum = 1
+            else:
+                minimum = 5
+            if len(sub) >= minimum and key != "otros":  # «Otros planes en Getxo» no es algo que se busque
                 city_subs[k + (key,)] = sub
     mes = "%s %s" % (_MESES[int(t0[5:7]) - 1], t0[:4])
     prov_slug = {code: slug(name) for code, name, _ in PROVINCIAS}
@@ -1381,6 +1396,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         else:
             intent = CAT_INTENT[suf]
             ttl, h1 = "%s en %s: agenda y próximas fechas" % (intent, cname), "%s en %s" % (intent, cname)
+            ttl = CITY_CATEGORY_TITLES.get((cfile, suf), ttl)
             dsc = "%s en %s (%s): %s planes próximos con fechas, lugar, entradas y calendario." % (intent, cname, pname, fmt_n(len(sub)))
             params += "&cat=%s" % suf
             scope, nat_fn, nat_lab = "de %s en %s" % (intent.lower(), cname), "t/%s.html" % suf, intent
