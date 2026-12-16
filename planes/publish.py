@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from . import legal, rank, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
 from .marca import brand
-from .util import PROVINCIAS, country, display_title, is_permanent, iso, norm, now_madrid, stamp, today
+from .util import PROVINCIAS, country, display_title, featured_priority, is_permanent, iso, norm, now_madrid, stamp, today
 
 SITE_URL = static.SITE_URL  # configurable con la variable de entorno PLANIKA_SITE_URL
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
@@ -42,7 +42,6 @@ def group_sessions(events):
             out.extend(items)
             continue
         items.sort(key=lambda x: (x["start"], x["time"]))
-        base = dict(items[0])
         sessions = []
         for it in items:
             if it["start"] not in sessions:
@@ -50,8 +49,9 @@ def group_sessions(events):
         if len(sessions) < 2:
             out.extend(items)
             continue
+        base = dict(max(items, key=featured_priority))
         base["sessions"] = sessions
-        base["end"] = sessions[-1]
+        base["start"], base["end"] = sessions[0], sessions[-1]
         for k in ("tickets_url", "image", "description", "price"):
             if not base.get(k):
                 base[k] = next((it[k] for it in items if it.get(k)), base.get(k))
@@ -703,8 +703,8 @@ def prerender_index(site_dir, events, t0=None, n=24):
     """Pinta en la portada (index.html) los primeros planes de la lista y el recuento, en HTML estático.
     Sin esto la portada llega vacía hasta que se descargan los datos (core.js, varios MB): los buscadores
     ven una página sin planes y en el móvil el contenido tarda en aparecer. La app sustituye esta lista
-    por la suya en cuanto carga. Los eventos llegan ya en el orden de la portada (rank.home_order: por días y, dentro de
-    cada día, España primero, fichas completas y variedad), el mismo que la app calcula con rank.js."""
+    por la suya en cuanto carga. Los eventos llegan ya en el orden de la portada (rank.home_order), el mismo que la
+    app calcula con rank.js: primero los destacados, después el resto."""
     t0 = t0 or iso(today())
     path = os.path.join(site_dir, "index.html")
     try:
@@ -712,7 +712,7 @@ def prerender_index(site_dir, events, t0=None, n=24):
             page = fh.read()
     except OSError:
         return False
-    items = [e for e in events if not is_permanent(e) and e["end"] >= t0]
+    items = [e for e in events if e["end"] >= t0 and (e.get("featured") or not is_permanent(e))]
     cards = "".join(_card(e, "", t0).replace('<article class="card">', '<article class="card pop%d">' % (i % 4), 1)
                     for i, e in enumerate(items[:n]))
     out = re.sub(r'(<section id="list" class="list" aria-live="polite">).*?(</section>)',

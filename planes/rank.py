@@ -1,5 +1,4 @@
-"""Relevancia de los planes: qué sale primero en la lista de la portada (la fila «⭐ Destacados» es solo de los
-destacados aprobados de pago, en orden de fecha: no pasa por aquí).
+"""Relevancia de los planes: orden de la lista de la portada. El carrusel se mezcla en app.js.
 
 Dos piezas, las dos a partir de los datos (sin listas fijas de provincias ni de países):
 
@@ -7,8 +6,8 @@ Dos piezas, las dos a partir de los datos (sin listas fijas de provincias ni de 
   coordenadas, precio, enlace, título descriptivo y, fuera de España, si está traducida). Se calcula al generar los
   datos, que es cuando se tienen la descripción y la imagen, y viaja en core.js (r[19]) para que la web no tenga que
   descargar los detalles para ordenar.
-- order(items, ctx): el orden de la lista. La lista sigue yendo por
-  días (el más cercano primero); dentro de cada día manda la relevancia (nota, plan de un solo día, país del contexto)
+- order(items, ctx): destacados primero. Dentro de cada grupo, el día más cercano primero;
+  dentro de cada día manda la relevancia (nota, plan de un solo día, país del contexto)
   con diversidad: en cada tramo de 12 tarjetas ninguna fuente, ciudad, provincia, serie («Durangoko Azoka 2026: …»),
   tipo de plan ni título repetido acapara la pantalla. Nada se borra: lo de otros países sigue en el catálogo y sale
   cuando se busca, se elige ese lugar o la ubicación está cerca; en la portada general va detrás de lo de España.
@@ -177,16 +176,19 @@ def _diversify(cands, caps, n, ctx, window=WINDOW):
 
 
 def order(items, ctx):
-    """Orden de la lista: por días y, dentro de cada día, por relevancia con diversidad. items: dicts de item()."""
+    """Destacados primero. Conserva el orden por fecha y relevancia en cada grupo."""
     days = defaultdict(list)
     for it in items:
-        days[it["day"]].append(it)
+        days[(not it.get("ft"), it["day"])].append(it)
     out = []
-    for day in sorted(days):
-        b = sorted(days[day], key=lambda it: _key(it, score(it, ctx)))
-        if len(out) < LIMIT:
-            b = _diversify(b, CAPS, min(HEAD, len(b)), ctx)
-        out.extend(b)
+    counts = defaultdict(int)
+    for key in sorted(days):
+        regular = key[0]
+        bucket = sorted(days[key], key=lambda it: _key(it, score(it, ctx)))
+        if counts[regular] < LIMIT:
+            bucket = _diversify(bucket, CAPS, min(HEAD, len(bucket)), ctx)
+        out.extend(bucket)
+        counts[regular] += len(bucket)
     return out
 
 

@@ -118,6 +118,13 @@ class TestOrder(unittest.TestCase):
                          {"country": "ES", "national": True})
         self.assertEqual([it["day"] for it in out], [T0, T0, tomorrow, tomorrow])
 
+    def test_featured_first_even_when_later(self):
+        later = ev(1, date=(date.fromisoformat(T0) + timedelta(days=7)).isoformat())
+        later["featured"] = True
+        today = ev(2)
+        out = rank.order(items_for([today, later]), {"country": "ES", "national": True})
+        self.assertEqual([it["id"] for it in out], [later["id"], today["id"]])
+
     def test_no_country_context_lets_foreign_compete(self):
         fr = ev(1, province_code="FR31", city="Toulouse", title="Les Voyages de l'Aéroflorale", title_es="Los viajes de la Aéroflorale")
         es = ev(2, description="", image="")
@@ -195,7 +202,7 @@ class TestSameOrderInTheBrowser(unittest.TestCase):
                           "src": src, "city": city, "prov": "FR31" if city == "toulouse" else rnd.choice(["48", "08", "01"]),
                           "cat": rnd.choice(["musica", "teatro", "infantil"]), "ser": rnd.choice(["", "", "", "durangoko azoka 2026"]),
                           "dup": "t%d|%s" % (rnd.randint(0, 60), city), "one": rnd.randint(0, 1), "span": rnd.choice([0, 3, 40]),
-                          "time": rnd.choice(["99", "10:00", "18:30", "21:00"]), "ft": 0})
+                          "time": rnd.choice(["99", "10:00", "18:30", "21:00"]), "ft": int(i % 9 == 0)})
         ctxs = [{"country": "ES", "national": True, "today": T0, "tomorrow": "2026-12-13"},
                 {"country": "", "national": False, "today": T0, "tomorrow": "2026-12-13"},
                 {"country": "ES", "national": False, "today": "2026-12-13", "tomorrow": "2026-12-14"}]

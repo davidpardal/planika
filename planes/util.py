@@ -525,6 +525,13 @@ def resolve_province(province=None, city=None, code=None):
 PERMANENT_SUBTYPE = "Permanente"
 
 
+def featured_priority(event):
+    """Prioridad al unir fichas; a igualdad de destacado, conserva el envío del organizador."""
+    if not event.get("featured"):
+        return 0
+    return 2 if event.get("source") == "Organizadores" else 1
+
+
 def is_permanent(ev):
     return bool(ev) and ev.get("subtype") == PERMANENT_SUBTYPE
 
