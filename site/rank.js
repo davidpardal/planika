@@ -1,6 +1,6 @@
 /* Planika · relevancia de los planes: el orden de la lista de la portada («⭐ Destacados» es solo de los de pago).
  *
- * La lista sigue yendo por días (el más cercano primero). Dentro de cada día manda la relevancia: la nota de la ficha
+ * Destacados primero. En cada grupo va primero el día más cercano, con relevancia dentro del día: la nota de la ficha
  * (q, de 0 a 10, calculada al generar los datos en planes/rank.py: descripción, imagen, hora, lugar, coordenadas,
  * precio, enlace, título descriptivo y, fuera de España, si está traducida), que sea un plan de un solo día y el país
  * del contexto. Y con diversidad: en cada tramo de 12 tarjetas ninguna fuente, ciudad, provincia, serie («Durangoko
@@ -63,14 +63,20 @@
   }
   // items: [{id, day, q, cc, src, city, prov, cat, ser, dup, one, span, time, ft}]; ctx: {country, national}
   function order(items, ctx) {
-    var days = {}, keys = [];
-    items.forEach(function (it) { if (!days[it.day]) { days[it.day] = []; keys.push(it.day); } days[it.day].push(it); });
+    var days = {}, keys = [], counts = [0, 0];
+    items.forEach(function (it) {
+      var key = (it.ft ? '0:' : '1:') + it.day;
+      if (!days[key]) { days[key] = []; keys.push(key); }
+      days[key].push(it);
+    });
     keys.sort();
     var out = [];
-    keys.forEach(function (d) {
-      var b = days[d].map(function (it) { return [score(it, ctx), it]; }).sort(cmp).map(function (x) { return x[1]; });
-      if (out.length < LIMIT) b = diversify(b, CAPS, Math.min(HEAD, b.length), ctx, WINDOW);
-      for (var i = 0; i < b.length; i++) out.push(b[i]);
+    keys.forEach(function (key) {
+      var group = Number(key[0]);
+      var bucket = days[key].map(function (it) { return [score(it, ctx), it]; }).sort(cmp).map(function (x) { return x[1]; });
+      if (counts[group] < LIMIT) bucket = diversify(bucket, CAPS, Math.min(HEAD, bucket.length), ctx, WINDOW);
+      for (var i = 0; i < bucket.length; i++) out.push(bucket[i]);
+      counts[group] += bucket.length;
     });
     return out;
   }

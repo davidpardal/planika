@@ -80,7 +80,7 @@ def load_previous(path):
 
 def dedupe(events):
     """Une el mismo plan repetido: mismo título, día y provincia, y además misma localidad y sala compatible
-    (la misma, o una de las dos fuentes no la da). Se queda el más completo y se rellenan sus huecos (entradas,
+    (la misma, o una de las dos fuentes no la da). Se queda el destacado o, a igualdad de prioridad, el más completo. Se rellenan sus huecos (entradas,
     imagen, hora, descripción…) con los del otro, para no perder enlaces. El mismo título el mismo día en otra
     localidad u otra sala es otro plan (los «Cuentacuentos» de cada biblioteca, una exposición en dos sedes).
     Devuelve (planes, unidos, mismos títulos que se dejan separados por estar en otro sitio)."""
@@ -92,8 +92,7 @@ def dedupe(events):
         if len(idxs) < 2:
             continue
         reps = []
-        # El más completo primero; a igualdad, el que llegó antes (como hasta ahora)
-        for i in sorted(idxs, key=lambda i: -_score(events[i])):
+        for i in sorted(idxs, key=lambda i: (util.featured_priority(events[i]), _score(events[i])), reverse=True):
             for r in reps:
                 if _same_spot(events[r], events[i]):
                     _fill(events[r], events[i])
@@ -143,7 +142,7 @@ def dedupe_venue(events):
     Euskadi: «Bengo & Tatta» y «BENGO + TATTA (Jimmy Jazz Gasteiz)»): mismo día, provincia, localidad y
     sala, y casi las mismas palabras. Solo entre fuentes distintas: dentro de una fuente, dos planes
     parecidos el mismo día en la misma sala son planes distintos (dos niveles de un mismo taller).
-    Se queda el más completo y se rellenan sus huecos con el otro. Devuelve (planes, número unido)."""
+    Primero los destacados, después la ficha más completa. Devuelve (planes, número unido)."""
     from itertools import combinations
     groups = {}
     for i, e in enumerate(events):
@@ -162,10 +161,10 @@ def dedupe_venue(events):
             common = len(wa & wb)
             # Las palabras del título más corto están casi todas en el otro (el largo suele añadir teloneros o gira)
             if common / min(len(wa), len(wb)) >= 0.75:
-                keep, lose = (a, b) if _richness(ea) >= _richness(eb) else (b, a)
-                for k in _FILL:
-                    if not events[keep].get(k) and events[lose].get(k):
-                        events[keep][k] = events[lose][k]
+                rank_a = (util.featured_priority(ea), _richness(ea))
+                rank_b = (util.featured_priority(eb), _richness(eb))
+                keep, lose = (a, b) if rank_a >= rank_b else (b, a)
+                _fill(events[keep], events[lose])
                 drop.add(lose)
     return [e for i, e in enumerate(events) if i not in drop], len(drop)
 
@@ -206,7 +205,7 @@ def dedupe_overlap(events):
     Cataluña empieza una exposición el 1 sep y la de Barcelona el 19. Mismo título (o casi: 60 % de palabras
     en común y al menos dos), misma provincia y localidad, sala compatible y fuentes distintas: dentro de una
     misma fuente, el mismo título en fechas solapadas son grupos u horarios distintos (talleres de Barcelona).
-    Se queda el de más días (o el más completo) y se rellenan sus huecos. Devuelve (planes, número unido)."""
+    Primero los destacados, después el de más días o el más completo. Devuelve (planes, número unido)."""
     from itertools import combinations
     groups = {}
     for i, e in enumerate(events):
@@ -249,7 +248,9 @@ def dedupe_overlap(events):
                 if not _same_place(ea, eb):
                     continue
                 da, db = _days(ea), _days(eb)
-                keep, lose = (a, b) if (da, _richness(ea)) >= (db, _richness(eb)) else (b, a)
+                rank_a = (util.featured_priority(ea), da, _richness(ea))
+                rank_b = (util.featured_priority(eb), db, _richness(eb))
+                keep, lose = (a, b) if rank_a >= rank_b else (b, a)
                 for k in _FILL + ("venue",):
                     # La hora de un día suelto no es la de toda la temporada
                     if k == "time" and da != db:
@@ -284,7 +285,9 @@ def dedupe_same_words(events):
                 if ea["start"] > eb["end"] or eb["start"] > ea["end"] or not _same_place(ea, eb):
                     continue
                 da, db = _days(ea), _days(eb)
-                keep, lose = (a, b) if (da, _richness(ea)) >= (db, _richness(eb)) else (b, a)
+                rank_a = (util.featured_priority(ea), da, _richness(ea))
+                rank_b = (util.featured_priority(eb), db, _richness(eb))
+                keep, lose = (a, b) if rank_a >= rank_b else (b, a)
                 _fill(events[keep], events[lose], [k for k in _FILL if k != "time" or da == db])
                 drop.add(lose)
     return [e for i, e in enumerate(events) if i not in drop], len(drop)
@@ -312,7 +315,7 @@ def write_site(args, site_dir, payload):
     events = static.default_order(static.unique_ids(payload["events"]))
     for e in events:
         e["xmas"] = classify.is_xmas(e)
-    # Portada general: por días y, dentro de cada día, España primero, fichas completas y variedad (planes/rank.py).
+    # Portada general: destacados primero. Dentro de cada grupo, fecha y relevancia (planes/rank.py).
     # core.js va en ese orden para que las primeras tarjetas salgan del bloque 0 de detalles; el resto (feeds,
     # páginas, boletín) sigue en el orden por fecha de siempre.
     qualities = rank.qualities(events)

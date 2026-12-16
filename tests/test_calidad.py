@@ -53,6 +53,9 @@ class DedupeTest(unittest.TestCase):
         out, joined, apart = fe.dedupe([a, b])
         self.assertEqual((len(out), joined, apart), (1, 1, 0))
         self.assertTrue(out[0]["featured"])
+        self.assertEqual(out[0]["id"], b["id"])
+        self.assertEqual(out[0]["source"], "Organizadores")
+        self.assertEqual(out[0]["tickets_url"], a["tickets_url"])
         self.assertEqual(out[0]["instagram"], "azkenabilbao")
 
     def test_same_title_other_town_or_venue_is_another_plan(self):

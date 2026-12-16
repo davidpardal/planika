@@ -121,11 +121,14 @@ class TestPublish(unittest.TestCase):
         mk = lambda d, t: util.event("S", d + t, "Hamlet", d, time=t, venue="Teatro Real", province_code="28")  # noqa: E731
         evs = [mk("2026-11-21", "20:00"), mk("2026-11-22", "20:00"), mk("2026-11-23", "19:00"),
                util.event("S", "x", "Otra obra", "2026-11-21", venue="Teatro Real", province_code="28")]
+        evs[2]["featured"] = True
         out, merged = publish.group_sessions(evs)
         self.assertEqual(merged, 2)
         ham = next(e for e in out if e["title"] == "Hamlet")
         self.assertEqual(ham["sessions"], ["2026-11-21", "2026-11-22", "2026-11-23"])
-        self.assertEqual(ham["end"], "2026-11-23")
+        self.assertEqual((ham["start"], ham["end"]), ("2026-11-21", "2026-11-23"))
+        self.assertEqual(ham["id"], evs[2]["id"])
+        self.assertTrue(ham["featured"])
         self.assertEqual(len(out), 2)
 
     def test_slug(self):

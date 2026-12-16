@@ -1,7 +1,6 @@
 """Fila «⭐ Destacados» de la portada en Chromium: salen TODOS los destacados que encajan con los filtros (no solo 3),
-en orden de fecha y deslizando de lado (botones en ordenador, dedo en el móvil); la lista sigue en orden de fecha con
-cada destacado en su sitio y su etiqueta; sin destacados (o en el calendario y el mapa) la fila no aparece; nada se
-sale de la pantalla en el móvil.
+en orden aleatorio por carga y deslizando de lado. La lista muestra los destacados primero.
+Sin destacados o en calendario y mapa, la fila no aparece.
 
 Uso: pip install playwright && python3 tests/js/e2e_destacados.py [carpeta para capturas]
 """
@@ -80,10 +79,11 @@ def main():
         with sync_playwright() as p:
             b = p.chromium.launch()
 
-            def page(width, height, mobile, url=""):
+            def page(width, height, mobile, url="", random_value=0.1):
                 ctx = b.new_context(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile, locale="es-ES",
                                     device_scale_factor=2 if mobile else 1)
                 ctx.add_init_script(seed_script({}))
+                ctx.add_init_script("Math.random = () => %s" % random_value)
                 ctx.route("**/*", lambda r, *_: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
                 pg = ctx.new_page()
                 pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -94,18 +94,18 @@ def main():
 
             titles = lambda pg, sel: pg.eval_on_selector_all(sel, "els => els.map(e => e.textContent.trim())")  # noqa: E731
 
-            # ---- Móvil: todos los destacados en la fila, en orden de fecha
+            # ---- Móvil: todos los destacados en orden aleatorio
             pg = page(390, 844, True)
             check(pg.is_visible("#featured"), "la fila «Destacados» sale en la portada")
             row = titles(pg, "#featTrack .card h3")
-            check(row == feat, "salen los 9 destacados, no solo 3, en orden de fecha (%d)" % len(row))
+            check(sorted(row) == sorted(feat), "salen los 9 destacados en el carrusel (%d)" % len(row))
+            check(row != feat, "el carrusel no sigue el orden de fechas")
             check(pg.inner_text("#featN") == "9 planes", "contador de la fila: 9 planes")
             check(all("DESTACADO" in t.upper() for t in titles(pg, "#featTrack .card .badge.featured")) and
                   pg.locator("#featTrack .card .badge.featured").count() == 9, "cada tarjeta lleva la etiqueta ⭐ Destacado")
-            # La lista: en orden de fecha, sin subir destacados arriba (cada uno en su sitio, con su etiqueta)
-            first = titles(pg, "#list .card h3")[:5]
-            check(not any(f in first for f in feat), "la lista ya no sube destacados arriba: empieza por los planes de hoy")
-            check(pg.locator("#list .card .badge.featured").count() >= 0, "la lista sigue pintando sus tarjetas")
+            first = titles(pg, "#list .card h3")[:len(feat)]
+            check(first == feat, "los destacados abren la lista y se ordenan por fecha")
+            check(pg.locator("#list .card .badge.featured").count() == len(feat), "la lista etiqueta todos los destacados")
             over = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
             check(over <= 0, "móvil: la página no se sale de la pantalla (%d px)" % over)
             track = pg.evaluate("(() => { const t = document.getElementById('featTrack'); return [t.scrollWidth, t.clientWidth]; })()")
@@ -132,7 +132,9 @@ def main():
             check(pg3.is_hidden("#featured"), "sin destacados en el filtro: no hay fila")
 
             # ---- Ordenador: botones para pasar
-            d = page(1280, 900, False)
+            d = page(1280, 900, False, random_value=0.9)
+            desktop_order = titles(d, "#featTrack .card h3")
+            check(sorted(desktop_order) == sorted(row) and desktop_order != row, "otra carga puede dar otro orden")
             check(d.is_visible("#featNav"), "ordenador: botones ‹ › visibles")
             check(d.is_disabled("#featPrev") and d.is_enabled("#featNext"), "al principio: ‹ desactivado, › activo")
             x0 = d.evaluate("document.getElementById('featTrack').scrollLeft")
@@ -154,6 +156,7 @@ def main():
             d.click('#view [data-view="list"]')
             d.wait_for_timeout(300)
             check(d.is_visible("#featured"), "al volver a la lista, vuelve la fila")
+            check(titles(d, "#featTrack .card h3") == desktop_order, "la mezcla se mantiene dentro de la misma visita")
 
             # ---- Otro idioma: título traducido
             en = page(390, 844, True, "?lang=en")

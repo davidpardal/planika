@@ -701,15 +701,13 @@
   function ranked(list, ctx) {
     return RANK.order(list.map(function (e) { return rankItem(e, sortKey(e).slice(0, 10)); }), ctx || rankCtx()).map(function (it) { return it.e; });
   }
-  // featuredFirst: los destacados delante (los días del calendario). En la lista, los destacados van en su propia fila
-  // (renderFeatured) y la lista sigue por días, cada uno en su sitio con su etiqueta.
-  // Con «Cerca de mí», por distancia (lo que promete el botón).
-  function sorted(list, featuredFirst) {
-    if (state.geo) return list.slice().sort(function (a, b) { return dist(a) - dist(b); });
-    var out = RANK ? ranked(list) : list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }).map(function (x) { return x[1]; });
-    if (!featuredFirst) return out;
-    var top = out.filter(function (e) { return e.ft; });
-    return top.length ? top.concat(out.filter(function (e) { return !e.ft; })) : out;
+  // Aplica la prioridad también sin el módulo de relevancia o al ordenar por proximidad.
+  function sorted(list) {
+    if (state.geo) return list.slice().sort(function (a, b) { return Number(b.ft) - Number(a.ft) || dist(a) - dist(b); });
+    if (RANK) return ranked(list);
+    return list.map(function (e) { return [sortKey(e), e]; }).sort(function (a, b) {
+      return Number(b[1].ft) - Number(a[1].ft) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    }).map(function (x) { return x[1]; });
   }
 
   // ---------- tarjetas
@@ -763,20 +761,30 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
-  // Fila «⭐ Destacados» encima de la lista: solo los destacados aprobados de pago que encajan con los filtros (aprobados
-  // en el panel: los 20 primeros del lanzamiento y los que eligen destacado), en orden de fecha, deslizando de lado.
-  // Sin ninguno, la fila no sale.
+  // Mezcla una vez por carga. Al cambiar los filtros queda la misma mezcla entre los planes que encajan.
+  var featuredOrder = EVENTS.filter(function (e) { return e.ft; });
+  for (var i = featuredOrder.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var chosen = featuredOrder[j];
+    featuredOrder[j] = featuredOrder[i];
+    featuredOrder[i] = chosen;
+  }
+  var featuredIds = '';
   function renderFeatured(list) {
     var box = $('featured');
     if (!box) return;
-    var ft = state.view === 'list' ? list.filter(function (e) { return e.ft; }) : [];
-    if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; return; }
-    ft = ft.map(function (e) { return [sortKey(e), e]; }).sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; }).map(function (x) { return x[1]; });
+    var eligible = new Set(list.filter(function (e) { return e.ft; }).map(function (e) { return e.id; }));
+    var ft = featuredOrder.filter(function (e) { return eligible.has(e.id); });
+    if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; featuredIds = ''; return; }
     need(ft);
-    $('featTrack').innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
-    $('featTrack').scrollLeft = 0;
-    $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
+    var track = $('featTrack');
+    var ids = ft.map(function (e) { return e.id; }).join(' ');
+    var position = ids === featuredIds ? track.scrollLeft : 0;
+    track.innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
+    featuredIds = ids;
     box.hidden = false;
+    track.scrollLeft = position;
+    $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
     featNav();
   }
   function featNav() {
@@ -873,7 +881,7 @@
     if (!total) h += '<p class="empty">' + tr(one ? 'Nada registrado ese día con los filtros actuales.' : 'Nada registrado esos días con los filtros actuales.') + '</p>';
     var k = 0;
     days.forEach(function (d) {
-      var st = sorted(byDay[d] || [], true);
+      var st = sorted(byDay[d] || []);
       if (!st.length) return;
       h += '<h4>' + (one ? tr('Este día') : esc(cap(fmtDayName.format(fromIso(d))))) + ' (' + st.length + ')</h4><div class="mini">' +
         st.slice(0, limit).map(function (e) { return card(e, { noOngoing: true, i: k++ }); }).join('') +
@@ -965,7 +973,7 @@
     var markers = [];
     list.forEach(function (e) {
       if (e.lat == null || e.lon == null) return;
-      var mk = L.marker([e.lat, e.lon]);
+      var mk = L.marker([e.lat, e.lon], { zIndexOffset: e.ft ? 1000 : 0 });
       mk.bindPopup('<strong>' + esc(title(e)) + '</strong><br>' + esc(whenText(e)) + '<br>' + esc([e.venue, e.city].filter(Boolean).join(' · ')) + '<br><a href="#" data-open="' + e.id + '">' + tr('Ver ficha') + '</a>');
       markers.push(mk);
     });

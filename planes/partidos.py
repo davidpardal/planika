@@ -9,13 +9,13 @@ Vigo (LALIGA EA SPORTS)» el domingo, sin hora (agenda turística, que da el fin
 Se consideran el mismo partido si: son de fuentes distintas, de la misma provincia, del mismo deporte y
 categoría (masculina o femenina), a 3 días o menos, y cada equipo de uno «contiene» al del otro una vez
 quitadas las siglas y palabras comunes (CF, Club, CB...) y el patrocinador sobrante (Murcia ⊂ UCAM Murcia).
-Se queda el que tiene hora (fecha confirmada) y, si no, el de la fuente de calendario oficial; del otro se
+Se prioriza el destacado. Después, se queda el que tiene hora (fecha confirmada) y, si no, el de la fuente de calendario oficial; del otro se
 toman la sala, la ubicación, la imagen y lo que le falte.
 """
 import re
 from datetime import date
 
-from .util import norm
+from .util import featured_priority, norm
 
 MAX_DAYS = 3
 # Fuentes de calendario, de más a menos fiable para la fecha y la hora
@@ -123,7 +123,9 @@ def dedupe_matches(events):
             if best is None:
                 continue
             j = best[1]
-            keep, lose = (i, j) if _rank(events[i]) <= _rank(events[j]) else (j, i)
+            rank_i = (-featured_priority(events[i]), _rank(events[i]))
+            rank_j = (-featured_priority(events[j]), _rank(events[j]))
+            keep, lose = (i, j) if rank_i <= rank_j else (j, i)
             for k in _FILL:
                 if not events[keep].get(k) and events[lose].get(k):
                     if k == "time" and events[keep]["start"] != events[lose]["start"]:
