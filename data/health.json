@@ -2769,7 +2769,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 45,
+    "count": 50,
     "error": ""
    }
   ],
@@ -3596,8 +3596,8 @@
    },
    {
     "date": "2026-12-16",
-    "count": 57,
-    "error": ""
+    "count": 19,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page="
    }
   ],
   "burdeos": [
@@ -4055,8 +4055,10 @@
    }
   ]
  },
- "updated_at": "2026-12-16T01:28",
+ "updated_at": "2026-12-16T05:04",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-14"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16",
+  "Salas Jimmy Jazz y Kubik: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16",
+  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16"
  ]
 }
