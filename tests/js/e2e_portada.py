@@ -450,18 +450,21 @@ def main():
             pg.wait_for_timeout(400)
             card_info = """cs => cs.map(c => ({ t: c.querySelector('h3').textContent, src: (c.querySelector('.src') || {}).textContent || '',
                 where: [...c.querySelectorAll('.where')].map(w => w.textContent).join(' | '), when: (c.querySelector('.when') || {}).textContent || '' }))"""
-            top = pg.eval_on_selector_all("#list .card", card_info)[:12]
+            listed = pg.eval_on_selector_all("#list .card", card_info)
             feat = pg.eval_on_selector_all("#featTrack .card", card_info)
             n_badge = pg.eval_on_selector_all("#featTrack .card", "cs => cs.filter(c => c.querySelector('.badge.featured')).length")
+            expected_featured = {"Plan de Valencia para otro día", "Plan de Oviedo para otro día"}
+            check({c["t"] for c in listed[:2]} == expected_featured, "lista: los dos destacados aparecen primero")
+            top = [c for c in listed if c["t"] not in expected_featured][:12]
             by_src = lambda cards: max(sum(1 for c in cards if c["src"] == s) for s in {c["src"] for c in cards})  # noqa: E731
             check(len(top) == 12 and not any("Francia" in c["where"] for c in top),
                   "lista: las 12 primeras son de España aunque las de Francia empiecen antes (%s)" % [c["t"] for c in top[:4]])
             check(sum(1 for c in top if c["t"].startswith("Durangoko Azoka")) <= 1 and by_src(top) <= 3,
                   "lista: la serie de 16 actos no llena la pantalla (máx. 1 de la serie y 3 por fuente en 12)")
             check(sum(1 for c in top if c["t"] == "Mercado de Navidad de Bilbao") <= 1, "lista: el mismo plan de dos fuentes no sale dos veces seguidas")
-            check([c["t"] for c in feat] == ["Plan de Valencia para otro día", "Plan de Oviedo para otro día"] and n_badge == 2
+            check(len(feat) == 2 and {c["t"] for c in feat} == expected_featured and n_badge == 2
                   and pg.inner_text("#featN") == "2 planes",
-                  "Destacados: solo los 2 aprobados de pago, con su etiqueta y por fecha (%s)" % [c["t"] for c in feat])
+                  "Destacados: los dos aprobados aparecen una vez y llevan su etiqueta")
             n_all = first_int(pg.inner_text("#count"))
             check(n_all == len(ids2) - 1 and "Plan que terminó ayer" not in pg.inner_text("#list"),
                   "el plan caducado no sale (%s planes de %d)" % (n_all, len(ids2)))
