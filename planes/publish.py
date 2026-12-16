@@ -730,6 +730,11 @@ def prerender_index(site_dir, events, t0=None, n=24):
     out = re.sub(r'(<span id="temporadaLinks">).*?(</span>)', lambda m: m.group(1) + season + m.group(2), out, count=1, flags=re.S)
     menu = "".join(season_links(events, t0))
     out = re.sub(r'(<span[^>]*id="temporadaMenu">).*?(</span>)', lambda m: m.group(1) + menu + m.group(2), out, count=1, flags=re.S)
+    agendas = ['<a href="c/%s.html">%s</a>' % (html.escape(city_file), html.escape(name))
+               for name, city_file in sorted(find_cities(events, t0).values(), key=lambda city: norm(city[0]))]
+    city_nav = "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas) if agendas else ""
+    out = re.sub(r'(<nav id="agendaCiudades" aria-label="Agendas por ciudad">).*?(</nav>)',
+                 lambda m: m.group(1) + city_nav + m.group(2), out, count=1, flags=re.S)
     if out != page:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(out)
@@ -892,10 +897,11 @@ def _season_faq(key, items, t0, yr):
     faq = []
     if key == "cabalgatas":
         q_day = "¿Qué día es la cabalgata de Reyes %d?" % yr
-        a_day = ("En las %s cabalgatas publicadas en Planika, el día más frecuente es el %s (%s de %s). "
-                 "El resto se reparten entre el %s y el %s; busca tu ciudad en la lista de arriba."
-                 % (fmt_n(len(items)), _day_long(day), fmt_n(n_day), fmt_n(len(items)),
-                    _day_long(min(days)), _day_long(max(days))))
+        a_day = ("En las %s cabalgatas publicadas en Planika, el día más frecuente es el %s (%s de %s)."
+                 % (fmt_n(len(items)), _day_long(day), fmt_n(n_day), fmt_n(len(items))))
+        if len(days) > 1:
+            a_day += " El calendario va del %s al %s." % (_day_long(min(days)), _day_long(max(days)))
+        a_day += " Consulta el día exacto de tu ciudad en la lista."
         q_time, what = "¿A qué hora es la cabalgata de Reyes?", "cabalgatas"
     elif key == "luces":
         q_day = "¿Cuándo se encienden las luces de Navidad %d?" % yr
@@ -912,10 +918,13 @@ def _season_faq(key, items, t0, yr):
     faq.append((q_day, a_day))
     if times:
         hour, n_hour = times.most_common(1)[0]
-        a_time = ("La hora más frecuente es las %s (%s de los %s %s con hora publicada). "
-                  "Las horas van de las %s a las %s%s; cada ciudad tiene la suya en la lista de arriba."
-                  % (hour, fmt_n(n_hour), fmt_n(sum(times.values())), what, min(times), max(times),
-                     (" y %s aún no han publicado la hora" % fmt_n(no_time)) if no_time else ""))
+        a_time = ("La hora más frecuente es %s (%s de %s %s con hora publicada)."
+                  % (hour, fmt_n(n_hour), fmt_n(sum(times.values())), what))
+        if len(times) > 1:
+            a_time += " Las horas van de las %s a las %s." % (min(times), max(times))
+        if no_time:
+            a_time += " En %s casos todavía no consta la hora." % fmt_n(no_time)
+        a_time += " Consulta el horario de tu ciudad en la lista."
         faq.append((q_time, a_time))
     blocks = "".join("<h3>%s</h3><p>%s</p>" % (html.escape(q), html.escape(a)) for q, a in faq)
     return ('<section class="faq"><h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>%s</section>' % blocks), faq
@@ -1012,8 +1021,11 @@ def _short_range(a, b):
     return "%d %s–%d %s" % (a.day, _MES_CORTO[a.month - 1], b.day, _MES_CORTO[b.month - 1])
 
 
-# Search Console ya muestra esta agenda. Mantener su URL mientras tenga planes locales con fecha.
-IRUN = ("20", "irun")
+# Rutas con visibilidad en Search Console. Se conservan mientras tengan agenda local vigente.
+CITY_AGENDA_PRIORITY = {
+    ("20", "irun"): ("Irún", "musica"),
+    ("30", "cartagena"): ("Cartagena", "expos"),
+}
 CITY_CATEGORY_TITLES = {
     ("irun", "musica"): "Conciertos en Irún: agenda y próximas fechas",
     ("vitoria-gasteiz", "escena"): "Cartelera de teatro en Vitoria-Gasteiz: próximas funciones",
@@ -1021,14 +1033,15 @@ CITY_CATEGORY_TITLES = {
 }
 
 
-def find_cities(events):
-    """Ciudades con mucha agenda que no tienen una provincia del mismo nombre (Bilbao, Donostia, Vitoria…).
+def find_cities(events, t0=None):
+    """Ciudades con agenda vigente y sin una provincia del mismo nombre.
     Devuelve {(código de provincia, ciudad normalizada): (nombre, archivo sin .html)}."""
     from collections import Counter, defaultdict
+    t0 = t0 or iso(today())
     prov = {c: n for c, n, _ in PROVINCIAS}
     count, names = Counter(), defaultdict(Counter)
     for e in events:
-        if is_permanent(e) or not e.get("city"):
+        if is_permanent(e) or e["end"] < t0 or not e.get("city"):
             continue
         k = (e["province_code"], norm(e["city"]))
         count[k] += 1
@@ -1036,11 +1049,12 @@ def find_cities(events):
     out = {}
     for (code, ncity), n in count.items():
         pname = norm(prov.get(code, ""))
-        minimum = 1 if (code, ncity) == IRUN else CITY_MIN
+        priority = CITY_AGENDA_PRIORITY.get((code, ncity))
+        minimum = 1 if priority else CITY_MIN
         if n < minimum or not ncity or ncity == pname or ncity in pname or pname in ncity:
             continue
-        name = names[(code, ncity)].most_common(1)[0][0]
-        out[(code, ncity)] = ("Irún", "irun") if (code, ncity) == IRUN else (name, slug(name))
+        name = priority[0] if priority else names[(code, ncity)].most_common(1)[0][0]
+        out[(code, ncity)] = (name, slug(name))
     return out
 
 
@@ -1067,7 +1081,7 @@ SEASON_TEXT = {
     "luces": ("✨", "Encendido de luces de Navidad %d: fechas y horas por ciudad",
               "Día y hora del encendido de las luces de Navidad %d en %s, según las agendas oficiales que recoge Planika.",
               "encendido de luces de Navidad"),
-    "cabalgatas": ("👑", "Cabalgatas de Reyes %d: horarios por ciudad",
+    "cabalgatas": ("👑", "Cabalgata de Reyes %d: qué día es y horarios por ciudad",
                    "Día y hora de las cabalgatas de Reyes %d en %s, según las agendas oficiales que recoge Planika.",
                    "cabalgatas de Reyes"),
     "nochevieja": ("🥂", "Nochevieja y Año Nuevo %d: qué hacer por ciudad",
@@ -1176,24 +1190,29 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     fri, sun = weekend_window(today())
     wa, wb = iso(fri), iso(sun)
     wrange = _short_range(wa, wb)
-    cities = find_cities(events)
+    cities = find_cities(events, t0)
     by_code = {}
     for e in events:
         by_code.setdefault(e["province_code"], []).append(e)
     prov_pages = [(code, name, ccaa, upcoming(by_code[code])) for code, name, ccaa in PROVINCIAS if by_code.get(code)]
     # Ciudades con página propia: sus planes y sus subpáginas de intención (finde, gratis y tipo de plan),
     # porque se busca «qué hacer en Bilbao este fin de semana» o «conciertos en Vitoria», no por provincia.
-    city_items = {k: upcoming([e for e in by_code.get(k[0], []) if norm(e.get("city") or "") == k[1]]) for k in cities}
+    city_items = {
+        (code, city): upcoming([e for e in by_code[code] if norm(e.get("city") or "") == city
+                                and (is_permanent(e) or e["end"] >= t0)])
+        for code, city in cities
+    }
     city_subs = {}
     for k, items in city_items.items():
+        priority_category = CITY_AGENDA_PRIORITY.get(k, ("", ""))[1]
         for suf, sub in (("fin-de-semana", [e for e in items if in_window(e, wa, wb)]),
                          ("gratis", [e for e in items if e.get("free") and not is_permanent(e)])):
             if len(sub) >= SUB_MIN[suf]:
                 city_subs[k + (suf,)] = sub
         for key, _, _ in CATEGORIES:
             sub = [e for e in items if in_cat(e, key)]
-            if k == IRUN and key == "musica":
-                sub = [e for e in sub if not is_permanent(e) and e["end"] >= t0]
+            if key == priority_category:
+                sub = [e for e in sub if not is_permanent(e)]
                 minimum = 1
             else:
                 minimum = 5
@@ -1595,13 +1614,16 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
             where = ("%s ciudades" % fmt_n(len(cities_))) if len(cities_) > 4 else _join_es(cities_)
             intro = '<p class="intro">%s Se actualiza cada día: si tu ciudad aún no sale, vuelve en unos días.</p>' % html.escape(lead % (yr, where))
             faq_html, faq = _season_faq(key, its, t0, yr)
+            schedule = _timetable(its, t0)
+            if key in SEASON_Q:
+                schedule += _by_city(its, t0, SEASON_Q[key])
+            intro += faq_html + schedule if key == "cabalgatas" else schedule + faq_html
             page = _render(site_dir, fn, "", seo_title=ttl % yr, h1="%s %s %d" % (icon, label, yr),
                            desc="%s %d: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
                                label, yr, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
                                "" if len(cities_) <= 4 else " y %s ciudades más" % fmt_n(len(cities_) - 4)),
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
-                           intro=intro + _timetable(its, t0) + (_by_city(its, t0, SEASON_Q[key]) if key in SEASON_Q else "") + faq_html,
-                           faq=faq,
+                           intro=intro, faq=faq,
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
                            links=_p(others) + _p(nat("")) + _p(type_links("")) + _p(prov_links("")))
             done(fn, page)

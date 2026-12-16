@@ -674,6 +674,27 @@ class TestAssets(unittest.TestCase):
             self.assertFalse(publish.prerender_index(tmp, evs))  # sin cambios: no reescribe
             self.assertEqual(page.count('<section id="list"'), 1)
 
+    def test_home_and_sitemap_link_to_cartagena_with_few_current_events(self):
+        with _Day("2026-12-16"), tempfile.TemporaryDirectory() as tmp:
+            expo = rich(1, province_code="30", city="Cartagena", category="expos")
+            past = dict(rich(2, province_code="30", city="Cartagena", category="expos"),
+                        start="2026-12-15", end="2026-12-15")
+            events = [expo, past]
+            pages = build(tmp, events)
+            self.assertIn("c/cartagena-expos.html", pages)
+            self.assertIn((SITE + "/c/cartagena-expos.html"), dict(sitemap_locs(tmp)))
+            page = read(tmp, "c", "cartagena-expos.html")
+            self.assertIn(static.event_file(expo), page)
+            self.assertNotIn(static.event_file(past), page)
+            index = os.path.join(tmp, "index.html")
+            with open(index, "a", encoding="utf-8") as fh:
+                fh.write('<nav id="agendaCiudades" aria-label="Agendas por ciudad"></nav>')
+            self.assertTrue(publish.prerender_index(tmp, events))
+            self.assertIn('<a href="c/cartagena.html">Cartagena</a>', read(index))
+            self.assertFalse(publish.prerender_index(tmp, events))
+            self.assertTrue(publish.prerender_index(tmp, [past]))
+            self.assertNotIn('href="c/cartagena.html"', read(index))
+
     def test_index_links_december_long_weekend_only_in_season(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = '<h2 class="count" id="count" aria-live="polite"></h2><section id="list" class="list" aria-live="polite"></section>' \
@@ -784,7 +805,9 @@ class TestSeoExtra(unittest.TestCase):
                               url="https://ayto.example/%d" % i) for i, c in enumerate(cities)]
             build(tmp, evs)
             page = read(tmp, "cabalgatas-reyes.html")
-            self.assertIn("¿Qué día es la cabalgata de Reyes 2027?", page)
+            self.assertIn("<title>Cabalgata de Reyes 2027: qué día es y horarios por ciudad", page)
+            self.assertLess(page.index("¿Qué día es la cabalgata de Reyes 2027?"), page.index('class="tt-day"'))
+            self.assertNotIn("El resto se reparten", page)
             self.assertIn("el día más frecuente es el Martes 5 de enero (6 de 6)", page)
             self.assertIn("¿A qué hora es la cabalgata de Reyes?", page)
             self.assertIn('"@type":"FAQPage"', page)
