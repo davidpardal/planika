@@ -291,6 +291,12 @@
 "Compartir (WhatsApp…)",
 "Share (WhatsApp…)"
 ],
+"Compartir por WhatsApp": [
+"Partekatu WhatsApp bidez",
+"Comparteix per WhatsApp",
+"Compartir por WhatsApp",
+"Share on WhatsApp"
+],
 "Compartir este plan": [
 "Partekatu plan hau",
 "Comparteix aquest pla",

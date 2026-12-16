@@ -12,6 +12,7 @@ import threading
 from datetime import date, timedelta
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from agenda_fixture import ROOT, seed_script  # noqa: E402
@@ -123,6 +124,15 @@ def main():
             # Al pulsar el título va a su ficha, como en la lista
             href = pg.get_attribute("#featTrack .card h3 a", "href")
             check(href.startswith("e/") and href.endswith(".html"), "el título lleva a la ficha (%s)" % href)
+            for section in ("#featured", "#list"):
+                card = pg.locator(section + " .card").first
+                share = card.get_by_role("link", name="Compartir por WhatsApp")
+                dest = urlsplit(share.get_attribute("href") or "")
+                text = parse_qs(dest.query).get("text", [""])[0]
+                title = card.locator("h3").inner_text()
+                link = urljoin(pg.url, card.locator("h3 a").get_attribute("href"))
+                check(dest.scheme == "https" and dest.netloc == "wa.me" and text.startswith(title + " · ")
+                      and text.endswith("\n" + link), "%s: WhatsApp comparte el título y el enlace directo" % section)
 
             # ---- Filtros: solo los destacados que encajan (Salamanca → 4)
             pg2 = page(390, 844, True, "?prov=37")
