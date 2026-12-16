@@ -452,7 +452,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 3191,
+    "count": 3273,
     "error": ""
    }
   ],
@@ -604,7 +604,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 1151,
+    "count": 1169,
     "error": ""
    }
   ],
@@ -1060,7 +1060,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 15,
+    "count": 181,
     "error": ""
    }
   ],
@@ -1212,7 +1212,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 16,
+    "count": 17,
     "error": ""
    }
   ],
@@ -1516,7 +1516,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 32,
+    "count": 33,
     "error": ""
    }
   ],
@@ -2617,7 +2617,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 912,
+    "count": 928,
     "error": ""
    }
   ],
@@ -2921,7 +2921,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 189,
+    "count": 224,
     "error": ""
    }
   ],
@@ -3596,7 +3596,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 57,
+    "count": 58,
     "error": ""
    }
   ],
@@ -3996,7 +3996,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 158,
+    "count": 165,
     "error": ""
    }
   ],
@@ -4023,7 +4023,7 @@
    },
    {
     "date": "2026-12-16",
-    "count": 253,
+    "count": 251,
     "error": ""
    }
   ],
@@ -4055,8 +4055,9 @@
    }
   ]
  },
- "updated_at": "2026-12-16T12:32",
+ "updated_at": "2026-12-16T16:00",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16",
+  "Agendas turísticas (Palma, Elche): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-16"
  ]
 }
