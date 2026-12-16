@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-el-capitan-elefante-silicone-head-d90993.mp4",
+   "poster": "destacado-el-capitan-elefante-silicone-head-d90993.jpg",
+   "kind": "destacado",
+   "made": "2026-12-16",
+   "until": "2026-12-26",
+   "title": "Destacado: El Capitán Elefante + Silicone Head (Bilbao)",
+   "caption": "⭐ Plan destacado en Bilbao: El Capitán Elefante + Silicone Head\n\n🗓️ Sábado 26 de diciembre · 21:00\n📍 Azkena Bilbo · Bilbao\n💶 18 €\n🙌 Organiza: @azkenabilbo\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Bilbao #PlanesBilbao #QueHacerEnBilbao #Conciertos",
+   "sub": "5bf73d19d90993",
+   "tag": "@azkenabilbo"
+  },
+  {
    "file": "destacado-mediterranean-legends-2027-festival-internaciona-2a3cf2.mp4",
    "poster": "destacado-mediterranean-legends-2027-festival-internaciona-2a3cf2.jpg",
    "kind": "destacado",
