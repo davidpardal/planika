@@ -898,6 +898,7 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .evpage .actions { margin-top: 0; gap: 9px; }
 .evpage .actions .btn { min-height: 44px; white-space: normal; text-align: center; }
 .evpage .actions .primary { font-size: 17px; min-height: 50px; }
+.hub-actions .btn { min-height: 44px; white-space: normal; text-align: center; }
 .actions .share-wa { background: #c9f8e4; color: var(--ink); min-height: 44px; }
 .actions .share-wa::before {
   content: "";

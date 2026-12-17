@@ -593,6 +593,16 @@ def _answer(e, t0):
     return out + "."
 
 
+def whatsapp_button(e, when, label="Compartir por WhatsApp"):
+    """Comparte la ficha pública desde la página del evento o las tarjetas de una agenda."""
+    canonical = "%s/e/%s" % (SITE_URL, event_file(e))
+    place = e.get("city") or e.get("province") or "España"
+    message = "%s · %s · %s\n%s" % (display_title(e), when, place, canonical)
+    return ('<a class="btn share-wa" href="https://wa.me/?text=%s" target="_blank" '
+            'rel="noopener noreferrer" aria-label="Compartir por WhatsApp">%s</a>'
+            % (quote(message, safe=""), html.escape(label)))
+
+
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
                season=None, prov_cat=False):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
@@ -621,9 +631,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     if destination:
         actions.append('<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=%s" '
                        'target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>' % quote(destination, safe=""))
-    message = "%s · %s · %s\n%s" % (title, when, place, canonical)
-    actions.append('<a class="btn share-wa" href="https://wa.me/?text=%s" target="_blank" '
-                   'rel="noopener noreferrer">Compartir por WhatsApp</a>' % quote(message, safe=""))
+    actions.append(whatsapp_button(e, when))
     if url and url != tickets:
         actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info ↗</a>' % esc(url))
     actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Google Calendar</a>' % esc(_gcal(e, t0)))
