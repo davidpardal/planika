@@ -660,6 +660,29 @@ class TestSeason(unittest.TestCase):
             self.assertEqual(seo_check.check(tmp, SITE)[0], [])
 
 
+class TestHubActions(unittest.TestCase):
+    def test_agenda_cards_have_share_and_plan_actions_with_or_without_tickets(self):
+        with _Day("2026-12-17"), tempfile.TemporaryDirectory() as tmp:
+            ticket = rich(1, province_code="01", city="Vitoria-Gasteiz",
+                          tickets_url="https://tickets.example/1")
+            local = rich(2, province_code="01", city="Leza", category="experiencias",
+                         subtype=util.PERMANENT_SUBTYPE)
+            build(tmp, [ticket, local])
+            province = read(tmp, "p", "alava.html")
+            category = read(tmp, "t", "musica.html")
+            for page in (province, category):
+                self.assertIn('src="../agenda-actions.js"', page)
+                self.assertIn('href="https://tickets.example/1"', page)
+                self.assertIn('href="../?add=%s"' % ticket["id"], page)
+                self.assertIn("https://calendar.google.com/calendar/render", page)
+                self.assertIn("https://wa.me/?text=", page)
+                self.assertIn('href="../e/%s" data-share-card' % static.event_file(ticket), page)
+            card = publish._card(local)
+            self.assertIn("Más info", card)
+            self.assertIn("WhatsApp", card)
+            self.assertNotIn("Entradas", card)
+
+
 class TestAssets(unittest.TestCase):
     def test_prerender_index(self):
         with tempfile.TemporaryDirectory() as tmp:

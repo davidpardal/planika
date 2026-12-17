@@ -168,6 +168,7 @@ _PAGE = """<!doctype html>
 <link rel="stylesheet" href="%(up)sstyles.css"><link rel="icon" href="%(up)sicon.svg" type="image/svg+xml">
 %(rss_link)s<script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
+<script defer src="%(up)sagenda-actions.js"></script>
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("%(home)s") + """
 <h1 class="tagline">%(h1)s</h1><p class="lead">%(lead)s</p>
@@ -409,7 +410,7 @@ def _promo_page(events=(), t0=None):
     soon = iso(datetime.strptime(t0, "%Y-%m-%d") + timedelta(days=10))
     good = [e for e in dated if t0 <= max(e["start"], t0) <= soon and seo.quality_score(e) >= 5 and e.get("description")]
     good.sort(key=lambda e: (e["start"] < t0, e["start"], e["id"]))
-    example = ('<div class="list" style="max-width:420px">%s</div>' % _card(good[0], "", t0)) if good else ""
+    example = ('<div class="list" style="max-width:420px">%s</div>' % _card(good[0], "", t0, show_actions=False)) if good else ""
     def card(k, n, p, d):
         top = k == "local_basico"
         return ('<div class="pr%s"><h3>%s</h3><div class="eur">%s <small>/mes</small></div><p>%s</p><p style="margin-top:10px"><a class="btn%s" href="?opcion=%s#publicar">Lo quiero</a></p></div>'
@@ -669,7 +670,24 @@ def _crumbs_html(crumbs, up):
     return '<nav class="crumbs hub" aria-label="Migas de pan">%s</nav>' % " › ".join(parts)
 
 
-def _card(e, up="../", t0=None):
+def _card_actions(e, link, when, up, t0):
+    """Enlaces de la tarjeta estática. Se pueden usar antes de cargar JavaScript."""
+    esc = html.escape
+    tickets = static.safe_url(e.get("tickets_url"))
+    official = static.safe_url(e.get("url"))
+    buttons = []
+    if tickets:
+        buttons.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 Entradas</a>' % esc(tickets))
+    if official and official != tickets:
+        buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info</a>' % esc(official))
+    buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Calendario</a>' % esc(static._gcal(e, t0)))
+    buttons.append('<a class="btn" href="%s" data-share-card>Compartir</a>' % esc(link))
+    buttons.append(static.whatsapp_button(e, when, "WhatsApp"))
+    buttons.append('<a class="btn" href="%s?add=%s" rel="nofollow">＋ Mi plan</a>' % (up or "./", esc(e["id"])))
+    return '<div class="actions hub-actions">%s</div>' % "".join(buttons)
+
+
+def _card(e, up="../", t0=None, *, show_actions=True):
     t0 = t0 or iso(today())
     when = static._when(e, t0)
     if e.get("sessions") and not is_permanent(e):
@@ -689,13 +707,14 @@ def _card(e, up="../", t0=None):
             if e.get("title_es") else "") + ("<div class=\"where orig lang-note\">🗣 %s</div>" % lg["note"] if lg.get("note") else "")
     return ("<article class=\"card\"><div class=\"body\"><div class=\"badges\"><span class=\"badge\">%s %s</span>%s</div>"
             "<h3%s><a href=\"%s\">%s</a></h3>%s<div class=\"when\">📅 %s%s</div>"
-            "<div class=\"where\">📍 %s</div>%s%s</div></article>") % (
+            "<div class=\"where\">📍 %s</div>%s%s%s</div></article>") % (
         CAT_ICON.get(e["category"], "✨"), html.escape(CAT_NAME.get(e["category"], "Otros")),
         badges,
         (" lang=\"%s\"" % lg["code"]) if lg.get("t") else "", html.escape(link), html.escape(display_title(e)),
         orig,
         html.escape(when), "",
         html.escape(where), ("<p class=\"desc\"%s>%s</p>" % ((" lang=\"%s\"" % lg["code"]) if lg.get("d") else "", html.escape(desc))) if desc else "",
+        _card_actions(e, link, when, up, t0) if show_actions else "",
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
 
