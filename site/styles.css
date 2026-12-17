@@ -899,6 +899,12 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .evpage .actions .btn { min-height: 44px; white-space: normal; text-align: center; }
 .evpage .actions .primary { font-size: 17px; min-height: 50px; }
 .actions .share-wa { background: #c9f8e4; color: var(--ink); min-height: 44px; }
+.actions .share-wa::before {
+  content: "";
+  flex: 0 0 17px;
+  height: 17px;
+  background: url("whatsapp-glyph.svg") center / contain no-repeat;
+}
 .evfacts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
 .evfacts b { margin-right: 4px; }
 .evnav .nearby { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 14px; padding: 0; list-style: none; }

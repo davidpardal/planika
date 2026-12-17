@@ -127,6 +127,8 @@ def main():
             for section in ("#featured", "#list"):
                 card = pg.locator(section + " .card").first
                 share = card.get_by_role("link", name="Compartir por WhatsApp")
+                icon = share.evaluate("el => getComputedStyle(el, '::before').backgroundImage")
+                check("whatsapp-glyph.svg" in icon, "%s: el botón muestra el icono de WhatsApp" % section)
                 dest = urlsplit(share.get_attribute("href") or "")
                 text = parse_qs(dest.query).get("text", [""])[0]
                 title = card.locator("h3").inner_text()
