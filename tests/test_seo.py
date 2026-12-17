@@ -683,6 +683,16 @@ class TestHubActions(unittest.TestCase):
             self.assertNotIn("Entradas", card)
 
 
+class TestPublicationIndex(unittest.TestCase):
+    def test_only_public_organizer_routes_are_exposed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            organizer = dict(rich(1), source="Organizadores", email="privado@example.org")
+            static.write_publication_index(tmp, [organizer, rich(2)], 180)
+            data = json.loads(read(tmp, "publicaciones.json"))
+            self.assertEqual(data, {"days": 180, "paths": {
+                organizer["id"]: "e/" + static.event_file(organizer)}})
+
+
 class TestAssets(unittest.TestCase):
     def test_prerender_index(self):
         with tempfile.TemporaryDirectory() as tmp:

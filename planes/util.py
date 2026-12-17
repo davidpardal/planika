@@ -522,6 +522,7 @@ def resolve_province(province=None, city=None, code=None):
 
 # Las visitas sin fecha única (museos, monumentos, salas) llevan este subtype.
 # La web las muestra como "Visita permanente" y no las trata como un evento de un día.
+AGENDA_DAYS = 180
 PERMANENT_SUBTYPE = "Permanente"
 
 

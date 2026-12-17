@@ -332,6 +332,7 @@ def write_site(args, site_dir, payload):
                                     fichas_path=os.path.join(ROOT, "data", "fichas_publicadas.json"),
                                     cancelled=payload.get("cancelled") or {},
                                     archive_path=os.path.join(ROOT, "data", "fichas_archivo.json"))
+        static.write_publication_index(args.out, events, payload.get("days") or util.AGENDA_DAYS)
         publish.prerender_index(site_dir, home)  # primeros planes en HTML estático en la portada (orden de la portada)
         ed = boletin.write(site_dir, events, today())  # boletín «Planes del finde» (web, email y feed)
         if ed:
@@ -345,7 +346,7 @@ def write_site(args, site_dir, payload):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--days", type=int, default=180, help="horizonte en días (por defecto 180)")
+    ap.add_argument("--days", type=int, default=util.AGENDA_DAYS, help="horizonte en días (por defecto %(default)s)")
     ap.add_argument("--sources", default=",".join(SOURCES), help="fuentes separadas por comas")
     ap.add_argument("--out", default=os.path.join(ROOT, "site", "data"), help="carpeta de salida")
     ap.add_argument("--llm", choices=["off", "otros", "all"], default=os.environ.get("PLANIKA_LLM", "off"),

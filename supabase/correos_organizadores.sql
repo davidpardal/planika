@@ -154,7 +154,7 @@ begin
       '- Dónde: ' || donde,
       '- Opción: ' || opcion,
       '',
-      'Revisamos cada envío a mano para evitar errores y spam. Normalmente lo publicamos en 24–48 horas y te escribimos en cuanto esté en la web.',
+      'Revisamos cada envío a mano, normalmente en 24–48 horas. Los eventos aprobados entran en la agenda cuando faltan 180 días o menos. Te avisamos cuando la ficha esté visible.',
       '',
       lanz,
       '',
@@ -174,7 +174,7 @@ begin
       || '<li><b>' || cuando_k || ':</b> ' || public._html(cuando) || '</li>'
       || '<li><b>Dónde:</b> ' || public._html(donde) || '</li>'
       || '<li><b>Opción:</b> ' || public._html(opcion) || '</li></ul>'
-      || '<p style="margin:0 0 14px">Revisamos cada envío a mano para evitar errores y spam. Normalmente lo publicamos en <b>24–48 horas</b> y te escribimos en cuanto esté en la web.</p>'
+      || '<p style="margin:0 0 14px">Revisamos cada envío a mano, normalmente en <b>24–48 horas</b>. Los eventos aprobados entran en la agenda cuando faltan 180 días o menos. Te avisamos cuando la ficha esté visible.</p>'
       || '<p style="margin:0 0 14px;padding:10px 12px;background-color:#fff6d1;border:2px solid #1a1033;border-radius:10px">⭐ ' || public._html(lanz) || '</p>'
       || '<p style="margin:0 0 14px">Si ves algo mal o quieres añadir algo (entradas, una imagen, el precio), responde a este correo. Si nos mandas más eventos hoy, los revisamos todos igual: este correo solo te llega una vez al día.</p>',
       pie);

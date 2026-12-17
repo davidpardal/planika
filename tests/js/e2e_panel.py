@@ -10,6 +10,7 @@ diseño en móvil sin desbordes.
 
 Uso: pip install playwright && python3 tests/js/e2e_panel.py [carpeta_capturas]
 """
+import hashlib
 import json
 import os
 import socket
@@ -66,6 +67,8 @@ def main():
     # 19 ya aprobados (queda 1 destacado de lanzamiento) + los pendientes
     old = [{"status": "approved", "featured": True, "decided_at": "2026-11-20T10:00:00Z", "email": "viejo%d@example.org" % i,
             "created_at": "2026-11-%02dT09:00:00Z" % (i + 1), "data": ev("Antiguo %d" % i, days=-40)} for i in range(19)]
+    old[0]["data"] = ev("Evento programado", days=250)
+    old[1]["data"] = ev("Evento visible", days=20)
     pend = [
         {"email": "killteam@example.org", "plan": "gratis", "data": ev("Kill Team", category="ocio")},
         {"email": "comedia@example.org", "plan": "destacado", "data": ev("Fantasmas de la Comedia", days=12)},
@@ -115,6 +118,11 @@ def main():
 
             def route(r):
                 u = r.request.url
+                if u.endswith("/data/publicaciones.json"):
+                    sid = subs()["Evento visible"]["id"]
+                    event_id = hashlib.sha1(("Organizadores|org-" + sid[:8]).encode()).hexdigest()[:14]
+                    r.fulfill(json={"days": 180, "paths": {event_id: "e/evento-visible-" + event_id + ".html"}})
+                    return
                 if "supabase.co" in u or "googleapis" in u or "google-analytics" in u or "googletagmanager" in u:
                     cloud.append(u)
                     return r.abort()
@@ -189,7 +197,7 @@ def main():
             pg.screenshot(path=os.path.join(OUT, "panel-3-confirmar.png"))
             card("Kill Team").locator("[data-yes]").click()
             pg.wait_for_selector("#pnToast:not([hidden])")
-            check("DESTACADO" in pg.inner_text("#pnToast") and "próxima hora" in pg.inner_text("#pnToast"), "aviso: aprobado, destacado, en la próxima hora")
+            check("DESTACADO" in pg.inner_text("#pnToast"), "aviso: aprobado y destacado")
             pg.wait_for_function("() => !document.querySelector('.pn-ask')")
             s = subs()
             check(s["Kill Team"]["status"] == "approved" and s["Kill Team"]["featured"] is True, "Kill Team: aprobado y destacado en el servidor")
@@ -213,6 +221,12 @@ def main():
 
             # ---- 6. Aprobados: insignia, quitar de la web y volver a pendiente
             pg.click('[data-filter="approved"]')
+            check(card("Evento programado").locator(".pn-st").text_content() == "Aprobado y programado" and
+                  card("Evento programado").get_by_role("link", name="Ver ficha pública").count() == 0,
+                  "un evento a más de 180 días aparece como programado")
+            check(card("Evento visible").locator(".pn-st").text_content() == "Ya visible" and
+                  card("Evento visible").get_by_role("link", name="Ver ficha pública").count() == 1,
+                  "un evento del índice publicado tiene su enlace público")
             check(card("Kill Team").locator(".pn-feat").count() == 1 and card("Orgasmos 2").locator(".pn-feat").count() == 0, "aprobados: ⭐ solo en los destacados")
             pg.screenshot(path=os.path.join(OUT, "panel-4-aprobados.png"), full_page=True)
             decide("Kill Team", "Volver a pendiente", "Se quita de la web")
