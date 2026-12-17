@@ -56,7 +56,7 @@
       var b = e.target.closest('a,button');
       if (!b) return;
       var kind = b.matches('[data-fav]:not(.on)') ? 'favorite' :
-        b.matches('[data-share]') ? 'share' : b.matches('.addcal,a[href^="https://calendar.google.com/"]') ? 'calendar' :
+        b.matches('[data-share],a.share-wa') ? 'share' : b.matches('.addcal,a[href^="https://calendar.google.com/"]') ? 'calendar' :
         b.matches('.actions a.btn[target="_blank"]') ? (b.matches('.primary') ? 'ticket' : 'info') : '';
       record(b.closest('article.card'),kind);
       if (kind) flush();

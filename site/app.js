@@ -740,6 +740,9 @@
     var price = e.free ? '<span class="badge free">' + tr('Gratis') + '</span>' : (e.price ? '<span class="badge">' + esc(e.price) + '</span>' : '');
     var tickets = e.tickets_url ? '<a class="btn primary" href="' + esc(e.tickets_url) + '" target="_blank" rel="noopener">🎫 ' + tr('Entradas') + '</a>' : '';
     var info = e.url && e.url !== e.tickets_url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + tr('Más info') + ' ↗</a>' : '';
+    var whatsappLabel = esc(tr('Compartir por WhatsApp'));
+    var whatsapp = '<a class="btn share-wa" href="' + esc(whatsappLink(e)) +
+      '" target="_blank" rel="noopener noreferrer" aria-label="' + whatsappLabel + '" title="' + whatsappLabel + '">WhatsApp</a>';
     var d = dist(e);
     var sess = '';
     if (e.sessions) {
@@ -757,7 +760,7 @@
       (where ? '<div class="where">📍 ' + esc(where) + '</div>' : '') +
       (e.description ? '<p class="desc"' + (lg.d ? ' lang="' + lg.code + '"' : '') + '>' + esc(e.description) + '</p>' : '') +
       '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" data-id="' + e.id + '">＋ ' + tr('Calendario') + '</button>' +
-      '<button type="button" class="btn share" data-share="' + e.id + '" title="' + tr('Compartir este plan') + '">↗ ' + tr('Compartir') + '</button>' + planBtn(e.id) + '</div>' +
+      '<button type="button" class="btn share" data-share="' + e.id + '" title="' + tr('Compartir este plan') + '">↗ ' + tr('Compartir') + '</button>' + whatsapp + planBtn(e.id) + '</div>' +
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
@@ -1007,11 +1010,23 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function closeModal() { var dlg = $('modal'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function shareDetails(e) {
+    return {
+      url: new URL(evFile(e), location.href).href,
+      text: [title(e), whenText(e), e.city].filter(Boolean).join(' · ')
+    };
+  }
+  function whatsappLink(e) {
+    var share = shareDetails(e);
+    return 'https://wa.me/?text=' + encodeURIComponent(share.text + '\n' + share.url);
+  }
   function shareLink(e) {
-    var url = new URL(evFile(e), location.href.split('?')[0]).href;
-    var text = title(e) + ' · ' + whenText(e) + (e.city ? ' · ' + e.city : '');
-    if (navigator.share) { navigator.share({ title: 'Planika: ' + title(e), text: text, url: url }).catch(function () {}); return; }
-    copy(url, tr('Enlace del plan copiado'));
+    var share = shareDetails(e);
+    if (navigator.share) {
+      navigator.share({ title: 'Planika: ' + title(e), text: share.text, url: share.url }).catch(function () {});
+      return;
+    }
+    copy(share.url, tr('Enlace del plan copiado'));
   }
   function copy(text, msg) {
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { prompt(tr('Copia el enlace:'), text); });
