@@ -2,6 +2,28 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-campamento-creativo-de-navidad-para-ninos-228edb.mp4",
+   "poster": "destacado-campamento-creativo-de-navidad-para-ninos-228edb.jpg",
+   "kind": "destacado",
+   "made": "2026-12-18",
+   "until": "2026-12-29",
+   "title": "Destacado: Campamento creativo de Navidad para niños (Benidorm)",
+   "caption": "⭐ Plan destacado en Benidorm: Campamento creativo de Navidad para niños\n\n🗓️ Del 22 al 29 de diciembre · 10:00\n📍 Rincón de Arte · Benidorm\n🙌 Organiza: @rincon_de_arte_beni\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Benidorm #PlanesBenidorm #QueHacerEnBenidorm #PlanesConNiños",
+   "sub": "f3442498228edb",
+   "tag": "@rincon_de_arte_beni"
+  },
+  {
+   "file": "destacado-code258-escape-room-d373de.mp4",
+   "poster": "destacado-code258-escape-room-d373de.jpg",
+   "kind": "destacado",
+   "made": "2026-12-18",
+   "until": "2027-01-17",
+   "title": "Destacado: Code258 Escape Room (Fuenlabrada)",
+   "caption": "⭐ Plan destacado en Fuenlabrada: Code258 Escape Room\n\n🗓️ Abierto todo el año\n📍 Code258 Escape Room · Fuenlabrada\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Fuenlabrada #PlanesFuenlabrada #QueHacerEnFuenlabrada #EscapeRoom",
+   "sub": "06d9e53ad373de",
+   "tag": ""
+  },
+  {
    "file": "destacado-el-capitan-elefante-silicone-head-d90993.mp4",
    "poster": "destacado-el-capitan-elefante-silicone-head-d90993.jpg",
    "kind": "destacado",
