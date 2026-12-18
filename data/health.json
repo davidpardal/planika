@@ -148,8 +148,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 1217,
-    "error": ""
+    "count": 1102,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+    "reused_count": 1102,
+    "stale_from": "2026-12-18"
    }
   ],
   "barcelona": [
@@ -301,7 +303,9 @@
    {
     "date": "2026-12-18",
     "count": 4789,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "euskadi": [
@@ -452,8 +456,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 3283,
-    "error": ""
+    "count": 3333,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "catalunya": [
@@ -604,8 +610,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 1182,
-    "error": ""
+    "count": 1185,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "cyl": [
@@ -757,7 +765,9 @@
    {
     "date": "2026-12-18",
     "count": 352,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "gva": [
@@ -909,7 +919,9 @@
    {
     "date": "2026-12-18",
     "count": 39,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "malaga": [
@@ -1061,7 +1073,9 @@
    {
     "date": "2026-12-18",
     "count": 165,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "andalucia": [
@@ -1213,7 +1227,9 @@
    {
     "date": "2026-12-18",
     "count": 16,
-    "error": ""
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='datos.juntadeandalucia.es', port=443): Max retries exceeded with url: /api/v0/schedule/all?for",
+    "reused_count": 16,
+    "stale_from": "2026-12-18"
    }
   ],
   "galicia": [
@@ -1364,8 +1380,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 129,
-    "error": ""
+    "count": 128,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.cultura.gal', port=443): Max retries exceeded with url: /gl/rssaxenda (Caused by ConnectTi",
+    "reused_count": 128,
+    "stale_from": "2026-12-18"
    }
   ],
   "cartagena": [
@@ -1517,7 +1535,9 @@
    {
     "date": "2026-12-18",
     "count": 36,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "lorca": [
@@ -1706,7 +1726,9 @@
    {
     "date": "2026-12-18",
     "count": 18,
-    "error": ""
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6",
+    "reused_count": 18,
+    "stale_from": "2026-12-18"
    }
   ],
   "sportsdb": [
@@ -1858,7 +1880,9 @@
    {
     "date": "2026-12-18",
     "count": 15,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "ticketmaster": [
@@ -2010,7 +2034,9 @@
    {
     "date": "2026-12-18",
     "count": 0,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "curated": [
@@ -2162,7 +2188,9 @@
    {
     "date": "2026-12-18",
     "count": 173,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "esmadrid": [
@@ -2313,8 +2341,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 492,
-    "error": ""
+    "count": 741,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "diba": [
@@ -2466,7 +2496,9 @@
    {
     "date": "2026-12-18",
     "count": 259,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "zaragoza": [
@@ -2617,8 +2649,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 927,
-    "error": ""
+    "count": 928,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "murcia": [
@@ -2770,7 +2804,9 @@
    {
     "date": "2026-12-18",
     "count": 50,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "municipios": [
@@ -2921,8 +2957,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 218,
-    "error": ""
+    "count": 219,
+    "error": "Ayuntamiento de Teruel, página 1 (HTTPError)",
+    "reused_count": 20,
+    "stale_from": "2026-12-18"
    }
   ],
   "vitoria": [
@@ -3073,8 +3111,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 258,
-    "error": ""
+    "count": 280,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "deporte_pro": [
@@ -3226,7 +3266,9 @@
    {
     "date": "2026-12-18",
     "count": 266,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "destacados": [
@@ -3373,7 +3415,9 @@
    {
     "date": "2026-12-18",
     "count": 24,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "tribe": [
@@ -3509,8 +3553,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 9,
-    "error": ""
+    "count": 10,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "jimmyjazz": [
@@ -3646,8 +3692,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 55,
-    "error": ""
+    "count": 18,
+    "error": "ReadTimeout: HTTPSConnectionPool(host='jimmyjazzgasteiz.com', port=443): Read timed out. (read timeout=15)",
+    "reused_count": 18,
+    "stale_from": "2026-12-18"
    }
   ],
   "burdeos": [
@@ -3769,7 +3817,9 @@
    {
     "date": "2026-12-18",
     "count": 46,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "organizadores": [
@@ -3876,7 +3926,9 @@
    {
     "date": "2026-12-18",
     "count": 36,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "aaiicc": [
@@ -3977,8 +4029,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 489,
-    "error": ""
+    "count": 482,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.juntadeandalucia.es', port=443): Max retries exceeded with url: /aaiicc/agendaculturaldean",
+    "reused_count": 482,
+    "stale_from": "2026-12-18"
    }
   ],
   "toulouse": [
@@ -4045,7 +4099,9 @@
    {
     "date": "2026-12-18",
     "count": 13,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "clm": [
@@ -4096,8 +4152,10 @@
    },
    {
     "date": "2026-12-18",
-    "count": 150,
-    "error": ""
+    "count": 145,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='agendacultural.castillalamancha.es', port=443): Max retries exceeded with url: /albacete (Caus",
+    "reused_count": 145,
+    "stale_from": "2026-12-18"
    }
   ],
   "gijon": [
@@ -4134,7 +4192,9 @@
    {
     "date": "2026-12-18",
     "count": 268,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "vigo": [
@@ -4171,13 +4231,21 @@
    {
     "date": "2026-12-18",
     "count": 15,
-    "error": ""
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ]
  },
- "updated_at": "2026-12-18T11:47",
+ "updated_at": "2026-12-18T14:40",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-18",
-  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-18"
+  "Ayuntamiento de Madrid: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json · 1102 planes recuperados (el más antiguo del 2026-12-18)",
+  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError) · 20 planes recuperados (el más antiguo del 2026-12-18)",
+  "Junta de Andalucía: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='datos.juntadeandalucia.es', port=443): Max retries exceeded with url: /api/v0/schedule/all?for · 16 planes recuperados (el más antiguo del 2026-12-18)",
+  "Agenda Cultural de Andalucía: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='www.juntadeandalucia.es', port=443): Max retries exceeded with url: /aaiicc/agendaculturaldean · 482 planes recuperados (el más antiguo del 2026-12-18)",
+  "Agenda Cultural de Castilla-La Mancha: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='agendacultural.castillalamancha.es', port=443): Max retries exceeded with url: /albacete (Caus · 145 planes recuperados (el más antiguo del 2026-12-18)",
+  "Axenda de Cultura de Galicia: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='www.cultura.gal', port=443): Max retries exceeded with url: /gl/rssaxenda (Caused by ConnectTi · 128 planes recuperados (el más antiguo del 2026-12-18)",
+  "Salas Jimmy Jazz y Kubik: sin datos nuevos · ReadTimeout: HTTPSConnectionPool(host='jimmyjazzgasteiz.com', port=443): Read timed out. (read timeout=15) · 18 planes recuperados (el más antiguo del 2026-12-18)",
+  "Cabildo de Tenerife (deportes): sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6 · 18 planes recuperados (el más antiguo del 2026-12-18)"
  ]
 }
