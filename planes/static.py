@@ -297,6 +297,15 @@ def price_num(e):
 
 # ---------------------------------------------------------------- datos troceados
 
+def write_publication_index(out_dir, events, days):
+    """Índice del panel con IDs y rutas de fichas públicas, sin datos de los envíos."""
+    from .src_organizadores import NAME
+    paths = {e["id"]: "e/" + event_file(e) for e in events if e.get("source") == NAME}
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "publicaciones.json"), "w", encoding="utf-8") as fh:
+        json.dump({"days": days, "paths": paths}, fh, ensure_ascii=False, separators=(",", ":"))
+
+
 def write_data(out_dir, payload, qualities=None):
     """Escribe core.js (lo necesario para filtrar, ordenar, calendario y mapa) y d/<n>.js (descripción, enlaces, imagen).
 

@@ -21,6 +21,7 @@
   var SELF = location.origin + location.pathname;
   var $ = function (id) { return document.getElementById(id); };
   var auth = load(LS), data = null, tab = 'envios', filter = 'pending', asking = null, visits = null;
+  var publications = null;
   var outreach = null, cfilter = 'todos', ckind = 'todos';
   var PLANES = { local_basico: 'Básico (9,95 €/mes)', local_plus: 'Plus (14,95 €/mes)', local_premium: 'Premium (50 €/mes)',
     destacado: 'Destacado (5 €, antiguo)', destacado_instagram: 'Destacado + Instagram (10 €, antiguo)',
@@ -140,8 +141,32 @@
       msg('No se ha podido comprobar el acceso: ' + e.message);
     });
   }
+  function loadPublications(submissions) {
+    return fetch('data/publicaciones.json', { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error('Índice no disponible');
+      return response.json();
+    }).then(function (index) {
+      if (!index.paths || !Number.isInteger(index.days) || index.days < 1) throw new Error('Índice no válido');
+      var bySubmission = {};
+      var approved = submissions.filter(function (s) { return s.status === 'approved' && s.id; });
+      return Promise.all(approved.map(function (s) {
+        var key = new TextEncoder().encode('Organizadores|org-' + s.id.slice(0, 8));
+        return window.crypto.subtle.digest('SHA-1', key).then(function (digest) {
+          var id = Array.from(new Uint8Array(digest).slice(0, 7), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          var path = index.paths[id];
+          if (typeof path === 'string' && /^e\/[a-z0-9-]+\.html$/.test(path)) bySubmission[s.id] = path;
+        });
+      })).then(function () { return { days: index.days, paths: bySubmission }; });
+    }).catch(function () { return null; });
+  }
+
   function refresh() {
-    return rpc('admin_overview').then(function (d) { data = d; msg(''); render(); }, function (e) {
+    return rpc('admin_overview').then(function (d) {
+      return loadPublications(d.submissions).then(function (index) {
+        if (!auth) return;
+        data = d; publications = index; msg(''); render();
+      });
+    }, function (e) {
       if (e.status === 401) { auth = null; save(LS, null); showLogin(); return; }
       msg('No se han podido cargar los datos: ' + e.message);
     });
@@ -198,10 +223,23 @@
   }
 
   // ---- Envíos
-  var ST = { pending: 'Pendiente', approved: 'Aprobado', discarded: 'Descartado' };
+  function publicationState(s) {
+    if (s.status === 'pending') return { label: 'En revisión' };
+    if (s.status === 'discarded') return { label: 'Descartado' };
+    var path = publications && publications.paths[s.id];
+    if (path) return { label: 'Ya visible', path: path };
+    var d = s.data || {}, dates = window.PlanikaPublication;
+    var start = dates && d.kind !== 'lugar' && dates.firstDate(d.start, publications ? publications.days : 180);
+    if (start && start > dates.today()) return { label: 'Aprobado y programado', note: 'Puede aparecer a partir del ' + day(start) + '.' };
+    if (start && (d.end || d.start) < dates.today()) return { label: 'Aprobado · fecha pasada' };
+    return publications ? { label: 'Aprobado · pendiente de publicación' } :
+      { label: 'Aprobado', note: 'No se ha podido comprobar si la ficha está visible.' };
+  }
+
   function willFeature(s) { return data.launch_left > 0 || s.plan !== 'gratis'; }
   function card(s) {
     var d = s.data || {}, lugar = d.kind === 'lugar';
+    var publication = publicationState(s);
     var whenTxt = lugar ? '🏠 Local abierto todo el año' + (d.horario ? ' · ' + esc(d.horario) : '')
       : '📅 ' + esc(day(d.start)) + (d.end && d.end !== d.start ? ' → ' + esc(day(d.end)) : '') + (d.time ? ' · ' + esc(d.time) : '');
     var where = [d.venue, d.address, d.city].filter(Boolean).map(esc).join(' · ');
@@ -226,10 +264,12 @@
         '<button type="button" class="btn" data-do="pending" data-id="' + esc(s.id) + '">Volver a pendiente</button>';
     }
     return '<article class="pn-card st-' + esc(s.status) + '" data-sub="' + esc(s.id) + '">' +
-      '<div class="pn-top"><span><span class="pn-st">' + ST[s.status] + '</span>' + (s.status === 'approved' && s.featured ? '<span class="pn-feat">⭐ Destacado</span>' : '') +
+      '<div class="pn-top"><span><span class="pn-st">' + esc(publication.label) + '</span>' + (s.status === 'approved' && s.featured ? '<span class="pn-feat">⭐ Destacado</span>' : '') +
       (s.decided_at ? ' · ' + esc(when(s.decided_at)) : '') + '</span><span>#' + esc(s.ref) + ' · recibido ' + esc(when(s.created_at)) + '</span></div>' +
       '<h3>' + esc(d.title) + '</h3>' +
       '<p class="pn-meta">' + whenTxt + '</p>' +
+      (publication.note ? '<p class="pn-meta">' + esc(publication.note) + '</p>' : '') +
+      (publication.path ? '<p><a class="btn" href="' + esc(publication.path) + '" target="_blank" rel="noopener">Ver ficha pública ↗</a></p>' : '') +
       (where ? '<p class="pn-meta">📍 ' + where + (d.province_code ? ' (provincia ' + esc(d.province_code) + ')' : '') + '</p>' : '') +
       '<p class="pn-meta">' + esc(CATS[d.category] || d.category || '') + ' · 💶 ' + (d.free ? 'Gratis' : esc(d.price || 'sin precio')) + ' · Opción: <b>' + esc(PLANES[s.plan] || s.plan) + '</b></p>' +
       '<p class="pn-meta">👤 ' + esc(d.organizer || 'Sin nombre') + (s.email ? ' · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' : '') +
@@ -242,11 +282,11 @@
     var n = { pending: 0, approved: 0, discarded: 0 };
     data.submissions.forEach(function (s) { n[s.status]++; });
     var list = data.submissions.filter(function (s) { return filter === 'all' || s.status === filter; });
-    var f = [['pending', 'Pendientes'], ['approved', 'Aprobados'], ['discarded', 'Descartados'], ['all', 'Todos']].map(function (x) {
+    var f = [['pending', 'En revisión'], ['approved', 'Aprobados'], ['discarded', 'Descartados'], ['all', 'Todos']].map(function (x) {
       return '<button type="button" data-filter="' + x[0] + '"' + (filter === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + (x[0] === 'all' ? data.submissions.length : n[x[0]]) + ')</button>';
     }).join('');
     return '<div class="pn-filter">' + f + '</div>' +
-      '<p class="pn-meta">⭐ Destacados de lanzamiento: quedan <b>' + data.launch_left + '</b> de 20. Lo aprobado sale en la web en la hora siguiente.</p>' +
+      '<p class="pn-meta">⭐ Destacados de lanzamiento: quedan <b>' + data.launch_left + '</b> de 20. Los envíos aprobados se incluyen en la agenda cuando entran en su periodo de publicación.</p>' +
       (list.length ? list.map(card).join('') : '<div class="pn-box pn-empty">' + (filter === 'pending' ? 'No hay envíos pendientes. 🎉' : 'No hay envíos aquí.') + '</div>');
   }
   $('pnView').addEventListener('click', function (ev) {
@@ -259,7 +299,7 @@
     if (y && asking) {
       var a = asking; asking = null; y.disabled = true;
       rpc('admin_decide', { p_id: a.id, p_status: a.to }).then(function (r) {
-        toast(r.status === 'approved' ? (r.featured ? '✓ Aprobado y DESTACADO: sale en la web en la próxima hora' : '✓ Aprobado: sale en la web en la próxima hora')
+        toast(r.status === 'approved' ? (r.featured ? '✓ Aprobado y marcado como DESTACADO' : '✓ Aprobado')
           : r.status === 'discarded' ? 'Descartado' : 'Vuelve a pendiente');
         return refresh();
       }, function (e) { msg('No se ha podido guardar: ' + e.message); render(); });

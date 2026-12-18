@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from . import legal, rank, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
 from .marca import brand
-from .util import PROVINCIAS, country, display_title, featured_priority, is_permanent, iso, norm, now_madrid, stamp, today
+from .util import AGENDA_DAYS, PROVINCIAS, country, display_title, featured_priority, is_permanent, iso, norm, now_madrid, stamp, today
 
 SITE_URL = static.SITE_URL  # configurable con la variable de entorno PLANIKA_SITE_URL
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
@@ -270,6 +270,7 @@ _PROMO = """<!doctype html>
 <label class="opt"><input type="radio" name="kind" value="lugar"> <span>Un local abierto todo el año <small style="font-weight:600">(escape room, parque de bolas, multiaventura, spa, bodega, glamping…)</small></span></label></div></fieldset>
 <label><span data-ev>Nombre del evento *</span><span data-lu hidden>Nombre del local *</span><input name="title" required minlength="3" maxlength="140" autocomplete="off"></label>
 <div class="two" data-ev><label>Fecha *<input type="date" name="start" required min="%(today)s"></label><label>Hora<input type="time" name="time"></label></div>
+<p class="src" id="pfSchedule" role="status" hidden></p>
 <label data-lu hidden>Horario <small>(p. ej. de martes a domingo, de 11:00 a 21:00)</small><input name="horario" maxlength="200"></label>
 <div class="two"><label>Provincia *<select name="province_code" required><option value="">Elige…</option>%(prov_opts)s</select></label><label>Ciudad o pueblo *<input name="city" required minlength="2" maxlength="80"></label></div>
 <label data-ev>Lugar * <small>(sala, teatro, plaza…)</small><input name="venue" required minlength="2" maxlength="120"></label>
@@ -295,14 +296,15 @@ _PROMO = """<!doctype html>
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
 <ol>
 <li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
-<li><strong>Lo revisamos</strong> a mano para evitar spam y errores. Si falta algo, te escribimos.</li>
-<li><strong>Publicado en 24–48 horas</strong>, en su provincia, su ciudad y su tipo de plan. Te avisamos por correo con el enlace.</li>
+<li><strong>Lo revisamos</strong> a mano, normalmente en 24–48 horas. Si falta algo, te escribimos.</li>
+<li><strong>Publicamos los envíos aprobados</strong> en su provincia, ciudad y tipo de plan. Si tu evento es a más de %(agenda_days)d días, esperará a entrar en ese plazo. Te avisamos por correo con el enlace.</li>
 </ol>
 <h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>
 %(faq)s
 <p class="src">Al enviar el formulario confirmas que tienes derecho a publicar el evento y su imagen. La exactitud de fechas, horarios y precios es responsabilidad del organizador.</p>
 <nav class="foot" style="border:0;margin-top:30px"><h2>Otras páginas</h2><p><a href="./">Inicio</a> · <a href="planes-este-fin-de-semana.html">Planes este fin de semana</a> · <a href="t/musica.html">Conciertos</a> · <a href="fuentes.html">Fuentes</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
 </main>
+<script src="publication-window.js"></script>
 <script>
 (function () {
   var f = document.getElementById('pf'), msg = document.getElementById('pfMsg'), btn = document.getElementById('pfSend');
@@ -313,6 +315,20 @@ _PROMO = """<!doctype html>
   // Evento con fecha o local abierto todo el año: cambian los campos obligatorios. La dirección es obligatoria
   // para un local (va a la vista); para un evento es opcional (va a «Añadir más detalles»).
   function kind() { return (f.querySelector('input[name=kind]:checked') || {}).value || 'evento'; }
+  var schedule = document.getElementById('pfSchedule');
+  var fmtPublication = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' });
+  function scheduledText(start) {
+    var windowDates = window.PlanikaPublication;
+    var first = windowDates && windowDates.firstDate(start, %(agenda_days)d);
+    return first && first > windowDates.today()
+      ? 'Si lo aprobamos, podrá aparecer en la agenda a partir del ' + fmtPublication.format(new Date(first + 'T00:00:00Z')) + '.'
+      : '';
+  }
+  function updateSchedule() {
+    schedule.textContent = kind() === 'evento' ? scheduledText(f.elements.start.value) : '';
+    schedule.hidden = !schedule.textContent;
+  }
+  f.elements.start.addEventListener('change', updateSchedule);
   function setKind() {
     var lu = kind() === 'lugar';
     f.querySelectorAll('[data-ev]').forEach(function (el) { el.hidden = lu; });
@@ -320,6 +336,7 @@ _PROMO = """<!doctype html>
     f.elements.start.required = !lu; f.elements.venue.required = !lu;
     f.elements.address.required = lu; f.elements.address.minLength = lu ? 5 : 0; f.elements.category.required = lu;
     document.getElementById(lu ? 'pfAddrMain' : 'pfAddrMore').appendChild(addr);
+    updateSchedule();
   }
   f.querySelectorAll('input[name=kind]').forEach(function (r) { r.addEventListener('change', setKind); });
   if (Q.get('tipo') === 'lugar') f.querySelector('input[name=kind][value=lugar]').checked = true;
@@ -360,7 +377,9 @@ _PROMO = """<!doctype html>
       .then(function (r) {
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
         f.reset(); more.open = false; setKind();
-        show('¡Recibido! (referencia ' + r.j + '). Te hemos mandado un correo de confirmación (mira también en Spam). Lo revisamos y normalmente está publicado en 24–48 horas.', true);
+        show('¡Recibido! (referencia ' + r.j + '). Tu envío está en revisión. ' +
+          (scheduledText(p.start) || 'Si lo aprobamos, se incluirá en la agenda.') +
+          ' Te avisaremos por correo cuando esté visible.', true);
         track('publica_evento_enviado', { plan: p.plan, tipo: p.kind });
       })
       .catch(function (e) {
@@ -389,7 +408,7 @@ _FAQ = [
     ("¿Puedo publicar mi escape room, parque de bolas, spa, bodega o glamping?",
      "Sí. Elige «Un local abierto todo el año» en el formulario. Tu local sale con «Todo el año», tu horario y tu web en su provincia, su ciudad y su tipo: escape rooms y ocio, parques infantiles y de bolas, aventura y turismo activo, spas y bienestar, bodegas y experiencias o escapadas y glamping. Para destacarlo, las tarifas son las mismas que para los eventos, y ahora, por el lanzamiento, es gratis hasta nueva fecha."),
     ("¿Cuándo se publica mi evento?",
-     "Revisamos cada envío a mano para evitar spam. Un evento aprobado suele estar publicado en 24–48 horas."),
+     "Solemos revisar los envíos en 24–48 horas. Los eventos se pueden publicar cuando falten %d días o menos. Te avisaremos por correo cuando tu ficha esté visible." % AGENDA_DAYS),
     ("¿Puedo poner mi enlace de venta de entradas?",
      "Sí. La ficha de tu evento incluye un botón de entradas con tu enlace, y otro para que el público lo añada a su calendario."),
     ("¿Saldrá mi evento el primero en Google?",
@@ -436,7 +455,7 @@ def _promo_page(events=(), t0=None):
         " (los parques también salen en el filtro «Con niños»)."
     return _PROMO % dict(site=SITE_URL, analytics=static.BEACON, faq=faq_html, example=example, prices=prices, local_cats=local_cats,
                          launch=launch,
-                         plan_block=plan_block, prov_opts=prov_opts, cat_opts=cat_opts, today=t0,
+                         plan_block=plan_block, prov_opts=prov_opts, cat_opts=cat_opts, today=t0, agenda_days=AGENDA_DAYS,
                          n_events=fmt_n(len(dated)), n_provs=len({e["province_code"] for e in dated}),
                          api=json.dumps(PROMO_API), key=json.dumps(PROMO_KEY),
                          jsonld=json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
