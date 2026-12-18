@@ -452,7 +452,7 @@
    },
    {
     "date": "2026-12-18",
-    "count": 3239,
+    "count": 3273,
     "error": ""
    }
   ],
@@ -1212,7 +1212,7 @@
    },
    {
     "date": "2026-12-18",
-    "count": 15,
+    "count": 16,
     "error": ""
    }
   ],
@@ -2769,7 +2769,7 @@
    },
    {
     "date": "2026-12-18",
-    "count": 45,
+    "count": 50,
     "error": ""
    }
   ],
@@ -4096,7 +4096,7 @@
    },
    {
     "date": "2026-12-18",
-    "count": 155,
+    "count": 148,
     "error": ""
    }
   ],
@@ -4170,13 +4170,14 @@
    },
    {
     "date": "2026-12-18",
-    "count": 10,
+    "count": 15,
     "error": ""
    }
   ]
  },
- "updated_at": "2026-12-18T00:40",
+ "updated_at": "2026-12-18T07:45",
  "alerts": [
-  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-17"
+  "esMADRID (agenda turística de Madrid): hoy no ha respondido; se muestran los planes de la descarga del 2026-12-18",
+  "Agendas municipales: hoy no ha respondido; se muestran los planes de la descarga del 2026-12-18"
  ]
 }
