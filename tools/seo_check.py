@@ -107,9 +107,11 @@ def check(root, site_url="https://planikaapp.com"):
         can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
         ttl = re.search(r"<title>(.*?)</title>", s, re.S)
+        desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s, re.I)
         noindex = bool(rob and "noindex" in rob.group(1))
         info[rel] = {"can": can.group(1) if can else None, "noindex": noindex,
-                     "title": html.unescape(ttl.group(1)).strip() if ttl else ""}
+                     "title": html.unescape(ttl.group(1)).strip() if ttl else "",
+                     "description": html.unescape(desc.group(1)).strip() if desc else ""}
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
                 json.loads(block)
@@ -171,6 +173,15 @@ def check(root, site_url="https://planikaapp.com"):
     stats["noindex_pages"] = sum(1 for i in info.values() if i["noindex"])
     titles = collections.Counter(info[r]["title"] for r in in_sitemap if r in info)
     stats["duplicate_title_groups"] = sum(1 for t, n in titles.items() if n > 1)
+    # Diagnóstico informativo: Google puede reescribir los snippets según la búsqueda.
+    indexed_info = [info[r] for r in in_sitemap if r in info and not info[r]["noindex"]]
+    descriptions = [i["description"] for i in indexed_info if i["description"]]
+    desc_counts = collections.Counter(descriptions)
+    stats["missing_meta_description_pages"] = sum(1 for i in indexed_info if not i["description"])
+    stats["short_meta_description_pages"] = sum(1 for i in indexed_info if i["description"] and len(i["description"]) < 70)
+    stats["long_meta_description_pages"] = sum(1 for i in indexed_info if len(i["description"]) > 160)
+    stats["duplicate_meta_description_groups"] = sum(1 for _, n in desc_counts.items() if n > 1)
+    stats["titles_outside_30_70_chars"] = sum(1 for i in indexed_info if not 30 <= len(i["title"]) <= 70)
     return errors, stats
 
 
@@ -183,6 +194,7 @@ def main():
     print("Comprobación SEO de %s" % args.site)
     for k, v in stats.items():
         print("  %s: %s" % (k, v))
+    print("AVISO: métricas de snippets orientativas; Google puede reescribir títulos y descripciones.")
     for e in errors[:200]:
         print("ERROR " + e)
     if len(errors) > 200:
