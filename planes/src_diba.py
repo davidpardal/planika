@@ -4,7 +4,7 @@ from .classify import classify
 import re
 from datetime import datetime
 
-from .util import event, http_json
+from .util import PartialFeed, event, http_json
 
 NAME = "Diputació de Barcelona"
 API = "https://do.diba.cat/api/dataset/%s/format/json/pag-ini/1/pag-fi/%d"
@@ -62,12 +62,14 @@ def fetch(log):
     for ds, size, cat, tag in DATASETS:
         try:
             data = http_json(API % (ds, size), timeout=(20, 180), retries=2)
+            if not isinstance(data.get("elements"), list):
+                raise ValueError("respuesta sin lista de elementos")
+            out.extend(parse(data["elements"], cat, tag))
         except Exception as exc:  # noqa: BLE001
-            failed.append(ds)
+            failed.append("%s (%s)" % (ds, getattr(getattr(exc, "response", None), "status_code", None) or type(exc).__name__))
             log("%s: %s no disponible (%s)" % (NAME, ds, exc.__class__.__name__))
             continue
-        out.extend(parse(data.get("elements") or [], cat, tag))
-    if failed and not out:
-        raise RuntimeError("ningún conjunto de datos disponible")
+    if failed:
+        raise PartialFeed("DIBA sin datos de " + ", ".join(failed), out)
     log("%s: %d eventos" % (NAME, len(out)))
     return out

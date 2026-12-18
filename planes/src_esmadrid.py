@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """Madrid Destino: agenda turística de la ciudad de Madrid (esmadrid.com), con conciertos y grandes eventos."""
+import json
 import re
 import xml.etree.ElementTree as ET
 
 from .classify import classify
-from .util import event, http_get, parse_date, parse_time, strip_html
+from .util import PartialFeed, event, http_get, parse_date, parse_time, strip_html
 
 NAME = "esMADRID (agenda turística de Madrid)"
 URL = "https://www.esmadrid.com/opendata/agenda_v1_es.xml"
-HOME = "https://www.esmadrid.com/agenda-madrid"
+HOME = "https://www.madridcitytourism.com/agenda"
 CATS = {"musica": "musica", "teatro y danza": "escena", "exposiciones": "expos", "deporte": "deporte",
         "ferias": "gastro", "ninos": "infantil"}
 
@@ -57,7 +58,50 @@ def parse(xml_bytes):
     return out
 
 
+def parse_agenda(html):
+    """Lee las fichas públicas incrustadas en la agenda de Madrid City Tourism."""
+    chunks = []
+    for match in re.finditer(r'self\.__next_f\.push\(\[1,', html):
+        try:
+            chunk, _ = json.JSONDecoder().raw_decode(html, match.end())
+        except ValueError:
+            continue
+        if isinstance(chunk, str):
+            chunks.append(chunk)
+    payload = "".join(chunks)
+    marker = '"urlKey":"Events","initialData":'
+    if marker not in payload:
+        return []
+    data, _ = json.JSONDecoder().raw_decode(payload.split(marker, 1)[1])
+    out = []
+    for item in data["items"]:
+        slug = item.get("contentId") or ""
+        if item.get("eventFinished") or not re.fullmatch(r"[\w-]+", slug):
+            continue
+        title = item.get("title") or ""
+        body = item.get("description") or ""
+        tags = [t["message"] for t in item.get("tags", []) if t.get("message")]
+        img = item.get("image")
+        ev = event(NAME, slug, title, item.get("startDate"), end=item.get("endDate"),
+                   category=classify(tags, title, body), description=body,
+                   province_code="28", city="Madrid", url=HOME + "/" + slug,
+                   image=img.get("src") if isinstance(img, dict) else "")
+        if ev:
+            out.append(ev)
+    return out
+
+
 def fetch(log):
-    out = parse(http_get(URL, timeout=(20, 180)).content)
+    try:
+        raw = http_get(URL, timeout=(20, 180)).content
+        if b"<html" in raw[:1024].lower():
+            raise ValueError("HTML en lugar de XML")
+        out = parse(raw)
+        if not out:
+            raise ValueError("XML sin eventos")
+    except Exception as exc:
+        log("%s: %s" % (NAME, exc))
+        out = parse_agenda(http_get(HOME).content.decode("utf-8"))
+        raise PartialFeed("XML no disponible, agenda parcial (%d fichas)" % len(out), out) from exc
     log("%s: %d eventos" % (NAME, len(out)))
     return out

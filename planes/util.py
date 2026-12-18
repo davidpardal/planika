@@ -747,3 +747,11 @@ def canon_cities(events):
             e["city"] = canon[g]
             changed += 1
     return changed
+
+
+class PartialFeed(RuntimeError):
+    """Descarga incompleta que aún contiene eventos utilizables."""
+
+    def __init__(self, message, events):
+        super().__init__(message)
+        self.events = events
