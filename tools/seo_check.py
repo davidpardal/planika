@@ -10,6 +10,7 @@ profundidad de clics desde la portada; títulos duplicados. Sale con código 1 s
 """
 import argparse
 import collections
+import datetime
 import html
 import json
 import os
@@ -55,7 +56,9 @@ def _sitemap_urls(root, site_url, errors):
         for url in node.iter(NS + "url"):
             loc = (url.findtext(NS + "loc") or "").strip()
             lm = (url.findtext(NS + "lastmod") or "").strip()
-            if not re.match(r"^\d{4}-\d\d-\d\d", lm):
+            try:
+                datetime.date.fromisoformat(lm)
+            except ValueError:
                 errors.append("sitemap: %s sin lastmod válido" % loc)
             out.append((loc, lm))
     return out
@@ -103,16 +106,25 @@ def check(root, site_url="https://planikaapp.com"):
     # ---- páginas
     edges, info = {}, {}
     broken = collections.Counter()
+    event_warnings = collections.Counter()
+    event_types = {"Event", "MusicEvent", "TheaterEvent", "ExhibitionEvent", "ScreeningEvent", "SportsEvent", "FoodEvent", "ChildrensEvent", "Festival", "EducationEvent"}
     for rel, s in pages.items():
         can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
         rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
         ttl = re.search(r"<title>(.*?)</title>", s, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s, re.I)
         noindex = bool(rob and "noindex" in rob.group(1))
         info[rel] = {"can": can.group(1) if can else None, "noindex": noindex,
-                     "title": html.unescape(ttl.group(1)).strip() if ttl else ""}
+                     "title": html.unescape(ttl.group(1)).strip() if ttl else "",
+                     "description": html.unescape(desc.group(1)).strip() if desc else ""}
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
-                json.loads(block)
+                node = json.loads(block)
+                if rel in in_sitemap and isinstance(node, dict) and isinstance(node.get("@type"), str) and node["@type"] in event_types:
+                    event_warnings["events_checked"] += 1
+                    for field in ("name", "startDate", "location", "image", "organizer", "performer", "offers"):
+                        if not node.get(field):
+                            event_warnings["event_missing_" + field] += 1
             except ValueError as ex:
                 errors.append("%s: JSON-LD no válido (%s)" % (rel, ex))
         out = set()
@@ -171,6 +183,13 @@ def check(root, site_url="https://planikaapp.com"):
     stats["noindex_pages"] = sum(1 for i in info.values() if i["noindex"])
     titles = collections.Counter(info[r]["title"] for r in in_sitemap if r in info)
     stats["duplicate_title_groups"] = sum(1 for t, n in titles.items() if n > 1)
+    stats["missing_titles"] = titles.get("", 0)
+    if stats["missing_titles"]:
+        errors.append("%d URLs del sitemap sin título" % stats["missing_titles"])
+    descriptions = collections.Counter(info[r]["description"] for r in in_sitemap if r in info)
+    stats["missing_descriptions"] = descriptions.get("", 0)
+    stats["duplicate_description_groups"] = sum(1 for t, n in descriptions.items() if t and n > 1)
+    stats.update(event_warnings)
     return errors, stats
 
 
