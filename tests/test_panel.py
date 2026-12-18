@@ -103,7 +103,8 @@ class TestPanelEstatico(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(ROOT, "site", "email-logo.png")), "el logotipo de la firma está publicado")
         self.assertIn("https://www.instagram.com/planikaapp/", sql)
         for page in (read("planes", "publish.py"), read("site", "promociona-tu-evento.html")):
-            self.assertIn("Te hemos mandado un correo de confirmación", page)
+            self.assertIn("Te llega un correo de confirmación", page)
+            self.assertIn("Tu envío está en revisión", page)
         self.assertIn("correo automático de confirmación", read("site", "privacidad.html"))
         self.assertIn("otro con el enlace cuando se publica", read("site", "privacidad.html"))
         for page in (read("planes", "publish.py"), read("site", "promociona-tu-evento.html")):
