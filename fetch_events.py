@@ -14,7 +14,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -23,7 +23,7 @@ sys.path.insert(0, ROOT)
 # es un archivo interno del pipeline y no debe publicarse en la web (pesa ~9 MB).
 EVENTS_FILE = os.path.join(ROOT, "data", "events.json")
 
-from planes import boletin, classify, llm, partidos, publish, quality, rank, salas, seo, static, util  # noqa: E402
+from planes import boletin, classify, llm, partidos, publish, quality, rank, salas, static, util  # noqa: E402
 from planes.classify import CATEGORIES  # noqa: E402
 from planes.util import PROVINCIAS, iso, norm, today  # noqa: E402
 
@@ -62,7 +62,7 @@ def transient(exc):
 
 def load_previous(path):
     """Eventos de la ejecución anterior agrupados por fuente, para cubrir fallos puntuales."""
-    out = {"by_source": {}, "date": "", "age_days": 999}
+    out = {"by_source": {}, "date": ""}
     try:
         with open(path, encoding="utf-8") as fh:
             prev = json.load(fh)
@@ -70,12 +70,38 @@ def load_previous(path):
         return out
     for e in prev.get("events", []):
         out["by_source"].setdefault(e.get("source", ""), []).append(e)
-    out["date"] = (prev.get("updated_at") or "")[:10]
-    try:
-        out["age_days"] = (today() - datetime.strptime(out["date"], "%Y-%m-%d").date()).days
-    except ValueError:
-        pass
+    out["date"] = (prev.get("downloaded_at") or prev.get("updated_at") or "")[:10]
     return out
+
+
+def recover_events(previous, affected, fresh, first, last, excluded=()):
+    """Solo fichas aún vigentes de fuentes fallidas, sin reiniciar su antigüedad en cada ejecución."""
+    ids = {e["id"] for e in fresh}.union(excluded)
+    reused = []
+    for source in affected:
+        for e in previous["by_source"].get(source, []):
+            if e["id"] in ids or e["end"] < iso(first) or e["start"] > iso(last):
+                continue
+            stamp = e.get("reused_from") or previous["date"]
+            try:
+                age = (first - date.fromisoformat(stamp)).days
+            except (TypeError, ValueError):
+                continue
+            if 0 <= age <= 7:
+                reused.append(dict(e, reused_from=stamp))
+                ids.add(e["id"])
+    return reused
+
+
+def collect_events(mod, evs, previous, first, last, affected=None, excluded=()):
+    """Una agenda vacía válida no es un fallo. El resto de fuentes conserva su política anterior."""
+    kept = [e for e in evs if e["end"] >= iso(first) and e["start"] <= iso(last)]
+    names = getattr(mod, "SOURCE_NAMES", None) or [mod.NAME]
+    if affected is None:
+        present = {e["source"] for e in kept}
+        affected = [] if getattr(mod, "EMPTY_IS_VALID", False) else [n for n in names if n not in present]
+    reused = recover_events(previous, [n for n in names if n in affected], evs, first, last, excluded)
+    return kept + reused
 
 
 def dedupe(events):
@@ -339,7 +365,7 @@ def write_site(args, site_dir, payload):
             log("Boletín del finde %s: %d planes, %d en la selección" % (boletin.iso(ed["fri"]), ed["total"],
                 len(ed["top"]) + len(ed["free"]) + len(ed["kids"]) + sum(len(c[4]) for c in ed["cities"])))
         static.stamp_index(site_dir)  # versiones en las URL de estilos, datos y app de la portada
-        indexables = sum(1 for e in events if seo.is_indexable(e))
+        indexables = publish.LAST_RUN["indexables"]
         log("Generados %d feeds RSS y %d páginas estáticas (%d fichas indexables de %d); %d fichas de planes que ya no están, con aviso"
             % (len(feeds), len(pages), indexables, len(events), publish.LAST_RUN["gone"]))
 
@@ -379,6 +405,8 @@ def main():
         payload["sources"] = sources
         payload["provinces"] = [{"code": c, "name": n, "ccaa": a} for c, n, a in PROVINCIAS]  # por si se ha añadido alguna
         payload["categories"] = [{"key": k, "name": n, "icon": i} for k, n, i in CATEGORIES]  # y lo mismo con los tipos
+        # Regenerar las páginas no equivale a volver a descargar las agendas.
+        payload.setdefault("downloaded_at", payload.get("updated_at"))
         payload["updated_at"] = util.stamp()
         with open(EVENTS_FILE, "w", encoding="utf-8") as fh:
             json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
@@ -398,8 +426,18 @@ def main():
         """Descarga una fuente. retry_later: lista donde dejar la fuente si falla por un corte de red pasajero."""
         started = time.time()
         error = ""
+        affected, excluded = None, ()
         try:
-            evs = mod.fetch(log) if name not in ("ticketmaster", "sportsdb") else mod.fetch(log, days=args.days)
+            if name in ("ticketmaster", "sportsdb"):
+                evs = mod.fetch(log, days=args.days)
+            elif name == "esmadrid":
+                evs = mod.fetch(log, previous=previous["by_source"].get(mod.NAME, []))
+            else:
+                evs = mod.fetch(log)
+        except util.PartialFeed as exc:
+            evs, affected, error = exc.events, exc.affected, str(exc)
+            excluded = exc.excluded
+            log("%s: %s" % (mod.NAME, error))
         except Exception as exc:  # noqa: BLE001 - una fuente caída no debe tumbar el resto
             log("%s: ERROR %s: %s" % (mod.NAME, exc.__class__.__name__, exc))
             if retry_later is not None and transient(exc):
@@ -408,26 +446,21 @@ def main():
                 return
             evs = []
             error = "%s: %s" % (exc.__class__.__name__, str(exc)[:120])
-        kept = [e for e in evs if e["end"] >= iso(t0) and e["start"] <= iso(t_max)]
-        stale = ""
-        # Una fuente puede agrupar varias webs (SOURCE_NAMES): cada una se cubre por separado si falla
-        for src_name in getattr(mod, "SOURCE_NAMES", None) or [mod.NAME]:
-            if any(e["source"] == src_name for e in kept) or not previous["by_source"].get(src_name):
-                continue
-            # Ha fallado hoy: se conservan los planes de la última descarga buena (máximo 7 días)
-            if previous["age_days"] <= 7:
-                reused = [e for e in previous["by_source"][src_name] if e["end"] >= iso(t0)]
-                kept.extend(reused)
-                stale = previous["date"]
-                log("  -> %s sin datos hoy; se reutilizan %d planes de la descarga del %s" % (src_name, len(reused), stale))
+            affected = getattr(mod, "SOURCE_NAMES", None) or [mod.NAME]
+        kept = collect_events(mod, evs, previous, t0, t_max, affected, excluded)
         # Sin provincia resoluble (eventos en línea, sin lugar o fuera de España) no encajan en la web
         no_prov = [e for e in kept if not e["province_code"]]
         if no_prov:
             log("  -> %d descartados sin provincia (p. ej. %s)" % (len(no_prov), ", ".join(sorted({e["city"] or "sin ciudad" for e in no_prov})[:4])))
             kept = [e for e in kept if e["province_code"]]
+        dates = [e["reused_from"] for e in kept if e.get("reused_from")]
+        stale = min(dates, default="")
+        if dates:
+            log("  -> %d planes recuperados, el más antiguo del %s" % (len(dates), stale))
         all_events.extend(kept)
         source_meta.append({"key": name, "name": mod.NAME, "home": mod.HOME, "count": len(kept),
-                            "seconds": round(time.time() - started, 1), "error": error, "stale_from": stale})
+                            "seconds": round(time.time() - started, 1), "error": error, "stale_from": stale,
+                            "reused_count": len(dates), "partial": bool(affected and evs)})
         log("  -> %d dentro del horizonte (%.1fs)" % (len(kept), time.time() - started))
 
     retry = []

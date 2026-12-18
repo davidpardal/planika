@@ -40,7 +40,7 @@ Además de `site/data/events.js`, cada ejecución genera:
 - Páginas estáticas para buscadores: `site/p/` (provincias, con su listado completo paginado, fin de semana, gratis y provincia × tipo), `site/c/` (ciudades con 40 planes o más y sin provincia del mismo nombre: Bilbao, Donostia, Getxo, Mérida…, cada una con su fin de semana, gratis y tipos de plan), `site/t/` (tipos de plan), `planes-hoy.html`, `planes-este-fin-de-semana.html`, `planes-gratis.html`, `festivales.html` y `puente-diciembre.html` (indexable de octubre al último día del puente), y una ficha por plan en `site/e/`. Las fichas de planes que salen de la agenda se mantienen 60 días con aviso, planes parecidos y `noindex` (o redirigen a la ficha nueva si el plan solo cambió de dirección); el estado va en `data/fichas_publicadas.json`.
   `planes-hoy.html` y `planes-este-fin-de-semana.html` llevan ya preparada la versión del día siguiente (en un `<template>`), y el navegador la activa a las 07:00 hora de Madrid (`publish.SWITCH_HOUR`): la página cambia de día a su hora aunque la actualización diaria de GitHub se retrase. Si se queda más de un día sin actualizar, avisa y manda a la app.
 - `site/sitemap.xml` (índice) con `sitemap-paginas.xml` y `sitemap-fichas.xml`, y `site/robots.txt`. El `lastmod` solo cambia cuando cambia la página (`data/sitemap_state.json`). Detalles en [docs/seo.md](docs/seo.md); `python3 tools/seo_check.py site` revisa el sitio generado y `tools/indexnow.py` avisa a Bing y compañía de las páginas nuevas o cambiadas.
-- `data/health.json`: histórico de eventos por fuente y alertas cuando una fuente falla o cae mucho. En GitHub Actions, las alertas abren automáticamente un *issue*.
+- `data/health.json`: histórico de eventos por fuente y alertas cuando una fuente falla o cae mucho. En GitHub Actions, las alertas abren automáticamente un *issue*. Las descargas parciales de Madrid y las agendas municipales conservan las páginas recibidas. Solo se recuperan fichas de las fuentes afectadas, durante un máximo de siete días desde su descarga. Una lista municipal vacía válida no activa la recuperación.
 
 ## Qué ofrece la web
 
@@ -100,7 +100,7 @@ El límite gratuito es de 5 000 peticiones al día y 5 por segundo; el script ha
 | Cabildo de Tenerife | eventos deportivos de la isla | JSON |
 | TheSportsDB | partidos de LaLiga 2, ACB, ASOBAL, Liga Femenina de baloncesto, Copa del Rey y Supercopa (ACB, ASOBAL y Liga F: consulta día a día los próximos 14 días; horas convertidas de UTC a Madrid) | API JSON (clave pública de pruebas; `THESPORTSDB_KEY` para una propia) |
 | Ayuntamiento de Zaragoza | Zaragoza ciudad (agenda de actividades completa) | API JSON paginada |
-| esMADRID (Madrid Destino) | Madrid ciudad: conciertos, teatro, exposiciones y grandes eventos | XML |
+| esMADRID (Madrid Destino) | [Madrid City Tourism](https://www.madridcitytourism.com/agenda): conciertos, teatro, exposiciones y grandes eventos | JSON paginado, XML antiguo de respaldo |
 | Diputació de Barcelona | provincia de Barcelona: turismo, parques naturales y teatros municipales | API JSON |
 | Ayuntamiento de Murcia | Murcia y pedanías, próximos eventos | RSS |
 | Ayuntamiento de Vitoria-Gasteiz | Agenda de actividades culturales (sin lugar ni descripción en el feed) | RSS |

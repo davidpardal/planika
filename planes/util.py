@@ -17,6 +17,16 @@ UA = "Planika/1.0 (+https://planikaapp.com; agregador de agendas publicas)"
 
 # ---------------------------------------------------------------- HTTP
 
+class PartialFeed(RuntimeError):
+    """Descarga incompleta. Solo se puede recuperar la caché de las fuentes afectadas."""
+
+    def __init__(self, message, events, affected, excluded=()):
+        super().__init__(message)
+        self.events = events
+        self.affected = set(affected)
+        self.excluded = set(excluded)  # registros retirados expresamente, incluso si se interrumpe la descarga
+
+
 _session = requests.Session()
 # Accept-Encoding: identity -> algunos portales (datos.madrid.es) se cuelgan al comprimir respuestas grandes
 _session.headers.update({"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Encoding": "identity"})

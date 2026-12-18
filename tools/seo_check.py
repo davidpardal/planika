@@ -6,7 +6,7 @@
 
 Revisa: XML de los sitemaps, URLs absolutas HTTPS y sin duplicados, que cada URL del sitemap exista, sea
 indexable y tenga canonical autorreferencial; robots.txt; enlaces internos rotos; JSON-LD que se pueda leer;
-profundidad de clics desde la portada; títulos duplicados. Sale con código 1 si encuentra errores.
+profundidad de clics desde la portada; títulos, descripciones y campos de los eventos. Sale con código 1 si encuentra errores.
 """
 import argparse
 import collections
@@ -17,10 +17,77 @@ import posixpath
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime
+from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 _A = re.compile(r'<a\s[^>]*href="([^"]+)"')
+
+
+_LASTMOD = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:\.[0-9]+)?)?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9]))?")
+_EVENT_TYPES = {"Event", "MusicEvent", "TheaterEvent", "ExhibitionEvent", "ScreeningEvent",
+                "SportsEvent", "FoodEvent", "ChildrensEvent", "Festival", "EducationEvent"}
+
+
+def valid_lastmod(value):
+    """Fecha W3C o fecha y hora con zona. No admite sufijos, fechas imposibles ni semanas ISO."""
+    if not _LASTMOD.fullmatch(value):
+        return False
+    try:
+        datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
+
+
+class _Head(HTMLParser):
+    """Lee la cabecera sin depender del orden de atributos ni del tipo de comillas."""
+    def __init__(self):
+        super().__init__()
+        self.in_title = False
+        self.title = ""
+        self.description = ""
+        self.canonical = None
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.in_title = True
+        elif tag in ("meta", "link"):
+            a = dict(attrs)
+            name = (a.get("name") or "").lower()
+            content = a.get("content") or ""
+            if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
+                self.canonical = a.get("href")
+            elif tag == "meta" and name == "description":
+                self.description = " ".join(content.split())
+            elif tag == "meta" and name == "robots" and "noindex" in content.lower():
+                self.noindex = True
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+def _event_stats(node, counts):
+    if isinstance(node, list):
+        for item in node:
+            _event_stats(item, counts)
+    elif isinstance(node, dict):
+        if "@graph" in node:
+            _event_stats(node["@graph"], counts)
+        kinds = node.get("@type")
+        kinds = kinds if isinstance(kinds, list) else [kinds]
+        if any(isinstance(k, str) and k in _EVENT_TYPES for k in kinds):
+            counts["events_checked"] += 1
+            for field in ("name", "startDate", "location", "image", "organizer", "performer", "offers"):
+                if not node.get(field):
+                    counts["event_missing_" + field] += 1
 
 
 def _read(root, rel):
@@ -42,20 +109,27 @@ def _sitemap_urls(root, site_url, errors):
     files = ["sitemap.xml"]
     if top.tag == NS + "sitemapindex":
         files = []
-        for loc in top.iter(NS + "loc"):
-            u = loc.text.strip()
-            if not u.startswith(site_url + "/"):
+        for entry in top.findall(NS + "sitemap"):
+            u = (entry.findtext(NS + "loc") or "").strip()
+            lm = (entry.findtext(NS + "lastmod") or "").strip()
+            if lm and not valid_lastmod(lm):
+                errors.append("índice de sitemaps: %s sin lastmod válido" % u)
+            if not u.startswith(site_url + "/") or ".." in u.split("/") or "\\" in u:
                 errors.append("índice de sitemaps: %s no está en %s" % (u, site_url))
+                continue
             files.append(urlsplit(u).path.lstrip("/"))
     out = []
     for rel in files:
         node = top if rel == "sitemap.xml" else parse(rel)
         if node is None:
             continue
-        for url in node.iter(NS + "url"):
+        if node.tag != NS + "urlset":
+            errors.append("sitemap %s: se esperaba urlset" % rel)
+            continue
+        for url in node.findall(NS + "url"):
             loc = (url.findtext(NS + "loc") or "").strip()
             lm = (url.findtext(NS + "lastmod") or "").strip()
-            if not re.match(r"^\d{4}-\d\d-\d\d", lm):
+            if not valid_lastmod(lm):
                 errors.append("sitemap: %s sin lastmod válido" % loc)
             out.append((loc, lm))
     return out
@@ -63,17 +137,19 @@ def _sitemap_urls(root, site_url, errors):
 
 def check(root, site_url="https://planikaapp.com"):
     errors, stats = [], {}
-    pages = {}
+    pages = set()
     for dp, _, fs in os.walk(root):
         for f in fs:
             if f.endswith(".html"):
                 rel = os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/")
-                pages[rel] = _read(root, rel)
+                pages.add(rel)
 
     # ---- sitemaps
     urls = _sitemap_urls(root, site_url, errors)
     locs = [u for u, _ in urls]
     stats["sitemap_urls"] = len(locs)
+    if not locs:
+        errors.append("sitemap vacío")
     for u, n in collections.Counter(locs).items():
         if n > 1:
             errors.append("sitemap: URL repetida %s" % u)
@@ -103,22 +179,25 @@ def check(root, site_url="https://planikaapp.com"):
     # ---- páginas
     edges, info = {}, {}
     broken = collections.Counter()
-    for rel, s in pages.items():
-        can = re.search(r'<link rel="canonical" href="([^"]+)"', s)
-        rob = re.search(r'<meta name="robots" content="([^"]+)"', s)
-        ttl = re.search(r"<title>(.*?)</title>", s, re.S)
-        noindex = bool(rob and "noindex" in rob.group(1))
-        info[rel] = {"can": can.group(1) if can else None, "noindex": noindex,
-                     "title": html.unescape(ttl.group(1)).strip() if ttl else ""}
+    events = collections.Counter(events_checked=0)
+    for rel in sorted(pages):
+        s = _read(root, rel)
+        head = _Head()
+        head.feed(re.split(r"</head\s*>", s, maxsplit=1, flags=re.I)[0])
+        head.close()
+        info[rel] = {"can": head.canonical, "noindex": head.noindex,
+                     "title": " ".join(head.title.split()), "description": head.description}
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
             try:
-                json.loads(block)
+                node = json.loads(block)
+                if rel in in_sitemap and not head.noindex:
+                    _event_stats(node, events)
             except ValueError as ex:
                 errors.append("%s: JSON-LD no válido (%s)" % (rel, ex))
         out = set()
         for h in _A.findall(s):
             h = html.unescape(h)
-            if h.startswith(site_url):
+            if h == site_url or h.startswith(site_url + "/"):
                 h = "/" + h[len(site_url):].lstrip("/")
             elif re.match(r"^[a-z][a-z0-9+.-]*:", h, re.I) or h.startswith(("#", "//")):
                 continue  # enlaces externos, mailto:, anclas
@@ -169,8 +248,20 @@ def check(root, site_url="https://planikaapp.com"):
     stats["depth_p90"] = d[int(len(d) * .9)] if d else 0
     stats["html_pages"] = len(pages)
     stats["noindex_pages"] = sum(1 for i in info.values() if i["noindex"])
-    titles = collections.Counter(info[r]["title"] for r in in_sitemap if r in info)
-    stats["duplicate_title_groups"] = sum(1 for t, n in titles.items() if n > 1)
+    indexed = [info[r] for r in sorted(in_sitemap) if r in info and not info[r]["noindex"]]
+    titles = collections.Counter(i["title"] for i in indexed)
+    descriptions = collections.Counter(i["description"] for i in indexed)
+    stats["missing_titles"] = titles[""]
+    stats["duplicate_title_groups"] = sum(1 for t, n in titles.items() if t and n > 1)
+    stats["titles_outside_30_70_chars"] = sum(n for t, n in titles.items() if t and not 30 <= len(t) <= 70)
+    stats["missing_descriptions"] = descriptions[""]
+    stats["short_meta_description_pages"] = sum(n for t, n in descriptions.items() if 0 < len(t) < 70)
+    stats["long_meta_description_pages"] = sum(n for t, n in descriptions.items() if len(t) > 160)
+    stats["duplicate_description_groups"] = sum(1 for t, n in descriptions.items() if t and n > 1)
+    stats.update(events)
+    for rel in sorted(in_sitemap):
+        if rel in info and not info[rel]["title"]:
+            errors.append("%s: página del sitemap sin título" % rel)
     return errors, stats
 
 
@@ -183,6 +274,7 @@ def main():
     print("Comprobación SEO de %s" % args.site)
     for k, v in stats.items():
         print("  %s: %s" % (k, v))
+    print("Las longitudes, duplicados y campos ausentes de eventos son orientativos.")
     for e in errors[:200]:
         print("ERROR " + e)
     if len(errors) > 200:

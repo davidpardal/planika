@@ -10,7 +10,7 @@ import re
 from datetime import date
 
 from .classify import classify
-from .util import event, http_json, iso, norm, today
+from .util import PartialFeed, event, http_json, iso, norm, today
 
 NAME = "Agendas municipales"
 HOME = "https://github.com/davidpardal/planika#fuentes"
@@ -29,6 +29,7 @@ SITES = [
     ("Ayuntamiento de Estepona", "https://www.estepona.es", "Estepona", "29"),
 ]
 SOURCE_NAMES = [s[0] for s in SITES]
+EMPTY_IS_VALID = True  # una respuesta correcta con cero eventos no debe resucitar planes retirados
 PER_PAGE = 50
 MAX_PAGES = 8
 # Algunas agendas municipales cuelgan también avisos (ayudas, plazos de inscripción, bases de concursos) y
@@ -80,28 +81,34 @@ def parse(label, rows, city, code, home=""):
 
 
 def fetch_site(label, root, city, code):
-    rows = []
+    events = []
     for page in range(1, MAX_PAGES + 1):
-        data = http_json(root + "/wp-json/tribe/events/v1/events",
-                         params={"per_page": PER_PAGE, "page": page, "start_date": iso(today())}, retries=2, timeout=(15, 60))
-        rows.extend(data.get("events") or [])
-        if page >= int(data.get("total_pages") or 1):
-            break
-    return parse(label, rows, city, code, root)
+        try:
+            data = http_json(root + "/wp-json/tribe/events/v1/events",
+                             params={"per_page": PER_PAGE, "page": page, "start_date": iso(today())},
+                             retries=2, timeout=(15, 60))
+            rows = data.get("events")
+            if not isinstance(rows, list) or (not rows and (page > 1 or int(data.get("total") or 0) > 0)):
+                raise ValueError("respuesta sin lista válida de eventos")
+            events.extend(parse(label, rows, city, code, root))
+            if page >= int(data.get("total_pages") or 1):
+                return events
+        except Exception as exc:
+            raise PartialFeed("%s, página %d (%s)" % (label, page, type(exc).__name__), events, [label]) from exc
+    raise PartialFeed("%s, límite de páginas" % label, events, [label])
 
 
 def fetch(log):
-    out, failed = [], []
+    out, failed, details = [], [], []
     for label, root, city, code in SITES:
         try:
-            evs = fetch_site(label, root, city, code)
-        except Exception as exc:  # noqa: BLE001 - una web caída no debe tumbar las demás
+            out.extend(fetch_site(label, root, city, code))
+        except PartialFeed as exc:
             failed.append(label)
-            log("%s: %s no disponible (%s)" % (NAME, label, exc.__class__.__name__))
-            continue
-        out.extend(evs)
-    if failed and not out:
-        raise RuntimeError("ninguna de las %d webs ha respondido" % len(SITES))
-    log("%s: %d eventos de %d webs%s" % (NAME, len(out), len(SITES) - len(failed),
-                                        (" (sin respuesta: %s)" % ", ".join(failed)) if failed else ""))
+            out.extend(exc.events)
+            details.append(str(exc))
+            log("%s: %s" % (NAME, exc))
+    log("%s: %d eventos, %d de %d webs completas" % (NAME, len(out), len(SITES) - len(failed), len(SITES)))
+    if failed:
+        raise PartialFeed("; ".join(details), out, failed)
     return out

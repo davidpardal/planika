@@ -81,18 +81,21 @@ def main():
     # La cuenta de administración y una cuenta normal de «Mis planes» ya existen; el panel no crea cuentas
     # Contactos de la campaña (pestaña «Contactos»)
     oc = [
-        {"key": "salabar@gmail.com", "name": "Sala Bar", "kind": "local", "tipo": "Bar", "city": "Bilbao", "province": "Bizkaia", "emails": ["salabar@gmail.com"],
+        {"key": "older.example", "name": "Sala Antigua", "kind": "local", "emails": [],
+         "channel": "formulario", "last_reply_at": "2026-12-07T18:00:00Z", "first_at": "2026-12-06T09:00:00Z",
+         "status": "respondio", "pending_reply": True, "accepted": "dudoso"},
+        {"key": "salabar@gmail.com", "name": "Sala Bar", "kind": "local", "tipo": "Bar", "city": "Bilbao", "province": "Bizkaia", "emails": ["salabar@gmail.com", "sala+info@example.org"],
          "channel": "formulario", "first_at": "2026-12-08T09:00:00Z", "emails_sent": 0, "last_reply_at": "2026-12-08T10:00:00Z", "status": "respondio",
          "pending_reply": True, "note": "Respondió: ¿Cómo funciona?", "accepted": "si"},
         {"key": "comedia@example.org", "name": "Teatro Comedia", "kind": "local", "emails": ["comedia@example.org"], "channel": "email",
-         "first_at": "2026-12-07T09:00:00Z", "emails_sent": 2, "status": "respondio", "pending_reply": False,
+         "first_at": "2026-12-07T09:00:00Z", "emails_sent": 2, "status": "respondio", "pending_reply": True,
          "accepted": "si", "info_sent": True, "replied_after": True, "wants": "si", "last_reply_at": "2026-12-08T12:00:00Z"},
         {"key": "vitoria.example", "name": "Ayuntamiento de Vitoria", "kind": "ayuntamiento", "emails": ["cultura@vitoria.example"], "channel": "email",
          "first_at": "2026-12-07T08:00:00Z", "emails_sent": 1, "status": "sin_respuesta", "pending_reply": False},
         {"key": "rebote.example", "name": "Escape Rebote", "kind": "local", "emails": ["info@rebote.example"], "channel": "email",
-         "first_at": "2026-12-07T07:00:00Z", "emails_sent": 1, "status": "rebote", "pending_reply": False, "note": "Rebote: dominio no encontrado"},
+         "first_at": "2026-12-07T07:00:00Z", "emails_sent": 1, "status": "rebote", "pending_reply": True, "note": "Rebote: dominio no encontrado"},
         {"key": "nointeresa.example", "name": "No Interesa", "kind": "local", "emails": ["hola@nointeresa.example"], "channel": "email",
-         "first_at": "2026-12-07T06:00:00Z", "emails_sent": 1, "status": "baja", "pending_reply": False, "note": '<img src=x onerror="window.__xss=9">No, gracias'},
+         "first_at": "2026-12-07T06:00:00Z", "emails_sent": 1, "status": "baja", "pending_reply": True, "note": '<img src=x onerror="window.__xss=9">No, gracias'},
         {"key": "auto.example", "name": "Solo Auto", "kind": "local", "emails": ["no-reply@auto.example"], "channel": "formulario",
          "first_at": "2026-12-07T05:00:00Z", "emails_sent": 0, "status": "automatica", "pending_reply": False},
     ]
@@ -118,6 +121,11 @@ def main():
 
             def route(r):
                 u = r.request.url
+                if u == mock_url + "/rest/v1/rpc/admin_outreach" and r.request.method == "POST" and r.request.frame.page == pg:
+                    response = r.fetch()
+                    data = response.json()
+                    data["synced_at"] = "2024-01-01T00:00:00Z"
+                    return r.fulfill(response=response, json=data)
                 if u.endswith("/data/publicaciones.json"):
                     sid = subs()["Evento visible"]["id"]
                     event_id = hashlib.sha1(("Organizadores|org-" + sid[:8]).encode()).hexdigest()[:14]
@@ -272,22 +280,28 @@ def main():
             # ---- 9b. Contactos: el embudo (como el registro de contactos), filtros y «Lo que ha enviado» desde sus envíos
             pg.click('[data-tab="contactos"]'); pg.wait_for_selector(".pn-table")
             kp = pg.eval_on_selector_all(".pn-kpi b", "els => els.map(e => e.textContent)")
-            check(kp == ["6", "5", "1", "1"], "contactos: contactos, correos, quieren publicar o publicados, por contestar (%s)" % kp)
+            check(kp == ["7", "5", "1", "2"], "contactos: contactos, correos, quieren publicar o publicados, por contestar (%s)" % kp)
             txt = pg.inner_text("#pnView")
             heads = pg.eval_on_selector_all(".pn-funnel thead th", "els => els.map(e => e.textContent)")
             check(heads == ["Contacto", "Estado", "Aceptó info", "Info enviada", "Respondió después", "Quiere publicar", "Publicado",
                             "Última respuesta", "Lo que ha enviado"], "contactos: columnas del registro (%s)" % heads)
+            check("Comprueba en Gmail" in txt, "contactos: aviso cuando la sincronización lleva más de dos días parada")
             leg = pg.inner_text("#pnLegend")
             check("Aceptó la info 1" in leg and "Rechazado 1" in leg and "Contactado 3" in leg, "contactos: leyenda de estados (%s)" % leg)
             com = pg.locator(".pn-funnel tbody tr", has_text="Teatro Comedia").inner_text()
             check("Fantasmas de la Comedia" in com and "Orgasmos 2" in com and ("Publicado" in com or "Quiere publicar" in com),
                   "contactos: lo que ha enviado y su estado salen de sus envíos")
             first = pg.locator(".pn-funnel tbody tr").first.inner_text()
-            check("Teatro Comedia" in first, "contactos: los más avanzados, primero")
+            check("Sala Antigua" in first and "Gmail" not in first, "contactos: respuesta más antigua primero, sin correo no hay enlace")
+            link = pg.locator(".pn-funnel tbody tr", has_text="Sala Bar").get_by_text("Ver en Gmail")
+            check(link.get_attribute("href") == "https://mail.google.com/mail/u/?authuser=planikaapp.com%40gmail.com#search/"
+                  "from%3Asalabar%40gmail.com%20OR%20to%3Asalabar%40gmail.com%20OR%20from%3Asala%2Binfo%40example.org%20OR%20to%3Asala%2Binfo%40example.org",
+                  "contactos: búsqueda en el buzón de Planika con todas las direcciones")
+            check(link.get_attribute("rel") == "noopener noreferrer", "Gmail sin referencia al panel")
             check(pg.evaluate("() => window.__xss") is None and pg.locator("#pnView img[src=x]").count() == 0, "contactos: la nota se muestra como texto")
             pg.click('[data-cf="contestar"]'); pg.wait_for_timeout(100)
             rows = pg.eval_on_selector_all(".pn-table tbody tr", "els => els.map(e => e.innerText)")
-            check(len(rows) == 1 and "Sala Bar" in rows[0] and "Por contestar" in rows[0], "contactos: filtro «por contestar» (%d)" % len(rows))
+            check(len(rows) == 2 and "Sala Antigua" in rows[0] and "Sala Bar" in rows[1] and "Por contestar" in rows[1], "contactos: filtro «por contestar» (%d)" % len(rows))
             pg.click('[data-cf="contactado"]'); pg.wait_for_timeout(100)
             check(pg.locator(".pn-table tbody tr").count() == 3, "contactos: contactados sin más (nada, automática, rebote)")
             pg.click('[data-ck="ayuntamiento"]'); pg.wait_for_timeout(100)
@@ -329,6 +343,12 @@ def main():
             dp.fill("#pnCode", call("/__mail?e=" + ADMIN)["code"]); dp.click("#pnVerify button[type=submit]")
             dp.wait_for_selector(".pn-card")
             dp.screenshot(path=os.path.join(OUT, "panel-8-escritorio.png"), full_page=True)
+            dp.click('[data-tab="contactos"]')
+            dp.wait_for_selector(".pn-funnel")
+            check("Comprueba en Gmail" not in dp.inner_text("#pnView"), "contactos: sin aviso si los datos son recientes")
+            check(dp.locator(".pn-funnel tbody tr").first.get_by_text("Sala Antigua").count() == 1,
+                  "escritorio: la respuesta pendiente más antigua aparece primero")
+            dp.screenshot(path=os.path.join(OUT, "panel-9-contactos.png"), full_page=True)
             b.close()
     finally:
         mock.terminate(); httpd.shutdown()

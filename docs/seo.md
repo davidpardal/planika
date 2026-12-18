@@ -33,10 +33,7 @@ Las páginas principales de provincia y ciudad llevan el mes en el título («Qu
 
 ## Títulos de las fichas
 
-`plan · fecha corta · lugar`, en unos 62 caracteres más « · Planika». El nombre va primero y no se recorta por
-debajo de 40 caracteres: es lo que se busca y lo que distingue un plan de otro. Si no cabe todo, se recorta antes el
-lugar. Si dos planes acabarían con el mismo título, primero se usa el nombre entero (cursos que solo se distinguen
-por el nivel del final) y, si aún coinciden, la sala en vez de la ciudad.
+El nombre, la localidad y la fecha tienen prioridad. Se añade « | Planika» si el título completo cabe en 70 caracteres. Si dos planes coinciden tras abreviar, se prueba con el nombre entero y después con la sala. Si dos exposiciones en una sala ya han empezado y terminan el mismo día, se muestra también la fecha de inicio para distinguirlas.
 
 Las URL con parámetros (`/?e=`, `/?prov=`…) son la app con filtros; tienen canonical a `/` y `robots.txt`
 no las deja rastrear (`Disallow: /?`), como recomienda Google para la navegación facetada.
@@ -48,6 +45,8 @@ Todas las fichas se publican, pero solo se indexan las que tienen información s
 precio o entradas. Las demás llevan `noindex,follow` y no van al sitemap: siguen siendo útiles para quien
 llega desde la app, y Google dedica el rastreo a las páginas con contenido. Cuando la fuente completa los datos,
 la ficha pasa a indexable sola.
+
+Si una misma fuente envía varias fichas de un plan con idéntico título visible, texto descriptivo de al menos 100 caracteres, categoría, localidad, sala y fechas, solo se indexa la más completa. Se mantienen los enlaces y fichas de las demás. No se agrupan si hay horas, precios o direcciones contradictorios, ni se aplica este criterio a destacados, envíos de organizadores, visitas permanentes o planes con varias sesiones.
 
 ## Eventos pasados
 
@@ -100,3 +99,9 @@ El `lastmod` de cada URL solo cambia cuando cambia su contenido: se guarda una h
 - **Bing, Copilot, ChatGPT Search, Yandex…**: `tools/indexnow.py` envía por IndexNow las URL cuyo `lastmod` es de
   hoy o de ayer, en un paso del workflow que corre después de publicar (`indexnow`, nunca bloquea). La clave es
   `site/<clave>.txt`: es pública a propósito (sirve para comprobar que el aviso viene del dominio).
+
+## Comprobación local
+
+Tras generar el sitio completo, ejecuta `python3 tools/seo_check.py site`. En una copia recién clonada faltan las fichas de `site/e/`, que se crean al generar el sitio. La auditoría comprueba también que el sitemap tenga URLs, que las fechas de modificación existan en el calendario y que cada página incluida tenga título. Acepta fechas o fechas con hora y zona horaria.
+
+Los recuentos de títulos y descripciones repetidos, descripciones ausentes, longitudes y campos de eventos en JSON-LD sirven para priorizar revisiones. Se calculan sobre páginas indexables del sitemap. Los intervalos de 30 a 70 caracteres para títulos y de 70 a 160 para descripciones son orientativos. Un campo ausente (por ejemplo, el artista o la oferta) no implica que deba añadirse sin confirmación de la fuente.

@@ -241,10 +241,9 @@ def main():
                   "«Quitar» deja de usar la ubicación")
             ctx.close()
 
-            # ---- ubicación denegada (Chromium real, sin permiso): alternativa de escribir la localidad y sin volver a preguntar
-            calls = ("(() => { window.__calls = 0; const g = navigator.geolocation, o = g.getCurrentPosition.bind(g);"
-                     " g.getCurrentPosition = (a, b, c) => { window.__calls++; return o(a, b, c); }; })();")
-            ctx, pg = new_page(geo=False, init=[calls])
+            # Un rechazo puntual permite reintentar. Algunas versiones de Chromium sin interfaz
+            # empiezan ya bloqueadas (denied). Ese otro estado se comprueba por separado abajo.
+            ctx, pg = new_page(init=[FAKE_PERM, FAKE_GEO + " window.__geo.mode = 'denied';"])
             ready(pg)
             check(pg.get_attribute("#nearLine", "data-geo") == "idle" and pg.is_hidden("#nearLine"), "al entrar: sin pedir la ubicación y sin mensajes")
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(1500)
@@ -254,15 +253,15 @@ def main():
             check("permiso" in pg.inner_text("#nearMsg") and pg.inner_text("#goNearN") == "Escribe tu localidad",
                   "el mensaje dice qué ha pasado y «Cerca de mí» invita a escribir la localidad (%s)" % pg.inner_text("#nearMsg"))
             pg.click("#goGrid [data-go='near']"); pg.wait_for_timeout(800)
-            check(pg.evaluate("__calls") == 1, "tras el «no», otro toque en «Cerca de mí» no vuelve a preguntar (%d peticiones)" % pg.evaluate("__calls"))
+            check(pg.evaluate("__geo.calls") == 1, "tras el «no», otro toque en «Cerca de mí» no vuelve a preguntar (%d peticiones)" % pg.evaluate("__geo.calls"))
             pg.click("#nearRetry"); pg.wait_for_timeout(1200)
-            check(pg.evaluate("__calls") == 2 and pg.evaluate(STATES) == ["nearFail"], "«Reintentar» sí vuelve a preguntar (es un toque de la persona)")
+            check(pg.evaluate("__geo.calls") == 2 and pg.evaluate(STATES) == ["nearFail"], "«Reintentar» sí vuelve a preguntar (es un toque de la persona)")
             pg.click("#nearManual"); pg.wait_for_timeout(600)
             check(pg.evaluate("document.activeElement && document.activeElement.id") == "where" and pg.is_hidden("#nearLine"),
                   "«Escribe tu localidad» lleva al campo de localidad y quita el aviso")
             ready(pg, "?near=1")  # recargar con el enlace «Cerca de mí» en la misma pestaña
-            check(pg.evaluate("__calls") == 0 and pg.evaluate(STATES) == ["nearFail"],
-                  "al recargar con ?near=1 tras el «no», no se pregunta otra vez y se explica (%d peticiones)" % pg.evaluate("__calls"))
+            check(pg.evaluate("__geo.calls") == 0 and pg.evaluate(STATES) == ["nearFail"],
+                  "al recargar con ?near=1 tras el «no», no se pregunta otra vez y se explica (%d peticiones)" % pg.evaluate("__geo.calls"))
             ctx.close()
 
             # ---- los seis estados, de uno en uno: nunca dos mensajes a la vez

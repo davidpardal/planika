@@ -479,7 +479,7 @@ def stamp_index(site_dir):
 
 _EVENT_PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(seo_title)s | Planika</title><meta name="description" content="%(desc)s">
+<title>%(page_title)s</title><meta name="description" content="%(desc)s">
 <link rel="canonical" href="%(canonical)s">
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
 <meta name="robots" content="%(robots)s">
@@ -613,7 +613,7 @@ def whatsapp_button(e, when, label="Compartir por WhatsApp"):
 
 
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
-               season=None, prov_cat=False):
+               season=None, prov_cat=False, show_range=False, heading=None):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
     (se usa la sala cuando hay varios planes con el mismo nombre y fecha en la misma ciudad). title_full: el
     <title> lleva el nombre entero (planes que solo se distinguen por el final del nombre)."""
@@ -628,7 +628,10 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
                                    e.get("province") if e.get("province") != e.get("city") else "") if x)
     when = _when(e, t0)
     place = e.get("city") or e.get("province") or "España"
-    desc = meta_description(e, t0)
+    # Dos exposiciones de la misma sala pueden terminar el mismo día pero empezar en fechas distintas.
+    meta_day = e["start"] if show_range else t0
+    heading = heading or seo_title(e, meta_day, title_place or place, title_full)
+    desc = meta_description(e, meta_day)
     image = safe_url(e.get("image"))
     tickets, url = safe_url(e.get("tickets_url")), safe_url(e.get("url"))
     actions = []
@@ -689,9 +692,9 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
               {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
     ld = json.dumps(ld_doc, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return _EVENT_PAGE % dict(
-        title=esc(title), seo_title=esc(seo_title(e, t0, title_place or place, title_full)), desc=esc(desc), canonical=esc(canonical),
+        title=esc(title), seo_title=esc(heading), page_title=esc(_page_title(heading)), desc=esc(desc), canonical=esc(canonical),
         robots="index,follow,max-image-preview:large" if indexable else "noindex,follow",
-        updated=(('<span class="upd">Datos de la fuente del %s: hoy no ha respondido. </span>' % esc(fmt_day(stale_from)))
+        updated=(('<span class="upd">Datos de la fuente del %s. Consulta la agenda oficial para confirmar. </span>' % esc(fmt_day(stale_from)))
                  if stale_from else ('<span class="upd">Agenda actualizada el %s. </span>' % esc(updated)) if updated else ""),
         report=report_link(e, canonical),
         city_link=('<a href="../c/%s.html">Planes en %s</a> · ' % (esc(city[1]), esc(city[0]))) if city else "",
@@ -727,13 +730,43 @@ def report_link(e, canonical):
         REPORT_EMAIL, quote(subject[:150], safe=""), quote(body, safe=""))
 
 
-def _event_digest(e, t0, indexable):
+def _page_title(heading):
+    # La marca ya está en og:site_name. Se añade al título cuando cabe sin recortar el nombre o la fecha.
+    branded = heading + " | Planika"
+    return branded if len(branded) <= 70 else heading
+
+
+def _event_digest(e, t0, indexable, heading=None, show_range=False):
     """Huella de lo que muestra la ficha del propio plan (no de la lista de "Más planes", que rota a diario)."""
     keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
             "price", "free", "image", "url", "tickets_url", "category", "source", "audience", "language", "lat", "lon")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
                                        display_title(e), title_when(e, t0), meta_description(e, t0), _answer(e, t0)]
+    # Evitar cambiar el lastmod de fichas cuya cabecera no cambia con la nueva política de títulos.
+    if heading and (show_range or _page_title(heading) == heading):
+        core.append(_page_title(heading))
     return seo.digest(json.dumps(core, ensure_ascii=False, sort_keys=True))
+
+
+def _similar_pages(events, t0):
+    """Mantén todos los enlaces. Para fichas equivalentes, solo la más completa entra en el sitemap."""
+    copies, ranges = {}, {}
+    for e in events:
+        if is_permanent(e) or e.get("sessions") or not e.get("venue") or not e.get("city"):
+            continue
+        key = (e["source"], e["province_code"], e["city"], norm(e["venue"]), display_title(e), e["end"])
+        if e["start"] < t0 <= e["end"]:
+            ranges.setdefault(key, []).append(e)
+        if len(e.get("description") or "") >= 100 and not e.get("featured") and e["source"] != "Organizadores":
+            copies.setdefault(key + (e["start"], e["description"], e["category"]), []).append(e)
+    duplicates = set()
+    for items in copies.values():
+        if len(items) < 2 or any(len({e[k] for e in items if e.get(k)}) > 1 for k in ("time", "price", "address")):
+            continue
+        best = max(items, key=lambda e: (seo.quality_score(e), bool(e.get("time")), bool(e.get("price")), e["id"]))
+        duplicates.update(e["id"] for e in items if e is not best)
+    different_starts = {e["id"] for items in ranges.values() if len({r["start"] for r in items}) > 1 for e in items}
+    return duplicates, different_starts
 
 
 def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", stale=None):
@@ -749,8 +782,10 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
     from collections import Counter
     def where(e):
         return e.get("city") or e.get("province") or "España"
-    seen_titles = Counter(seo_title(e, t0, where(e)) for e in events)
-    seen_full = Counter(seo_title(e, t0, where(e), True) for e in events if seen_titles[seo_title(e, t0, where(e))] > 1)
+    duplicates, ranges = _similar_pages(events, t0)
+    headings = {e["id"]: seo_title(e, t0, where(e)) for e in events}
+    seen_titles = Counter(headings.values())
+    seen_full = Counter(seo_title(e, t0, where(e), True) for e in events if seen_titles[headings[e["id"]]] > 1)
     # Fichas de un encendido de luces, una cabalgata o Nochevieja: enlace a la página con todas las ciudades
     season_of = {}
     for k, its in temporada.active(events, t0).items():
@@ -792,18 +827,22 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
         fn = event_file(e)
         place = e.get("city") or e.get("province") or "España"
         title_place, title_full = None, False
-        if seen_titles[seo_title(e, t0, place)] > 1:
+        heading = headings[e["id"]]
+        show_range = e["id"] in ranges
+        if seen_titles[heading] > 1:
             title_full = True
             if seen_full[seo_title(e, t0, place, True)] > 1:
                 title_place = e.get("venue") or e.get("address") or None
-        indexable = seo.is_indexable(e)
+        if title_full or show_range:
+            heading = seo_title(e, e["start"] if show_range else t0, title_place or place, title_full)
+        indexable = seo.is_indexable(e) and e["id"] not in duplicates
         city = cities.get((e["province_code"], norm(e.get("city") or "")))
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(event_page(e, related, t0, prov_slugs.get(e["province_code"], ""), city=city,
-                                title_place=title_place, updated=updated, indexable=indexable, title_full=title_full,
-                                stale_from=(stale or {}).get(e.get("source"), ""),
+                                heading=heading, updated=updated, indexable=indexable,
+                                show_range=show_range, stale_from=e.get("reused_from") or (stale or {}).get(e.get("source"), ""),
                                 season=season_of.get(e["id"]), prov_cat=len(same) >= 5))
-        pages.append(("e/" + fn, indexable, _event_digest(e, t0, indexable)))
+        pages.append(("e/" + fn, indexable, _event_digest(e, t0, indexable, heading, show_range)))
     return pages
 
 

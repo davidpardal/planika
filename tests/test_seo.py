@@ -62,7 +62,7 @@ def build(tmp, events):
     has = {e["category"] for e in events}  # escape rooms y parques de bolas: sin página mientras nadie los publique
     links += "".join('<a href="t/%s.html">t</a>' % k for k, _, _ in classify.CATEGORIES if k not in classify.ORGANIZER_ONLY or k in has)
     with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write('<html><head><link rel="canonical" href="%s/"></head><body>%s</body></html>' % (SITE, links))
+        fh.write('<html><head><title>Planika</title><link rel="canonical" href="%s/"></head><body>%s</body></html>' % (SITE, links))
     for fn in ("styles.css", "icon.svg"):
         open(os.path.join(tmp, fn), "w").close()
     return pages
@@ -253,6 +253,34 @@ class TestEventPage(unittest.TestCase):
             titles = sorted(re.search("<title>(.*?)</title>", read(tmp, "e", f)).group(1) for f in os.listdir(os.path.join(tmp, "e")))
         self.assertEqual(len(set(titles)), 2, titles)
         self.assertIn("Centro cívico Norte", titles[0])
+
+
+    def test_title_preserves_name_and_date_when_brand_would_overflow(self):
+        heading = "Concierto de Navidad de la Banda Municipal en Bilbao · dom 20 dic"
+        self.assertEqual(static._page_title(heading), heading)
+        self.assertEqual(static._page_title("Teatro en Bilbao"), "Teatro en Bilbao | Planika")
+
+    def test_same_venue_and_closing_day_different_opening_days(self):
+        with _Day("2026-12-18"), tempfile.TemporaryDirectory() as tmp:
+            events = [dict(rich(i, venue="Galería", category="expos"), title="Belenes", start=start, end="2027-01-07")
+                      for i, start in enumerate(("2026-11-23", "2026-12-11"))]
+            pages = static.write_event_pages(tmp, events, {"48": "bizkaia"})
+            self.assertTrue(all(indexable for _, indexable, _ in pages))
+            heads = [read(tmp, f).split("</head>")[0] for f, _, _ in pages]
+            self.assertEqual(len({re.search("<title>(.*?)</title>", h)[1] for h in heads}), 2)
+            self.assertEqual(len({re.search('name="description" content="([^"]*)"', h)[1] for h in heads}), 2)
+
+    def test_equivalent_listings_keep_both_links_and_only_index_the_richer_one(self):
+        a = dict(rich(1), title="Gool", price="10 €")
+        b = dict(a, id="second", title="Gool (Bilbao)", time="", price="")
+        with tempfile.TemporaryDirectory() as tmp:
+            pages = static.write_event_pages(tmp, [b, a], {"48": "bizkaia"})
+            self.assertEqual([indexable for _, indexable, _ in pages], [False, True])
+            self.assertIn('content="noindex,follow"', read(tmp, pages[0][0]))
+            self.assertIn('content="index,follow', read(tmp, pages[1][0]))
+        for different in (dict(b, time="22:00"), dict(b, price="12 €"), dict(b, venue="Otra sala"),
+                          dict(b, description="Otra obra"), dict(b, featured=True)):
+            self.assertEqual(static._similar_pages([a, different], util.iso(util.today()))[0], set())
 
 
 class TestArchitecture(unittest.TestCase):

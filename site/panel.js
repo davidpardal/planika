@@ -309,7 +309,7 @@
     var cf = ev.target.closest('[data-cf]');
     if (cf) { cfilter = cf.dataset.cf; render(); return; }
     var ck = ev.target.closest('[data-ck]');
-    if (ck) { ckind = ck.dataset.ck; render(); return; }
+    if (ck) { ckind = ck.dataset.ck; cfilter = 'todos'; render(); return; }
     if (ev.target.closest('[data-load-outreach]')) { outreach = null; loadOutreach(); }
   });
 
@@ -352,7 +352,7 @@
   // Lo que han rellenado en «Publica tu evento»: cuándo, qué, de qué tipo, cuándo es y dónde, y el principio de su texto
   function sent(c) {
     var all = c.submissions || [];
-    if (!all.length) return '—';
+    if (!all.length) return '<span class="pn-small">—</span>';
     return all.map(function (s) {
       var d = s.data || {}, lugar = d.kind === 'lugar';
       var when = lugar ? 'Local · todo el año' : 'Evento · ' + day(d.start) + (d.end && d.end !== d.start ? ' → ' + day(d.end) : '') + (d.time ? ' · ' + d.time : '');
@@ -362,6 +362,20 @@
         ' · <i>' + esc(SST[s.status] || s.status) + (s.status === 'approved' && s.featured ? ', destacado' : '') + '</i></span>' +
         (desc ? '<span class="pn-small">«' + esc(desc.length > 160 ? desc.slice(0, 157) + '…' : desc) + '»</span>' : '') + '</div>';
     }).join('');
+  }
+  function needsReply(c) {
+    return !!c.pending_reply && c.status !== 'baja' && c.status !== 'rebote' &&
+      c.status !== 'automatica' && !subs(c).length;
+  }
+  function gmailLink(c) {
+    var emails = (c.emails || []).filter(function (e) {
+      return typeof e === 'string' && /^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(e);
+    });
+    if (!emails.length) return '';
+    var query = emails.map(function (e) { return 'from:' + e + ' OR to:' + e; }).join(' OR ');
+    return '<span class="pn-small"><a target="_blank" rel="noopener noreferrer" href="' +
+      'https://mail.google.com/mail/u/?authuser=planikaapp.com%40gmail.com#search/' +
+      esc(encodeURIComponent(query)) + '">Ver en Gmail</a></span>';
   }
   function renderContactos() {
     if (!outreach) { setTimeout(loadOutreach, 0); return '<div class="pn-box pn-empty">Cargando contactos…</div>'; }
@@ -373,7 +387,7 @@
     var n = { todos: cs.length }, mails = 0, firsts = 0, pend = 0;
     cs.forEach(function (c) {
       var s = stage(c); n[s] = (n[s] || 0) + 1; mails += c.emails_sent | 0; if (c.channel === 'email') firsts++;
-      if (c.pending_reply && s !== 'publicado' && s !== 'rechazado') pend++;
+      if (needsReply(c)) pend++;
     });
     var kinds = [['todos', 'Todos'], ['local', 'Locales'], ['ayuntamiento', 'Ayuntamientos']].map(function (x) {
       var k = all.filter(function (c) { return x[0] === 'todos' || c.kind === x[0]; }).length;
@@ -386,17 +400,24 @@
     }).join('');
     var list = cs.filter(function (c) {
       var s = stage(c);
-      return cfilter === 'todos' || (cfilter === 'contestar' ? c.pending_reply && s !== 'publicado' && s !== 'rechazado' : s === cfilter);
+      return cfilter === 'todos' || (cfilter === 'contestar' ? needsReply(c) : s === cfilter);
     }).sort(function (a, b) {
-      var d = SN[stage(a)].i - SN[stage(b)].i;
-      return d || ((b.last_reply_at || b.first_at || '') > (a.last_reply_at || a.first_at || '') ? 1 : -1);
+      var pa = needsReply(a), pb = needsReply(b);
+      if (pa !== pb) return pa ? -1 : 1;
+      var ta = Date.parse(a.last_reply_at || a.first_at) || 0;
+      var tb = Date.parse(b.last_reply_at || b.first_at) || 0;
+      if (pa) return (ta || Number.MAX_SAFE_INTEGER) - (tb || Number.MAX_SAFE_INTEGER);
+      return SN[stage(a)].i - SN[stage(b)].i || tb - ta;
     });
     var legend = STAGES.filter(function (s) { return n[s[0]]; }).map(function (s) { return s[1] + ' ' + n[s[0]]; }).join(' · ');
     var th = ['Contacto', 'Estado', 'Aceptó info', 'Info enviada', 'Respondió después', 'Quiere publicar', 'Publicado', 'Última respuesta', 'Lo que ha enviado'];
-    return '<div class="pn-filter">' + kinds + '</div>' +
+    var synced = Date.parse(outreach.synced_at);
+    var outdated = !Number.isFinite(synced) || Date.now() - synced >= 48 * 3600000;
+    return (outdated ? '<p class="pn-msg err" role="status">Contactos sin sincronización reciente. Comprueba en Gmail si ya se contestó.</p>' : '') +
+      '<div class="pn-filter">' + kinds + '</div>' +
       '<div class="pn-kpis"><div class="pn-kpi"><b>' + cs.length + '</b><span>contactos</span><small>' + firsts + ' por correo · ' + (cs.length - firsts) + ' por formulario</small></div>' +
       '<div class="pn-kpi"><b>' + mails + '</b><span>correos mandados</span></div>' +
-      '<div class="pn-kpi"><b>' + ((n.publicado || 0) + (n.quiere || 0)) + '</b><span>quieren publicar o ya han publicado</span><small>' + (n.publicado || 0) + ' publicados</small></div>' +
+      '<div class="pn-kpi"><b>' + ((n.publicado || 0) + (n.quiere || 0)) + '</b><span>quieren publicar o ya han publicado</span><small>' + (n.publicado || 0) + (n.publicado === 1 ? ' publicado' : ' publicados') + '</small></div>' +
       '<div class="pn-kpi"><b>' + pend + '</b><span>por contestar</span></div></div>' +
       '<p class="pn-meta" id="pnLegend">Estados: ' + esc(legend) + '</p>' +
       '<div class="pn-filter">' + filt + '</div>' +
@@ -407,13 +428,13 @@
             esc(c.name) + (c.tipo ? ' <small>· ' + esc(c.tipo) + '</small>' : '') + (where ? '<span class="pn-small">📍 ' + where + '</span>' : '') +
               '<span class="pn-small">' + (c.emails || []).map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(' · ') + '</span>' +
               (c.note ? '<span class="pn-small">' + esc(c.note.length > 110 ? c.note.slice(0, 107) + '…' : c.note) + '</span>' : ''),
-            '<b class="pn-nw" style="color:' + SN[s].color + '">' + esc(SN[s].label) + '</b>' + (c.pending_reply && s !== 'publicado' && s !== 'rechazado' ? '<br><span class="pn-feat">Por contestar</span>' : '') +
+            '<b class="pn-nw" style="color:' + SN[s].color + '">' + esc(SN[s].label) + '</b>' + (needsReply(c) ? '<br><span class="pn-feat">Por contestar</span>' : '') +
               (c.status === 'rebote' ? '<span class="pn-small">↩️ Rebotado</span>' : ''),
             yn(c.accepted), yn(!!c.info_sent), c.replied_after ? 'Sí' : 'No consta', yn(c.wants || (subs(c).length ? 'si' : null)),
-            published(c), esc(dmy(c.last_reply_at)), sent(c)];
+            published(c), '<div>' + esc(dmy(c.last_reply_at)) + gmailLink(c) + '</div>', sent(c)];
           return '<tr>' + cells.map(function (x, i) { return '<td' + (i === 0 ? ' class="pn-c"' : i === 8 ? ' class="pn-c"' : '') + ' data-l="' + th[i] + '">' + x + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>' : '<div class="pn-box pn-empty">No hay contactos aquí.</div>') +
-      '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos, MuSe incluido, y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(outreach.synced_at)) +
+      '<p class="pn-meta">Fuente: el Gmail de Planika (lo que mandamos, MuSe incluido, y lo que contestan) y la hoja de contactos. Actualizado ' + esc(when(synced)) +
       '. «Publicado» y «Lo que ha enviado» salen en directo de los envíos de «Publica tu evento» (por su correo o su dominio). Los formularios web solo cuentan si han dejado rastro (acuse o respuesta).</p>';
   }
 

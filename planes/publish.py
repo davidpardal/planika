@@ -75,12 +75,17 @@ def update_health(path, source_meta):
         h = hist.setdefault(s["key"], [])
         h = [x for x in h if x["date"] != day][-29:]
         prev = [x["count"] for x in h[-7:]]
-        h.append({"date": day, "count": s["count"], "error": s.get("error", "")})
+        h.append({"date": day, "count": s["count"], "error": s.get("error", ""),
+                  "reused_count": s.get("reused_count", 0), "stale_from": s.get("stale_from", "")})
         hist[s["key"]] = h
         if s["key"] in ("ticketmaster", "lorca", "organizadores"):
             continue  # opcional, fuente parada conocida o que depende de los envíos
-        if s.get("stale_from"):
-            alerts.append("%s: hoy no ha respondido; se muestran los planes de la descarga del %s" % (s["name"], s["stale_from"]))
+        if s.get("error") or s.get("stale_from"):
+            status = "descarga parcial" if s.get("partial") else "sin datos nuevos"
+            detail = " · " + s["error"] if s.get("error") else ""
+            if s.get("stale_from"):
+                detail += " · %d planes recuperados (el más antiguo del %s)" % (s.get("reused_count", s["count"]), s["stale_from"])
+            alerts.append("%s: %s%s" % (s["name"], status, detail))
             continue
         if prev:
             ref = sorted(prev)[len(prev) // 2]
@@ -88,8 +93,6 @@ def update_health(path, source_meta):
                 alerts.append("%s: 0 eventos (antes %d)%s" % (s["name"], ref, " · " + s["error"] if s.get("error") else ""))
             elif ref >= 20 and s["count"] < ref * 0.4:
                 alerts.append("%s: %d eventos, un %d%% menos que los últimos días (%d)" % (s["name"], s["count"], round(100 - 100.0 * s["count"] / ref), ref))
-        elif s.get("error"):
-            alerts.append("%s: error %s" % (s["name"], s["error"]))
     health["updated_at"] = stamp()
     health["alerts"] = alerts
     with open(path, "w", encoding="utf-8") as fh:
@@ -533,8 +536,8 @@ def _hub_texts(name, n, mes):
     «actividades X» o «qué hacer en X hoy / este fin de semana»."""
     return ("Agenda de %s: actividades y qué hacer (%s)" % (name, mes),
             "Agenda de %s: qué hacer hoy y este fin de semana" % name,
-            "Agenda cultural y de ocio de %s al día: %s actividades y planes (conciertos, teatro, exposiciones, ferias, "
-            "con niños y gratis), con fecha, lugar y enlace oficial." % (name, fmt_n(n)))
+            "Agenda cultural de %s con %s planes. Consulta fechas y lugares de conciertos, "
+            "teatro, exposiciones y actividades familiares." % (name, fmt_n(n)))
 
 
 FIRST_PAGE = 60      # tarjetas en la primera página de cada hub
@@ -1693,11 +1696,12 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
 
     # ---- fichas: todas se publican; al sitemap solo van las indexables
     # Fuentes que hoy no han respondido: sus fichas dicen de qué día son los datos, no «actualizada hoy»
-    stale = {s["name"]: s["stale_from"] for s in (sources or []) if s.get("stale_from")}
+    stale = {s["name"]: s["stale_from"] for s in (sources or []) if s.get("stale_from") and "reused_count" not in s}
     event_pages = static.write_event_pages(site_dir, events, prov_slug, cities, upd, stale=stale)
     if fichas_path:  # las fichas de planes que ya no están: noindex y fuera del sitemap
         LAST_RUN["gone"] = static.write_gone_pages(site_dir, events, fichas_path, prov_slug, cities, t0, cancelled=cancelled,
                                                      archive_path=archive_path)
+    LAST_RUN["indexables"] = sum(1 for _, indexable, _ in event_pages if indexable)
     for path, indexable, h in event_pages:
         if indexable:
             entries.append((path, "fichas", h))
