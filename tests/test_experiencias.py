@@ -1,6 +1,9 @@
 """Catálogo de locales permanentes en la web pública."""
 import os
 import tempfile
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import unittest
 from pathlib import Path
 from planes import publish, util
@@ -14,7 +17,7 @@ class TestExperiencias(unittest.TestCase):
         (self.root / "t").mkdir()
         self.day = util.iso(util.today())
         self.page = self.root / "t/experiencias-todo-el-ano.html"
-        for name in ("styles.css", "experiencias.js"):
+        for name in ("styles.css", "experiencias.js", "sw.js", "consent.js", "agenda-actions.js"):
             (self.root / name).write_bytes((Path(__file__).resolve().parents[1] / "site" / name).read_bytes())
         def place(i, title, city, code, category, **kw):
             return util.event("Organizadores", str(i), title, self.day, city=city, province_code=code,
@@ -48,16 +51,15 @@ class TestExperiencias(unittest.TestCase):
             pg = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
             errors = []
             pg.on("pageerror", lambda exc: errors.append(str(exc)))
-            def serve(route):
-                from urllib.parse import urlsplit
-                url = urlsplit(route.request.url)
-                path = self.root / url.path.lstrip("/")
-                if url.hostname == "planika.test" and path in (self.page, self.root / "styles.css", self.root / "experiencias.js"):
-                    route.fulfill(path=str(path))
-                else:
-                    route.abort()
-            pg.route("**/*", serve)
-            pg.goto("https://planika.test/t/" + self.page.name)
+            handler = partial(SimpleHTTPRequestHandler, directory=str(self.root))
+            httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            self.addCleanup(httpd.server_close)
+            threading.Thread(target=httpd.serve_forever, daemon=True).start()
+            self.addCleanup(httpd.shutdown)
+            base = "http://127.0.0.1:%d" % httpd.server_port
+            pg.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
+            pg.add_init_script("localStorage.setItem('planika_analytics_consent', 'rejected')")
+            pg.goto(base + "/t/" + self.page.name)
             cards = pg.locator("#xpCards .card:visible")
             self.assertEqual(cards.count(), 2)
             self.assertTrue(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
