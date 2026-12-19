@@ -81,6 +81,7 @@
 "01|vitoria gasteiz|centro cultural montehermoso kulturunea": {"checked": "2026-12-17", "ok": false},
 "01|vitoria gasteiz|cines florida": {"checked": "2026-11-21", "lat": 42.843474, "lon": -2.671385, "nombre": "Florida", "ok": true, "osm": "way/656984527", "q": "Cines Florida", "tipo": "amenity=cinema"},
 "01|vitoria gasteiz|conservatorio de musica jesus guridi": {"checked": "2026-11-21", "lat": 42.85587, "lon": -2.681441, "nombre": "Conservatorio de Musica Jesus Guridi", "ok": true, "osm": "way/39959544", "q": "Conservatorio de Música Jesús Guridi", "tipo": "amenity=arts_centre"},
+"01|vitoria gasteiz|dazz gasteiz": {"checked": "2026-12-19", "lat": 42.85001, "lon": -2.671495, "nombre": "Dazz", "ok": true, "osm": "node/4092084306", "q": "Dazz Gasteiz", "tipo": "amenity=bar"},
 "01|vitoria gasteiz|ehu campus de araba": {"checked": "2026-11-21", "lat": 42.839345, "lon": -2.670273, "nombre": "EHU - Campus de Álava", "ok": true, "osm": "relation/8120352", "q": "EHU Campus de Araba", "tipo": "amenity=university"},
 "01|vitoria gasteiz|el cinecito": {"checked": "2026-11-21", "ok": false},
 "01|vitoria gasteiz|errekaleor auzoa": {"checked": "2026-11-21", "ok": false},
