@@ -115,6 +115,13 @@ def main():
                 pg.evaluate("window.scrollTo(0, document.getElementById('count').getBoundingClientRect().top + scrollY - 70)")
                 pg.wait_for_timeout(300)
                 pg.screenshot(path=os.path.join(shots, "destacados-movil.png"))
+            pg.click("#featAll")
+            check(pg.get_attribute("#featAll", "aria-expanded") == "true" and pg.is_hidden("#featNav")
+                  and pg.evaluate("getComputedStyle(document.getElementById('featTrack')).display === 'grid'")
+                  and titles(pg, "#featTrack .card h3") == row, "ver todos: cuadrícula sin cambiar de orden")
+            check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), "cuadrícula sin desbordamiento")
+            pg.click("#featAll")
+            check(pg.get_attribute("#featAll", "aria-expanded") == "false", "volver al carrusel")
             # Deslizar con el dedo (scroll horizontal) llega al último
             pg.evaluate("document.getElementById('featTrack').scrollTo({ left: 99999 })")
             pg.wait_for_timeout(300)
@@ -181,6 +188,35 @@ def main():
             # ---- Otro idioma: título traducido
             en = page(390, 844, True, "?lang=en")
             check("Featured" in en.inner_text("#featTitle"), "en inglés: «Featured» (%s)" % en.inner_text("#featTitle"))
+            check(en.inner_text("#featAll").lower() == "view all featured events", "botón traducido")
+            check(only.is_hidden("#featAll"), "sin botón con un solo destacado")
+            # El tráfico externo está bloqueado. Capturamos el lote antes de enviarlo.
+            ctx = b.new_context(locale="es-ES")
+            ctx.route("**/*", lambda r, *_: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+            ctx.add_init_script(seed_script({}, """
+                localStorage.setItem('planika_analytics_consent','accepted');
+                window.batches = [];
+                const send = window.fetch;
+                window.fetch = function(url, opts) {
+                    if (String(url).includes('record_planika_metrics')) {
+                        window.batches.push(...JSON.parse(opts.body).p_batch);
+                        return Promise.resolve(new Response(''));
+                    }
+                    return send.apply(window, arguments);
+                };
+            """))
+            metrics = ctx.new_page()
+            metrics.goto(base)
+            metrics.locator("#featTrack .card").first.scroll_into_view_if_needed()
+            metrics.wait_for_function("window.batches.some(x => x.kind === 'feat_visible')", timeout=10000)
+            metrics.evaluate("""() => {
+                const a = document.querySelector('#featTrack h3 a');
+                a.addEventListener('click', e => e.preventDefault());
+                a.click(); a.click();
+            }""")
+            kinds = metrics.evaluate("window.batches.map(x => x.kind)")
+            check(kinds.count("feat_open") == 1 and "visible" in kinds and "detail" not in kinds,
+                  "clic único del carrusel, sin simular una visita a la ficha")
             b.close()
     finally:
         httpd.shutdown()
