@@ -462,10 +462,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 3240,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 3096,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi",
+    "reused_count": 3096,
+    "stale_from": "2026-12-19"
    }
   ],
   "catalunya": [
@@ -618,7 +618,7 @@
    },
    {
     "date": "2026-12-19",
-    "count": 1162,
+    "count": 1163,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -1903,7 +1903,7 @@
    },
    {
     "date": "2026-12-19",
-    "count": 14,
+    "count": 15,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -2996,8 +2996,8 @@
    {
     "date": "2026-12-19",
     "count": 201,
-    "error": "Ayuntamiento de Siero, página 1 (ConnectTimeout)",
-    "reused_count": 11,
+    "error": "Ayuntamiento de Teruel, página 1 (HTTPError); Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout)",
+    "reused_count": 42,
     "stale_from": "2026-12-18"
    }
   ],
@@ -3755,10 +3755,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 53,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 18,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page=",
+    "reused_count": 18,
+    "stale_from": "2026-12-19"
    }
   ],
   "burdeos": [
@@ -4296,7 +4296,7 @@
    },
    {
     "date": "2026-12-19",
-    "count": 257,
+    "count": 255,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4349,8 +4349,10 @@
    }
   ]
  },
- "updated_at": "2026-12-19T15:40",
+ "updated_at": "2026-12-19T17:16",
  "alerts": [
-  "Agendas municipales: descarga parcial · Ayuntamiento de Siero, página 1 (ConnectTimeout) · 11 planes recuperados (el más antiguo del 2026-12-18)"
+  "Salas Jimmy Jazz y Kubik: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page= · 18 planes recuperados (el más antiguo del 2026-12-19)",
+  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError); Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout) · 42 planes recuperados (el más antiguo del 2026-12-18)",
+  "Open Data Euskadi: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi · 3096 planes recuperados (el más antiguo del 2026-12-19)"
  ]
 }
