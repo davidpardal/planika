@@ -786,6 +786,23 @@ def _cards(items, up, t0=None):
     return "<div class=\"list\">%s</div>" % "".join(_card(e, up, t0) for e in items[:FIRST_PAGE])
 
 
+def _carnival_links(items, t0):
+    """Acceso directo a programas de carnaval vigentes o que empiezan en diez semanas."""
+    until = iso(datetime.fromisoformat(t0) + timedelta(days=70))
+    selected = {}
+    for e in items:
+        if e.get("category") != "fiestas" or not (t0 <= e["end"] and e["start"] <= until):
+            continue
+        if not re.search(r"\b(?:carnaval(?:es)?|carnestoltes|inauteriak)\b", norm(e["title"])):
+            continue
+        if not is_permanent(e) and seo.is_indexable(e):
+            selected[e["id"]] = e
+    if not selected:
+        return ""
+    ordered = sorted(selected.values(), key=lambda e: (e["start"], display_title(e), e["id"]))
+    return '<section><h2>Carnavales próximos</h2>%s</section>' % _compact(ordered[:4], "../", t0)
+
+
 def _vitoria_upcoming(items, t0):
     """Enlaza funciones próximas que quedan fuera del primer listado."""
     cutoff = iso(datetime.fromisoformat(t0) + timedelta(days=28))
@@ -1407,7 +1424,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         page = _render(site_dir, fn, "../", seo_title="%s en %s: agenda y próximas fechas" % (intent, name), h1="%s en %s" % (intent, name),
                        desc="%s en %s (%s): %s planes próximos con fechas, lugar, entradas y calendario." % (intent, name, ccaa, fmt_n(len(sub))),
                        items=sub, crumbs=[("Inicio", ""), (name, "p/%s.html" % base), ("%s en %s" % (intent, name), fn)],
-                       params="prov=%s&cat=%s" % (code, key), t0=t0, updated=upd, intro=_intro(sub, "de %s en %s" % (intent.lower(), name), t0),
+                       params="prov=%s&cat=%s" % (code, key), t0=t0, updated=upd, intro=_intro(sub, "de %s en %s" % (intent.lower(), name), t0)
+                       + (_carnival_links(sub, t0) if key == "fiestas" else ""),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?prov=%s&amp;cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), code, key)) if len(sub) > FIRST_PAGE else "",
                        links=_p(sib) + _p(city_links("../", code, key)), drain=True)
@@ -1427,6 +1445,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                   (("fin-de-semana", "Planes este fin de semana"), ("gratis", "Planes gratis")) if (code, suf) in extras]
         seo_t, h1, desc = _hub_texts(cname, len(items), mes)
         quick = _quick(cfile, lambda suf: (code, ncity, suf) in city_subs)
+        quick += _carnival_links(items, t0)
         if cfile == "vitoria-gasteiz":
             seo_t = "Qué hacer en Vitoria-Gasteiz: eventos y agenda (%s)" % mes
             quick += _vitoria_upcoming(items, t0)
