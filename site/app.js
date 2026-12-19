@@ -764,25 +764,22 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
-  // Mezcla una vez por carga. Al cambiar los filtros queda la misma mezcla entre los planes que encajan.
+  // Un sorteo ponderado por visita. El mismo valor se reutiliza al filtrar o volver del mapa.
   var featuredOrder = EVENTS.filter(function (e) { return e.ft; });
-  for (var i = featuredOrder.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var chosen = featuredOrder[j];
-    featuredOrder[j] = featuredOrder[i];
-    featuredOrder[i] = chosen;
-  }
+  var draws = new Map(featuredOrder.map(function (e) {
+    return [e.id, -Math.log(1 - Math.random())];
+  }));
   var featuredIds = '', boost = new Set(DATA.rotation || []);
   // La mezcla se conserva durante la visita. Cada plan mantiene opciones de salir primero.
   function orderFeatured(events) {
-    return events.map(function (e, i) {
+    return events.map(function (e) {
       var date = nextSession(e);
       var days = date ? (fromIso(date) - fromIso(TODAY)) / 864e5 : Infinity;
       var distance = dist(e);
       var weight = boost.has(e.id) ? 2 : 1;
       if (!isPermanent(e) && days <= 7 && (days >= 0 || e.end >= TODAY)) weight *= 1.4;
       if (distance != null && distance <= 30) weight *= 1.5;
-      return { event:e, score: -Math.log(1 - (i + 0.5) / events.length) / weight };
+      return { event:e, score: draws.get(e.id) / weight };
     }).sort(function (a,b) { return a.score - b.score; }).map(function (x) { return x.event; });
   }
   var showAll = document.createElement('button');
