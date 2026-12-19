@@ -237,6 +237,10 @@ h1, h2 { letter-spacing: -.02em; }
 .featrow-nav button:disabled { opacity: .35; cursor: default; box-shadow: none; }
 .featrow-track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   padding: 4px 8px 16px 4px; margin: 0 -4px; scroll-padding-left: 4px; scrollbar-width: thin; }
+.featrow-track.expanded { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); overflow: visible; scroll-snap-type: none; }
+.featrow-track.expanded > .card { width: auto; }
+#featAll { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+#featAll[hidden] { display: none; }
 .featrow-track:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 .featrow-track > .card { flex: 0 0 min(300px, 80vw); min-width: 0; scroll-snap-align: start; }
 .featrow-track > .card .desc, .featrow-track > .card .sessions, .featrow-track > .card .src { display: none; }
