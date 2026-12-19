@@ -68,6 +68,35 @@ def build(tmp, events):
     return pages
 
 
+class TestCarnivalLinks(unittest.TestCase):
+    def test_calendar_window(self):
+        plan = dict(rich(1, city="Getxo", category="fiestas"), title="Programa Carnavales de Algorta 2027",
+                    start="2027-02-12", end="2027-02-14")
+        links = publish._carnival_links
+        self.assertEqual(links([plan], "2026-11-01"), "")
+        self.assertEqual(links([plan], "2027-02-15"), "")
+        self.assertTrue(links([plan], "2027-02-14"))
+        block = links([plan, plan], "2026-12-19")
+        self.assertEqual(block.count('../e/' + static.event_file(plan)), 1)
+        self.assertIn("Algorta", block)
+        self.assertIn("feb", block)
+
+    def test_city_and_province_link_to_same_detail(self):
+        events = [rich(i, city="Getxo", category="fiestas" if i < 8 else "musica") for i in range(55)]
+        events[0]["title"] = "Carnavales de Algorta"
+        with tempfile.TemporaryDirectory() as tmp:
+            build(tmp, events)
+            for path in ("c/getxo.html", "p/bizkaia-fiestas.html"):
+                section = read(tmp, path).split("<h2>Carnavales próximos</h2>")[1].split("</section>")[0]
+                self.assertIn('../e/' + static.event_file(events[0]), section)
+            self.assertNotIn("Carnavales próximos", read(tmp, "p/bizkaia-musica.html"))
+
+    def test_excludes_unrelated_and_thin(self):
+        plan = dict(thin(2, category="fiestas"), title="Carnavales de Algorta", start="2027-02-12", end="2027-02-14")
+        other = dict(rich(3, category="fiestas"), start=plan["start"], end=plan["end"], title="Feria local")
+        self.assertEqual(publish._carnival_links([plan, other], "2026-12-19"), "")
+
+
 class TestQualityGate(unittest.TestCase):
     def test_score(self):
         self.assertGreaterEqual(seo.quality_score(rich(1)), seo.MIN_SCORE)
