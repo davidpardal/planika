@@ -789,6 +789,7 @@
     track.scrollLeft = position;
     $('featN').textContent = ft.length === 1 ? tr('1 plan') : tr('{n} planes', { n: num(ft.length) });
     featNav();
+    return new Set(ft.map(function (e) { return e.id; }));
   }
   function featNav() {
     var t = $('featTrack'), max = t.scrollWidth - t.clientWidth;
@@ -814,8 +815,11 @@
     var list = sorted(filtered());
     var el = $('list');
     setCount(list.length, list.length !== current().length ? tr('de {n}', { n: num(current().length) }) : '', '');
-    renderFeatured(list);
+    // En búsquedas y favoritos, todos los resultados van en la lista.
+    var inCarousel = renderFeatured(state.q.trim() || state.favs ? [] : list);
     if (!list.length) { el.innerHTML = '<div class="empty">' + tr('No hay planes con esos filtros. Prueba a ampliar las fechas o quitar algún filtro.') + '</div>'; $('more').hidden = true; return; }
+    // El contador incluye el carrusel, pero la paginación solo cuenta las demás tarjetas.
+    if (inCarousel) list = list.filter(function (e) { return !inCarousel.has(e.id); });
     var page = list.slice(0, state.shown);
     need(page);
     el.innerHTML = page.map(function (e, i) { return card(e, { i: i }); }).join('');
