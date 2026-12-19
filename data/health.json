@@ -462,10 +462,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 3068,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi",
-    "reused_count": 3068,
-    "stale_from": "2026-12-18"
+    "count": 3240,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "catalunya": [
@@ -1086,10 +1086,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 155,
+    "count": 42,
     "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "reused_count": 42,
+    "stale_from": "2026-12-19"
    }
   ],
   "andalucia": [
@@ -1555,9 +1555,9 @@
    {
     "date": "2026-12-19",
     "count": 35,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "error": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.cartagena.es/api/turismo_agenda/csv.asp",
+    "reused_count": 35,
+    "stale_from": "2026-12-19"
    }
   ],
   "lorca": [
@@ -2683,10 +2683,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 863,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 775,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.zaragoza.es', port=443): Max retries exceeded with url: /sede/servicio/actividades/evento/",
+    "reused_count": 775,
+    "stale_from": "2026-12-19"
    }
   ],
   "murcia": [
@@ -2995,9 +2995,9 @@
    },
    {
     "date": "2026-12-19",
-    "count": 200,
-    "error": "Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout)",
-    "reused_count": 24,
+    "count": 201,
+    "error": "Ayuntamiento de Teruel, página 1 (HTTPError); Ayuntamiento de Siero, página 1 (ConnectTimeout)",
+    "reused_count": 28,
     "stale_from": "2026-12-18"
    }
   ],
@@ -3755,10 +3755,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 52,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 25,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page=",
+    "reused_count": 25,
+    "stale_from": "2026-12-19"
    }
   ],
   "burdeos": [
@@ -4349,9 +4349,12 @@
    }
   ]
  },
- "updated_at": "2026-12-19T09:37",
+ "updated_at": "2026-12-19T10:03",
  "alerts": [
-  "Agendas municipales: descarga parcial · Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout) · 24 planes recuperados (el más antiguo del 2026-12-18)",
-  "Open Data Euskadi: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi · 3068 planes recuperados (el más antiguo del 2026-12-18)"
+  "Ayuntamiento de Málaga: sin datos nuevos · 42 planes recuperados (el más antiguo del 2026-12-19)",
+  "Salas Jimmy Jazz y Kubik: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page= · 25 planes recuperados (el más antiguo del 2026-12-19)",
+  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError); Ayuntamiento de Siero, página 1 (ConnectTimeout) · 28 planes recuperados (el más antiguo del 2026-12-18)",
+  "Ayuntamiento de Zaragoza: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='www.zaragoza.es', port=443): Max retries exceeded with url: /sede/servicio/actividades/evento/ · 775 planes recuperados (el más antiguo del 2026-12-19)",
+  "Ayuntamiento de Cartagena: sin datos nuevos · HTTPError: 500 Server Error: Internal Server Error for url: https://www.cartagena.es/api/turismo_agenda/csv.asp · 35 planes recuperados (el más antiguo del 2026-12-19)"
  ]
 }
