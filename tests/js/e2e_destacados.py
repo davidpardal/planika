@@ -1,5 +1,5 @@
 """Fila «⭐ Destacados» de la portada en Chromium: salen TODOS los destacados que encajan con los filtros (no solo 3),
-en orden aleatorio por carga y deslizando de lado. La lista muestra los destacados primero.
+en orden aleatorio por carga y deslizando de lado. La lista general no repite los destacados.
 Sin destacados o en calendario y mapa, la fila no aparece.
 
 Uso: pip install playwright && python3 tests/js/e2e_destacados.py [carpeta para capturas]
@@ -89,7 +89,7 @@ def main():
                 pg = ctx.new_page()
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 pg.goto(base + url)
-                pg.wait_for_selector("#list .card[data-id]", timeout=10000)
+                pg.wait_for_selector("#list .card[data-id], #featTrack .card[data-id]", timeout=10000)
                 pg.wait_for_timeout(300)
                 return pg
 
@@ -104,9 +104,9 @@ def main():
             check(pg.inner_text("#featN") == "9 planes", "contador de la fila: 9 planes")
             check(all("DESTACADO" in t.upper() for t in titles(pg, "#featTrack .card .badge.featured")) and
                   pg.locator("#featTrack .card .badge.featured").count() == 9, "cada tarjeta lleva la etiqueta ⭐ Destacado")
-            first = titles(pg, "#list .card h3")[:len(feat)]
-            check(first == feat, "los destacados abren la lista y se ordenan por fecha")
-            check(pg.locator("#list .card .badge.featured").count() == len(feat), "la lista etiqueta todos los destacados")
+            listed = titles(pg, "#list .card h3")
+            check(listed and set(row).isdisjoint(listed), "la lista muestra planes sin repetir los del carrusel")
+            check(pg.locator("#list .card .badge.featured").count() == 0, "sin destacados duplicados en la lista")
             over = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
             check(over <= 0, "móvil: la página no se sale de la pantalla (%d px)" % over)
             track = pg.evaluate("(() => { const t = document.getElementById('featTrack'); return [t.scrollWidth, t.clientWidth]; })()")
@@ -142,6 +142,14 @@ def main():
             check(len(row2) == 4 and all(t in feat for t in row2), "con la provincia de Salamanca: sus 4 destacados (%d)" % len(row2))
             pg3 = page(390, 844, True, "?prov=01")
             check(pg3.is_hidden("#featured"), "sin destacados en el filtro: no hay fila")
+
+            only = page(390, 844, True, "?prov=49")
+            check(titles(only, "#featTrack .card h3") == ["Torneo Kill Team"] and
+                  only.locator("#list .card, #list .empty").count() == 0 and only.is_hidden("#more"),
+                  "solo destacados: sin tarjetas duplicadas ni aviso de lista vacía")
+            searched = page(390, 844, True, "?q=Torneo")
+            check(searched.is_hidden("#featured") and titles(searched, "#list .card h3") == ["Torneo Kill Team"]
+                  and searched.locator("#list .badge.featured").count() == 1, "búsqueda: destacado una vez y con etiqueta")
 
             # ---- Ordenador: botones para pasar
             d = page(1280, 900, False, random_value=0.9)
