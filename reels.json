@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-coffee-growth-un-cafe-9-personalidades-y-mucho-p-7c0f02.mp4",
+   "poster": "destacado-coffee-growth-un-cafe-9-personalidades-y-mucho-p-7c0f02.jpg",
+   "kind": "destacado",
+   "made": "2026-12-19",
+   "until": "2027-01-08",
+   "title": "Destacado: ☕ Coffee & Growth: un café, 9 personalidades y mucho por descubrir (Barcelona)",
+   "caption": "⭐ Plan destacado en Barcelona: ☕ Coffee & Growth: un café, 9 personalidades y mucho por descubrir\n\n🗓️ Viernes 8 de enero de 2027 · 19:00\n📍 Bistrot by Lady Babka (Turó Park) · Barcelona\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Talleres",
+   "sub": "d4af8cdc7c0f02",
+   "tag": ""
+  },
+  {
    "file": "destacado-campamento-creativo-de-navidad-para-ninos-228edb.mp4",
    "poster": "destacado-campamento-creativo-de-navidad-para-ninos-228edb.jpg",
    "kind": "destacado",
