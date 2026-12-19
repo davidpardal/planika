@@ -333,6 +333,11 @@ def write_data(out_dir, payload, qualities=None):
     version = payload["updated_at"]
     core = {k: payload[k] for k in ("updated_at", "from", "to", "days", "provinces", "sources")}
     # Siempre la lista del código: los índices de cada plan (CAT_KEYS) salen de ella, aunque events.json sea de antes
+    # Reutilizar la selección en cada visita hasta la próxima publicación.
+    featured = [e["id"] for e in events if e.get("featured")]
+    if featured and os.environ.get("PLANIKA_ORGANIZADORES_SUPABASE") == "1":
+        from .src_organizadores import rotation
+        core["rotation"] = rotation(featured)
     core["categories"] = [{"key": k, "name": n, "icon": i} for k, n, i in CATEGORIES]
     core.update({"v": version, "chunk": CHUNK, "srcNames": src_names, "events": rows})
     os.makedirs(out_dir, exist_ok=True)
