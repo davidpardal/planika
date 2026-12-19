@@ -2163,6 +2163,9 @@
 "Parques infantís e de bólas en {x}",
 "Indoor play and soft play in {x}"
 ],
+"Experiencias": ["Esperientziak", "Experiències", "Experiencias", "Experiences"],
+"Explora locales y actividades sin fecha fija": ["Ezagutu data finkorik gabeko lekuak eta jarduerak", "Explora locals i activitats sense data fixa", "Explora locais e actividades sen data fixa", "Explore venues and activities without a fixed date"],
+"Reservar": ["Erreserbatu", "Reserva", "Reservar", "Book"],
 "Todo el año": [
 "Urte osoan",
 "Tot l'any",

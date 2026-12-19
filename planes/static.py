@@ -641,7 +641,8 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     tickets, url = safe_url(e.get("tickets_url")), safe_url(e.get("url"))
     actions = []
     if tickets:
-        actions.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 Comprar entradas</a>' % esc(tickets))
+        label = "Reservar" if is_permanent(e) and e.get("source") == "Organizadores" else "Comprar entradas"
+        actions.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 %s</a>' % (esc(tickets), label))
     destination = where if e.get("venue") or e.get("address") else ""
     if e.get("lat") is not None and e.get("lon") is not None:
         destination = "%s,%s" % (e["lat"], e["lon"])

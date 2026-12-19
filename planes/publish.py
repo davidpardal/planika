@@ -175,7 +175,7 @@ _PAGE = """<!doctype html>
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("%(home)s") + """
 <h1 class="tagline">%(h1)s</h1><p class="lead">%(lead)s</p>
-<p class="meta"><a class="btn primary" href="%(home)s?%(params)s">Abrir en la app con filtros y calendario</a>%(rss_btn)s%(updated)s</p></div></header>
+<p class="meta">%(cta)s%(rss_btn)s%(updated)s</p></div></header>
 <main class="wrap">%(crumbs)s
 %(intro)s
 <h2 style="margin:22px 0 10px">%(list_title)s</h2>
@@ -721,7 +721,8 @@ def _card_actions(e, link, when, up, t0):
     official = static.safe_url(e.get("url"))
     buttons = []
     if tickets:
-        buttons.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 Entradas</a>' % esc(tickets))
+        label = "Reservar" if is_permanent(e) and e.get("source") == "Organizadores" else "Entradas"
+        buttons.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 %s</a>' % (esc(tickets), label))
     if official and official != tickets:
         buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info</a>' % esc(official))
     buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Calendario</a>' % esc(static._gcal(e, t0)))
@@ -745,6 +746,8 @@ def _card(e, up="../", t0=None, *, show_actions=True):
     badges = ("<span class=\"badge featured\">⭐ Destacado</span>" if e.get("featured") else "") + (
         "<span class=\"badge free\">Gratis</span>" if e.get("free") else "") + (
         "<span class=\"badge\">Permanente</span>" if is_permanent(e) and e.get("category") not in ORGANIZER_ONLY else "")
+    if is_permanent(e) and e.get("source") == "Organizadores" and not e.get("free"):
+        badges += '<span class="badge">%s</span>' % html.escape(e.get("price") or "Precio no indicado")
     desc = static.clip(e.get("description") or "", 220)
     lg = rank.text_lang(e)  # de fuera de España y sin traducir: con su idioma, no como texto en español
     orig = ("<div class=\"where orig\">Título original: <span lang=\"%s\">%s</span></div>" % (lg.get("code", "und"), html.escape(e["title"]))
@@ -1017,12 +1020,13 @@ def _p(links):
 
 def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t0, updated,
             intro="", cards=None, list_title=None, more="", links="", rss="", robots="index,follow,max-image-preview:large",
-            tail="", write=True, faq=None, drain=False):
+            tail="", write=True, faq=None, drain=False, cta=None):
     if drain:  # enlaces a fichas próximas que no caben en las tarjetas (ver _soon_links)
         more = more + _soon_links(items, t0, up)
     if rss and not os.path.exists(os.path.normpath(os.path.join(site_dir, os.path.dirname(path), rss))):
         rss = ""  # sin planes en los próximos 30 días no hay feed: no se enlaza
     page = _PAGE % dict(
+        cta=cta or '<a class="btn primary" href="%s?%s">Abrir en la app con filtros y calendario</a>' % (up or "./", html.escape(params)),
         seo_title=html.escape(seo_title), h1=html.escape(h1), desc=html.escape(desc), lead=html.escape(desc),
         robots=robots, canonical="%s/%s" % (SITE_URL, path), site=SITE_URL, up=up, home=up or "./",
         rss_link=('<link rel="alternate" type="application/rss+xml" title="RSS %s" href="%s">\n' % (html.escape(h1), rss)) if rss else "",
@@ -1237,6 +1241,52 @@ def season_links(events, t0, up=""):
     """Enlaces a las páginas de temporada que hoy se publican (portada, hubs y menú)."""
     on = temporada.active(events, t0)
     return ['<a href="%s%s">%s</a>' % (up, temporada.PAGES[k][0], temporada.PAGES[k][1]) for k in temporada.ORDER if k in on]
+
+
+def _experiences(site_dir, events, t0, updated):
+    """Solo lugares publicados por organizadores. No se presupone disponibilidad."""
+    from .src_organizadores import NAME
+    fn = "t/experiencias-todo-el-ano.html"
+    places = {e["id"]: e for e in events if e.get("source") == NAME and is_permanent(e)}
+    items = sorted(places.values(), key=lambda e: (not e.get("featured"), norm(display_title(e))))
+    esc = html.escape
+
+    def options(field, names):
+        keys = {e.get(field) for e in items if e.get(field)}
+        return "".join('<option value="%s">%s</option>' % (esc(k), esc(names.get(k, k)))
+                       for k in sorted(keys, key=lambda k: norm(names.get(k, k))))
+
+    tools = """<p>Consulta horarios, precios y plazas con cada local antes de ir.</p>
+<form class="xp-tools" id="xpTools" role="search" hidden>
+<label>Nombre o ciudad<input name="q" type="search" placeholder="Busca un local o una ciudad"></label>
+<label>Provincia<select name="prov"><option value="">Todas las provincias</option>%s</select></label>
+<label>Tipo de experiencia<select name="tipo"><option value="">Todos los tipos</option>%s</select></label>
+<label>Reserva<select name="reserva"><option value="">Todas las opciones</option>
+<option value="1">Con enlace de reserva</option></select></label>
+<button type="reset" class="btn">Limpiar filtros</button></form>""" % (options("province", {}), options("category", CAT_NAME))
+    cards = []
+    for i, e in enumerate(items):
+        color = ("yellow", "lilac", "teal", "pink")[i % 4]
+        attrs = ('data-prov="%s" data-tipo="%s" data-reserva="%s" data-search="%s" style="--xp-color:var(--%s)"' %
+                 (esc(e.get("province") or ""), esc(e["category"]), "1" if static.safe_url(e.get("tickets_url")) else "0",
+                  esc(" ".join(filter(None, [display_title(e), e.get("city"), e.get("venue"), e.get("province")]))), color))
+        image = static.safe_url(e.get("image"))
+        photo = ('<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="%s">' % esc(image)
+                 if image.startswith("https://") else "")
+        card = _card(e, "../", t0).replace('<article class="card">', '<article class="card" %s>%s' % (attrs, photo), 1)
+        cards.append(card)
+    count = "1 experiencia" if len(items) == 1 else "%d experiencias" % len(items)
+    return _render(site_dir, fn, "../", seo_title="Experiencias y locales de ocio por provincia",
+                   h1="Experiencias", desc="Encuentra actividades sin fecha fija y locales de ocio por ciudad o provincia. Consulta los precios y reserva directamente con el organizador.",
+                   items=items, crumbs=[("Inicio", ""), ("Experiencias", fn)], params="", t0=t0, updated=updated,
+                   intro=tools if items else "<p>Ahora mismo no hay locales publicados.</p>",
+                   list_title='<span id="xpCount" aria-live="polite">%s</span>' % count,
+                   cards='<div class="list" id="xpCards">%s</div>' % "".join(cards),
+                   more='<p id="xpEmpty" hidden>No hay coincidencias. Prueba otra provincia o limpia los filtros.</p>',
+                   links='<p><a href="../">Explorar toda la agenda</a></p>',
+                   cta='<a class="btn primary" href="../promociona-tu-evento.html?tipo=lugar#publicar">Publicar mi local</a>',
+                   robots="index,follow,max-image-preview:large" if items else "noindex,follow",
+                   tail='<script defer src="../experiencias.js"></script>' if items else "")
 
 
 def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, fichas_path=None, cancelled=None,
@@ -1720,6 +1770,10 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                     robots="noindex,follow", intro="", list_title="Planes publicados",
                     cards=None if (its and temporada.in_season(key, t0)) else _p(nat("") + others),
                     links=_p(type_links("")))
+
+    experiences = _experiences(site_dir, events, t0, upd)
+    if 'content="noindex,follow"' not in experiences:
+        done("t/experiencias-todo-el-ano.html", experiences)
 
     # ---- páginas fijas
     promo = _promo_page(events, t0)
