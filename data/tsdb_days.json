@@ -1,8 +1,4 @@
 {
-"4408|2026-12-18": {
-"events": [],
-"fetched": "2026-12-13"
-},
 "4408|2026-12-19": {
 "events": [
 {
@@ -502,62 +498,9 @@
 "events": [],
 "fetched": "2026-12-16"
 },
-"4534|2026-12-18": {
-"events": [
-{
-"dateEvent": "2026-12-18",
-"dateEventLocal": "2026-12-19",
-"idAPIfootball": "198653",
-"idAwayTeam": "143649",
-"idEvent": "2622917",
-"idHomeTeam": "136753",
-"idLeague": "4534",
-"idVenue": "0",
-"intAwayScore": null,
-"intAwayScoreExtra": null,
-"intHomeScore": null,
-"intHomeScoreExtra": null,
-"intRound": "14",
-"intScore": null,
-"intScoreVotes": null,
-"intSpectators": null,
-"strAwayTeam": "BM Torrelavega",
-"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/r36n2d1699435823.png",
-"strBanner": null,
-"strCity": "",
-"strCountry": "Spain",
-"strDescriptionEN": "",
-"strEvent": "BM Granollers vs BM Torrelavega",
-"strEventAlternate": "BM Torrelavega @ BM Granollers",
-"strFanart": null,
-"strFilename": "Spanish Liga ASOBAL 2026-12-18 BM Granollers vs BM Torrelavega",
-"strGroup": "",
-"strHomeTeam": "BM Granollers",
-"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/n21zpb1699435885.png",
-"strLeague": "Spanish Liga ASOBAL",
-"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/gktgiq1568314160.png",
-"strLocked": "unlocked",
-"strMap": null,
-"strOfficial": "",
-"strPoster": null,
-"strPostponed": "no",
-"strResult": " BM Granollers First Half:<br>  <br>Second Half<br> ",
-"strSeason": "2026-2027",
-"strSport": "Handball",
-"strSquare": null,
-"strStatus": "NS",
-"strThumb": null,
-"strThumbAlternate": null,
-"strTime": "18:00:00",
-"strTimeLocal": "18:00:00",
-"strTimestamp": "2026-12-18T18:00:00",
-"strTweet1": "",
-"strVenue": "",
-"strVideo": "",
-"strWeather": ""
-}
-],
-"fetched": "2026-12-13"
+"4408|2027-01-01": {
+"events": [],
+"fetched": "2026-12-19"
 },
 "4534|2026-12-19": {
 "events": [
@@ -744,9 +687,9 @@
 "events": [],
 "fetched": "2026-12-16"
 },
-"5486|2026-12-18": {
+"4534|2027-01-01": {
 "events": [],
-"fetched": "2026-12-13"
+"fetched": "2026-12-19"
 },
 "5486|2026-12-19": {
 "events": [
@@ -985,5 +928,9 @@
 "5486|2026-12-28": {
 "events": [],
 "fetched": "2026-12-16"
+},
+"5486|2027-01-01": {
+"events": [],
+"fetched": "2026-12-19"
 }
 }
