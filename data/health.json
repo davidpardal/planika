@@ -462,10 +462,10 @@
    },
    {
     "date": "2026-12-19",
-    "count": 3095,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi",
-    "reused_count": 3095,
-    "stale_from": "2026-12-19"
+    "count": 3242,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "catalunya": [
@@ -2996,8 +2996,8 @@
    {
     "date": "2026-12-19",
     "count": 201,
-    "error": "Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout)",
-    "reused_count": 25,
+    "error": "Ayuntamiento de Siero, página 1 (ConnectTimeout)",
+    "reused_count": 11,
     "stale_from": "2026-12-18"
    }
   ],
@@ -4250,7 +4250,7 @@
    },
    {
     "date": "2026-12-19",
-    "count": 122,
+    "count": 134,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4349,9 +4349,8 @@
    }
   ]
  },
- "updated_at": "2026-12-19T18:54",
+ "updated_at": "2026-12-19T20:28",
  "alerts": [
-  "Agendas municipales: descarga parcial · Ayuntamiento de Siero, página 1 (ConnectTimeout); Ayuntamiento de Puertollano, página 1 (ConnectTimeout) · 25 planes recuperados (el más antiguo del 2026-12-18)",
-  "Open Data Euskadi: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='api.euskadi.eus', port=443): Max retries exceeded with url: /culture/events/v1.0/events/upcomi · 3095 planes recuperados (el más antiguo del 2026-12-19)"
+  "Agendas municipales: descarga parcial · Ayuntamiento de Siero, página 1 (ConnectTimeout) · 11 planes recuperados (el más antiguo del 2026-12-18)"
  ]
 }
