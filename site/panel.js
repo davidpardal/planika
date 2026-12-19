@@ -182,6 +182,7 @@
     $('pnTabs').querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
     var pend = data.submissions.filter(function (s) { return s.status === 'pending'; }).length;
     $('pnPend').hidden = !pend; $('pnPend').textContent = pend;
+    if (tab === 'reports') return organizerReports();
     if (tab === 'metrics') return loadMetrics();
     document.body.classList.toggle('pn-wide', tab === 'contactos');
     var html = tab === 'envios' ? renderEnvios() : tab === 'contactos' ? renderContactos() : tab === 'orgs' ? renderOrgs() : tab === 'cuentas' ? renderCuentas() : renderVisitas();
@@ -191,6 +192,94 @@
   // Métricas agregadas. Solo se piden al abrir la pestaña.
   var metricDays = 28, metricRequest = 0;
   $('pnTabs').insertAdjacentHTML('beforeend','<button type="button" data-tab="metrics">Rendimiento</button>');
+  // Informe privado. No copiar el panel ni datos de contacto a la ventana de impresión.
+  var reportDays = 7;
+  $('pnTabs').insertAdjacentHTML('beforeend','<button type="button" data-tab="reports">Informes</button>');
+  function organizerReports() {
+    var view = $('pnView'), groups = new Map(), request = ++metricRequest;
+    data.submissions.forEach(function (s) {
+      if (s.status !== 'approved') return;
+      var name = (s.data.organizer || '').trim(), mail = (s.email || '').trim().toLowerCase();
+      var key = JSON.stringify([mail || s.id, name.toLowerCase()]);
+      if (!groups.has(key)) groups.set(key, { name:name, mail:mail, items:[] });
+      groups.get(key).items.push(s);
+    });
+    var list = Array.from(groups.values()).sort(function(a,b){return a.name.localeCompare(b.name,'es');});
+    function options(xs) {
+      return xs.map(function(x,i){return '<option value="'+i+'">'+esc(x)+'</option>';}).join('');
+    }
+    view.innerHTML = '<div class="pn-box"><h2>Informes por organizador</h2>' +
+      '<p>Agrupación por correo y nombre declarado. Revisa las fichas antes de exportar. El correo solo se muestra aquí.</p>' +
+      '<label>Organizador <select style="max-width:100%" id="orgPick"><option value="">Selecciona un contacto</option>'+
+      options(list.map(function(g){return (g.name || g.items[0].data.title)+' · '+g.mail+' ('+g.items.length+')';}))+'</select></label>'+
+      '<p><label>Ficha <select style="max-width:100%" id="orgItem"></select></label> <label>Periodo <select id="orgDays">'+
+      [7,28,90].map(function(n){return '<option '+(reportDays===n?'selected ':'')+'value="'+n+'">'+n+' días</option>';}).join('')+'</select></label></p>'+
+      '<details><summary>Instagram Insights · datos opcionales del periodo</summary><p>Introduce solo datos de la selección actual. Se borran al cambiar de selección o salir.</p>'+
+      '<label>Reproducciones <input id="orgPlays" type="number" min="0"></label> <label>Interacciones <input id="orgInt" type="number" min="0"></label></details>'+
+      '<div id="orgPaper" style="overflow:auto">Cargando…</div><button hidden class="btn" id="orgPrint">Imprimir / Guardar PDF</button></div>';
+    var pick=$('orgPick'), item=$('orgItem'), period=$('orgDays'), paper=$('orgPaper'), print=$('orgPrint');
+    var plays=$('orgPlays'), interactions=$('orgInt'), report, markup='';
+    function reset(){ plays.value=interactions.value=''; print.hidden=true; markup=''; paper.textContent=''; }
+    pick.onchange=function(){
+      item.innerHTML=pick.value===''?'':'<option value="">Todas las fichas</option>'+options(list[+pick.value].items.map(function(s){return s.data.title;}));
+      reset(); draw();
+    };
+    item.onchange=function(){reset();draw();};
+    period.onchange=function(){reportDays=+period.value;reset();fetchReport();};
+    plays.oninput=interactions.oninput=draw;
+    var labels={visible:'Impresiones',detail:'Visitas a ficha',info:'Clics en información',ticket:'Clics en entradas o reservas',favorite:'Acciones de favorito',share:'Compartir',calendar:'Calendario'};
+    function draw(){
+      if (!report || !paper.isConnected) return;
+      if (pick.value===''){paper.textContent=list.length?'Elige un organizador.':'Sin fichas aprobadas.';return;}
+      var g=list[+pick.value], chosen=item.value===''?g.items:[g.items[+item.value]];
+      var canCompare=report.first_day && report.first_day<=report.previous_start;
+      var from=report.first_day>report.start_day?report.first_day:report.start_day;
+      function sum(xs,key,field){
+        return xs.reduce(function(n,s){var r=report.index.get(s.id+'|'+key);return n+Number(r && r[field] || 0);},0);
+      }
+      function now(xs,key){ return sum(xs,key,'current_n'); }
+      var fields=Object.keys(labels);
+      function available(xs,field){return fields.some(function(k){return sum(xs,k,field)>0;});}
+      var current=available(chosen,'current_n'), previous=canCompare && available(chosen,'previous_n');
+      function manual(el){return el.value!=='' && el.validity.valid && Number.isSafeInteger(+el.value)?Number(el.value):'Sin dato';}
+      markup='<article lang="es" style="color:#1a1033;background:white;padding:18px;font:15px/1.5 system-ui">'+
+        '<b style="background:#ffd23f;padding:4px 10px;border:2px solid;border-radius:10px">Planika</b>'+
+        '<h2 style="overflow-wrap:anywhere">'+esc(g.name || 'Informe de actividad')+'</h2>'+
+        '<p>'+esc(day(from))+' – '+esc(day(report.end_day))+' · Madrid · Hoy parcial</p>'+
+        (from!==report.start_day?'<p>Historial parcial desde el primer registro disponible.</p>':'')+
+        '<h3>'+(current?(now(chosen,'info')+now(chosen,'ticket'))+' clics externos':'Sin actividad registrada en el periodo')+'</h3>'+
+        '<table style="width:100%;text-align:right"><thead><tr><th style="text-align:left">Actividad</th><th>Actual</th><th>Anterior</th><th>Cambio</th></tr></thead><tbody>'+
+        fields.map(function(k){var n=now(chosen,k), old=sum(chosen,k,'previous_n');
+          return '<tr><td style="text-align:left">'+labels[k]+'</td><td>'+(current?n:'—')+'</td><td>'+(previous?old:'—')+'</td><td>'+(current && previous?(n>old?'+':'')+(n-old):'—')+'</td></tr>';
+        }).join('')+'</tbody></table><p>'+(canCompare?'Periodo anterior del '+esc(day(report.previous_start))+' al '+esc(day(report.previous_end))+'.':'Historial insuficiente para comparar periodos completos.')+'</p>'+
+        '<h3>Fichas aprobadas</h3>'+chosen.map(function(s){
+          return '<p style="break-inside:avoid;overflow-wrap:anywhere"><strong>'+esc(s.data.title)+'</strong><br>'+
+            (available([s],'current_n')?fields.map(function(k){return labels[k]+' '+now([s],k);}).join(' · '):'Sin actividad registrada')+'</p>';
+        }).join('')+'<h3>Instagram · reel</h3><p>'+(plays.value || interactions.value?'Datos manuales de Insights · Reproducciones '+manual(plays)+' · Interacciones '+manual(interactions):'Sin datos de Instagram Insights.')+'</p>'+
+        '<small>Solo actividad con consentimiento. Una acción por tipo, ficha y carga de página. Impresión al ver al menos la mitad durante un segundo. Las visitas incluyen accesos directos. Los clics no acreditan ventas ni reservas. El guion indica falta de datos. Cada ficha puede haber estado publicada solo parte del periodo.</small></article>';
+      paper.innerHTML=markup; print.hidden=false; print.disabled=!plays.validity.valid || !interactions.validity.valid;
+    }
+    print.onclick=function(){
+      if (!markup || !data || tab!=='reports') return;
+      var win=window.open('','_blank');
+      if(!win){toast('Permite ventanas emergentes para imprimir.');return;}
+      win.opener=null;
+      win.document.title='Planika · Informe de actividad';
+      win.document.body.innerHTML=markup;
+      win.focus();win.print();
+    };
+    function fetchReport(){
+      var ticket=++request;
+      report=null; paper.textContent='Cargando…';
+      rpc('admin_organizer_report',{p_days:reportDays}).then(function(r){
+        if(ticket!==request || !paper.isConnected || !data) return;
+        r.index=new Map(r.rows.map(function(x){return [x.id+'|'+x.action,x];}));
+        report=r;draw();
+      }).catch(function(){if(ticket===request && paper.isConnected) paper.textContent='No se pudo cargar el informe. Pulsa Actualizar.';});
+    }
+    fetchReport();
+  }
+
   function loadMetrics() {
     var request = ++metricRequest;
     var view = $('pnView');
