@@ -280,6 +280,45 @@
     fetchReport();
   }
 
+  function featuredMetrics(rows, query) {
+    if (!publications) return '<p>No se pudo verificar qué destacados están publicados.</p>';
+    if (rows.length && !Object.prototype.hasOwnProperty.call(rows[0], 'feat_visible')) {
+      return '<p>La medición del carrusel aún no está disponible.</p>';
+    }
+    var byId = new Map(rows.map(function (r) { return [r.event_id, r]; }));
+    var active = [];
+    data.submissions.forEach(function (s) {
+      if (!s.featured || s.status !== 'approved') return;
+      var path = publications.paths[s.id];
+      var match = path && path.match(/([a-f0-9]{14})\.html$/);
+      if (!match) return;
+      var row = byId.get(match[1]) || {};
+      active.push({ path:path, title:s.data.title, views:Number(row.feat_visible || 0),
+        opens:Number(row.feat_open || 0), tickets:Number(row.feat_ticket || 0), info:Number(row.feat_info || 0) });
+    });
+    if (!active.length) return '<p>Sin destacados publicados en el índice actual.</p>';
+    active.sort(function (a,b) { return a.views - b.views; });
+    var mean = active.reduce(function (a,x) {return a+x.views;},0) / active.length;
+    var filtered = active.filter(function (x) {
+      return (x.path+' '+x.title).toLowerCase().replace(/\s+/g,'-').includes(query);
+    });
+    var low = filtered.filter(function(x) { return !x.views || x.views < mean / 2; });
+    var totals = filtered.reduce(function (t,x) {
+      t.views += x.views; t.opens += x.opens; t.external += x.tickets+x.info; return t;
+    }, {views:0, opens:0, external:0});
+    return '<h3>Destacados publicados · Carrusel y vista ampliada</h3>' +
+      '<p>'+filtered.length+' eventos · '+totals.views+' impresiones · '+totals.opens+' clics en ficha · '+
+      totals.external+' clics externos · <strong>'+low.length+' para revisar</strong></p>' +
+      '<p>Se señalan los eventos sin impresiones registradas o con menos de la mitad de la media del periodo ('+
+      mean.toFixed(1)+' impresiones por destacado). Comprueba la fecha de publicación antes de actuar. Solo se mide desde la activación y con consentimiento.</p>' +
+      '<table><thead><tr><th>Evento</th><th>Impresiones</th><th>Clics en ficha</th><th>Entradas</th><th>Info</th><th>Visibilidad</th></tr></thead><tbody>'+
+      filtered.map(function (x) {
+        return '<tr><td><a target="_blank" rel="noopener" href="/'+esc(x.path)+'">'+esc(x.title)+'</a></td><td>'+
+          x.views+'</td><td>'+x.opens+'</td><td>'+x.tickets+'</td><td>'+x.info+'</td><td>'+
+          (!x.views ? '<strong>Sin impresiones registradas</strong>' : x.views < mean/2 ? '<strong>Baja</strong>' : 'En rango')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }
+
   function loadMetrics() {
     var request = ++metricRequest;
     var view = $('pnView');
@@ -288,6 +327,7 @@
         return '<option value="'+n+'"'+(metricDays === n ? ' selected' : '')+'>'+n+' días</option>';
       }).join('') + '</select></label> <input type="search" id="metricFilter" placeholder="Buscar título o ID" aria-label="Buscar título o ID">' +
       '<p>Solo con consentimiento. Una acción de cada tipo por evento y carga de página. Impresión si se ve al menos el 50 % durante un segundo. Las fichas incluyen accesos directos. Los botones miden clics, no ventas ni acciones completadas.</p>' +
+      '<details open><summary>Visibilidad de destacados</summary><div id="featureResult" style="overflow:auto">Cargando…</div></details><h3>Todos los canales</h3>' +
       '<div id="metricResult" style="overflow:auto">Cargando…</div></div>';
     var result = $('metricResult'), search = $('metricFilter');
     $('metricDays').onchange = function () { metricDays = Number(this.value); loadMetrics(); };
@@ -296,6 +336,7 @@
       var fields = ['visible','detail','ticket','info','favorite','share','calendar'];
       function draw() {
         var query = search.value.toLowerCase().trim().replace(/\s+/g,'-');
+        $('featureResult').innerHTML = featuredMetrics(rows, query);
         var matches = rows.filter(function (r) { return r.slug.indexOf(query) !== -1; });
         var totals = {};
         fields.forEach(function (k) { totals[k] = matches.reduce(function (s,r) {return s+Number(r[k]||0);},0); });
@@ -308,7 +349,10 @@
       }
       search.oninput = draw;
       draw();
-    }).catch(function () { result.textContent = 'No se pudieron cargar las métricas. Pulsa Actualizar para reintentar.'; });
+    }).catch(function () {
+      if (request !== metricRequest || !result.isConnected) return;
+      $('featureResult').textContent = 'Sin conexión con las métricas.';
+      result.textContent = 'No se pudieron cargar las métricas. Pulsa Actualizar para reintentar.'; });
   }
 
   // ---- Envíos
