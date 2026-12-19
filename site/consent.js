@@ -45,17 +45,23 @@
       var url = detail ? location.pathname : link && link.pathname;
       var m = url && url.match(/^\/e\/((?:[a-z0-9-]{1,60}-)?[a-f0-9]{14})(?:\.html)?$/);
       if (!m) return;
-      var key = kind + m[1].slice(-14);
-      if (sent.has(key)) return;
-      sent.add(key);
-      queue.push({path:m[1],kind:kind});
-      if (queue.length === 30) flush();
-      else if (queue.length === 1) timer = setTimeout(flush,1500);
+      function enqueue(action) {
+        var key = action + m[1].slice(-14);
+        if (sent.has(key)) return;
+        sent.add(key);
+        queue.push({path:m[1],kind:action});
+        if (queue.length === 30) flush();
+        else if (queue.length === 1) timer = setTimeout(flush,1500);
+      }
+      if (card.closest('#featTrack') && ['visible','open','ticket','info'].includes(kind)) {
+        enqueue('feat_' + kind);
+      }
+      if (kind !== 'open') enqueue(kind);
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('a,button');
       if (!b) return;
-      var kind = b.matches('[data-fav]:not(.on)') ? 'favorite' :
+      var kind = b.matches('#featTrack h3 a') ? 'open' : b.matches('[data-fav]:not(.on)') ? 'favorite' :
         b.matches('[data-share],[data-share-card],a.share-wa') ? 'share' : b.matches('.addcal,a[href^="https://calendar.google.com/"]') ? 'calendar' :
         b.matches('.actions a.btn[target="_blank"]') ? (b.matches('.primary') ? 'ticket' : 'info') : '';
       record(b.closest('article.card'),kind);

@@ -764,26 +764,56 @@
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
   }
-  // Mezcla una vez por carga. Al cambiar los filtros queda la misma mezcla entre los planes que encajan.
+  // Un sorteo ponderado por visita. El mismo valor se reutiliza al filtrar o volver del mapa.
   var featuredOrder = EVENTS.filter(function (e) { return e.ft; });
-  for (var i = featuredOrder.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var chosen = featuredOrder[j];
-    featuredOrder[j] = featuredOrder[i];
-    featuredOrder[i] = chosen;
+  var draws = new Map(featuredOrder.map(function (e) {
+    return [e.id, -Math.log(1 - Math.random())];
+  }));
+  var featuredIds = '', boost = new Set(DATA.rotation || []);
+  // La mezcla se conserva durante la visita. Cada plan mantiene opciones de salir primero.
+  function orderFeatured(events) {
+    return events.map(function (e) {
+      var date = nextSession(e);
+      var days = date ? (fromIso(date) - fromIso(TODAY)) / 864e5 : Infinity;
+      var distance = dist(e);
+      var weight = boost.has(e.id) ? 2 : 1;
+      if (!isPermanent(e) && days <= 7 && (days >= 0 || e.end >= TODAY)) weight *= 1.4;
+      if (distance != null && distance <= 30) weight *= 1.5;
+      return { event:e, score: draws.get(e.id) / weight };
+    }).sort(function (a,b) { return a.score - b.score; }).map(function (x) { return x.event; });
   }
-  var featuredIds = '';
+  var showAll = document.createElement('button');
+  showAll.type = 'button';
+  showAll.className = 'btn';
+  showAll.id = 'featAll';
+  showAll.setAttribute('aria-controls', 'featTrack');
+  $('featNav').before(showAll);
+  var savedScroll = 0;
+  function expandFeatured(open) {
+    var track = $('featTrack');
+    if (open) savedScroll = track.scrollLeft;
+    track.classList.toggle('expanded', open);
+    showAll.setAttribute('aria-expanded', String(open));
+    showAll.textContent = open ? tr('Volver al carrusel') : tr('Ver todos los destacados');
+    if (!open) track.scrollLeft = savedScroll;
+    featNav();
+  }
+  showAll.addEventListener('click', function () {
+    expandFeatured(!$('featTrack').classList.contains('expanded'));
+  });
   function renderFeatured(list) {
     var box = $('featured');
     if (!box) return;
     var eligible = new Set(list.filter(function (e) { return e.ft; }).map(function (e) { return e.id; }));
-    var ft = featuredOrder.filter(function (e) { return eligible.has(e.id); });
+    var ft = orderFeatured(featuredOrder.filter(function (e) { return eligible.has(e.id); }));
     if (!ft.length) { box.hidden = true; $('featTrack').innerHTML = ''; featuredIds = ''; return; }
     need(ft);
     var track = $('featTrack');
     var ids = ft.map(function (e) { return e.id; }).join(' ');
     var position = ids === featuredIds ? track.scrollLeft : 0;
     track.innerHTML = ft.map(function (e, i) { return card(e, { i: i + 1 }); }).join('');
+    if (ids !== featuredIds) { savedScroll = 0; expandFeatured(false); }
+    showAll.hidden = ft.length < 2;
     featuredIds = ids;
     box.hidden = false;
     track.scrollLeft = position;
@@ -793,7 +823,7 @@
   }
   function featNav() {
     var t = $('featTrack'), max = t.scrollWidth - t.clientWidth;
-    $('featNav').hidden = max <= 4;
+    $('featNav').hidden = t.classList.contains('expanded') || max <= 4;
     $('featPrev').disabled = t.scrollLeft <= 4;
     $('featNext').disabled = t.scrollLeft >= max - 4;
   }
@@ -806,7 +836,7 @@
   $('featNext').addEventListener('click', function () { featGo(1); });
   $('featTrack').addEventListener('scroll', featNav, { passive: true });
   $('featTrack').addEventListener('keydown', function (ev) {
-    if (ev.target !== $('featTrack')) return;
+    if (ev.target !== $('featTrack') || ev.target.classList.contains('expanded')) return;
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); featGo(ev.key === 'ArrowRight' ? 1 : -1); }
   });
   window.addEventListener('resize', function () { if (!$('featured').hidden) featNav(); });

@@ -45,6 +45,24 @@ PLACE_FEATURED_DAYS = 30
 WELCOME_DAYS = 15  # «Bienvenida» (envíos anteriores): 15 días de prueba
 
 
+def rotation(ids):
+    """La publicación sigue adelante aunque no haya estadísticas disponibles."""
+    selected = set()
+    try:
+        for i in range(0, len(ids), 500):
+            batch = ids[i:i+500]
+            req = urllib.request.Request(API + "planika_rotation", data=json.dumps({"p_ids": batch}).encode(),
+                                         headers={"apikey": KEY, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=8) as response:
+                result = json.load(response)
+            if isinstance(result, list):
+                selected.update(set(batch).intersection(result))
+    except (OSError, ValueError, TypeError):
+        print("Rotación sin datos de impresiones. Se mantienen los destacados.")
+        return []
+    return sorted(selected)
+
+
 def approved():
     """Envíos aprobados en el panel: [{sub_id, decided_at, featured, plan, data}]. Lanza si Supabase no responde."""
     req = urllib.request.Request(API + "approved_events", data=b"{}", method="POST",
