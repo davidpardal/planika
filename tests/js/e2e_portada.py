@@ -453,8 +453,8 @@ def main():
             feat = pg.eval_on_selector_all("#featTrack .card", card_info)
             n_badge = pg.eval_on_selector_all("#featTrack .card", "cs => cs.filter(c => c.querySelector('.badge.featured')).length")
             expected_featured = {"Plan de Valencia para otro día", "Plan de Oviedo para otro día"}
-            check({c["t"] for c in listed[:2]} == expected_featured, "lista: los dos destacados aparecen primero")
-            top = [c for c in listed if c["t"] not in expected_featured][:12]
+            check(expected_featured.isdisjoint(c["t"] for c in listed), "lista: ningún destacado repetido")
+            top = listed[:12]
             by_src = lambda cards: max(sum(1 for c in cards if c["src"] == s) for s in {c["src"] for c in cards})  # noqa: E731
             check(len(top) == 12 and not any("Francia" in c["where"] for c in top),
                   "lista: las 12 primeras son de España aunque las de Francia empiecen antes (%s)" % [c["t"] for c in top[:4]])
