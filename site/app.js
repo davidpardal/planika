@@ -738,7 +738,7 @@
     var where = [e.venue, e.city, e.province && e.province !== e.city ? e.province : '', e.cc !== HOME_CC ? tr(e.ccaa || e.cc) : ''].filter(Boolean).join(' · ');
     var lg = textLang(e);
     var price = e.free ? '<span class="badge free">' + tr('Gratis') + '</span>' : (e.price ? '<span class="badge">' + esc(e.price) + '</span>' : '');
-    var tickets = e.tickets_url ? '<a class="btn primary" href="' + esc(e.tickets_url) + '" target="_blank" rel="noopener">🎫 ' + tr('Entradas') + '</a>' : '';
+    var tickets = e.tickets_url ? '<a class="btn primary" href="' + esc(e.tickets_url) + '" target="_blank" rel="noopener">🎫 ' + tr(isPermanent(e) && e.source === 'Organizadores' ? 'Reservar' : 'Entradas') + '</a>' : '';
     var info = e.url && e.url !== e.tickets_url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + tr('Más info') + ' ↗</a>' : '';
     var whatsappLabel = esc(tr('Compartir por WhatsApp'));
     var whatsapp = '<a class="btn share-wa" href="' + esc(whatsappLink(e)) +
