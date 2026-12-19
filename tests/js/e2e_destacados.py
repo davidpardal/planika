@@ -84,7 +84,10 @@ def main():
                 ctx = b.new_context(viewport={"width": width, "height": height}, is_mobile=mobile, has_touch=mobile, locale="es-ES",
                                     device_scale_factor=2 if mobile else 1)
                 ctx.add_init_script(seed_script({}))
-                ctx.add_init_script("Math.random = () => %s" % random_value)
+                ctx.add_init_script("""(() => {
+                    let seed = Math.round(%s * 10000);
+                    Math.random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+                })()""" % random_value)
                 ctx.route("**/*", lambda r, *_: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
                 pg = ctx.new_page()
                 pg.on("pageerror", lambda e: errors.append(str(e)))
