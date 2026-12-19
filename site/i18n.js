@@ -2253,6 +2253,18 @@
 "Destacados",
 "Featured"
 ],
+"Ver todos los destacados": [
+"Ikusi nabarmendutako guztiak",
+"Veure tots els destacats",
+"Ver todos os destacados",
+"View all featured events"
+],
+"Volver al carrusel": [
+"Itzuli karruselera",
+"Torna al carrusel",
+"Volver ao carrusel",
+"Back to carousel"
+],
 "Destacados anteriores": [
 "Aurreko nabarmenduak",
 "Destacats anteriors",
