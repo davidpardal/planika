@@ -4002,7 +4002,7 @@
    },
    {
     "date": "2026-12-19",
-    "count": 37,
+    "count": 38,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4349,7 +4349,7 @@
    }
   ]
  },
- "updated_at": "2026-12-19T15:15",
+ "updated_at": "2026-12-19T15:40",
  "alerts": [
   "Agendas municipales: descarga parcial · Ayuntamiento de Siero, página 1 (ConnectTimeout) · 11 planes recuperados (el más antiguo del 2026-12-18)"
  ]

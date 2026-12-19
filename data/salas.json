@@ -602,6 +602,7 @@
 "27|lugo|pazo dos deportes": {"checked": "2026-11-29", "lat": 42.991254, "lon": -7.545343, "nombre": "Palacio Provincial de los Deportes de Lugo", "ok": true, "osm": "way/316317047", "q": "Pazo dos Deportes", "tipo": "leisure=sports_centre"},
 "28|fuenlabrada|code258 escape room": {"checked": "2026-12-18", "ok": false},
 "28|leganes|pabellon europa": {"checked": "2026-12-12", "lat": 40.332222, "lon": -3.745397, "nombre": "PABELLÓN MUNICIPAL EUROPA", "ok": true, "osm": "way/339301300", "q": "Pabellón Europa", "tipo": "leisure=sports_hall"},
+"28|madrid|casa regional de castilla la mancha en madrid": {"checked": "2026-12-19", "lat": 40.338459, "lon": -3.75853, "nombre": "Casa Regional de Castilla la Mancha", "ok": true, "osm": "way/1160570085", "q": "regional castilla mancha", "tipo": "amenity=community_centre"},
 "28|madrid|centro de madrid": {"checked": "2026-12-12", "lat": 40.408049, "lon": -3.694422, "nombre": "Museo Nacional Centro de Arte Reina Sofía", "ok": true, "osm": "way/991444051", "q": "Centro de Madrid", "tipo": "amenity=arts_centre"},
 "28|madrid|movistar arena": {"checked": "2026-11-21", "lat": 40.423862, "lon": -3.671788, "nombre": "Movistar Arena", "ok": true, "osm": "way/15808330", "q": "Movistar Arena", "tipo": "leisure=stadium"},
 "28|madrid|palacio de deportes de la comunidad de madrid": {"checked": "2026-12-01", "ok": false},
