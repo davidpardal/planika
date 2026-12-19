@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-conoce-meditacion-social-encuentro-abierto-en-so-3aa40b.mp4",
+   "poster": "destacado-conoce-meditacion-social-encuentro-abierto-en-so-3aa40b.jpg",
+   "kind": "destacado",
+   "made": "2026-12-19",
+   "until": "2027-01-12",
+   "title": "Destacado: Conoce Meditación Social: encuentro abierto en Sol (Madrid)",
+   "caption": "⭐ Plan destacado en Madrid: Conoce Meditación Social: encuentro abierto en Sol\n\n🗓️ Martes 12 de enero de 2027 · 19:00\n📍 Casa Regional de Castilla-La Mancha en Madrid · Madrid\n🆓 Gratis\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #Talleres",
+   "sub": "0d17b61f3aa40b",
+   "tag": ""
+  },
+  {
    "file": "destacado-coffee-growth-un-cafe-9-personalidades-y-mucho-p-7c0f02.mp4",
    "poster": "destacado-coffee-growth-un-cafe-9-personalidades-y-mucho-p-7c0f02.jpg",
    "kind": "destacado",
