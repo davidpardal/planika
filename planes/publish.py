@@ -262,7 +262,7 @@ _PROMO = """<!doctype html>
 <p>Muchos eventos llegan solos desde las agendas de ayuntamientos y diputaciones. Búscalo antes de enviarlo: si ya está y ves algo mal, mándanos la corrección con el formulario.</p>
 <form class="find" action="./" method="get" role="search"><input type="search" name="q" placeholder="Nombre del evento o del local" aria-label="Buscar tu evento" required><button class="btn" type="submit">Buscar</button></form>
 <h2 id="precios" style="margin:26px 0 10px">Precios <small style="font-weight:600">(al mes)</small></h2>
-<p>Para eventos y para locales. Si queréis destacar, estas son nuestras tarifas:</p>
+<p>%(price_intro)s</p>
 <div class="pr-grid">%(prices)s</div>
 <p class="src">Precios con IVA incluido. Mientras dure la oferta de lanzamiento no se cobra nada; antes de cobrar, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
 <h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
@@ -293,7 +293,7 @@ _PROMO = """<!doctype html>
 </details>
 <div class="hp" aria-hidden="true"><label>Web<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 <label class="chk"><input type="checkbox" name="ok" required> <span>Confirmo que puedo publicar este evento o local y su imagen, que los datos son correctos y que he leído la <a href="privacidad.html#organizadores">política de privacidad</a>.</span></label>
-<p class="msg" id="pfMsg" hidden></p>
+<p class="msg" id="pfMsg" role="status" hidden></p>
 <button class="btn primary" type="submit" id="pfSend">Enviar</button>
 </form>
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
@@ -336,6 +336,9 @@ _PROMO = """<!doctype html>
     var lu = kind() === 'lugar';
     f.querySelectorAll('[data-ev]').forEach(function (el) { el.hidden = lu; });
     f.querySelectorAll('[data-lu]').forEach(function (el) { el.hidden = !lu; });
+    // Los campos ocultos del otro tipo no deben bloquear la validación.
+    ['start', 'time', 'end', 'venue'].forEach(function (name) { f.elements[name].disabled = lu; });
+    f.elements.horario.disabled = !lu;
     f.elements.start.required = !lu; f.elements.venue.required = !lu;
     f.elements.address.required = lu; f.elements.address.minLength = lu ? 5 : 0; f.elements.category.required = lu;
     document.getElementById(lu ? 'pfAddrMain' : 'pfAddrMore').appendChild(addr);
@@ -347,8 +350,18 @@ _PROMO = """<!doctype html>
   var CAT_FROM = { escape: 'ocio', bodega: 'experiencias' }, cat0 = CAT_FROM[Q.get('utm_content')];
   if (cat0 && Q.get('tipo') === 'lugar') f.elements.category.value = cat0;
   setKind();
-  var started = false;
-  f.addEventListener('input', function () { if (!started) { started = true; track('publica_form_inicio', { tipo: kind() }); } });
+  // Solo hitos y tipo. Nunca se envían los valores de los campos a Analytics.
+  var started = false, contactReached = false, attempted = false;
+  function startForm() {
+    if (!started) { started = true; track('publica_form_inicio', { tipo: kind() }); }
+  }
+  f.addEventListener('input', function (ev) {
+    startForm();
+    if (!contactReached && ev.target === f.elements.email) {
+      contactReached = true;
+      track('publica_form_contacto', { tipo: kind() });
+    }
+  });
   more.addEventListener('toggle', function () { if (more.open) track('publica_form_detalles', { tipo: kind() }); });
   function show(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   var pin = Q.get('opcion') && f.querySelector('input[name=plan][value="' + Q.get('opcion') + '"]');
@@ -359,6 +372,12 @@ _PROMO = """<!doctype html>
   var ONLY_FREE = /^\\s*(gratis|gratuit[oa]s?|entrada (libre|gratuita)|acceso (libre|gratuito)|libre|0\\s*(€|euros?)?)\\s*\\.?\\s*$/i;
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
+    if (btn.disabled) return;
+    startForm();
+    if (!attempted) {
+      attempted = true;
+      track('publica_form_intento', { tipo: kind() });
+    }
     if (!f.checkValidity()) {
       var bad = f.querySelector(':invalid:not(fieldset)');
       if (bad && more.contains(bad)) more.open = true;  // un campo opcional mal escrito (p. ej. un enlace sin https://)
@@ -379,6 +398,7 @@ _PROMO = """<!doctype html>
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (r) {
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
+        started = contactReached = attempted = false;
         f.reset(); more.open = false; setKind();
         show('¡Recibido! (referencia ' + r.j + '). Tu envío está en revisión. ' +
           (scheduledText(p.start) || 'Si lo aprobamos, se incluirá en la agenda.') +
@@ -458,6 +478,8 @@ def _promo_page(events=(), t0=None):
         " (los parques también salen en el filtro «Con niños»)."
     return _PROMO % dict(site=SITE_URL, analytics=static.BEACON, faq=faq_html, example=example, prices=prices, local_cats=local_cats,
                          launch=launch,
+                         price_intro=("Durante el lanzamiento, publicar y destacar cuesta 0 €. Estas tarifas mensuales se aplicarán cuando termine la oferta. Te avisaremos antes y tú decides."
+                                      if LAUNCH_FREE else "Tarifas mensuales para destacar eventos y locales."),
                          plan_block=plan_block, prov_opts=prov_opts, cat_opts=cat_opts, today=t0, agenda_days=AGENDA_DAYS,
                          n_events=fmt_n(len(dated)), n_provs=len({e["province_code"] for e in dated}),
                          api=json.dumps(PROMO_API), key=json.dumps(PROMO_KEY),
