@@ -5,10 +5,12 @@ import sys
 import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from planes import instagram, util  # noqa: E402
+from tools import instagram as instagram_tool  # noqa: E402
 
 THU = date(2026, 11, 26)
 
@@ -95,8 +97,6 @@ class TestInstagram(unittest.TestCase):
         self.assertNotIn("puente", [e["kind"] for e in instagram.editions(evs, date(2026, 11, 1))])  # aún lejos del puente
 
     def test_index_with_reels(self):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
-        import instagram as tool
         with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as out:
             for f in ("nuevo.mp4", "nuevo.jpg", "viejo.mp4"):
                 open(os.path.join(src, f), "wb").close()
@@ -106,7 +106,7 @@ class TestInstagram(unittest.TestCase):
                     {"file": "nuevo.mp4", "poster": "nuevo.jpg", "title": "Publica tu evento", "caption": "Texto del post #Planika",
                      "kind": "explicacion", "made": "2026-11-26"},
                     {"file": "no-existe.mp4", "title": "Falta", "made": "2026-11-26"}]}, fh)
-            reels = tool.load_reels(src, out, now="2026-11-26")
+            reels = instagram_tool.load_reels(src, out, now="2026-11-26")
             self.assertEqual([r["file"] for r in reels], ["reels/nuevo.mp4"])  # caducado y sin vídeo, fuera
             self.assertTrue(os.path.exists(os.path.join(out, "reels", "nuevo.jpg")))
         evs = [ev(i) for i in range(12)]
@@ -119,6 +119,34 @@ class TestInstagram(unittest.TestCase):
         self.assertIn('id="cityNote"', page)
         self.assertIn("Explicación de la web", page)
         self.assertIn('<option value="bilbao">Bilbao</option>', page)
+
+    def test_confirmed_publication_leaves_queue_and_keeps_source(self):
+        with tempfile.TemporaryDirectory() as src, tempfile.TemporaryDirectory() as out:
+            source = Path(src)
+            for name in ("publicado.mp4", "publicado.jpg", "dudoso.mp4"):
+                (source / name).touch()
+            index = source / "reels.json"
+            permalink = "https://www.instagram.com/reel/Abc_123/"
+            index.write_text(json.dumps({"reels": [
+                {"file": "publicado.mp4", "poster": "publicado.jpg", "sub": "envio-1"},
+                {"file": "dudoso.mp4", "instagram_publication": {"permalink": permalink}},
+            ]}), encoding="utf-8")
+
+            instagram_tool.confirm_published(src, "publicado.mp4", permalink + "?igsh=abc")
+            recorded = index.read_text(encoding="utf-8")
+            instagram_tool.confirm_published(src, "publicado.mp4", permalink)
+            with self.assertRaises(ValueError):
+                instagram_tool.confirm_published(src, "dudoso.mp4", permalink)
+            self.assertEqual(index.read_text(encoding="utf-8"), recorded)
+
+            reels = instagram_tool.load_reels(src, out)
+            self.assertEqual([reel["file"] for reel in reels], ["reels/dudoso.mp4"])
+            self.assertTrue((source / "publicado.mp4").exists())
+            self.assertTrue((source / "publicado.jpg").exists())
+            self.assertFalse((Path(out) / "reels/publicado.mp4").exists())
+            published = json.loads(recorded)["reels"][0]
+            self.assertEqual(published["sub"], "envio-1")
+            self.assertEqual(published["instagram_publication"]["permalink"], permalink)
 
 
 if __name__ == "__main__":
