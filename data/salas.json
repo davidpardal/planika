@@ -688,6 +688,7 @@
 "29|malaga|parque virgen de las ca as": {"checked": "2026-12-16", "ok": false},
 "29|malaga|parque virgen de las canas": {"checked": "2026-12-17", "ok": false},
 "29|malaga|plaza de la constitucion 7": {"checked": "2026-12-12", "ok": false},
+"29|malaga|plaza de toros de la malagueta": {"checked": "2026-12-20", "lat": 36.72035, "lon": -4.410785, "nombre": "Plaza de Toros de La Malagueta", "ok": true, "osm": "way/34474214", "q": "Plaza de toros de la Malagueta", "tipo": "leisure=stadium"},
 "29|malaga|plaza mozart": {"checked": "2026-12-16", "ok": false},
 "29|malaga|recinto eduardo ocon": {"checked": "2026-11-21", "ok": false},
 "29|malaga|recinto ferial cortijo de torres malaga": {"checked": "2026-12-07", "ok": false},
