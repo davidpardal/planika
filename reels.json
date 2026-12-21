@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-neoracle-transfiguracion-el-camino-alquimico-6ba37d.mp4",
+   "poster": "destacado-neoracle-transfiguracion-el-camino-alquimico-6ba37d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-21",
+   "until": "2026-12-26",
+   "title": "Destacado: NEORACLE - TRANSFIGURACIÓN · El Camino Alquímico (Sevilla)",
+   "caption": "⭐ Plan destacado en Sevilla: NEORACLE - TRANSFIGURACIÓN · El Camino Alquímico\n\n🗓️ Sábado 26 de diciembre · 20:00\n📍 Real Fábrica de Artillería · Sevilla\n🆓 Gratis\n🙌 Organiza: @neoraclemusic\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Sevilla #PlanesSevilla #QueHacerEnSevilla #Conciertos",
+   "sub": "dd3b4c136ba37d",
+   "tag": "@neoraclemusic"
+  },
+  {
    "file": "destacado-conoce-meditacion-social-encuentro-abierto-en-so-3aa40b.mp4",
    "poster": "destacado-conoce-meditacion-social-encuentro-abierto-en-so-3aa40b.jpg",
    "kind": "destacado",
