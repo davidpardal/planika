@@ -93,26 +93,37 @@ def recover_events(previous, affected, fresh, first, last, excluded=()):
     return reused
 
 
-def apply_esmadrid_corrections(events):
-    """Corrige la ficha de esta edición sin reemplazar su identidad pública."""
-    for e in events:
-        if e.get("id") != "7ee7609faf4c16" or e.get("source") != "esMADRID (agenda turística de Madrid)":
-            continue
-        if not "2026-12-01" <= e.get("start", "") <= "2027-01-04":
-            continue
-        # La web del espectáculo publica varios pases por fecha. Conserva
-        # los días en sessions y detalla sus horas en la ficha.
-        e.update(
-            start="2026-12-27", end="2027-01-04", time="",
-            sessions=["2026-12-27", "2027-01-02", "2027-01-03", "2027-01-04"],
-            venue="Teatro Eslava", address="Calle del Arenal, 11",
-            price="Desde 14,90 €", free=False,
-            tickets_url="https://feverup.com/m/853394",
-            description="Teatro musical interactivo para toda la familia en Teatro Eslava. "
-                        "El 27 de diciembre hay funciones a las 13:00 y 18:00. "
-                        "El 2, 3 y 4 de enero hay funciones a las 11:00, 13:00, 16:00 y 18:00. "
-                        "Consulta la disponibilidad en el enlace de entradas.",
-        )
+def apply_eslava_correction(events, first, last=None):
+    """Reúne la ficha de esMADRID y el envío de la productora bajo la URL original."""
+    original_id, submission_id = "7ee7609faf4c16", "b5d1929418c5d6"
+    sessions = ["2026-12-27", "2027-01-02", "2027-01-03", "2027-01-04"]
+    start, end = sessions[0], sessions[-1]
+    matches = [
+        e for e in events
+        if e["id"] in (original_id, submission_id) and "2026-12-01" <= e["start"] <= end
+    ]
+    for e in matches:
+        events.remove(e)
+    if end < iso(first) or (last and start > iso(last)):
+        return
+    e = next((e for e in matches if e["id"] == submission_id), matches[0] if matches else None)
+    if e is None:
+        e = util.event("Teatro Eslava", original_id, "Los Reyes Magos y las Cartas Perdidas", start,
+                       province_code="28", city="Madrid", category="infantil")
+    e.update(
+        id=original_id, start=start, end=end, time="", sessions=sessions,
+        source="Teatro Eslava", venue="Teatro Eslava", address="Calle del Arenal, 11",
+        url="https://www.losreyesmagosylascartasperdidas.es/",
+        image="https://teatroeslava.com/wp-content/uploads/2026/12/Los-Reyes-Magos-y-las-Cartas-Perdidas-1.jpg",
+        price="Desde 14,90 €", free=False,
+        tickets_url="https://feverup.com/m/853394",
+        description="Teatro musical interactivo para toda la familia en Teatro Eslava. "
+                    "El 27 de diciembre hay funciones a las 13:00 y 18:00. "
+                    "El 2, 3 y 4 de enero hay funciones a las 11:00, 13:00, 16:00 y 18:00. "
+                    "Consulta la disponibilidad en el enlace de entradas.",
+    )
+    e.pop("reused_from", None)
+    events.append(e)
 
 
 def collect_events(mod, evs, previous, first, last, affected=None, excluded=()):
@@ -123,11 +134,7 @@ def collect_events(mod, evs, previous, first, last, affected=None, excluded=()):
         present = {e["source"] for e in kept}
         affected = [] if getattr(mod, "EMPTY_IS_VALID", False) else [n for n in names if n not in present]
     reused = recover_events(previous, [n for n in names if n in affected], evs, first, last, excluded)
-    result = kept + reused
-    if mod.NAME == "esMADRID (agenda turística de Madrid)":
-        apply_esmadrid_corrections(result)
-        result = [e for e in result if e["end"] >= iso(first) and e["start"] <= iso(last)]
-    return result
+    return kept + reused
 
 
 def dedupe(events):
@@ -426,7 +433,7 @@ def main():
             sources.append({"key": key, "name": mod.NAME, "home": mod.HOME, "count": counts[key],
                             "seconds": 0, "error": "", "stale_from": ""})
         n_curated = counts["curated"]
-        apply_esmadrid_corrections(payload["events"])
+        apply_eslava_correction(payload["events"], today())
         util.canon_cities(payload["events"])
         moved = salas.apply(payload["events"])
         payload["sources"] = sources
@@ -504,6 +511,9 @@ def main():
         time.sleep(max(0.0, RETRY_WAIT - (time.time() - failed_at)))
         log("Segundo intento: %s" % mod.NAME)
         run_source(name, mod, None)
+
+    if any(s["key"] in ("esmadrid", "organizadores") for s in source_meta):
+        apply_eslava_correction(all_events, t0, t_max)
 
     renamed = util.canon_cities(all_events)
     if renamed:
