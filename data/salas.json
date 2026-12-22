@@ -615,6 +615,7 @@
 "28|madrid|palacio de deportes de la comunidad de madrid": {"checked": "2026-12-01", "ok": false},
 "28|madrid|parque huerta de la salud": {"checked": "2026-12-04", "lat": 40.474947, "lon": -3.645017, "nombre": "puerta huerta de la salud", "ok": true, "osm": "node/747752114", "q": "huerta salud", "tipo": "historic=monument"},
 "28|madrid|plaza de cibeles": {"checked": "2026-11-21", "ok": false},
+"28|madrid|teatro eslava": {"checked": "2026-12-22", "lat": 40.41714, "lon": -3.706477, "nombre": "Joy Eslava", "ok": true, "osm": "node/178821203", "q": "Teatro Eslava", "tipo": "amenity=nightclub"},
 "29|estepona|aprona": {"checked": "2026-12-16", "ok": false},
 "29|estepona|c e i p ramon lago": {"checked": "2026-12-16", "ok": false},
 "29|estepona|campo de futbol san fernando": {"checked": "2026-12-16", "ok": false},
