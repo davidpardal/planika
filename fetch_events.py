@@ -93,6 +93,26 @@ def recover_events(previous, affected, fresh, first, last, excluded=()):
     return reused
 
 
+def apply_esmadrid_corrections(events):
+    """Corrige la ficha de esta edición sin reemplazar su identidad pública."""
+    for e in events:
+        if e.get("id") != "7ee7609faf4c16" or e.get("source") != "esMADRID (agenda turística de Madrid)":
+            continue
+        if not "2026-12-01" <= e.get("start", "") <= "2027-01-04":
+            continue
+        # Teatro Eslava y la productora confirman el intervalo. Solo se
+        # anuncian las fechas comunicadas por la productora, sin fijar horas.
+        e.update(
+            start="2026-12-27", end="2027-01-04", time="",
+            sessions=["2026-12-27", "2027-01-02", "2027-01-03", "2027-01-04"],
+            venue="Teatro Eslava", address="Calle del Arenal, 11",
+            price="Desde 14,90 €", free=False,
+            tickets_url="https://feverup.com/m/853394",
+            description="Teatro musical interactivo para toda la familia en Teatro Eslava. "
+                        "Consulta las fechas, los pases y la disponibilidad en el enlace de entradas.",
+        )
+
+
 def collect_events(mod, evs, previous, first, last, affected=None, excluded=()):
     """Una agenda vacía válida no es un fallo. El resto de fuentes conserva su política anterior."""
     kept = [e for e in evs if e["end"] >= iso(first) and e["start"] <= iso(last)]
@@ -101,7 +121,11 @@ def collect_events(mod, evs, previous, first, last, affected=None, excluded=()):
         present = {e["source"] for e in kept}
         affected = [] if getattr(mod, "EMPTY_IS_VALID", False) else [n for n in names if n not in present]
     reused = recover_events(previous, [n for n in names if n in affected], evs, first, last, excluded)
-    return kept + reused
+    result = kept + reused
+    if mod.NAME == "esMADRID (agenda turística de Madrid)":
+        apply_esmadrid_corrections(result)
+        result = [e for e in result if e["end"] >= iso(first) and e["start"] <= iso(last)]
+    return result
 
 
 def dedupe(events):
@@ -400,6 +424,7 @@ def main():
             sources.append({"key": key, "name": mod.NAME, "home": mod.HOME, "count": counts[key],
                             "seconds": 0, "error": "", "stale_from": ""})
         n_curated = counts["curated"]
+        apply_esmadrid_corrections(payload["events"])
         util.canon_cities(payload["events"])
         moved = salas.apply(payload["events"])
         payload["sources"] = sources
