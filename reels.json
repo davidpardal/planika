@@ -2,6 +2,39 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-xi-5k-10k-ciudad-de-carinena-d12f36.mp4",
+   "poster": "destacado-xi-5k-10k-ciudad-de-carinena-d12f36.jpg",
+   "kind": "destacado",
+   "made": "2026-12-22",
+   "until": "2027-02-21",
+   "title": "Destacado: XI 5K 10K Ciudad de Cariñena",
+   "caption": "⭐ Plan destacado en Cariñena: XI 5K 10K Ciudad de Cariñena\n\n🗓️ Domingo 21 de febrero de 2027 · 09:30\n📍 Avenida del Ejército (Cariñena) · Cariñena\n🙌 Organiza: @10kcarinena\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Carinena #PlanesCarinena #QueHacerEnCarinena #Deporte",
+   "sub": "0b398761d12f36",
+   "tag": "@10kcarinena"
+  },
+  {
+   "file": "destacado-vii-5k-10k-frio-extremo-2027-monreal-del-campo-e0069f.mp4",
+   "poster": "destacado-vii-5k-10k-frio-extremo-2027-monreal-del-campo-e0069f.jpg",
+   "kind": "destacado",
+   "made": "2026-12-22",
+   "until": "2027-02-06",
+   "title": "Destacado: VII 5K 10K Frío Extremo 2027 Monreal del Campo",
+   "caption": "⭐ Plan destacado en Monreal del Campo: VII 5K 10K Frío Extremo 2027 Monreal del Campo\n\n🗓️ Sábado 6 de febrero de 2027 · 18:15\n📍 Plaza Mayor, Monreal del Campo · Monreal del Campo\n🙌 Organiza: @10kfrioextremo\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #MonrealDelCampo #PlanesMonrealDelCampo #QueHacerEnMonrealDelCampo #Deporte",
+   "sub": "23998cf3e0069f",
+   "tag": "@10kfrioextremo"
+  },
+  {
+   "file": "destacado-los-reyes-magos-y-las-cartas-perdidas-18c5d6.mp4",
+   "poster": "destacado-los-reyes-magos-y-las-cartas-perdidas-18c5d6.jpg",
+   "kind": "destacado",
+   "made": "2026-12-22",
+   "until": "2027-01-04",
+   "title": "Destacado: Los Reyes Magos y las Cartas Perdidas (Madrid)",
+   "caption": "⭐ Plan destacado en Madrid: Los Reyes Magos y las Cartas Perdidas\n\n🗓️ Del 27 de diciembre al 4 de enero de 2027\n📍 Teatro Eslava · Madrid\n💶 Desde 14,90 €\n🙌 Organiza: @reyesmagosylascartasperdidas\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #PlanesConNiños",
+   "sub": "b5d1929418c5d6",
+   "tag": "@reyesmagosylascartasperdidas"
+  },
+  {
    "file": "destacado-neoracle-transfiguracion-el-camino-alquimico-6ba37d.mp4",
    "poster": "destacado-neoracle-transfiguracion-el-camino-alquimico-6ba37d.jpg",
    "kind": "destacado",
