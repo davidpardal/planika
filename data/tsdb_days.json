@@ -1,8 +1,4 @@
 {
-"4408|2026-12-21": {
-"events": [],
-"fetched": "2026-12-16"
-},
 "4408|2026-12-25": {
 "events": [],
 "fetched": "2026-12-20"
@@ -170,7 +166,7 @@
 "strWeather": null
 }
 ],
-"fetched": "2026-12-14"
+"fetched": "2026-12-22"
 },
 "4408|2026-12-28": {
 "events": [],
@@ -502,9 +498,62 @@
 ],
 "fetched": "2026-12-21"
 },
-"4534|2026-12-21": {
-"events": [],
-"fetched": "2026-12-16"
+"4408|2027-01-04": {
+"events": [
+{
+"dateEvent": "2027-01-04",
+"dateEventLocal": null,
+"idAPIfootball": "513130",
+"idAwayTeam": "135092",
+"idEvent": "2571865",
+"idHomeTeam": "135097",
+"idLeague": "4408",
+"idVenue": "32757",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "15",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "Real Madrid Baloncesto",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/g4ev2c1522175902.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "Valencia Basket vs Real Madrid Baloncesto",
+"strEventAlternate": "Real Madrid Baloncesto @ Valencia Basket",
+"strFanart": null,
+"strFilename": "Spanish Liga ACB 2027-01-04 Valencia Basket vs Real Madrid Baloncesto",
+"strGroup": null,
+"strHomeTeam": "Valencia Basket",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/9qyc231536398868.png",
+"strLeague": "Spanish Liga ACB",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " Valencia Basket Quarters:<br>    <br><br>Real Madrid Baloncesto Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "https://r2.thesportsdb.com/images/media/event/square/ww4uyg1757146522.jpg",
+"strStatus": "NS",
+"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/z4w6q41786723467.jpg",
+"strThumbAlternate": null,
+"strTime": "19:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-04T19:00:00",
+"strTweet1": null,
+"strVenue": "Roig Arena",
+"strVideo": null,
+"strWeather": null
+}
+],
+"fetched": "2026-12-22"
 },
 "4534|2026-12-25": {
 "events": [],
@@ -516,7 +565,7 @@
 },
 "4534|2026-12-27": {
 "events": [],
-"fetched": "2026-12-14"
+"fetched": "2026-12-22"
 },
 "4534|2026-12-28": {
 "events": [],
@@ -534,9 +583,9 @@
 "events": [],
 "fetched": "2026-12-21"
 },
-"5486|2026-12-21": {
+"4534|2027-01-04": {
 "events": [],
-"fetched": "2026-12-16"
+"fetched": "2026-12-22"
 },
 "5486|2026-12-25": {
 "events": [],
@@ -548,7 +597,7 @@
 },
 "5486|2026-12-27": {
 "events": [],
-"fetched": "2026-12-14"
+"fetched": "2026-12-22"
 },
 "5486|2026-12-28": {
 "events": [],
@@ -722,5 +771,9 @@
 }
 ],
 "fetched": "2026-12-21"
+},
+"5486|2027-01-04": {
+"events": [],
+"fetched": "2026-12-22"
 }
 }
