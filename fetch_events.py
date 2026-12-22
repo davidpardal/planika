@@ -100,8 +100,8 @@ def apply_esmadrid_corrections(events):
             continue
         if not "2026-12-01" <= e.get("start", "") <= "2027-01-04":
             continue
-        # Teatro Eslava y la productora confirman el intervalo. Solo se
-        # anuncian las fechas comunicadas por la productora, sin fijar horas.
+        # La web del espectáculo publica varios pases por fecha. Conserva
+        # los días en sessions y detalla sus horas en la ficha.
         e.update(
             start="2026-12-27", end="2027-01-04", time="",
             sessions=["2026-12-27", "2027-01-02", "2027-01-03", "2027-01-04"],
@@ -109,7 +109,9 @@ def apply_esmadrid_corrections(events):
             price="Desde 14,90 €", free=False,
             tickets_url="https://feverup.com/m/853394",
             description="Teatro musical interactivo para toda la familia en Teatro Eslava. "
-                        "Consulta las fechas, los pases y la disponibilidad en el enlace de entradas.",
+                        "El 27 de diciembre hay funciones a las 13:00 y 18:00. "
+                        "El 2, 3 y 4 de enero hay funciones a las 11:00, 13:00, 16:00 y 18:00. "
+                        "Consulta la disponibilidad en el enlace de entradas.",
         )
 
 

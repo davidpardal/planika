@@ -80,7 +80,12 @@ assert.equal((await confirmations()).length, 0);
 console.log('✓ sin la clave de Resend en Vault: no se manda nada');
 
 await db.exec(`insert into vault.s values ('planika_resend_api_key', 're_prueba'), ('planika_mail_sender', 'avisos@planikaapp.com')`);
-await submit({ start: '2026-12-20', end: '2026-12-21', time: '19:30' });
+const start = day(10);
+const end = day(11);
+const dateFormat = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const formatDay = (iso) => dateFormat.format(new Date(iso)).replace(',', '');
+const when = `${formatDay(start)} al ${formatDay(end)}, a las 19:30`;
+await submit({ start, end, time: '19:30' });
 let c = await confirmations();
 assert.equal(c.length, 1);
 let b = c[0].body;
@@ -91,7 +96,7 @@ assert.equal(b.from, 'Planika <avisos@planikaapp.com>');
 assert.equal(b.reply_to, 'planikaapp.com@gmail.com');
 assert.equal(b.subject, 'Hemos recibido tu evento en Planika');
 let t = b.text;
-for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prueba» a Planika!', '- Cuándo: domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
+for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prueba» a Planika!', `- Cuándo: ${when}`,
   '- Dónde: Sala Uno, Zamora', '- Opción: Publicar gratis', '24–48 horas', 'Además, por la oferta de lanzamiento, destacar es gratis hasta nueva fecha.',
   'responde a este correo', 'solo te llega una vez al día', 'David y Ion\nPlanika · https://planikaapp.com\nInstagram: @planikaapp · https://www.instagram.com/planikaapp/',
   'Si no has sido tú, ignóralo']) {
@@ -99,7 +104,7 @@ for (const s of ['Hola, Club de prueba:', '¡Gracias por enviar «Torneo de prue
 }
 assert.ok(!t.includes('Descripción secreta') && !t.includes('ejemplo.org/'), 'ni la descripción ni los enlaces del envío');
 let h = b.html;
-for (const s of ['Hola, Club de prueba:', '<b>«Torneo de prueba»</b>', '<b>Cuándo:</b> domingo 20 de diciembre al lunes 21 de diciembre, a las 19:30',
+for (const s of ['Hola, Club de prueba:', '<b>«Torneo de prueba»</b>', `<b>Cuándo:</b> ${when}`,
   '<b>Dónde:</b> Sala Uno, Zamora', '<b>Opción:</b> Publicar gratis', 'David y Ion', 'src="https://planikaapp.com/email-logo.png"', 'alt="Planika"',
   'href="https://planikaapp.com"', 'href="https://www.instagram.com/planikaapp/"', '@planikaapp', 'Si no has sido tú, ignóralo']) {
   assert.ok(h.includes(s), 'falta en el HTML: ' + s + '\n' + h);
