@@ -199,6 +199,23 @@ class TestStatic(unittest.TestCase):
             self.assertIn("entradas.example", det)
             self.assertNotIn("entradas.example", core)
 
+    def test_write_data_splits_core(self):
+        # Punto 3: core.js solo trae el primer bloque; el resto va en data/c/<n>.js
+        evs = [util.event("S", "id%d" % i, "Plan %d" % i, "2026-11-21", province_code="28")
+               for i in range(static.CORE_CHUNK + 5)]
+        payload = {"updated_at": "2026-11-14T04:15", "from": "2026-11-14", "to": "2027-05-13", "days": 180,
+                   "categories": [], "provinces": [], "sources": [], "events": evs}
+        with tempfile.TemporaryDirectory() as tmp:
+            static.write_data(tmp, payload)
+            with open(os.path.join(tmp, "core.js"), encoding="utf-8") as fh:
+                data = json.loads(fh.read().split("window.PLANES_CORE=")[1].rstrip(";\n"))
+            self.assertEqual((len(data["events"]), data["total"], data["coreChunks"]),
+                             (static.CORE_CHUNK, static.CORE_CHUNK + 5, 2))
+            with open(os.path.join(tmp, "c", "1.js"), encoding="utf-8") as fh:
+                rest = fh.read()
+            self.assertTrue(rest.startswith('PLANIKA_C("2026-11-14T04:15",1,'))
+            self.assertEqual(len(json.loads(rest.split(",", 2)[2].rstrip(");\n"))), 5)
+
 
 class TestPermanent(unittest.TestCase):
     def test_when_and_order(self):

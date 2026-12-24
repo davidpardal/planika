@@ -23,6 +23,7 @@ SITE_URL = (os.environ.get("PLANIKA_SITE_URL") or "https://planikaapp.com").rstr
 # i18n.js: idioma de la interfaz (menús, botones y pie) en las páginas generadas; el contenido sigue en español
 BEACON = '<script defer src="/consent.js"></script><script defer src="/i18n.js"></script>'
 CHUNK = 250  # planes por bloque de detalles
+CORE_CHUNK = 1000  # planes en core.js; el resto va en data/c/<n>.js y se carga tras el primer pintado
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
 CAT_ICON = {k: i for k, _, i in CATEGORIES}
 CAT_KEYS = [k for k, _, _ in CATEGORIES]
@@ -339,15 +340,28 @@ def write_data(out_dir, payload, qualities=None):
         from .src_organizadores import rotation
         core["rotation"] = rotation(featured)
     core["categories"] = [{"key": k, "name": n, "icon": i} for k, n, i in CATEGORIES]
-    core.update({"v": version, "chunk": CHUNK, "srcNames": src_names, "events": rows})
+    core.update({"v": version, "chunk": CHUNK, "srcNames": src_names, "events": rows[:CORE_CHUNK],
+                 "total": len(rows), "coreChunk": CORE_CHUNK,
+                 "coreChunks": (len(rows) + CORE_CHUNK - 1) // CORE_CHUNK})
     os.makedirs(out_dir, exist_ok=True)
     core_path = os.path.join(out_dir, "core.js")
     with open(core_path, "w", encoding="utf-8") as fh:
         # Si un bloque de detalles llega antes que app.js, se guarda en cola
         fh.write("window.PLANIKA_D=window.PLANIKA_D||function(v,n,r){(window.PLANIKA_Q=window.PLANIKA_Q||[]).push([v,n,r])};\n")
+        fh.write("window.PLANIKA_C=window.PLANIKA_C||function(v,n,r){(window.PLANIKA_CQ=window.PLANIKA_CQ||[]).push([v,n,r])};\n")
         fh.write("window.PLANES_CORE=")
         json.dump(core, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
+    c_dir = os.path.join(out_dir, "c")
+    os.makedirs(c_dir, exist_ok=True)
+    for fn in os.listdir(c_dir):
+        if fn.endswith(".js"):
+            os.remove(os.path.join(c_dir, fn))
+    for n in range(1, core["coreChunks"]):
+        with open(os.path.join(c_dir, "%d.js" % n), "w", encoding="utf-8") as fh:
+            fh.write("PLANIKA_C(%s,%d," % (json.dumps(version), n))
+            json.dump(rows[n * CORE_CHUNK:(n + 1) * CORE_CHUNK], fh, ensure_ascii=False, separators=(",", ":"))
+            fh.write(");\n")
     d_dir = os.path.join(out_dir, "d")
     os.makedirs(d_dir, exist_ok=True)
     for fn in os.listdir(d_dir):

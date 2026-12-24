@@ -1,5 +1,5 @@
 /* Planika: filtros, lista, calendario, mapa, favoritos, compartir y "añadir al calendario". */
-(function () {
+function planikaStart() {
   'use strict';
   // Los datos llegan en dos partes: data/core.js (lo justo para filtrar, ordenar, calendario y mapa) y
   // data/d/<n>.js (descripción, enlaces e imagen, en bloques que se piden solo cuando hay que pintar esas tarjetas).
@@ -3134,4 +3134,30 @@
     var m = nowMin(); if (m - NOW_MIN < 10) return;
     NOW_MIN = m; CUR = null; rerender();
   });
+}
+/* Punto 3 peso móvil: core.js trae solo el primer bloque; el resto (data/c/) se pide async
+   tras el primer pintado de la portada estática y la app arranca con todos los planes. */
+(function () {
+  var DATA = window.PLANES_CORE || { events: [], total: 0, coreChunks: 1, v: '' };
+  if (!DATA.total || DATA.events.length >= DATA.total) { planikaStart(); return; }
+  var parts = { 0: DATA.events }, done = 0, need = DATA.coreChunks - 1;
+  function finish() {
+    var rows = [];
+    for (var n = 0; n < DATA.coreChunks; n++) rows = rows.concat(parts[n] || []);
+    DATA.events = rows;
+    planikaStart();
+  }
+  window.PLANIKA_C = function (v, n, rows) {
+    if (v === DATA.v && !parts[n]) { parts[n] = rows; if (++done >= need) finish(); }
+  };
+  (window.PLANIKA_CQ || []).forEach(function (a) { window.PLANIKA_C(a[0], a[1], a[2]); });
+  window.PLANIKA_CQ = [];
+  for (var n = 1; n < DATA.coreChunks; n++) {
+    if (parts[n]) continue;
+    var sc = document.createElement('script');
+    sc.async = true; sc.fetchPriority = 'low';
+    sc.src = 'data/c/' + n + '.js?v=' + encodeURIComponent(DATA.v);
+    sc.onerror = function () { if (++done >= need) finish(); };  // sin un bloque, arranca con lo que haya
+    document.head.appendChild(sc);
+  }
 })();
