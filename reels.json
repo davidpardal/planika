@@ -2,6 +2,28 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-i-zaragoza-late-corre-y-anda-por-tu-corazon-f5670e.mp4",
+   "poster": "destacado-i-zaragoza-late-corre-y-anda-por-tu-corazon-f5670e.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2027-02-14",
+   "title": "Destacado: I Zaragoza Late Corre y Anda por tu Corazón",
+   "caption": "⭐ Plan destacado en Zaragoza: I Zaragoza Late Corre y Anda por tu Corazón\n\n🗓️ Domingo 14 de febrero de 2027 · 10:00\n📍 PARQUE MACANAZ (ZARAGOZA) · Zaragoza\n🙌 Organiza: @fartlecksport_eventos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Zaragoza #PlanesZaragoza #QueHacerEnZaragoza #Deporte",
+   "sub": "e794025ff5670e",
+   "tag": "@fartlecksport_eventos"
+  },
+  {
+   "file": "destacado-magic-jordi-magia-y-mentalismo-a8508d.mp4",
+   "poster": "destacado-magic-jordi-magia-y-mentalismo-a8508d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2027-01-22",
+   "title": "Destacado: Magic Jordi – magia y mentalismo (Córdoba)",
+   "caption": "⭐ Plan destacado en Córdoba: Magic Jordi – magia y mentalismo\n\n🗓️ Viernes 22 de enero de 2027 · 20:00\n📍 Sala Abracadabra · Córdoba\n💶 Desde 12 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #Teatro",
+   "sub": "2f89c2bda8508d",
+   "tag": ""
+  },
+  {
    "file": "destacado-volver-quique-quimera-2ca188.mp4",
    "poster": "destacado-volver-quique-quimera-2ca188.jpg",
    "kind": "destacado",
