@@ -18,9 +18,9 @@ _NOCHEVIEJA = re.compile(
 
 # clave: (archivo, título corto, desde (MM-DD), hasta (MM-DD), mínimo de planes)
 PAGES = {
-    "luces": ("encendido-luces-navidad.html", "Encendido de luces de Navidad", "11-01", "12-15", 5),
-    "cabalgatas": ("cabalgatas-reyes.html", "Cabalgatas de Reyes", "11-15", "01-06", 5),
-    "nochevieja": ("nochevieja.html", "Nochevieja y Año Nuevo", "11-15", "01-01", 5),
+    "luces": ("encendido-luces-navidad.html", "Encendido de luces de Navidad", "11-01", "12-15", 10),
+    "cabalgatas": ("cabalgatas-reyes.html", "Cabalgatas de Reyes", "11-15", "01-06", 10),
+    "nochevieja": ("nochevieja.html", "Nochevieja y Año Nuevo", "11-15", "01-01", 10),
 }
 ORDER = ("luces", "cabalgatas", "nochevieja")
 

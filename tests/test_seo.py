@@ -140,6 +140,10 @@ class TestSitemaps(unittest.TestCase):
     def test_robots(self):
         txt = seo.robots_txt(SITE)
         self.assertIn("Disallow: /?\n", txt)
+        self.assertIn("Disallow: /api/\n", txt)  # la zona privada lleva noindex legible, no bloqueo robots
+        for param in ("q", "from", "to", "dias", "pmax", "view", "near", "lang"):
+            self.assertIn("Disallow: /*?%s=" % param, txt)
+        self.assertNotIn("lat=", txt)  # parámetros que no existen en la app
         self.assertIn("Sitemap: %s/sitemap.xml" % SITE, txt)
         self.assertNotRegex(txt, r"(?m)^Disallow: /\s*$")
         self.assertNotIn(".css", txt)
@@ -522,7 +526,7 @@ class TestPuente(unittest.TestCase):
             self.assertIn("Sábado 5</a> (", page)
             self.assertNotIn("Zaragoza", page.split("Planes del puente por provincia")[1].split("Otras páginas")[0])
             self.assertIn('href="puente-diciembre.html"', read(tmp, "planes-gratis.html"))  # enlazada desde los hubs
-            self.assertIn("puente-diciembre.html", read(tmp, "sitemap-paginas.xml"))
+            self.assertIn("puente-diciembre.html", read(tmp, "sitemap-temporada.xml"))
             self.assertEqual(seo_check.check(tmp, SITE)[0], [])
 
     def test_puente_page_out_of_season_is_noindex(self):
@@ -533,7 +537,7 @@ class TestPuente(unittest.TestCase):
             page = read(tmp, "puente-diciembre.html")  # la dirección sigue existiendo: no da 404
             self.assertIn('content="noindex,follow"', page)
             self.assertIn("El puente de diciembre de 2026 ya pasó", page)
-            self.assertNotIn("puente-diciembre.html", read(tmp, "sitemap-paginas.xml"))
+            self.assertNotIn(SITE + "/puente-diciembre.html", [u for u, _ in sitemap_locs(tmp)])
             self.assertNotIn('href="puente-diciembre.html"', read(tmp, "planes-gratis.html"))
             self.assertEqual(seo_check.check(tmp, SITE)[0], [])
 
@@ -574,7 +578,7 @@ class TestTemporada(unittest.TestCase):
         self.assertEqual(temporada.season_label_year("nochevieja", "2027-01-01"), 2026)
 
     def _evs(self):
-        cities = ["Bilbao", "Getxo", "Barakaldo", "Portugalete", "Santurtzi", "Leioa"]
+        cities = ["Bilbao", "Getxo", "Barakaldo", "Portugalete", "Santurtzi", "Leioa", "Basauri", "Galdakao", "Erandio"]
         evs = [self.ev(20 + i, "Encendido de las luces de Navidad de %s" % c, "2026-11-%02d" % (26 + i % 2), city=c, time="1%d:30" % (7 + i % 2))
                for i, c in enumerate(cities)]
         evs.append(self.ev(40, "Encendido del alumbrado navideño de Durango", "2026-11-28", city="Durango", time=""))
@@ -594,7 +598,7 @@ class TestTemporada(unittest.TestCase):
             self.assertIn('<span class="tt-h">17:30</span>', page)
             self.assertIn("Sin hora publicada", page)  # Durango no tiene hora: no se inventa
             self.assertIn("e/%s" % static.event_file(evs[0]), page)
-            self.assertIn("7 ciudades", page)
+            self.assertIn("10 ciudades", page)
             # Respuesta por ciudad, como se busca («cuándo encienden las luces de navidad en getxo»)
             self.assertIn('<h3 class="bc-q">¿Cuándo se encienden las luces de Navidad en Getxo?</h3>', page)
             self.assertIn("Viernes 27 de noviembre a las 18:30", page)
@@ -610,7 +614,7 @@ class TestTemporada(unittest.TestCase):
             self.assertIn('href="../encendido-luces-navidad.html"', read(tmp, "e", static.event_file(evs[0])))  # y desde la ficha
             self.assertNotIn("encendido-luces-navidad", read(tmp, "e", static.event_file(evs[-1])))
             self.assertIn("Día y hora por ciudad: encendido de luces de navidad", read(tmp, "t", "navidad.html"))
-            self.assertIn("encendido-luces-navidad.html", read(tmp, "sitemap-paginas.xml"))
+            self.assertIn("encendido-luces-navidad.html", read(tmp, "sitemap-temporada.xml"))
             self.assertEqual(seo_check.check(tmp, SITE)[0], [])
 
     def test_home_links(self):
@@ -897,7 +901,7 @@ class TestSeoExtra(unittest.TestCase):
 
     def test_season_faq_direct_answer(self):
         with _Day("2026-12-12"), tempfile.TemporaryDirectory() as tmp:
-            cities = ["Bilbao", "Getxo", "Barakaldo", "Portugalete", "Santurtzi", "Leioa"]
+            cities = ["Bilbao", "Getxo", "Barakaldo", "Portugalete", "Santurtzi", "Leioa", "Basauri", "Galdakao", "Erandio", "Durango"]
             evs = [util.event("Agenda", "c%d" % i, "Cabalgata de Reyes de %s" % c, "2027-01-05",
                               province_code="48", city=c, venue="Plaza", time="18:00", category="navidad",
                               description="Cabalgata con carrozas, música y caramelos para toda la familia.",
@@ -907,6 +911,62 @@ class TestSeoExtra(unittest.TestCase):
             self.assertIn("<title>Cabalgata de Reyes 2027: qué día es y horarios por ciudad", page)
             self.assertLess(page.index("¿Qué día es la cabalgata de Reyes 2027?"), page.index('class="tt-day"'))
             self.assertNotIn("El resto se reparten", page)
-            self.assertIn("el día más frecuente es el Martes 5 de enero (6 de 6)", page)
+            self.assertIn("el día más frecuente es el Martes 5 de enero (10 de 10)", page)
             self.assertIn("¿A qué hora es la cabalgata de Reyes?", page)
             self.assertIn('"@type":"FAQPage"', page)
+
+
+class TestArquitecturaSeo(unittest.TestCase):
+    """Arquitectura 24/12/2026: umbrales, histéresis, noindex intermedio, ciudad-hoy,
+    experiencias por ciudad, sitemap segmentado y VirtualLocation."""
+
+    def test_hysteresis(self):
+        st = {}
+        self.assertFalse(seo.index_state("c/x.html", 14, st, "2026-12-01", "ciudad"))
+        self.assertTrue(seo.index_state("c/x.html", 15, st, "2026-12-02", "ciudad"))
+        self.assertTrue(seo.index_state("c/x.html", 8, st, "2026-12-03", "ciudad"))   # entre umbrales: sigue
+        self.assertTrue(seo.index_state("c/x.html", 5, st, "2026-12-04", "ciudad"))   # bajo salida: aguanta
+        self.assertTrue(seo.index_state("c/x.html", 5, st, "2026-12-17", "ciudad"))   # 13 días
+        self.assertFalse(seo.index_state("c/x.html", 5, st, "2026-12-18", "ciudad"))  # 14 días: noindex
+        self.assertFalse(seo.index_state("c/x.html", 14, st, "2026-12-19", "ciudad"))  # reentrar exige 15
+
+    def test_city_thresholds_hoy_and_sitemap_segments(self):
+        with _Day("2026-12-12"), tempfile.TemporaryDirectory() as tmp:
+            evs = [dict(rich(i, city="Getxo"), start="2026-12-12", end="2026-12-12") for i in range(6)]
+            evs += [dict(rich(100 + i, city="Bilbao"), start="2026-12-12", end="2026-12-12") for i in range(20)]
+            build(tmp, evs)
+            getxo = read(tmp, "c", "getxo.html")          # 6 planes: se genera, noindex, canonical propio
+            self.assertIn('content="noindex,follow"', getxo)
+            self.assertIn('<link rel="canonical" href="%s/c/getxo.html">' % SITE, getxo)
+            bilbao = read(tmp, "c", "bilbao.html")        # 20 planes: index
+            self.assertIn('content="index,follow', bilbao)
+            hoy = read(tmp, "c", "bilbao-hoy.html")       # ciudad-hoy, 20 hoy: index
+            self.assertIn("Planes hoy en Bilbao", hoy)
+            self.assertIn('content="index,follow', hoy)
+            self.assertIn('content="index,follow', read(tmp, "c", "getxo-hoy.html"))  # media: desde 5
+            locs = [u for u, _ in sitemap_locs(tmp)]
+            self.assertNotIn(SITE + "/c/getxo.html", locs)      # noindex fuera del sitemap
+            self.assertIn(SITE + "/c/bilbao.html", locs)
+            self.assertIn("bilbao.html", read(tmp, "sitemap-ciudades.xml"))
+            self.assertIn("bizkaia.html", read(tmp, "sitemap-provincias.xml"))
+            self.assertEqual(seo_check.check(tmp, SITE)[0], [])
+
+    def test_experiencias_ciudad_and_virtual_location(self):
+        from planes.src_organizadores import NAME
+        with _Day("2026-12-12"), tempfile.TemporaryDirectory() as tmp:
+            evs = [dict(rich(i, city="Bilbao"), start="2026-12-20", end="2026-12-20") for i in range(20)]
+            for i in range(8):
+                evs.append(util.event(NAME, "xp%d" % i, "Escape room %d" % i, "2026-01-01", end="2028-12-31",
+                                      subtype="Permanente", province_code="48", city="Bilbao", category="ocio",
+                                      venue="Local %d" % i, description="Sala de escape para grupos de amigos y familias.",
+                                      url="https://local.example/%d" % i))
+            build(tmp, evs)
+            page = read(tmp, "c", "bilbao-experiencias.html")
+            self.assertIn("Experiencias en Bilbao", page)
+            self.assertIn('content="index,follow', page)   # 8 fichas: index
+            self.assertIn("bilbao-experiencias.html", read(tmp, "sitemap-experiencias.xml"))
+        online = dict(rich(1, venue="Online", city="Online"), tickets_url="https://entradas.example/x")
+        ld = static.event_jsonld(online, SITE + "/e/x.html", "2026-12-12")
+        self.assertEqual(ld["location"]["@type"], "VirtualLocation")
+        self.assertEqual(ld["location"]["url"], "https://entradas.example/x")
+        self.assertIn("OnlineEventAttendanceMode", ld["eventAttendanceMode"])

@@ -543,7 +543,7 @@ LOCAL_ASK = {"ocio": "un escape room, una bolera o un karting", "parques": "un p
              "bienestar": "un spa o un balneario", "experiencias": "una bodega o un taller de experiencias",
              "escapadas": "un glamping, unas cabañas o un alojamiento con experiencia"}
 # Atajos al principio de las páginas de provincia y de ciudad: lo que más se busca después de «agenda de X»
-QUICK = [("fin-de-semana", "Este fin de semana"), ("gratis", "Gratis"), ("infantil", "Con niños"), ("musica", "Conciertos"),
+QUICK = [("hoy", "Hoy"), ("fin-de-semana", "Este fin de semana"), ("gratis", "Gratis"), ("infantil", "Con niños"), ("musica", "Conciertos"),
          ("escena", "Teatro y danza"), ("expos", "Exposiciones"), ("navidad", "Navidad")]
 
 
@@ -566,9 +566,12 @@ def _hub_texts(name, n, mes):
 
 FIRST_PAGE = 60      # tarjetas en la primera página de cada hub
 ARCHIVE_PAGE = 150   # planes por página en el listado completo de cada provincia
-CITY_MIN = 40        # planes con fecha para que una ciudad (sin provincia del mismo nombre) tenga página
-SUB_MIN = {"fin-de-semana": 3, "gratis": 3}  # mínimo de planes de las subpáginas de intención; las de tipo, 5
-SUB_LABEL = {"fin-de-semana": "Planes este fin de semana", "gratis": "Planes gratis"}
+CITY_MIN = 6         # planes con fecha para generar la página de ciudad; indexable desde 15 (seo.THRESHOLDS)
+SUB_MIN = {"hoy": 3, "fin-de-semana": 3, "gratis": 3}  # generación de subpáginas de intención; las de tipo, 5
+SUB_LABEL = {"hoy": "Planes hoy", "fin-de-semana": "Planes este fin de semana", "gratis": "Planes gratis"}
+CITY_BIG = 150       # planes con fecha para considerar una ciudad gran polo (hoy/finde indexa desde 8; si no, 5)
+ROBOTS_INDEX = "index,follow,max-image-preview:large"
+ROBOTS_NOINDEX = "noindex,follow"
 FESTIVAL_RX = re.compile(r"\b(festival|festivala|festivalak|festivales|festivals)\b")
 _MES_CORTO = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"]
 
@@ -916,7 +919,8 @@ def _prov_faq(name, items, t0, base, has_sub):
     faq = []
     if today:
         faq.append(("¿Qué hacer hoy en %s?" % name,
-                    "Hoy hay %s planes en %s. Entre ellos: %s." % (fmt_n(len(today)), name, _examples(today, t0)), ""))
+                    "Hoy hay %s planes en %s. Entre ellos: %s." % (fmt_n(len(today)), name, _examples(today, t0)),
+                    "hoy" if has_sub("hoy") else ""))
     else:
         faq.append(("¿Qué hacer hoy en %s?" % name,
                     "Hoy no hay planes con fecha publicados en %s. Los próximos son: %s." % (name, _examples(dated, t0)), ""))
@@ -933,7 +937,7 @@ def _prov_faq(name, items, t0, base, has_sub):
         faq.append(("¿Qué planes hay con niños en %s?" % name,
                     "Hay %s planes infantiles y familiares próximos en %s. Entre ellos: %s."
                     % (fmt_n(len(kids)), name, _examples(kids, t0)), "infantil" if has_sub("infantil") else ""))
-    labels = {"fin-de-semana": "Planes este fin de semana", "gratis": "Planes gratis", "infantil": "Planes con niños"}
+    labels = {"hoy": "Planes hoy", "fin-de-semana": "Planes este fin de semana", "gratis": "Planes gratis", "infantil": "Planes con niños"}
     blocks = []
     for q, a, sub in faq:
         link = (' <a href="%s-%s.html">%s en %s</a>.' % (base, sub, labels[sub], html.escape(name))) if sub else ""
@@ -960,7 +964,7 @@ def _intent_blocks(name, items, t0, base, has_sub):
     if len(dated) < 5:
         return ""
     fri, sun = weekend_window(datetime.strptime(t0, "%Y-%m-%d").date())
-    groups = [("Hoy en %s" % name, [e for e in dated if in_window(e, t0, t0)], ""),
+    groups = [("Hoy en %s" % name, [e for e in dated if in_window(e, t0, t0)], "hoy"),
               ("Este fin de semana en %s" % name, [e for e in dated if in_window(e, iso(fri), iso(sun))],
                "fin-de-semana"),
               ("Planes gratis en %s" % name, [e for e in dated if e.get("free")], "gratis"),
@@ -1334,9 +1338,25 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         return sorted(items, key=lambda e: (0 if e.get("featured") else 1, 1 if is_permanent(e) else 0, max(e["start"], t0),
                                             e.get("time") or "99", e.get("title") or ""))
 
-    def done(path, page):
-        pages.append(path)
-        entries.append((path, "paginas", seo.digest(page)))
+    # Estado de indexación con histéresis, junto al de sitemaps (data/seo_index_state.json en producción).
+    index_state_path = (os.path.join(os.path.dirname(state_path), "seo_index_state.json")
+                        if state_path else None)
+    index_state = seo.load_state(index_state_path)
+
+    def idx(path, count, kind, force=False):
+        """Indexable según umbral+histéresis; force conserva rutas prioritarias con visibilidad en GSC."""
+        if force:
+            index_state[path] = {"i": 1, "n": count, "d": t0}
+            return True
+        return seo.index_state(path, count, index_state, t0, kind)
+
+    generated = []
+
+    def done(path, page, group="paginas", indexable=True):
+        generated.append(path)
+        if indexable:  # pages = indexables; noindex nunca entra en el sitemap
+            pages.append(path)
+            entries.append((path, group, seo.digest(page)))
 
     for sub_dir in ("p", "t", "c"):
         d = os.path.join(site_dir, sub_dir)
@@ -1362,7 +1382,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     city_subs = {}
     for k, items in city_items.items():
         priority_category = CITY_AGENDA_PRIORITY.get(k, ("", ""))[1]
-        for suf, sub in (("fin-de-semana", [e for e in items if in_window(e, wa, wb)]),
+        for suf, sub in (("hoy", [e for e in items if in_window(e, t0, t0)]),
+                         ("fin-de-semana", [e for e in items if in_window(e, wa, wb)]),
                          ("gratis", [e for e in items if e.get("free") and not is_permanent(e)])):
             if len(sub) >= SUB_MIN[suf]:
                 city_subs[k + (suf,)] = sub
@@ -1394,6 +1415,46 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
             extras[(code, "fin-de-semana")] = we
         if len(fr) >= 3:
             extras[(code, "gratis")] = fr
+    # Indexabilidad de cada landing (umbral + histéresis), calculada una sola vez para que
+    # meta robots, sitemap y enlazado interno digan lo mismo.
+    def _dated(items):
+        return sum(1 for e in items if not is_permanent(e) and e["end"] >= t0)
+
+    city_index = {}
+    for k, (cname, cfile) in cities.items():
+        city_index[k] = idx("c/%s.html" % cfile, _dated(city_items[k]), "ciudad",
+                            force=k in CITY_AGENDA_PRIORITY)
+    city_sub_index = {}
+    for (code, ncity, suf), sub in city_subs.items():
+        cfile = cities[(code, ncity)][1]
+        if suf in ("hoy", "fin-de-semana"):
+            kind = "ciudad-temporal-grande" if _dated(city_items[(code, ncity)]) >= CITY_BIG else "ciudad-temporal"
+        elif suf == "gratis":
+            kind = "gratis"
+        else:
+            kind = "ciudad-categoria"
+        force = CITY_AGENDA_PRIORITY.get((code, ncity), ("", ""))[1] == suf
+        city_sub_index[(code, ncity, suf)] = idx("c/%s-%s.html" % (cfile, suf), len(sub), kind, force=force)
+    combo_index = {(code, key): idx("p/%s-%s.html" % (prov_slug[code], key), len(sub), "provincia-categoria")
+                   for (code, key), sub in combos.items()}
+    extra_index = {(code, suf): idx("p/%s-%s.html" % (prov_slug[code], suf), len(sub),
+                                    "provincia-temporal" if suf == "fin-de-semana" else "gratis")
+                   for (code, suf), sub in extras.items()}
+    # Experiencias permanentes por ciudad: capa propia, separada de la agenda con fecha.
+    from .src_organizadores import NAME as _ORG_NAME
+    xp_by_city = {}
+    for e in events:
+        if e.get("source") == _ORG_NAME and is_permanent(e) and e.get("city"):
+            xp_by_city.setdefault((e["province_code"], norm(e["city"])), []).append(e)
+    xp_cities = {}
+    for k, items in xp_by_city.items():
+        if len(items) < 4:  # bajo 4 ni se genera; 4-7 noindex, desde 8 index (seo.THRESHOLDS)
+            continue
+        cname, cfile = cities.get(k) or (items[0]["city"], slug(items[0]["city"]))
+        xp_cities[k] = (cname, cfile, upcoming(items))
+    xp_index = {k: idx("c/%s-experiencias.html" % cfile, len(items), "experiencias-ciudad")
+                for k, (cname, cfile, items) in xp_cities.items()}
+
     nat_links = ['<a href="%splanes-hoy.html">Qué hacer hoy</a>', '<a href="%splanes-este-fin-de-semana.html">Planes este fin de semana</a>',
                  '<a href="%splanes-gratis.html">Planes gratis</a>']
     # Puente de diciembre: página propia desde octubre hasta el último día del puente, enlazada desde todos los hubs.
@@ -1401,7 +1462,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     pa, pb = iso(p_a), iso(p_b)
     puente_items = upcoming(puente_planes(events, t0))
     puente_on = bool(puente_items)
-    if puente_on:
+    puente_index = idx("puente-diciembre.html", len(puente_items), "temporada") if puente_on else False
+    if puente_on and puente_index:
         nat_links.insert(2, '<a href="%spuente-diciembre.html">Puente de diciembre</a>')
     # Temporada de Navidad (luces, cabalgatas, Nochevieja): enlazadas desde todos los hubs mientras se publican
     season_on = temporada.active(events, t0)
@@ -1436,10 +1498,11 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         for (c, nc), (n, f) in sorted(cities.items(), key=lambda x: x[1][0]):
             if code not in (None, c):
                 continue
-            if sub and (c, nc, sub) in city_subs:
+            if sub and (c, nc, sub) in city_subs and city_sub_index.get((c, nc, sub)):
                 out.append('<a href="%sc/%s-%s.html">%s en %s</a> (%s)' % (up, f, sub, html.escape(SUB_LABEL.get(sub) or CAT_INTENT[sub]),
                                                                           html.escape(n), fmt_n(len(city_subs[(c, nc, sub)]))))
-            elif not sub:
+            elif not sub and (code is not None or city_index.get((c, nc))):
+                # Desde su provincia (padre) se enlaza también la ciudad noindex; desde el resto, solo indexables.
                 out.append('<a href="%sc/%s.html">Planes en %s</a>' % (up, f, html.escape(n)))
         return out
 
@@ -1475,7 +1538,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        list_title="Próximos planes en %s (%s)" % (name, fmt_n(len(items))),
                        more=pager(1, "../") + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq, drain=True,
                        links=_p(sib) + _p(city_links("../", code)) + _p(nat("../")) + _p(type_links("../")) + _p(prov_links("../")))
-        done(fn, page)
+        done(fn, page, "provincias")
         for k, a in enumerate(arch, 2):
             chunk = rest[(k - 2) * ARCHIVE_PAGE:(k - 1) * ARCHIVE_PAGE]
             first, last = FIRST_PAGE + (k - 2) * ARCHIVE_PAGE + 1, FIRST_PAGE + (k - 2) * ARCHIVE_PAGE + len(chunk)
@@ -1484,7 +1547,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                            items=chunk, crumbs=crumbs + [("Página %d" % k, a)], params="prov=%s" % code, t0=t0, updated=upd,
                            cards=_compact(chunk, "../", t0), list_title="Planes del %s al %s" % (fmt_n(first), fmt_n(last)),
                            more=pager(k, "../"), links=_p(['<a href="%s.html">Planes en %s</a>' % (base, html.escape(name))] + sib))
-            done(a, page)
+            done(a, page, "provincias")
 
     # ---- provincia: este fin de semana y gratis
     for (code, suf), sub in extras.items():
@@ -1509,8 +1572,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        intro=_intro(sub, ("este fin de semana en %s" if suf == "fin-de-semana" else "gratis en %s") % name, t0, soon=suf != "fin-de-semana"),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), html.escape(params))) if len(sub) > FIRST_PAGE else "",
-                       links=_p(links) + _p(city_links("../", code, suf)), drain=True)
-        done(fn, page)
+                       links=_p(links) + _p(city_links("../", code, suf)), drain=True,
+                       robots=ROBOTS_INDEX if extra_index[(code, suf)] else ROBOTS_NOINDEX)
+        done(fn, page, "provincias", extra_index[(code, suf)])
 
     # ---- provincia × tipo
     for (code, key), sub in sorted(combos.items()):
@@ -1529,8 +1593,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        + (_carnival_links(sub, t0) if key == "fiestas" else ""),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?prov=%s&amp;cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), code, key)) if len(sub) > FIRST_PAGE else "",
-                       links=_p(sib) + _p(city_links("../", code, key)), drain=True)
-        done(fn, page)
+                       links=_p(sib) + _p(city_links("../", code, key)), drain=True,
+                       robots=ROBOTS_INDEX if combo_index[(code, key)] else ROBOTS_NOINDEX)
+        done(fn, page, "provincias", combo_index[(code, key)])
 
     # ---- ciudades con mucha agenda y sin provincia del mismo nombre
     from urllib.parse import quote
@@ -1540,7 +1605,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         fn = "c/%s.html" % cfile
         params = "prov=%s&city=%s" % (code, quote(cname))
         own = ['<a href="%s-%s.html">%s en %s</a>' % (cfile, suf, html.escape(SUB_LABEL.get(suf) or CAT_INTENT[suf]), html.escape(cname))
-               for suf in ["fin-de-semana", "gratis"] + [k for k, _, _ in CATEGORIES] if (code, ncity, suf) in city_subs]
+               for suf in ["hoy", "fin-de-semana", "gratis"] + [k for k, _, _ in CATEGORIES] if (code, ncity, suf) in city_subs]
+        if (code, ncity) in xp_cities:
+            own.append('<a href="%s-experiencias.html">Experiencias en %s</a>' % (cfile, html.escape(cname)))
         links = ['<a href="../p/%s.html">Todos los planes en %s</a>' % (base, html.escape(pname))]
         links += ['<a href="../p/%s-%s.html">%s en %s</a>' % (base, suf, lab, html.escape(pname)) for suf, lab in
                   (("fin-de-semana", "Planes este fin de semana"), ("gratis", "Planes gratis")) if (code, suf) in extras]
@@ -1559,8 +1626,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                                                lambda suf: (code, ncity, suf) in city_subs)),
                        more=(("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "") + faq_html,
                        links=_p(own) + _p(links) + _p([l for l in city_links("../") if 'c/%s.html"' % cfile not in l]),
-                       faq=faq, drain=True)
-        done(fn, page)
+                       faq=faq, drain=True,
+                       robots=ROBOTS_INDEX if city_index[(code, ncity)] else ROBOTS_NOINDEX)
+        done(fn, page, "ciudades", city_index[(code, ncity)])
 
     # ---- ciudad: este fin de semana, gratis y por tipo de plan
     for (code, ncity, suf), sub in sorted(city_subs.items(), key=lambda x: (cities[x[0][:2]][1], x[0][2])):
@@ -1568,7 +1636,13 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         pname, base = prov_name[code], prov_slug[code]
         fn = "c/%s-%s.html" % (cfile, suf)
         params = "prov=%s&city=%s" % (code, quote(cname))
-        if suf == "fin-de-semana":
+        if suf == "hoy":
+            ttl, h1 = "Qué hacer hoy en %s (%s)" % (cname, _short_range(t0, t0)), "Planes hoy en %s" % cname
+            dsc = "Qué hacer hoy en %s: %s planes para hoy, %s, con hora, lugar y enlace oficial." % (
+                cname, fmt_n(len(sub)), fmt_es(datetime.strptime(t0, "%Y-%m-%d").date()))
+            params += "&from=%s&to=%s" % (t0, t0)
+            scope, nat_fn, nat_lab = "hoy en %s" % cname, "planes-hoy.html", "Planes hoy"
+        elif suf == "fin-de-semana":
             ttl, h1 = "Qué hacer este fin de semana en %s (%s)" % (cname, wrange), "Planes este fin de semana en %s" % cname
             dsc = "Qué hacer este fin de semana en %s: %s planes del %s al %s." % (cname, fmt_n(len(sub)), fmt_es(fri), fmt_es(sun))
             params += "&from=%s&to=%s" % (wa, wb)
@@ -1587,7 +1661,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
             scope, nat_fn, nat_lab = "de %s en %s" % (intent.lower(), cname), "t/%s.html" % suf, intent
         links = ['<a href="%s.html">Todos los planes en %s</a>' % (cfile, html.escape(cname))]
         links += ['<a href="%s-%s.html">%s en %s</a>' % (cfile, s2, html.escape(SUB_LABEL.get(s2) or CAT_INTENT[s2]), html.escape(cname))
-                  for s2 in ["fin-de-semana", "gratis"] + [k for k, _, _ in CATEGORIES] if s2 != suf and (code, ncity, s2) in city_subs]
+                  for s2 in ["hoy", "fin-de-semana", "gratis"] + [k for k, _, _ in CATEGORIES] if s2 != suf and (code, ncity, s2) in city_subs]
         up_prov = (code, suf) in extras or (code, suf) in combos
         links2 = (['<a href="../p/%s-%s.html">%s en %s</a>' % (base, suf, html.escape(SUB_LABEL.get(suf) or CAT_INTENT[suf]), html.escape(pname))]
                   if up_prov else []) + ['<a href="../%s">%s en toda España</a>' % (nat_fn, html.escape(nat_lab))]
@@ -1595,8 +1669,33 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, "c/%s.html" % cfile), (h1, fn)],
                        params=params, t0=t0, updated=upd, intro=_intro(sub, scope, t0, cities=False, soon=suf != "fin-de-semana"),
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), html.escape(params))) if len(sub) > FIRST_PAGE else "",
-                       links=_p(links) + _p(links2), drain=True)
-        done(fn, page)
+                       links=_p(links) + _p(links2), drain=True,
+                       robots=ROBOTS_INDEX if city_sub_index[(code, ncity, suf)] else ROBOTS_NOINDEX)
+        done(fn, page, "ciudades", city_sub_index[(code, ncity, suf)])
+
+    # ---- experiencias permanentes por ciudad (capa propia, sin mezclar con la agenda)
+    for (code, ncity), (cname, cfile, items) in sorted(xp_cities.items(), key=lambda x: x[1][1]):
+        pname, base = prov_name.get(code, ""), prov_slug.get(code, "")
+        fn = "c/%s-experiencias.html" % cfile
+        links = ['<a href="../t/experiencias-todo-el-ano.html">Experiencias en toda España</a>']
+        if (code, ncity) in cities:
+            links.insert(0, '<a href="%s.html">Todos los planes en %s</a>' % (cfile, html.escape(cname)))
+        if base:
+            links.append('<a href="../p/%s.html">Todos los planes en %s</a>' % (base, html.escape(pname)))
+        page = _render(site_dir, fn, "../",
+                       seo_title="Experiencias en %s todo el año: locales y actividades" % cname,
+                       h1="Experiencias en %s" % cname,
+                       desc="Experiencias y locales de ocio en %s abiertos todo el año: %s fichas con horario, "
+                            "dirección y web. Consulta precios y reserva con cada local." % (cname, fmt_n(len(items))),
+                       items=items, crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, "c/%s.html" % cfile),
+                                            ("Experiencias en %s" % cname, fn)],
+                       params="prov=%s&city=%s" % (code, quote(cname)), t0=t0, updated=upd,
+                       intro="<p class=\"intro\">Locales y actividades sin fecha fija en %s. Consulta horarios, "
+                             "precios y plazas con cada local antes de ir.</p>" % html.escape(cname),
+                       list_title="Experiencias todo el año en %s (%s)" % (cname, fmt_n(len(items))),
+                       links=_p(links),
+                       robots=ROBOTS_INDEX if xp_index[(code, ncity)] else ROBOTS_NOINDEX)
+        done(fn, page, "experiencias", xp_index[(code, ncity)])
 
     # ---- tipos de plan en toda España
     for key, cname, icon in CATEGORIES:
@@ -1649,8 +1748,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=[("Inicio", ""), (intent, fn)], params="cat=%s" % key, t0=t0, updated=upd,
                        intro=intro, rss="../feeds/tipo-%s.xml" % key,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), key)) if len(items) > FIRST_PAGE else "",
-                       links=_p(combo) + _p(city_links("../", None, key)) + _p(type_links("../")) + _p(nat("../")) + _p(prov_links("../")), drain=True)
-        done(fn, page)
+                       links=_p(combo) + _p(city_links("../", None, key)) + _p(type_links("../")) + _p(nat("../")) + _p(prov_links("../")), drain=True,
+                       robots=ROBOTS_INDEX if idx(fn, len(items), "provincia-categoria") else ROBOTS_NOINDEX)
+        done(fn, page, "categorias", index_state[fn]["i"] == 1)
 
     # ---- páginas nacionales por intención de búsqueda
     def dated_pages(day):
@@ -1675,7 +1775,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     if len(festivals) >= 20:
         national.append(("festivales.html", "Festivales en España: próximas fechas", "Festivales en España", festivals, "q=festival", None, "de festivales"))
 
-    def national_page(fn, ttl, h1, items, params, sub, scope, day, tail="", write=True):
+    def national_page(fn, ttl, h1, items, params, sub, scope, day, tail="", write=True, indexable=True):
         byp = {}
         for e in items:
             byp[e["province_code"]] = byp.get(e["province_code"], 0) + 1
@@ -1690,7 +1790,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        items=items, crumbs=[("Inicio", ""), (h1, fn)], params=params, t0=day, updated=upd, tail=tail, write=write,
                        intro=_intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html") if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>",
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"./?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "",
-                       links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")), drain=True)
+                       links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")), drain=True,
+                       robots=ROBOTS_INDEX if indexable else ROBOTS_NOINDEX)
         return page
 
     for fn, ttl, h1, items, params, sub, scope in national:
@@ -1698,7 +1799,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         nxt = tomorrow.get(fn)
         if nxt and nxt[4] != params:  # mañana cambia el día o el fin de semana: se prepara ya esa versión
             tail = next_day_block(national_page(*nxt, day=t1, write=False), t1)
-        done(fn, national_page(fn, ttl, h1, items, params, sub, scope, t0, tail=tail))
+        indexable = idx(fn, len(items), "temporada")
+        done(fn, national_page(fn, ttl, h1, items, params, sub, scope, t0, tail=tail, indexable=indexable),
+             "paginas", indexable)
 
     # ---- puente de diciembre: la URL es siempre la misma (sin año) para que gane fuerza de un año a otro.
     # Fuera de temporada se queda como página noindex que manda a la agenda, en vez de dar un 404.
@@ -1749,8 +1852,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                             % (p_year, rango, fmt_n(len(items)), (" (%s gratis)" % fmt_n(len(free))) if free else ""),
                        items=items, crumbs=[("Inicio", ""), ("Puente de diciembre", fn)], params=params, t0=t0, updated=upd,
                        intro=intro, cards="".join(secs), list_title="Planes del puente por provincia",
-                       links=_p([l for l in nat("") if fn not in l]) + _p(type_links("")))
-        done(fn, page)
+                       links=_p([l for l in nat("") if fn not in l]) + _p(type_links("")),
+                       robots=ROBOTS_INDEX if puente_index else ROBOTS_NOINDEX)
+        done(fn, page, "temporada", puente_index)
     else:
         if p_season:
             msg = ("Todavía hay pocos planes publicados para el puente de diciembre de %d (%s). Los iremos añadiendo cada día; "
@@ -1792,7 +1896,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                            intro=intro, faq=faq,
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
                            links=_p(others) + _p(nat("")) + _p(type_links("")) + _p(prov_links("")))
-            done(fn, page)
+            done(fn, page, "temporada")
         else:
             if temporada.in_season(key, t0):
                 msg = ("Todavía hay pocos %s publicados para %d. Los añadimos cada día en cuanto salen en las agendas oficiales; "
@@ -1807,7 +1911,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
 
     experiences = _experiences(site_dir, events, t0, upd)
     if 'content="noindex,follow"' not in experiences:
-        done("t/experiencias-todo-el-ano.html", experiences)
+        done("t/experiencias-todo-el-ano.html", experiences, "experiencias")
 
     # ---- páginas fijas
     promo = _promo_page(events, t0)
@@ -1834,6 +1938,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     for path, indexable, h in event_pages:
         if indexable:
             entries.append((path, "fichas", h))
+    seo.save_index_state(index_state_path,
+                         {k: v for k, v in index_state.items() if k in set(generated)})
     seo.write_sitemaps(site_dir, entries, SITE_URL, state_path)
     with open(os.path.join(site_dir, "robots.txt"), "w", encoding="utf-8") as fh:
         fh.write(seo.robots_txt(SITE_URL))

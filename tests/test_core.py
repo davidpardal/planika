@@ -241,8 +241,9 @@ class TestPermanent(unittest.TestCase):
                 self.assertIn("zaragoza.html", fh.read())
 
     def test_combo_pages_need_five_events(self):
+        # Se genera desde 5; indexable (en pages y sitemap) desde 10 (seo.THRESHOLDS).
         evs = [util.event("Agenda", str(i), "Concierto %d" % i, "2026-11-20",
-                          province_code="50", city="Zaragoza", category="musica") for i in range(5)]
+                          province_code="50", city="Zaragoza", category="musica") for i in range(10)]
         evs += [util.event("Agenda", "c%d" % i, "Charla %d" % i, "2026-11-20",
                            province_code="50", city="Zaragoza", category="charlas") for i in range(4)]
         with tempfile.TemporaryDirectory() as tmp:

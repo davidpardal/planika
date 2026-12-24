@@ -378,6 +378,14 @@ def _ld_date(e, day):
         return day
 
 
+_ONLINE_RX = re.compile(r"\b(online|en linea|virtual|streaming|en directo por internet)\b")
+
+
+def is_online(e):
+    """Evento en línea solo si la fuente lo dice en lugar/ciudad/dirección; no se presupone."""
+    return bool(_ONLINE_RX.search(norm(" ".join(filter(None, [e.get("venue"), e.get("city"), e.get("address")])))))
+
+
 def event_jsonld(e, canonical, t0=None):
     t0 = t0 or iso(today())
     if is_permanent(e):
@@ -394,11 +402,19 @@ def event_jsonld(e, canonical, t0=None):
         place["address"]["addressRegion"] = e["province"]
     if e.get("lat") is not None and e.get("lon") is not None:
         place["geo"] = {"@type": "GeoCoordinates", "latitude": e["lat"], "longitude": e["lon"]}
+    online = is_online(e)
+    if online:
+        location = {"@type": "VirtualLocation"}
+        virtual_url = safe_url(e.get("tickets_url")) or safe_url(e.get("url"))
+        if virtual_url:
+            location["url"] = virtual_url
+    else:
+        location = place
     ld = {"@context": "https://schema.org", "@type": LD_TYPE.get(e["category"], "Event"),
           "name": display_title(e), "startDate": _ld_date(e, start), "endDate": end,
           "eventStatus": "https://schema.org/EventScheduled",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "location": place, "url": canonical}
+          "eventAttendanceMode": "https://schema.org/%sEventAttendanceMode" % ("Online" if online else "Offline"),
+          "location": location, "url": canonical}
     if e.get("description"):
         ld["description"] = e["description"]
     if safe_url(e.get("image")):

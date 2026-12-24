@@ -81,15 +81,35 @@ con `noindex`, un aviso y enlaces a la agenda, para no perder lo ganado de un a�
 
 ## Sitemaps
 
-`/sitemap.xml` es un índice con `sitemap-paginas.xml` y `sitemap-fichas.xml` (se trocea a partir de 45.000 URL).
+`/sitemap.xml` es un índice segmentado: `sitemap-paginas.xml`, `sitemap-provincias.xml`,
+`sitemap-ciudades.xml`, `sitemap-categorias.xml`, `sitemap-temporada.xml`, `sitemap-experiencias.xml` y
+`sitemap-fichas.xml` (cada uno se trocea a partir de 45.000 URL). Ninguna URL con `noindex` entra en el sitemap.
 El `lastmod` de cada URL solo cambia cuando cambia su contenido: se guarda una huella por URL en
 `data/sitemap_state.json`. En las fichas la huella es de los datos del propio plan (no de la lista
 "Más planes", que rota cada día).
 
+## Umbrales de indexación e histéresis (24/12/2026)
+
+Las rutas se mantienen (`/c/`, `/p/`, `/t/`, `/e/`): GitHub Pages no hace 301 reales y migrar a `/{ciudad}/`
+perdería indexación. Umbrales en `planes/seo.py` (`THRESHOLDS`, entrar/salir): ciudad 15/6, ciudad o provincia
++ categoría 10/5, ciudad hoy/fin de semana 8/3 en grandes polos (≥150 planes) y 5/3 en medias, provincia
+fin de semana 8/3, gratis 5/3, experiencias por ciudad 8/4, temporada 10/5. Bajo el umbral la landing se
+genera igual con `noindex,follow` y canonical autorreferencial (nunca a la portada), fuera del sitemap y
+enlazada solo desde su página padre. Histéresis: una landing indexada solo pasa a `noindex` tras 14 días
+seguidos bajo el umbral de salida; el estado vive en `data/seo_index_state.json`. Ciudad-hoy es
+`/c/{ciudad}-hoy.html` y experiencias permanentes por ciudad `/c/{ciudad}-experiencias.html` (se generan
+desde 3 y 4 planes respectivamente). Los filtros de la app viven en parámetros sobre `/` (canonical a la
+portada) y `robots.txt` los bloquea por nombre real (`q`, `prov`, `city`, `from`, `to`, `dias`, `pmax`,
+`view`, `near`, `lang`…); no existen `lat/lng/radio/desde/hasta`. La zona privada lleva `noindex` y no se
+bloquea en robots, para que Google pueda leerlo. Multiidioma SEO (URLs + hreflang) queda como fase 2 sin
+decidir: hoy los 5 idiomas son solo interfaz JS y los buscadores ven español.
+
 ## Datos estructurados
 
 - Fichas: `Event` (o su subtipo: `MusicEvent`, `TheaterEvent`…), con `Offer` solo si hay precio o entradas
-  reales y sin `availability` (las fuentes no lo dan). Visitas permanentes: `TouristAttraction`, nunca `Event`.
+  reales y sin `availability` (las fuentes no lo dan). Si la fuente marca el evento como online, `location`
+  es `VirtualLocation` con la URL real de entradas/oficial y `OnlineEventAttendanceMode`. Visitas
+  permanentes: `TouristAttraction`, nunca `Event`.
 - Hubs: `ItemList` + `BreadcrumbList`. Portada: `WebSite` + `Organization`.
 
 ## Avisos a buscadores

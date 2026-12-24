@@ -1167,6 +1167,18 @@
 "Plans en {x}",
 "Plans in {x}"
 ],
+"Planes hoy": [
+"Gaurko planak",
+"Plans avui",
+"Plans hoxe",
+"Plans today"
+],
+"Planes hoy en {x}": [
+"{x}: gaurko planak",
+"Plans avui a {x}",
+"Plans hoxe en {x}",
+"Plans today in {x}"
+],
 "Planes este fin de semana": [
 "Asteburuko planak",
 "Plans aquest cap de setmana",
