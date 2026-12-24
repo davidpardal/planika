@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-volver-quique-quimera-2ca188.mp4",
+   "poster": "destacado-volver-quique-quimera-2ca188.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2027-01-16",
+   "title": "Destacado: VOLVER – Quique Quimera (Córdoba)",
+   "caption": "⭐ Plan destacado en Córdoba: VOLVER – Quique Quimera\n\n🗓️ Sábado 16 de enero de 2027 · 20:00\n📍 Sala Abracadabra · Córdoba\n💶 Desde 12 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #Teatro",
+   "sub": "019378902ca188",
+   "tag": ""
+  },
+  {
+   "file": "destacado-la-noche-de-los-imposibles-isaac-deck-6fe386.mp4",
+   "poster": "destacado-la-noche-de-los-imposibles-isaac-deck-6fe386.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2026-12-29",
+   "title": "Destacado: La noche de los imposibles – Isaac Deck (Córdoba)",
+   "caption": "⭐ Plan destacado en Córdoba: La noche de los imposibles – Isaac Deck\n\n🗓️ Martes 29 de diciembre · 18:00\n📍 Sala Abracadabra · Córdoba\n💶 Desde 12 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #Teatro",
+   "sub": "03c503566fe386",
+   "tag": ""
+  },
+  {
+   "file": "destacado-magia-muy-de-cerca-isaac-deck-bf575a.mp4",
+   "poster": "destacado-magia-muy-de-cerca-isaac-deck-bf575a.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2026-12-28",
+   "title": "Destacado: Magia muy de cerca – Isaac Deck (Córdoba)",
+   "caption": "⭐ Plan destacado en Córdoba: Magia muy de cerca – Isaac Deck\n\n🗓️ Lunes 28 de diciembre · 18:00\n📍 Sala Abracadabra · Córdoba\n💶 Desde 12 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #Teatro",
+   "sub": "7709b4f7bf575a",
+   "tag": ""
+  },
+  {
+   "file": "destacado-la-magia-de-la-navidad-oscar-antonete-053231.mp4",
+   "poster": "destacado-la-magia-de-la-navidad-oscar-antonete-053231.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2026-12-26",
+   "title": "Destacado: La magia de la Navidad – Óscar Antonete (Córdoba)",
+   "caption": "⭐ Plan destacado en Córdoba: La magia de la Navidad – Óscar Antonete\n\n🗓️ Sábado 26 de diciembre · 17:00\n📍 Sala Abracadabra · Córdoba\n💶 12 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #PlanesConNiños",
+   "sub": "5f7e4f84053231",
+   "tag": ""
+  },
+  {
    "file": "destacado-xi-5k-10k-ciudad-de-carinena-d12f36.mp4",
    "poster": "destacado-xi-5k-10k-ciudad-de-carinena-d12f36.jpg",
    "kind": "destacado",
