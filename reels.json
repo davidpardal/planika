@@ -2,6 +2,28 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-xliv-subida-al-santuario-de-rodanas-epila-37cd17.mp4",
+   "poster": "destacado-xliv-subida-al-santuario-de-rodanas-epila-37cd17.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2027-03-07",
+   "title": "Destacado: Xliv Subida al Santuario de Rodanas Épila",
+   "caption": "⭐ Plan destacado en Épila: Xliv Subida al Santuario de Rodanas Épila\n\n🗓️ Domingo 7 de marzo de 2027 · 09:00\n📍 PABELLÓN MUNICIPAL DE ÉPILA · Épila\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Epila #PlanesEpila #QueHacerEnEpila #Deporte",
+   "sub": "db3de06f37cd17",
+   "tag": ""
+  },
+  {
+   "file": "destacado-xvi-5k-10k-ciudad-de-teruel-9da514.mp4",
+   "poster": "destacado-xvi-5k-10k-ciudad-de-teruel-9da514.jpg",
+   "kind": "destacado",
+   "made": "2026-12-24",
+   "until": "2027-02-28",
+   "title": "Destacado: XVI 5K 10K Ciudad de Teruel",
+   "caption": "⭐ Plan destacado en Teruel: XVI 5K 10K Ciudad de Teruel\n\n🗓️ Domingo 28 de febrero de 2027 · 09:30\n📍 AVENIDA SANZ GADEA (TERUEL) · Teruel\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Teruel #PlanesTeruel #QueHacerEnTeruel #Deporte",
+   "sub": "4ec92b339da514",
+   "tag": ""
+  },
+  {
    "file": "destacado-i-zaragoza-late-corre-y-anda-por-tu-corazon-f5670e.mp4",
    "poster": "destacado-i-zaragoza-late-corre-y-anda-por-tu-corazon-f5670e.jpg",
    "kind": "destacado",
