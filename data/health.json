@@ -4766,7 +4766,7 @@
    },
    {
     "date": "2026-12-24",
-    "count": 235,
+    "count": 234,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4854,7 +4854,7 @@
    }
   ]
  },
- "updated_at": "2026-12-24T12:36",
+ "updated_at": "2026-12-24T14:41",
  "alerts": [
   "Ayuntamiento de Madrid: sin datos nuevos · JSONDecodeError: Invalid control character at: line 6373 column 58 (char 299022) · 916 planes recuperados (el más antiguo del 2026-12-23)",
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 248 planes recuperados (el más antiguo del 2026-12-23)"

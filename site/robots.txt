@@ -1,9 +1,74 @@
 User-agent: *
 Allow: /
-# La app guarda búsqueda y filtros en parámetros (?e=, ?prov=, ?cat=, ?q=…) sobre la misma página,
-# que ya tiene canonical a la portada: son navegación facetada y no hace falta rastrearlos.
-Disallow: /?
+# API: no es una página para buscadores. La zona privada lleva noindex y debe poder
+# rastrearse para que Google lo lea: bloquearla en robots impediría ver ese noindex.
+Disallow: /api/
 # Imágenes para Instagram (site/ig/): no son páginas para buscadores
 Disallow: /ig/
+# La app guarda búsqueda y filtros en parámetros sobre la misma página, que ya tiene
+# canonical a la portada: navegación facetada infinita, no hace falta rastrearla.
+Disallow: /?
+Disallow: /*?q=
+Disallow: /*?ccaa=
+Disallow: /*?prov=
+Disallow: /*?city=
+Disallow: /*?from=
+Disallow: /*?to=
+Disallow: /*?dias=
+Disallow: /*?free=
+Disallow: /*?tickets=
+Disallow: /*?tod=
+Disallow: /*?aud=
+Disallow: /*?pmax=
+Disallow: /*?favs=
+Disallow: /*?cat=
+Disallow: /*?view=
+Disallow: /*?e=
+Disallow: /*?lang=
+Disallow: /*?plan=
+Disallow: /*?miplan=
+Disallow: /*?add=
+Disallow: /*?hazme=
+Disallow: /*?near=
+Disallow: /*?su=
+Disallow: /*?sx=
+Disallow: /*?st=
+Disallow: /*?tipo=
+Disallow: /*?reserva=
+Disallow: /*?utm_source=
+Disallow: /*?utm_medium=
+Disallow: /*?utm_campaign=
+Disallow: /*?utm_content=
+Disallow: /*&q=
+Disallow: /*&ccaa=
+Disallow: /*&prov=
+Disallow: /*&city=
+Disallow: /*&from=
+Disallow: /*&to=
+Disallow: /*&dias=
+Disallow: /*&free=
+Disallow: /*&tickets=
+Disallow: /*&tod=
+Disallow: /*&aud=
+Disallow: /*&pmax=
+Disallow: /*&favs=
+Disallow: /*&cat=
+Disallow: /*&view=
+Disallow: /*&e=
+Disallow: /*&lang=
+Disallow: /*&plan=
+Disallow: /*&miplan=
+Disallow: /*&add=
+Disallow: /*&hazme=
+Disallow: /*&near=
+Disallow: /*&su=
+Disallow: /*&sx=
+Disallow: /*&st=
+Disallow: /*&tipo=
+Disallow: /*&reserva=
+Disallow: /*&utm_source=
+Disallow: /*&utm_medium=
+Disallow: /*&utm_campaign=
+Disallow: /*&utm_content=
 
 Sitemap: https://planikaapp.com/sitemap.xml
