@@ -896,6 +896,7 @@
 "41|sevilla|teatro flamenco sevilla": {"checked": "2026-12-16", "lat": 37.383316, "lon": -6.000608, "nombre": "Teatro Flamenco Triana", "ok": true, "osm": "node/6667992785", "q": "Teatro Flamenco Sevilla", "tipo": "amenity=theatre"},
 "44|teruel|aljibes medievales de teruel": {"checked": "2026-11-21", "ok": false},
 "44|teruel|auditorio torre el salvador": {"checked": "2026-12-12", "ok": false},
+"44|teruel|avenida sanz gadea teruel": {"checked": "2026-12-24", "ok": false},
 "44|teruel|ayuntamiento de teruel": {"checked": "2026-12-17", "lat": 40.343553, "lon": -1.108015, "nombre": "Ayuntamiento de Teruel", "ok": true, "osm": "way/228548886", "q": "ayuntamiento de teruel", "tipo": "amenity=townhall"},
 "44|teruel|casino de teruel": {"checked": "2026-12-10", "lat": 40.341018, "lon": -1.10635, "nombre": "Casino Turolense", "ok": true, "osm": "way/618513973", "q": "Casino de Teruel", "tipo": "building=yes"},
 "44|teruel|catedral de teruel": {"checked": "2026-12-12", "lat": 40.343843, "lon": -1.107262, "nombre": "Catedral de Santa María", "ok": true, "osm": "way/228371109", "q": "Catedral de Teruel", "tipo": "amenity=place_of_worship"},
