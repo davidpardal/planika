@@ -1175,6 +1175,7 @@
 "50|zaragoza|lugar por determinar": {"checked": "2026-11-21", "ok": false},
 "50|zaragoza|pabellon principe felipe": {"checked": "2026-11-21", "lat": 41.635367, "lon": -0.866237, "nombre": "Pabellón Príncipe Felipe", "ok": true, "osm": "way/24534477", "q": "Pabellon Principe Felipe", "tipo": "leisure=sports_centre"},
 "50|zaragoza|parque grande jose antonio labordeta de zaragoza": {"checked": "2026-12-19", "lat": 41.633197, "lon": -0.895092, "nombre": "Parque Grande José Antonio Labordeta", "ok": true, "osm": "way/42365048", "q": "Parque Grande José Antonio Labordeta de Zaragoza", "tipo": "leisure=park"},
+"50|zaragoza|parque macanaz zaragoza": {"checked": "2026-12-24", "lat": 41.658989, "lon": -0.879579, "nombre": "Parque Macanaz", "ok": true, "osm": "way/49277019", "q": "PARQUE MACANAZ", "tipo": "leisure=park"},
 "50|zaragoza|ver descripcion": {"checked": "2026-11-21", "ok": false},
 "51|ceuta|arquitectura de ceuta": {"checked": "2026-11-21", "ok": false},
 "51|ceuta|estadio municipal alfonso murube": {"checked": "2026-11-23", "lat": 35.885599, "lon": -5.32804, "nombre": "Estadio municipal Alfonso Murube", "ok": true, "osm": "way/93497207", "q": "Estadio Municipal Alfonso Murube", "tipo": "leisure=stadium"},
