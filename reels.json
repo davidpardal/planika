@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-el-colmado-show-humor-musica-y-baile-dominicano-44cf08.mp4",
+   "poster": "destacado-el-colmado-show-humor-musica-y-baile-dominicano-44cf08.jpg",
+   "kind": "destacado",
+   "made": "2026-12-26",
+   "until": "2027-01-10",
+   "title": "Destacado: El Colmado Show · humor, música y baile dominicano en Madrid",
+   "caption": "⭐ Plan destacado en Madrid: El Colmado Show · humor, música y baile dominicano en Madrid\n\n🗓️ Domingo 10 de enero de 2027 · 21:00\n📍 Hotel Exe Convention Plaza Madrid · Madrid\n💶 20 € + gastos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #Teatro",
+   "sub": "57e576c844cf08",
+   "tag": ""
+  },
+  {
+   "file": "destacado-ricky-manuel-en-concierto-santo-domingo-vice-dom-e8940d.mp4",
+   "poster": "destacado-ricky-manuel-en-concierto-santo-domingo-vice-dom-e8940d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-26",
+   "until": "2027-01-09",
+   "title": "Destacado: Ricky Manuel en concierto · Santo Domingo Vice (Dominican Swag) (Madrid)",
+   "caption": "⭐ Plan destacado en Madrid: Ricky Manuel en concierto · Santo Domingo Vice (Dominican Swag)\n\n🗓️ Sábado 9 de enero de 2027 · 21:00\n📍 Hotel Exe Convention Plaza Madrid · Madrid\n💶 30 € + gastos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #Conciertos",
+   "sub": "cfbf974fe8940d",
+   "tag": ""
+  },
+  {
+   "file": "destacado-agridulce-cine-dominicano-y-noche-de-gala-en-mad-d2117d.mp4",
+   "poster": "destacado-agridulce-cine-dominicano-y-noche-de-gala-en-mad-d2117d.jpg",
+   "kind": "destacado",
+   "made": "2026-12-26",
+   "until": "2027-01-08",
+   "title": "Destacado: Agridulce: cine dominicano y noche de gala en Madrid · Dominican Swag",
+   "caption": "⭐ Plan destacado en Madrid: Agridulce: cine dominicano y noche de gala en Madrid · Dominican Swag\n\n🗓️ Viernes 8 de enero de 2027 · 20:00\n📍 Hotel Exe Convention Plaza Madrid · Madrid\n💶 20 € + gastos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #Cine",
+   "sub": "ab5eaac7d2117d",
+   "tag": ""
+  },
+  {
+   "file": "destacado-nye-27-nochevieja-en-gallery-club-malaga-6187b5.mp4",
+   "poster": "destacado-nye-27-nochevieja-en-gallery-club-malaga-6187b5.jpg",
+   "kind": "destacado",
+   "made": "2026-12-26",
+   "until": "2026-12-31",
+   "title": "Destacado: NYE’27 – Nochevieja en Gallery Club Málaga",
+   "caption": "⭐ Plan destacado en Málaga: NYE’27 – Nochevieja en Gallery Club Málaga\n\n🗓️ Jueves 31 de diciembre · 23:30\n📍 Gallery Club Málaga · Málaga\n💶 Desde 15 €\n🙌 Organiza: @galleryclubmalaga\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga #Fiestas",
+   "sub": "4868cfb56187b5",
+   "tag": "@galleryclubmalaga"
+  },
+  {
    "file": "destacado-xliv-subida-al-santuario-de-rodanas-epila-37cd17.mp4",
    "poster": "destacado-xliv-subida-al-santuario-de-rodanas-epila-37cd17.jpg",
    "kind": "destacado",
