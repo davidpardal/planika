@@ -70,6 +70,7 @@
 "01|vitoria gasteiz|centro civico iparralde": {"checked": "2026-11-21", "lat": 42.855072, "lon": -2.667511, "nombre": "Centro Cívico Iparralde", "ok": true, "osm": "node/10845305999", "q": "Centro Cívico Iparralde", "tipo": "amenity=community_centre"},
 "01|vitoria gasteiz|centro civico iparralde teatro benat etxepare": {"checked": "2026-12-14", "ok": false},
 "01|vitoria gasteiz|centro civico lakua": {"checked": "2026-12-14", "lat": 42.855992, "lon": -2.695368, "nombre": "Centro Cívico Lakua-Sansomendi", "ok": true, "osm": "way/724742036", "q": "Centro cívico Lakua", "tipo": "amenity=community_centre"},
+"01|vitoria gasteiz|centro civico lakua sansomendi": {"checked": "2026-12-26", "lat": 42.855992, "lon": -2.695368, "nombre": "Centro Cívico Lakua-Sansomendi", "ok": true, "osm": "way/724742036", "q": "Centro Cívico Lakua-Sansomendi", "tipo": "leisure=sports_centre"},
 "01|vitoria gasteiz|centro civico lakua teatro federico garcia lorca": {"checked": "2026-12-14", "ok": false},
 "01|vitoria gasteiz|centro civico salburua": {"checked": "2026-11-21", "lat": 42.843951, "lon": -2.651293, "nombre": "Centro Cívico Salburua", "ok": true, "osm": "way/207972646", "q": "Centro Cívico Salburua", "tipo": "amenity=community_centre"},
 "01|vitoria gasteiz|centro civico salburua salon de actos": {"checked": "2026-12-14", "lat": 42.843951, "lon": -2.651293, "nombre": "Centro Cívico Salburua", "ok": true, "osm": "way/207972646", "q": "Centro Cívico Salburua", "tipo": "amenity=community_centre"},

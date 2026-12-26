@@ -1,8 +1,4 @@
 {
-"4408|2026-12-25": {
-"events": [],
-"fetched": "2026-12-20"
-},
 "4408|2026-12-26": {
 "events": [],
 "fetched": "2026-12-21"
@@ -555,9 +551,114 @@
 ],
 "fetched": "2026-12-22"
 },
-"4534|2026-12-25": {
-"events": [],
-"fetched": "2026-12-20"
+"4408|2027-01-08": {
+"events": [
+{
+"dateEvent": "2027-01-08",
+"dateEventLocal": null,
+"idAPIfootball": "513132",
+"idAwayTeam": "135086",
+"idEvent": "2571867",
+"idHomeTeam": "136244",
+"idLeague": "4408",
+"idVenue": "31552",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "15",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "CB 1939 Canarias",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vpchdl1698244853.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "CB San Pablo Burgos vs CB 1939 Canarias",
+"strEventAlternate": "CB 1939 Canarias @ CB San Pablo Burgos",
+"strFanart": null,
+"strFilename": "Spanish Liga ACB 2027-01-08 CB San Pablo Burgos vs CB 1939 Canarias",
+"strGroup": null,
+"strHomeTeam": "CB San Pablo Burgos",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/mxxdl61792766118.png",
+"strLeague": "Spanish Liga ACB",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " CB San Pablo Burgos Quarters:<br>    <br><br>CB 1939 Canarias Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "",
+"strStatus": "NS",
+"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/y2t1ji1786723470.jpg",
+"strThumbAlternate": null,
+"strTime": "19:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-08T19:00:00",
+"strTweet1": null,
+"strVenue": "Coliseum Burgos",
+"strVideo": null,
+"strWeather": null
+},
+{
+"dateEvent": "2027-01-08",
+"dateEventLocal": null,
+"idAPIfootball": "513133",
+"idAwayTeam": "135082",
+"idEvent": "2571868",
+"idHomeTeam": "135087",
+"idLeague": "4408",
+"idVenue": "31026",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "15",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "FC Barcelona Basquet",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/0tz26j1729097443.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "Basquet Manresa vs FC Barcelona Basquet",
+"strEventAlternate": "FC Barcelona Basquet @ Basquet Manresa",
+"strFanart": null,
+"strFilename": "Spanish Liga ACB 2027-01-08 Basquet Manresa vs FC Barcelona Basquet",
+"strGroup": null,
+"strHomeTeam": "Basquet Manresa",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vm1il61792765973.png",
+"strLeague": "Spanish Liga ACB",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " Basquet Manresa Quarters:<br>    <br><br>FC Barcelona Basquet Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "https://r2.thesportsdb.com/images/media/event/square/z09ryt1757146293.jpg",
+"strStatus": "NS",
+"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/2lf4jf1786723471.jpg",
+"strThumbAlternate": null,
+"strTime": "20:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-08T20:00:00",
+"strTweet1": null,
+"strVenue": "Pavelló Nou Congost",
+"strVideo": null,
+"strWeather": null
+}
+],
+"fetched": "2026-12-26"
 },
 "4534|2026-12-26": {
 "events": [],
@@ -587,9 +688,9 @@
 "events": [],
 "fetched": "2026-12-22"
 },
-"5486|2026-12-25": {
+"4534|2027-01-08": {
 "events": [],
-"fetched": "2026-12-20"
+"fetched": "2026-12-26"
 },
 "5486|2026-12-26": {
 "events": [],
@@ -775,5 +876,9 @@
 "5486|2027-01-04": {
 "events": [],
 "fetched": "2026-12-22"
+},
+"5486|2027-01-08": {
+"events": [],
+"fetched": "2026-12-26"
 }
 }
