@@ -102,7 +102,19 @@ def classify(raw_types, title="", description="", audience=""):
     """Devuelve la clave de categoría más probable."""
     types = raw_types if isinstance(raw_types, (list, tuple)) else [raw_types]
     aud = norm(audience)
-    if re.search(r"\b(ninos|infantil|familias|familiar|publico infantil|haurrak|infants)\b", aud):
+    child_audience = re.search(r"\b(ninos|infantil|publico infantil|haurrak|infants)\b", aud)
+    family_audience = re.search(r"\b(familias|familiar)\b", aud)
+    if child_audience:
+        return "infantil"
+    # "Familiar" describe a quién va dirigido, no convierte un concierto en una actividad infantil.
+    kinds = [norm(t).replace("agenda categories/", "").replace("agenda ambits/", "").strip() for t in types]
+    title_norm = norm(title)
+    if family_audience:
+        if re.search(r"\b(infantil|ninos|nens|haur|txiki|bebes|nadons|kids|children|infants)\b", title_norm):
+            return "infantil"
+        if ("musica" in [_SOURCE_TYPES.get(k) for k in kinds]
+                or re.search(r"\b(concierto|concert|kontzertu|recital)\b", title_norm)):
+            return "musica"
         return "infantil"
     weak = None
     for t in types:

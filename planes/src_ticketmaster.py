@@ -78,11 +78,26 @@ def _convert(it):
     state = (v.get("state") or {}).get("name") or ""
     if "test" in (it.get("name") or "").lower() and it.get("test"):
         return None
+    # La API distingue promotor y atracciones; la plataforma de venta no es el organizador.
+    promoter = (it.get("promoter") or {}).get("name") or ""
+    attractions = (it.get("_embedded") or {}).get("attractions") or []
+    performers = [a.get("name") for a in attractions if isinstance(a, dict) and a.get("name")] if seg == "Music" else []
+    performer_types = {}
+    if seg == "Music":
+        for attraction in attractions:
+            if not isinstance(attraction, dict) or not attraction.get("name"):
+                continue
+            kinds = {(c.get("type") or {}).get("name", "").lower() for c in attraction.get("classifications") or []}
+            if kinds & {"individual", "person"} and not kinds & {"group", "band", "performing group"}:
+                performer_types[attraction["name"]] = "Person"
+            elif kinds & {"group", "band", "performing group"} and not kinds & {"individual", "person"}:
+                performer_types[attraction["name"]] = "PerformingGroup"
     return event(
         NAME, it.get("id"), it.get("name"), dates.get("localDate"), time=(dates.get("localTime") or "")[:5],
         description=it.get("info") or it.get("pleaseNote") or "", subtype=(genre if genre and genre != "Undefined" else seg),
         category=classify([seg, genre, sub], it.get("name")),
         province=state, city=city, venue=v.get("name"), address=(v.get("address") or {}).get("line1"),
         lat=loc.get("latitude"), lon=loc.get("longitude"), price=price,
-        url=it.get("url"), tickets_url=it.get("url"), image=img,
+        url=it.get("url"), tickets_url=it.get("url"), image=img, organizer=promoter, performers=performers,
+        performer_types=performer_types,
     )

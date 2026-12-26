@@ -52,7 +52,12 @@ Si una misma fuente envía varias fichas de un plan con idéntico título visibl
 
 La ficha existe mientras el plan está en la agenda (por fecha o en curso). Cuando sale de la agenda, su URL
 **se mantiene 60 días** con `noindex,follow`, fuera del sitemap y sin datos estructurados de evento
-(`static.write_gone_pages`):
+(`static.write_gone_pages`). Excepción selectiva: una cita de temporada de un solo día, previamente indexable,
+con al menos 120 caracteres de descripción, ciudad, lugar/dirección y fuente original, puede conservar
+`index,follow` mientras haya una landing indexable que enlace su edición pasada. Máximo 12 históricos por landing;
+no se aplica a cancelados, aplazados, fichas movidas, retiradas antes de la fecha o registros antiguos sin esos datos.
+El archivo muestra la información de la edición pasada sin marcarla como un evento futuro y sin inventar próximas fechas.
+El resto conserva la política habitual:
 
 - **Ya pasó** (su fecha de fin es anterior a hoy): aviso, cuándo y dónde fue, y hasta 6 planes parecidos
   próximos (misma ciudad y tipo; si no, misma provincia y tipo; si no, misma provincia), más enlaces a su ciudad,
@@ -78,6 +83,14 @@ sábado 5 – martes 8). Lleva resumen con datos, planes por día, planes gratis
 mercados, belenes, luces y cabalgatas) y una sección por provincia con 5 o más planes. Del 1 de octubre al
 último día del puente es indexable y se enlaza desde todos los hubs; el resto del año la URL sigue existiendo,
 con `noindex`, un aviso y enlaces a la agenda, para no perder lo ganado de un año a otro.
+
+## Cabalgatas de Reyes
+
+Si una misma fuente publica cabalgatas de la misma localidad, fecha y hora con la misma salida específica
+(calle, avenida, plaza…), solo la ficha más completa se incluye en el horario y en el sitemap. Se conserva
+la URL de la otra ficha; nunca se agrupan distintos barrios por el mero horario o ciudad. Se muestra la hora
+indicada explícitamente como salida/inicio en la descripción solo si es inequívoca y no hay otros horarios.
+En caso de duda se mantiene «sin hora publicada». El índice por ciudad enlaza a cada bloque sin JavaScript.
 
 ## Sitemaps
 
@@ -107,7 +120,9 @@ decidir: hoy los 5 idiomas son solo interfaz JS y los buscadores ven español.
 ## Datos estructurados
 
 - Fichas: `Event` (o su subtipo: `MusicEvent`, `TheaterEvent`…), con `Offer` solo si hay precio o entradas
-  reales y sin `availability` (las fuentes no lo dan). Si la fuente marca el evento como online, `location`
+  reales y sin `availability` (las fuentes no lo dan). Ticketmaster aporta el promotor y los artistas musicales
+  cuando vienen expresamente en la API; se muestran también en la ficha. No se infiere su identidad a partir del título.
+  Si la fuente marca el evento como online, `location`
   es `VirtualLocation` con la URL real de entradas/oficial y `OnlineEventAttendanceMode`. Visitas
   permanentes: `TouristAttraction`, nunca `Event`.
 - Hubs: `ItemList` + `BreadcrumbList`. Portada: `WebSite` + `Organization`.

@@ -438,6 +438,13 @@ def event_jsonld(e, canonical, t0=None):
         ld["sameAs"] = official
     if e.get("organizer"):
         ld["organizer"] = {"@type": "Organization", "name": e["organizer"]}
+    # Google pide Person o PerformingGroup. Solo se marca cuando la fuente declara el tipo;
+    # los demás nombres sí se muestran en la ficha, sin inventar su naturaleza.
+    typed = e.get("performer_types") or {}
+    performers = [{"@type": typed[name], "name": name} for name in e.get("performers") or []
+                  if typed.get(name) in ("Person", "PerformingGroup")]
+    if performers:
+        ld["performer"] = performers
     if e.get("free"):
         ld["isAccessibleForFree"] = True
     tickets = safe_url(e.get("tickets_url"))
@@ -698,6 +705,11 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         price += '<span class="badge">Permanente</span>'
     facts = []
     description = e.get("description") or ""
+    credits = []
+    if e.get("organizer"):
+        credits.append("Organizador: " + e["organizer"])
+    if e.get("performers"):
+        credits.append("Artistas: " + ", ".join(e["performers"]))
     for label, field in (("Público", "audience"), ("Idioma", "language")):
         value = (e.get(field) or "").strip()
         if value:
@@ -747,7 +759,8 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
         answer=('<details><summary>Resumen del plan</summary><p class="answer">%s</p></details>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
         facts=('<div class="evfacts">%s</div>' % "".join(facts)) if facts else "",
-        body=('<p class="desc">%s</p>' % esc(description)) if description else "",
+        body=(('<p class="desc">%s</p>' % esc(description)) if description else "") +
+             "".join('<p class="desc">%s</p>' % esc(credit) for credit in credits),
         actions="".join(actions), source=esc(e["source"]), related=rel,
         srclink=(' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (
             esc(url or tickets), "ver la fuente" if e.get("source") == "Selección Planika" else "ver en la web oficial"))
@@ -778,6 +791,8 @@ def _event_digest(e, t0, indexable, heading=None, show_range=False):
             "price", "free", "image", "url", "tickets_url", "category", "source", "audience", "language", "lat", "lon")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
                                        display_title(e), title_when(e, t0), meta_description(e, t0), _answer(e, t0)]
+    if e.get("organizer") or e.get("performers"):
+        core.append([e.get("organizer"), e.get("performers"), e.get("performer_types")])
     # Evitar cambiar el lastmod de fichas cuya cabecera no cambia con la nueva política de títulos.
     if heading and (show_range or _page_title(heading) == heading):
         core.append(_page_title(heading))
@@ -819,6 +834,7 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
     def where(e):
         return e.get("city") or e.get("province") or "España"
     duplicates, ranges = _similar_pages(events, t0)
+    duplicates.update(temporada.parade_duplicates(events))
     headings = {e["id"]: seo_title(e, t0, where(e)) for e in events}
     seen_titles = Counter(headings.values())
     seen_full = Counter(seo_title(e, t0, where(e), True) for e in events if seen_titles[headings[e["id"]]] > 1)
@@ -884,12 +900,13 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
 
 # ---------------------------------------------------------------- fichas que desaparecen
 
-GONE_DAYS = 60  # días que sigue publicada (con aviso y noindex) la ficha de un plan que ya no está en la agenda
+GONE_DAYS = 60  # plazo de conservación de fichas; con valor histórico verificable, pueden seguir indexables
+HISTORY_MAX_PER_HUB = 12  # archivo pequeño: no llenar una agenda de planes pasados
 
 _GONE_PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(seo_title)s (%(state)s) · Planika</title><meta name="description" content="%(desc)s">
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="%(robots)s">
 <link rel="canonical" href="%(canonical)s">%(refresh)s
 <meta name="theme-color" content="#ffd23f">
 <link rel="stylesheet" href="../styles.css"><link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -904,6 +921,7 @@ _GONE_PAGE = """<!doctype html>
 <div class="when">📅 %(when)s</div>
 <div class="where">📍 %(where)s</div>
 <p class="desc">%(msg)s</p>
+%(history)s
 <div class="actions">%(actions)s</div>
 </div></article>
 <nav class="foot evnav"><h2 class="sticker">%(rel_title)s</h2>%(related)s
@@ -912,10 +930,16 @@ _GONE_PAGE = """<!doctype html>
 """
 
 
-def ficha_meta(e):
-    """Lo mínimo para rehacer la ficha de un plan cuando ya no esté en la agenda."""
+def ficha_meta(e, indexable=False):
+    """Lo mínimo para rehacer la ficha; guarda contexto solo de citas de temporada con valor histórico."""
     m = {"id": e["id"], "t": e.get("title_es") or e["title"], "s": e["start"], "e": e["end"], "k": e["category"],
          "pc": e["province_code"], "p": e.get("province") or "", "c": e.get("city") or "", "v": e.get("venue") or ""}
+    desc, url = (e.get("description") or "").strip(), safe_url(e.get("url"))
+    if (indexable and len(desc) >= 120 and url and e.get("city") and (e.get("venue") or e.get("address"))
+            and not e.get("sessions") and e["start"] == e["end"]):
+        season = next((k for k in temporada.ORDER if temporada.matches(k, e)), None)
+        if season and temporada.in_season(season, e["start"]):
+            m["a"] = {"desc": desc, "url": url, "season": season, "time": e.get("time") or ""}
     return {k: v for k, v in m.items() if v != ""}
 
 
@@ -925,7 +949,7 @@ def _gone_when(m):
     return "del %s al %s" % (fmt_day(m["s"]), fmt_day(m["e"]))
 
 
-def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
+def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, historic=False):
     """m["x"]: «cancelado» o «aplazado» si la fuente lo marcó así antes de quitarlo."""
     """Ficha de un plan que ya no está en la agenda: aviso, planes parecidos próximos y enlaces, con noindex.
     Si el plan sigue en la agenda con otra dirección (cambió el título), redirige a su ficha nueva."""
@@ -988,14 +1012,25 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None):
     gone_place = m.get("c") or m.get("p") or ""
     seo_t = title + ((" en " + gone_place) if gone_place and not any(norm(p) in norm(title) for p in gone_place.split(" / ")) else "")
     seo_t = clip(seo_t, 48) + " · " + _gone_when(m)
+    # Solo páginas de archivo con contexto real, nunca fichas canceladas, movidas o de fecha futura.
+    a = m.get("a") or {}
+    history = ""
+    if historic and state == "ya pasó" and a.get("desc") and safe_url(a.get("url")):
+        history = ('<section><h2>Información de la edición pasada</h2>%s<p class="desc">%s</p>'
+                   '<p><a href="%s" rel="noopener">Consultar la fuente original</a>. '
+                   'Los horarios y recorridos de futuras ediciones pueden cambiar.</p></section>') % (
+                       '<p>Hora anunciada: %s</p>' % esc(a["time"]) if a.get("time") else "",
+                       esc(a["desc"]), esc(safe_url(a["url"])))
     return _GONE_PAGE % dict(
+        robots="index,follow,max-image-preview:large" if history else "noindex,follow", history=history,
         title=esc(title), seo_title=esc(seo_t), state=state, badge=badge, msg=esc(msg), canonical=esc(canonical), refresh=refresh,
         desc=esc(clip("%s. %s. %s" % (seo_t, where, msg), 158)), analytics=BEACON, cat=esc(cat),
         province=esc(m.get("p") or "España"), when=esc(_gone_when(m)), where=esc(where), actions=actions,
         rel_title="Planes parecidos próximos" if pool else "Más planes", related=related, links=" · ".join(links))
 
 
-def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None, archive_path=None):
+def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None, archive_path=None,
+                     *, indexable_paths=(), history_parents=(), historical=None):
     """Mantiene GONE_DAYS días las fichas de los planes que han salido de la agenda (ya pasaron, se cancelaron o
     cambiaron de dirección), para que quien llegue desde Google o un enlace compartido no se encuentre un 404.
     El estado (fichas publicadas y fecha en que desaparecieron) se guarda en state_path entre ejecuciones.
@@ -1034,10 +1069,13 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
     archive = load_archive(archive_path) if archive_path else None
     upcoming = sorted((e for e in events if not is_permanent(e) and e["end"] >= t0),
                       key=lambda e: (max(e["start"], t0), e.get("time") or "99"))
-    state = {fn: ficha_meta(e) for fn, e in current.items()}
+    indexed = set(indexable_paths)
+    parents = set(history_parents)
+    state = {fn: ficha_meta(e, "e/" + fn in indexed) for fn, e in current.items()}
     out_dir = os.path.join(site_dir, "e")
     n = 0
-    for fn, m in old.items():
+    # Prioriza las ediciones más recientes y limita el archivo enlazado desde cada hub.
+    for fn, m in sorted(old.items(), key=lambda pair: (pair[1].get("e", ""), pair[0]), reverse=True):
         if fn in current or not (fn.endswith(".html") and _ID_RE.match(fn[:-5])):
             continue
         gone = m.get("g") or t0
@@ -1052,8 +1090,22 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
         state[fn] = m
         moved = None if m.get("x") else (by_id.get(m.get("id")) or by_key.get((norm(m.get("t") or ""), m.get("s"), m.get("pc"))))
         city = cities.get((m.get("pc"), norm(m.get("c") or "")))
+        # No se recuperan como indexables fichas antiguas sin datos archivados. Noindex sigue
+        # siendo la regla para cancelaciones, retiradas, duplicados y eventos ordinarios.
+        parent = None
+        a = m.get("a") or {}
+        if historical is not None and not moved and not m.get("x") and m["e"] < t0 and a.get("season") in temporada.PAGES:
+            if len(a.get("desc") or "") >= 120 and safe_url(a.get("url")):
+                options = [temporada.PAGES[a["season"]][0]]
+                if city:
+                    options.append("c/%s.html" % city[1])
+                options.append("p/%s.html" % prov_slugs.get(m.get("pc"), ""))
+                parent = next((p for p in options if p in parents and len(historical.get(p, ())) < HISTORY_MAX_PER_HUB), None)
+        page = gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved, historic=bool(parent))
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
-            fh.write(gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved))
+            fh.write(page)
+        if parent:
+            historical.setdefault(parent, []).append((fn, m))
         n += 1
     _write_lines(state_path, state)
     if archive is not None:

@@ -1006,7 +1006,7 @@ def _season_faq(key, items, t0, yr):
         return "", []
     days = Counter(_first_day(e, t0) for e in items)
     day, n_day = days.most_common(1)[0]
-    times = Counter(e["time"] for e in items if e.get("time"))
+    times = Counter(hour for e in items if (hour := temporada.published_time(e)))
     no_time = len(items) - sum(times.values())
     faq = []
     if key == "cabalgatas":
@@ -1227,7 +1227,7 @@ def _timetable(items, t0, up=""):
             last = d
         where = e.get("city") or e.get("province") or ""
         venue = e.get("venue") or ""
-        hour = e.get("time") or ""
+        hour = temporada.published_time(e)
         out.append('<li><span class="tt-h%s">%s</span><span class="tt-w"><a href="%se/%s"><b>%s</b> · %s</a>%s</span></li>' % (
             "" if hour else " none", html.escape(hour or "Sin hora publicada"), up, html.escape(static.event_file(e)),
             html.escape(where), html.escape(display_title(e)),
@@ -1253,19 +1253,23 @@ def _by_city(items, t0, question, up=""):
         c = e.get("city") or e.get("province") or ""
         if c:
             cities.setdefault(c, []).append(e)
-    out = []
-    for c in sorted(cities, key=norm):
+    out, anchors = [], []
+    for i, c in enumerate(sorted(cities, key=norm), 1):
+        anchor = "ciudad-%d-%s" % (i, slug(c))
+        anchors.append('<a href="#%s">%s</a>' % (anchor, html.escape(c)))
         rows = []
         for e in cities[c]:
-            hour, venue = e.get("time") or "", e.get("venue") or ""
+            hour, venue = temporada.published_time(e), e.get("venue") or ""
             if norm(venue) in norm(display_title(e)):
                 venue = ""  # agendas que repiten el nombre del plan como lugar
             rows.append('<li><a href="%se/%s">%s</a>: %s%s%s</li>' % (
                 up, html.escape(static.event_file(e)), html.escape(display_title(e)), html.escape(_day_long(_first_day(e, t0))),
                 (" a las " + html.escape(hour)) if hour else " (hora aún sin publicar)",
                 (", " + html.escape(venue)) if venue and norm(venue) != norm(c) else ""))
-        out.append('<h3 class="bc-q">%s</h3><ul class="bc-a">%s</ul>' % (html.escape(question % c), "".join(rows)))
-    return '<section class="timetable bycity"><h2 style="margin:22px 0 6px">Por ciudad</h2>%s</section>' % "".join(out)
+        out.append('<div id="%s"><h3 class="bc-q">%s</h3><ul class="bc-a">%s</ul></div>' %
+                   (anchor, html.escape(question % c), "".join(rows)))
+    return '<section class="timetable bycity"><h2 style="margin:22px 0 6px">Por ciudad</h2>%s%s</section>' % (
+        '<nav aria-label="Buscar por ciudad">%s</nav>' % _p(anchors), "".join(out))
 
 
 def season_links(events, t0, up=""):
@@ -1872,7 +1876,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         fn, label, _, _, need = temporada.PAGES[key]
         icon, ttl, lead, what = SEASON_TEXT[key]
         yr = temporada.season_label_year(key, t0)
-        its = sorted(temporada.items(key, events, t0), key=lambda e: (_first_day(e, t0), e.get("time") or "99", norm(e.get("city") or "")))
+        its = sorted(temporada.items(key, events, t0), key=lambda e: (_first_day(e, t0), temporada.published_time(e) or "99", norm(e.get("city") or "")))
         others = [l for l in season_links(events, t0) if fn not in l] + ['<a href="t/navidad.html">Todos los planes de Navidad</a>']
         crumbs = [("Inicio", ""), (label, fn)]
         if key in season_on:
@@ -1895,7 +1899,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
                            intro=intro, faq=faq,
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
-                           links=_p(others) + _p(nat("")) + _p(type_links("")) + _p(prov_links("")))
+                           links=_p(list(dict.fromkeys(others + nat("")))) + _p(type_links("")) + _p(prov_links("")))
             done(fn, page, "temporada")
         else:
             if temporada.in_season(key, t0):
@@ -1931,9 +1935,32 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     # Fuentes que hoy no han respondido: sus fichas dicen de qué día son los datos, no «actualizada hoy»
     stale = {s["name"]: s["stale_from"] for s in (sources or []) if s.get("stale_from") and "reused_count" not in s}
     event_pages = static.write_event_pages(site_dir, events, prov_slug, cities, upd, stale=stale)
-    if fichas_path:  # las fichas de planes que ya no están: noindex y fuera del sitemap
-        LAST_RUN["gone"] = static.write_gone_pages(site_dir, events, fichas_path, prov_slug, cities, t0, cancelled=cancelled,
-                                                     archive_path=archive_path)
+    if fichas_path:
+        historical = {}
+        LAST_RUN["gone"] = static.write_gone_pages(
+            site_dir, events, fichas_path, prov_slug, cities, t0, cancelled=cancelled, archive_path=archive_path,
+            indexable_paths=(path for path, indexable, _ in event_pages if indexable),
+            history_parents=pages, historical=historical)
+        # Enlace visible desde una landing indexable existente. Separado de la agenda futura,
+        # sin Event ni disponibilidad: es un archivo de ediciones pasadas, no una promoción.
+        for parent, records in historical.items():
+            up = "../" if "/" in parent else ""
+            links = "".join('<li><a href="%se/%s">%s — %s</a></li>' %
+                            (up, html.escape(fn), html.escape(m["t"]), html.escape(m["e"]))
+                            for fn, m in records)
+            section = '<section class="faq"><h2>Ediciones anteriores</h2><p>Eventos ya finalizados; consulta los planes vigentes arriba.</p><ul>%s</ul></section>' % links
+            parent_file = os.path.join(site_dir, parent)
+            with open(parent_file, encoding="utf-8") as fh:
+                parent_page = fh.read()
+            parent_page = parent_page.replace("</main>", section + "</main>", 1)
+            with open(parent_file, "w", encoding="utf-8") as fh:
+                fh.write(parent_page)
+            entries = [(p, group, seo.digest(parent_page) if p == parent else digest) for p, group, digest in entries]
+            for fn, m in records:
+                path = "e/" + fn
+                entries.append((path, "fichas", seo.digest(json.dumps(m, ensure_ascii=False, sort_keys=True))))
+                pages.append(path)
+        LAST_RUN["historical_indexables"] = sum(len(records) for records in historical.values())
     LAST_RUN["indexables"] = sum(1 for _, indexable, _ in event_pages if indexable)
     for path, indexable, h in event_pages:
         if indexable:
