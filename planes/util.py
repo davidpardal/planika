@@ -593,6 +593,19 @@ def event(source, source_id, title, start, **kw):
         "source": source,
         "audience": strip_html(kw.get("audience"), 60),
     }
+    organizer = strip_html(kw.get("organizer"), 160)
+    if organizer:
+        ev["organizer"] = organizer
+    performers = kw.get("performers") or []
+    if isinstance(performers, (list, tuple)):
+        names = list(dict.fromkeys(strip_html(name, 160) for name in performers if isinstance(name, str)))
+        if any(names):
+            ev["performers"] = [name for name in names if name]
+            types = kw.get("performer_types") or {}
+            typed = {name: types[name] for name in ev["performers"]
+                     if isinstance(types, dict) and types.get(name) in ("Person", "PerformingGroup")}
+            if typed:
+                ev["performer_types"] = typed
     for k in ("lat", "lon"):
         try:
             ev[k] = round(float(ev[k]), 5) if ev[k] not in (None, "") else None
