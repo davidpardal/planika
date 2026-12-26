@@ -504,7 +504,7 @@
    },
    {
     "date": "2026-12-26",
-    "count": 2981,
+    "count": 2982,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4732,9 +4732,9 @@
    {
     "date": "2026-12-26",
     "count": 13,
-    "error": "ReadTimeout: HTTPSConnectionPool(host='public.opendatasoft.com', port=443): Read timed out. (read timeout=90)",
-    "reused_count": 13,
-    "stale_from": "2026-12-25"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "clm": [
@@ -5038,9 +5038,8 @@
    }
   ]
  },
- "updated_at": "2026-12-26T10:26",
+ "updated_at": "2026-12-26T12:06",
  "alerts": [
-  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 237 planes recuperados (el más antiguo del 2026-12-23)",
-  "OpenAgenda Toulouse: sin datos nuevos · ReadTimeout: HTTPSConnectionPool(host='public.opendatasoft.com', port=443): Read timed out. (read timeout=90) · 13 planes recuperados (el más antiguo del 2026-12-25)"
+  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 237 planes recuperados (el más antiguo del 2026-12-23)"
  ]
 }
