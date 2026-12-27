@@ -252,6 +252,19 @@ def _city_pages(name, prov, code):
     return out
 
 
+def archived_weekends(site_dir):
+    """Destinos locales que siguen en ediciones ya enviadas, incluso las que ya no están en el RSS."""
+    out = os.path.join(site_dir, "boletin")
+    targets = set()
+    if os.path.isdir(out):
+        link = re.compile(r'href="' + re.escape(SITE_URL) + r'/([cp])/([a-z0-9]+(?:-[a-z0-9]+)*)-fin-de-semana\.html(?:\?|")')
+        for fn in os.listdir(out):
+            if _EDITION_RE.fullmatch(fn):
+                with open(os.path.join(out, fn), encoding="utf-8") as fh:
+                    targets.update(link.findall(fh.read()))
+    return targets
+
+
 # ---------------------------------------------------------------- web
 
 _PAGE = """<!doctype html>
