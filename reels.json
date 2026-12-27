@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-mr-maph-and-friends-the-soul-experience-d8435e.mp4",
+   "poster": "destacado-mr-maph-and-friends-the-soul-experience-d8435e.jpg",
+   "kind": "destacado",
+   "made": "2026-12-27",
+   "until": "2027-03-20",
+   "title": "Destacado: Mr Maph and Friends — The Soul Experience (Marbella)",
+   "caption": "⭐ Plan destacado en Marbella: Mr Maph and Friends — The Soul Experience\n\n🗓️ Sábado 20 de marzo de 2027 · 20:30\n📍 Volaré Room Marbella · Marbella\n💶 General 20 € · VIP 35 €\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Marbella #PlanesMarbella #QueHacerEnMarbella #Conciertos",
+   "sub": "fce0ddbfd8435e",
+   "tag": ""
+  },
+  {
    "file": "destacado-el-colmado-show-humor-musica-y-baile-dominicano-44cf08.mp4",
    "poster": "destacado-el-colmado-show-humor-musica-y-baile-dominicano-44cf08.jpg",
    "kind": "destacado",
