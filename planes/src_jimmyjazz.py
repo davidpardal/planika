@@ -161,6 +161,11 @@ def parse(posts, t0=None):
         else:
             when_txt = "%s %s." % (t[0], _at(*t[1:])) if t else ""
         price, free = _price(text)
+        tickets_url = _tickets(raw)
+        # Nochevieja 2026: el botón de Divi conserva un enlace anterior aunque la sala anuncia el lleno.
+        if p.get("id") == 121165 and iso(start) == "2026-12-31" and re.search(
+                r"\bentradas\s+agotadas\b", html.unescape(raw), re.I):
+            price, free, tickets_url = "Entradas agotadas", False, ""
         # Son salas de conciertos: todo es música salvo humor y danza. No se clasifica con el texto libre de la
         # biografía, que confunde («Haritz Beristain Txiki» no es un plan infantil).
         category = "escena" if not dj and _ESCENA.search(norm(name + " " + text[:400])) else "musica"
@@ -170,7 +175,7 @@ def parse(posts, t0=None):
         out.append(event(NAME, p.get("id") or link, name, iso(start), end=iso(end), time=hhmm,
                          city="Vitoria-Gasteiz", province="Álava", venue=venue, address=address, description=desc,
                          category=category, subtype="Sesión DJ" if dj else "", price=price, free=free, url=link,
-                         tickets_url=_tickets(raw), image=_image(raw)))
+                         tickets_url=tickets_url, image=_image(raw)))
     return [e for e in out if e]
 
 
