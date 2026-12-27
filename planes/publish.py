@@ -770,7 +770,31 @@ def _card(e, up="../", t0=None, *, show_actions=True):
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
 
-def prerender_index(site_dir, events, t0=None, n=24):
+def _music_agendas(events, cities, t0, pages):
+    """Hasta seis agendas indexables con conciertos próximos en la propia localidad."""
+    from collections import Counter
+    provinces = {code: name for code, name, _ in PROVINCIAS}
+    until = iso(datetime.strptime(t0, "%Y-%m-%d") + timedelta(days=29))
+    counts = Counter()
+    for e in events:
+        if not e.get("city") or not in_cat(e, "musica") or not in_window(e, t0, until):
+            continue
+        code, name = e["province_code"], norm(e["city"])
+        if (code, name) in cities:
+            label, base = cities[(code, name)]
+            path = "c/%s-musica.html" % base
+        elif code in provinces and norm(provinces[code]) == name:
+            label = provinces[code]
+            path = "p/%s-musica.html" % slug(label)
+        else:
+            continue
+        if path in pages:
+            counts[(path, label)] += 1
+    choices = sorted(counts, key=lambda x: (-counts[x], norm(x[1])))[:6]
+    return _p(['<a href="%s">Conciertos en %s</a>' % (path, html.escape(label)) for path, label in choices])
+
+
+def prerender_index(site_dir, events, t0=None, n=24, *, pages=()):
     """Pinta en la portada (index.html) los primeros planes de la lista y el recuento, en HTML estático.
     Sin esto la portada llega vacía hasta que se descargan los datos (core.js, varios MB): los buscadores
     ven una página sin planes y en el móvil el contenido tarda en aparecer. La app sustituye esta lista
@@ -801,9 +825,12 @@ def prerender_index(site_dir, events, t0=None, n=24):
     out = re.sub(r'(<span id="temporadaLinks">).*?(</span>)', lambda m: m.group(1) + season + m.group(2), out, count=1, flags=re.S)
     menu = "".join(season_links(events, t0))
     out = re.sub(r'(<span[^>]*id="temporadaMenu">).*?(</span>)', lambda m: m.group(1) + menu + m.group(2), out, count=1, flags=re.S)
+    cities = find_cities(events, t0)
     agendas = ['<a href="c/%s.html">%s</a>' % (html.escape(city_file), html.escape(name))
-               for name, city_file in sorted(find_cities(events, t0).values(), key=lambda city: norm(city[0]))]
-    city_nav = "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas) if agendas else ""
+               for name, city_file in sorted(cities.values(), key=lambda city: norm(city[0]))]
+    city_nav = _music_agendas(events, cities, t0, set(pages))
+    if agendas:
+        city_nav += "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas)
     out = re.sub(r'(<nav id="agendaCiudades" aria-label="Agendas por ciudad">).*?(</nav>)',
                  lambda m: m.group(1) + city_nav + m.group(2), out, count=1, flags=re.S)
     if out != page:

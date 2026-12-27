@@ -11,6 +11,25 @@ from tools import seo_check
 
 
 class TestArchiveSuggestions(unittest.TestCase):
+    def test_home_links_only_to_published_music_hubs_with_upcoming_dates(self):
+        with _Day("2026-12-27"), tempfile.TemporaryDirectory() as tmp:
+            gigs = [rich(i, province_code="28", city="Madrid") for i in range(12)]
+            gigs += [rich(i+20) for i in range(12)]
+            gigs += [rich(i+40, city="Getxo") for i in range(6)]  # agenda musical noindex
+            gigs += [dict(rich(i+60, city="Durango"), start="2027-04-15", end="2027-04-15") for i in range(12)]
+            pages = build(tmp, gigs)
+            index = Path(tmp, "index.html")
+            index.write_text('<nav id="agendaCiudades" aria-label="Agendas por ciudad"></nav>')
+            publish.prerender_index(tmp, gigs, pages=pages)
+            page = index.read_text()
+            self.assertIn('href="p/madrid-musica.html">Conciertos en Madrid', page)
+            self.assertIn('href="c/bilbao-musica.html">Conciertos en Bilbao', page)
+            self.assertNotIn("getxo-musica.html", page)
+            self.assertNotIn("durango-musica.html", page)
+            self.assertFalse(publish.prerender_index(tmp, gigs, pages=pages))
+            publish.prerender_index(tmp, [], pages=pages)
+            self.assertNotIn("-musica.html", index.read_text())
+
     def test_old_family_concert_links_to_music_without_reindexing(self):
         with tempfile.TemporaryDirectory() as tmp:
             state = os.path.join(tmp, "fichas.json")

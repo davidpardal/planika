@@ -392,7 +392,7 @@ def write_site(args, site_dir, payload):
                                     cancelled=payload.get("cancelled") or {},
                                     archive_path=os.path.join(ROOT, "data", "fichas_archivo.json"))
         static.write_publication_index(args.out, events, payload.get("days") or util.AGENDA_DAYS)
-        publish.prerender_index(site_dir, home)  # primeros planes en HTML estático en la portada (orden de la portada)
+        publish.prerender_index(site_dir, home, pages=pages)  # portada y enlaces a agendas publicadas
         ed = boletin.write(site_dir, events, today())  # boletín «Planes del finde» (web, email y feed)
         if ed:
             log("Boletín del finde %s: %d planes, %d en la selección" % (boletin.iso(ed["fri"]), ed["total"],
