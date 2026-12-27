@@ -1,0 +1,2278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planika · «Mi Plan» next — simulación interactiva</title>
+<meta name="description" content="Simulación navegable de la futura experiencia «Mi Plan» de Planika: sincronización, colaboración y planificación inteligente. Datos ficticios.">
+<style>
+/* Planika · «Mi Plan» next — estilos de la simulación.
+ * Mismos tokens que site/styles.css (tinta morada, bordes gruesos, sombras duras y los cuatro colores de tarjeta),
+ * adaptados a una app móvil: navegación inferior, paneles que suben desde abajo y objetivos táctiles de 44 px. */
+:root {
+  color-scheme: light;
+  --ink: #1a1033; --ink-2: #4a4263; --page: #fbfaf9; --white: #fff;
+  --yellow: #ffd23f; --pink: #ff6fb5; --teal: #4fd6c8; --lilac: #a78bfa; --hot: #ff3d81;
+  --b: 3px solid var(--ink); --b2: 2px solid var(--ink);
+  --sh-lg: 6px 6px 0 var(--ink); --sh: 3px 3px 0 var(--ink); --sh-sm: 2px 2px 0 var(--ink);
+  --r: 18px; --r-in: 12px;
+  --ok: #c9f5ee; --warn: #fff3b0; --err: #ffd6e7; --off: #ecebf0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  color: var(--ink); background-color: var(--page);
+  background-image: radial-gradient(#ffd23f55 2px, transparent 2px); background-size: 22px 22px;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: -.011em;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+h1, h2, h3, h4 { letter-spacing: -.02em; margin: 0; }
+
+/* ---------- cabecera de la demo */
+.demo-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; border-bottom: var(--b); background: var(--white); position: sticky; top: 0; z-index: 30; }
+.demo-top .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.demo-top .logo { width: 32px; height: 32px; flex: none; }
+.demo-top h1 { font-size: 18px; font-weight: 900; white-space: nowrap; }
+.demo-top h1 span { font-weight: 800; color: var(--ink-2); }
+.demo-top h1 em { font-style: normal; background: var(--yellow); border: var(--b2); border-radius: 8px; padding: 0 6px; color: var(--ink); }
+.demo-flag { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .04em; background: var(--ink); color: var(--white); border-radius: 999px; padding: 4px 10px; box-shadow: 2px 2px 0 var(--hot); text-align: center; }
+
+/* ---------- escenario: móvil a pantalla completa; en pantallas anchas, marcos de teléfono y panel lateral */
+.demo { display: block; }
+.stage { display: flex; justify-content: center; gap: 28px; }
+.phone { width: 100%; height: calc(100dvh - 52px); position: relative; }
+.app { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--page); overflow: hidden; }
+@media (min-width: 1000px) {
+  .demo { display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 20px; align-items: start; }
+  .stage { padding-top: 4px; flex-wrap: wrap; }
+  .phone { width: 390px; height: min(820px, calc(100vh - 110px)); min-height: 640px; border: 4px solid var(--ink); border-radius: 46px; padding: 10px; background: var(--ink); box-shadow: 10px 10px 0 var(--hot); }
+  .app { border-radius: 36px; }
+  .stage.n2 .phone:nth-child(n) { box-shadow: 10px 10px 0 var(--teal); }
+  .panel-btn { display: none !important; }
+}
+
+/* ---------- barra de estado y cabecera de la app */
+.statusbar { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px 2px; font-size: 12px; font-weight: 800; flex: none; }
+.sb-dev { background: var(--white); border: var(--b2); border-radius: 999px; padding: 0 8px; font-size: 11px; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.screen { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 14px 96px; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+.ahead { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; position: sticky; top: 0; background: var(--page); z-index: 5; }
+.ahead h2 { font-size: 24px; font-weight: 900; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ahead h2.ptitle { font-size: 19px; }
+.logo-mini, .logo-big { display: inline-flex; gap: 2px; padding: 5px 6px; border: var(--b2); border-radius: 9px; background: var(--white); box-shadow: var(--sh-sm); border-top: 7px solid var(--hot); }
+.logo-mini i, .logo-big i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink); display: block; }
+.logo-mini i:nth-child(1), .logo-big i:nth-child(1) { background: var(--yellow); }
+.logo-mini i:nth-child(2), .logo-big i:nth-child(2) { background: var(--teal); }
+.logo-mini i:nth-child(3), .logo-big i:nth-child(3) { background: var(--lilac); }
+.logo-big { padding: 12px 14px; gap: 6px; border-top-width: 16px; transform: rotate(-4deg); }
+.logo-big i { width: 18px; height: 18px; border-width: 2.5px; }
+.back, .iconb { min-width: 44px; min-height: 44px; border: var(--b2); border-radius: 14px; background: var(--white); box-shadow: var(--sh-sm); font-size: 22px; font-weight: 900; line-height: 1; display: grid; place-items: center; padding: 0; }
+.iconb { font-size: 18px; min-width: 36px; min-height: 36px; }
+
+/* ---------- estado de sincronización */
+.sync { display: inline-flex; align-items: center; gap: 5px; border: var(--b2); border-radius: 999px; padding: 4px 10px 4px 8px; font-size: 12px; font-weight: 800; box-shadow: var(--sh-sm); white-space: nowrap; max-width: 54%; min-height: 32px; }
+.sync span { overflow: hidden; text-overflow: ellipsis; }
+.sync i { font-style: normal; display: inline-block; }
+.sync-ok { background: var(--ok); } .sync-busy { background: #e9e0ff; } .sync-warn { background: var(--warn); } .sync-off { background: var(--off); } .sync-err { background: var(--err); }
+.sync.spin i { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.big-state .sync { max-width: none; font-size: 14px; padding: 6px 14px; }
+.pdot { font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.pdot-warn { color: #8a6a00; } .pdot-off { color: #59536b; } .pdot-err { color: #c4004f; } .pdot-ok { color: #0e7d70; }
+@media (prefers-reduced-motion: reduce) { .sync.spin i { animation: none; } .screen { scroll-behavior: auto; } }
+
+/* ---------- avisos */
+.banner { border: var(--b2); border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 12px; display: grid; gap: 4px; box-shadow: var(--sh-sm); font-size: 13px; }
+.banner b { font-size: 14px; }
+.banner .btn { justify-self: start; margin-top: 4px; }
+.banner-err { background: var(--err); } .banner-off { background: var(--off); } .banner-info { background: #eef9ff; }
+
+/* ---------- botones (píldora blanca con borde y sombra dura, como la web) */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: var(--b2); border-radius: 999px; background: var(--white); color: var(--ink); box-shadow: var(--sh); font-weight: 800; padding: 8px 16px; text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; text-align: center; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--hot); color: var(--white); }
+.btn.primary small { color: #ffe1ee; }
+.btn.ok { background: var(--teal); }
+.btn.danger { background: var(--err); }
+.btn.primary.danger { background: #c4004f; color: var(--white); }
+.btn.ghost { background: transparent; box-shadow: none; }
+.btn.on { background: var(--teal); }
+.btn.sm { min-height: 36px; padding: 4px 12px; font-size: 13px; box-shadow: var(--sh-sm); }
+.btn.block { display: flex; width: 100%; margin: 12px 0 0; }
+.btn small { font-weight: 600; font-size: 12px; }
+.linkish { border: 0; background: none; padding: 0; }
+.row2, .row3, .grid2 { display: flex; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
+.row2 > * { flex: 1 1 140px; } .row3 > * { flex: 1 1 90px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.tag { display: inline-block; font-size: 11px; font-weight: 800; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; background: var(--white); white-space: nowrap; }
+.tag-hot { background: var(--hot); color: var(--white); }
+
+/* ---------- segmentos, pestañas, chips */
+.segs { display: flex; gap: 6px; margin: 0 0 14px; }
+.seg { flex: 1; min-height: 40px; border: var(--b2); border-radius: 999px; background: var(--white); font-weight: 800; font-size: 13px; box-shadow: var(--sh-sm); }
+.seg small { color: var(--ink-2); }
+.seg.on { background: var(--ink); color: var(--white); box-shadow: 2px 2px 0 var(--hot); }
+.seg.on small { color: #d8d2ea; }
+.tabs { display: flex; gap: 4px; border-bottom: var(--b2); margin: 6px -14px 12px; padding: 0 14px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 60px; background: var(--page); z-index: 4; }
+.tab { border: 0; background: none; font-weight: 800; padding: 10px 8px 8px; border-bottom: 4px solid transparent; margin-bottom: -2px; white-space: nowrap; min-height: 44px; color: var(--ink-2); }
+.tab.on { border-bottom-color: var(--hot); color: var(--ink); }
+.nav-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--hot); color: var(--white); font-size: 11px; padding: 0 5px; border: 1.5px solid var(--ink); }
+.daychips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -14px 4px; padding-left: 14px; padding-right: 14px; scrollbar-width: none; }
+.chip { flex: none; min-height: 36px; border: var(--b2); border-radius: 999px; background: var(--white); font-weight: 800; font-size: 13px; padding: 4px 12px; box-shadow: var(--sh-sm); text-transform: none; }
+.chip.on { background: var(--ink); color: var(--white); box-shadow: 2px 2px 0 var(--hot); }
+.chip-tool { margin-left: auto; background: var(--yellow); }
+.hint { font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.fine { font-size: 12px; color: var(--ink-2); margin: 6px 0; }
+.center { text-align: center; }
+.subh { font-size: 15px; font-weight: 900; margin: 18px 0 8px; }
+
+/* ---------- tarjetas de plan */
+.cards { display: grid; gap: 14px; }
+.pcard { position: relative; border: var(--b); border-radius: var(--r); background: var(--white); box-shadow: var(--sh); overflow: hidden; }
+.pcard::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 10px; background: var(--k); border-right: var(--b2); }
+.pcard-main { display: flex; gap: 12px; width: 100%; text-align: left; border: 0; background: none; padding: 14px 44px 12px 22px; }
+.pemoji { font-size: 26px; width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: var(--b2); border-radius: 14px; background: var(--k, var(--yellow)); box-shadow: var(--sh-sm); }
+.pbody { display: grid; gap: 3px; min-width: 0; }
+.pname { font-size: 17px; font-weight: 900; line-height: 1.2; }
+.pmeta, .pnext { font-size: 13px; color: var(--ink-2); }
+.pnext b { color: var(--ink); }
+.prow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.pkind { font-size: 12px; font-weight: 700; }
+.pmenu { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 20px; font-weight: 900; border-radius: 10px; }
+.pmenu:hover { background: var(--off); }
+
+/* ---------- avatares */
+.av { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); font-size: 12px; font-weight: 900; color: var(--ink); flex: none; }
+.avs { display: inline-flex; }
+.avs .av + .av { margin-left: -8px; }
+.av-more { background: var(--white); font-size: 10px; }
+.av-xs { width: 20px; height: 20px; font-size: 10px; border-width: 1.5px; margin-right: 5px; vertical-align: -5px; }
+.av-md { width: 38px; height: 38px; font-size: 15px; }
+.av-lg { width: 56px; height: 56px; font-size: 22px; border-width: 3px; box-shadow: var(--sh-sm); }
+
+/* ---------- detalle del plan */
+.psub { display: flex; align-items: center; gap: 8px; margin: -4px 0 8px; flex-wrap: wrap; }
+.pline { flex: 1; font-size: 12px; font-weight: 700; color: var(--ink-2); min-width: 120px; }
+.pl-offline-pending, .pl-pending { color: #8a6a00; } .pl-conflict, .pl-error { color: #c4004f; }
+.ai { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; border: var(--b2); border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 12px; background: #efe9ff; box-shadow: var(--sh-sm); font-size: 13px; }
+.ai span { flex: 1; display: grid; }
+.ai b { font-size: 14px; }
+.ai em { font-style: normal; font-size: 10px; font-weight: 900; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 4px; background: var(--white); }
+.ai-warn { background: var(--warn); }
+.ai-ok { background: var(--ok); }
+.day { margin-bottom: 6px; }
+.dayh { font-size: 17px; font-weight: 900; margin: 16px 0 10px; display: flex; flex-direction: column; }
+.dayh small { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.leg { font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 4px 0 4px 28px; padding-left: 12px; border-left: 3px dotted var(--ink-2); line-height: 2; }
+.warn { font-size: 13px; font-weight: 700; background: var(--err); border: var(--b2); border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+.warn-load { background: var(--warn); }
+.item { display: flex; align-items: stretch; border: var(--b); border-radius: var(--r-in); box-shadow: var(--sh); background: var(--white); margin: 0 0 10px; }
+.item.pop0 { background: #ffe79b; } .item.pop1 { background: #ffc4e1; } .item.pop2 { background: #b9efe9; } .item.pop3 { background: #dcd0ff; }
+.item-own { background: #fff8d6; border-style: dashed; }
+.item-proposed { border-style: dashed; opacity: .9; }
+.item-rejected { opacity: .55; }
+.item-rejected b { text-decoration: line-through; }
+.item-main { flex: 1; display: flex; gap: 10px; text-align: left; border: 0; background: none; padding: 10px 12px; min-width: 0; }
+.tm { font-weight: 900; min-width: 46px; font-size: 15px; display: flex; flex-direction: column; line-height: 1.1; }
+.tm small { font-weight: 700; font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+.ib { display: grid; gap: 2px; min-width: 0; }
+.ib b { font-size: 15px; line-height: 1.25; }
+.ip, .inote, .iby { font-size: 12px; color: var(--ink-2); }
+.iby { color: var(--ink); font-weight: 600; }
+.inote { background: rgba(255,255,255,.6); border-radius: 6px; padding: 1px 5px; color: var(--ink); }
+.ord { display: flex; flex-direction: column; border-left: var(--b2); }
+.ord button { flex: 1; min-width: 44px; border: 0; background: var(--white); font-weight: 900; font-size: 16px; }
+.ord button + button { border-top: var(--b2); }
+.ord button:disabled { opacity: .3; }
+.ord button:first-child { border-top-right-radius: 9px; } .ord button:last-child { border-bottom-right-radius: 9px; }
+.rejected summary { font-weight: 800; cursor: pointer; margin: 12px 0 8px; }
+.fab { position: absolute; right: 16px; bottom: 84px; z-index: 8; min-height: 52px; padding: 0 20px; border: var(--b); border-radius: 999px; background: var(--hot); color: var(--white); font-weight: 900; font-size: 16px; box-shadow: var(--sh); }
+.fab:active { transform: translate(2px, 2px); box-shadow: var(--sh-sm); }
+
+/* ---------- calendario por horas */
+.cal { display: flex; border: var(--b2); border-radius: var(--r-in); background: var(--white); overflow: hidden; box-shadow: var(--sh-sm); }
+.cal-hours { position: relative; width: 40px; flex: none; border-right: 1.5px solid #ddd; }
+.cal-hours span { position: absolute; right: 4px; font-size: 10px; color: var(--ink-2); transform: translateY(-6px); }
+.cal-cols { display: flex; flex: 1; overflow-x: auto; }
+.cal-col { flex: 1 0 112px; border-right: 1.5px solid #eee; }
+.cal-dh { height: 30px; display: grid; place-items: center; font-size: 12px; font-weight: 900; border-bottom: var(--b2); background: var(--yellow); }
+.cal-body { position: relative; background: repeating-linear-gradient(#fff 0 33px, #f1eff5 33px 34px); }
+.cal-ev { position: absolute; left: 3px; right: 3px; border: 1.5px solid var(--ink); border-radius: 7px; font-size: 11px; line-height: 1.2; text-align: left; padding: 2px 4px; overflow: hidden; background: #ffe79b; }
+.cal-ev.pop1 { background: #ffc4e1; } .cal-ev.pop2 { background: #b9efe9; } .cal-ev.pop3 { background: #dcd0ff; }
+.cal-ev.own { background: #fff8d6; border-style: dashed; }
+.cal-ev.prop { border-style: dashed; opacity: .75; }
+.cal-ev.bad { outline: 3px solid #c4004f; outline-offset: -1px; }
+.cal-allday { height: 18px; background: var(--off); z-index: 1; }
+
+/* ---------- propuestas, personas, actividad */
+.prop { border: var(--b2); border-style: dashed; border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 12px; background: var(--white); box-shadow: var(--sh-sm); }
+.prop-h { display: grid; gap: 2px; width: 100%; text-align: left; border: 0; background: none; padding: 0; }
+.prop-h b { font-size: 15px; }
+.prop-h span { font-size: 12px; color: var(--ink-2); }
+.prop-a { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.vote { min-height: 36px; border: var(--b2); border-radius: 999px; background: var(--white); font-weight: 800; padding: 0 12px; }
+.vote.on { background: var(--yellow); }
+.cms { margin: 6px 0; }
+.cms p { margin: 4px 0; font-size: 13px; background: var(--off); border-radius: 10px; padding: 5px 8px; }
+.cms small { color: var(--ink-2); }
+.cform { display: flex; gap: 6px; margin-top: 6px; }
+.cform input { flex: 1; min-height: 40px; border: var(--b2); border-radius: 999px; padding: 0 12px; }
+.people { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.people li { display: flex; align-items: center; gap: 10px; border: var(--b2); border-radius: var(--r-in); padding: 8px 10px; background: var(--white); }
+.people li > span { flex: 1; display: grid; }
+.people small { color: var(--ink-2); font-size: 12px; }
+.people select { min-height: 36px; border: var(--b2); border-radius: 10px; background: var(--white); max-width: 130px; }
+.roles { margin: 12px 0; font-size: 13px; }
+.roles summary { font-weight: 800; cursor: pointer; }
+.roles table { width: 100%; border-collapse: collapse; margin-top: 6px; background: var(--white); }
+.roles th, .roles td { border: 1.5px solid var(--ink); padding: 4px; text-align: center; font-size: 12px; }
+.feed { list-style: none; padding: 0; margin: 0; }
+.feed li, .feed-row { display: flex; align-items: flex-start; gap: 4px; padding: 8px 0; border-bottom: 1px solid #e5e2ec; font-size: 13px; }
+.feed small, .feed-row small { display: block; color: var(--ink-2); font-size: 11px; }
+.feed-row { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #e5e2ec; }
+.feed-row.hot { background: var(--warn); border: var(--b2); border-radius: 10px; padding: 8px; margin-bottom: 6px; }
+
+/* ---------- explorar */
+.search input { width: 100%; min-height: 46px; border: var(--b); border-radius: 999px; padding: 0 16px; background: var(--white); box-shadow: var(--sh); margin-bottom: 10px; }
+.ev { display: flex; gap: 10px; align-items: center; border: var(--b); border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 10px; box-shadow: var(--sh); background: #ffe79b; }
+.ev.pop1 { background: #ffc4e1; } .ev.pop2 { background: #b9efe9; } .ev.pop3 { background: #dcd0ff; }
+.ev > div { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.ev b { font-size: 15px; line-height: 1.25; }
+.ev span { font-size: 12px; }
+.ev .badge { justify-self: start; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 7px; font-weight: 800; font-size: 11px; }
+.ev-sm { box-shadow: var(--sh-sm); padding: 8px 10px; border-width: 2px; }
+
+/* ---------- cuenta */
+.acct { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; }
+.acct span { display: grid; }
+.acct b { font-size: 18px; }
+.acct small { color: var(--ink-2); font-size: 12px; }
+.box { border: var(--b2); border-radius: var(--r); background: var(--white); padding: 12px 14px; margin: 0 0 12px; box-shadow: var(--sh-sm); }
+.box h3, .box h4 { font-size: 15px; font-weight: 900; margin: 0 0 6px; }
+.box-danger { background: #fff6fa; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; margin: 8px 0; }
+dt { color: var(--ink-2); } dd { margin: 0; font-weight: 800; text-align: right; }
+.devs { list-style: none; padding: 0; margin: 0; font-size: 14px; font-weight: 700; }
+.devs li { padding: 4px 0; }
+.devs small { display: block; color: var(--ink-2); font-weight: 600; }
+.trash { display: flex; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid #eee; }
+.trash > span { flex: 1; display: grid; font-weight: 800; }
+.trash small { color: var(--ink-2); font-weight: 600; }
+
+/* ---------- bienvenida y vacíos */
+.welcome { text-align: center; padding: 40px 6px; display: grid; justify-items: center; gap: 10px; }
+.sticker { display: inline-block; background: var(--yellow); border: var(--b); border-radius: var(--r-in); padding: 4px 12px; box-shadow: 4px 4px 0 var(--ink); font-weight: 900; font-size: 20px; line-height: 1.25; }
+.welcome .btn.block { margin: 4px 0 0; }
+.empty { text-align: center; display: grid; justify-items: center; gap: 6px; padding: 28px 14px; border: var(--b2); border-style: dashed; border-radius: var(--r); background: var(--white); margin: 6px 0 12px; }
+.empty-ico { font-size: 40px; }
+.empty b { font-size: 16px; } .empty span { font-size: 13px; color: var(--ink-2); }
+.pubhead { display: grid; justify-items: start; gap: 4px; margin: 0 0 8px; }
+.pubhead b { font-size: 22px; font-weight: 900; }
+.pubhead span { font-size: 13px; color: var(--ink-2); }
+
+/* ---------- navegación inferior */
+.nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-around; background: var(--white); border-top: var(--b); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 10; }
+.nav-b { position: relative; flex: 1; display: grid; justify-items: center; gap: 1px; border: 0; background: none; font-size: 11px; font-weight: 800; color: var(--ink-2); min-height: 48px; padding: 2px; }
+.nav-b i { font-style: normal; font-size: 20px; filter: grayscale(.6); }
+.nav-b.on { color: var(--ink); }
+.nav-b.on i { filter: none; }
+.nav-b.on span { background: var(--yellow); border-radius: 6px; padding: 0 5px; }
+.nav-b .nav-badge { position: absolute; top: 0; right: 22%; }
+.nav-add { width: 52px; height: 52px; border-radius: 18px; border: var(--b); background: var(--hot); color: var(--white); font-size: 28px; font-weight: 900; box-shadow: var(--sh); margin-top: -22px; flex: none; }
+
+/* ---------- paneles inferiores (sheets) */
+.scrim { position: absolute; inset: 0; background: rgba(26,16,51,.45); z-index: 20; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; background: var(--page); border-top: var(--b); border-radius: 26px 26px 0 0; padding: 8px 16px 28px; z-index: 21; animation: up .22s ease-out; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+.sheet h3 { font-size: 19px; font-weight: 900; margin: 6px 40px 10px 0; }
+.sheet h3:focus { outline: none; }
+.grab { width: 44px; height: 5px; border-radius: 3px; background: var(--ink-2); margin: 2px auto 6px; opacity: .5; }
+.sheet-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: var(--b2); border-radius: 12px; background: var(--white); font-weight: 900; }
+.form { display: grid; gap: 10px; }
+.form label { display: grid; gap: 4px; font-size: 13px; font-weight: 800; }
+.form input:not([type=radio]):not([type=checkbox]), .form select, .form textarea { min-height: 44px; border: var(--b2); border-radius: 12px; padding: 8px 10px; background: var(--white); width: 100%; font-weight: 600; }
+.form input[readonly] { background: var(--off); }
+.form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.form fieldset:disabled { opacity: .7; }
+.form legend { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+.form .check { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.form .check input { width: 22px; height: 22px; }
+.emojis, .kinds { display: flex; gap: 6px; flex-wrap: wrap; }
+.emojis input, .kinds input { position: absolute; opacity: 0; }
+.emojis span { display: grid; place-items: center; width: 44px; height: 44px; font-size: 22px; border: var(--b2); border-radius: 12px; background: var(--white); }
+.kinds span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: var(--b2); border-radius: 999px; background: var(--white); font-weight: 800; font-size: 13px; }
+.emojis input:checked + span, .kinds input:checked + span { background: var(--yellow); box-shadow: var(--sh-sm); }
+.emojis input:focus-visible + span, .kinds input:focus-visible + span { outline: 3px solid var(--hot); }
+.menu { display: grid; gap: 6px; margin: 6px 0; }
+.menu-b { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 48px; text-align: left; border: var(--b2); border-radius: 14px; background: var(--white); padding: 8px 14px; font-weight: 800; text-decoration: none; color: var(--ink); }
+.menu-b small { font-weight: 600; color: var(--ink-2); font-size: 12px; text-align: right; }
+.menu-b:disabled { opacity: .5; }
+.menu-b.danger { color: #c4004f; }
+.menu-b.hot { background: var(--yellow); }
+.linkbox { display: flex; gap: 6px; align-items: center; border: var(--b2); border-radius: 12px; padding: 6px 8px; background: var(--off); margin: 10px 0 4px; }
+.linkbox code { flex: 1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itin { width: 100%; margin-top: 10px; border: var(--b2); border-radius: 12px; padding: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; background: var(--white); }
+details summary { cursor: pointer; font-weight: 800; margin: 10px 0 6px; font-size: 13px; }
+.demo-note { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--white); border-radius: 10px; padding: 6px 10px; margin: 0 0 8px; }
+.sug { border: var(--b2); border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 10px; background: var(--white); box-shadow: var(--sh-sm); }
+.sug b { font-size: 14px; } .sug p { margin: 4px 0 8px; font-size: 13px; color: var(--ink-2); }
+.sug-rec { background: #eefcf9; }
+.vers { list-style: none; padding: 0; margin: 0; }
+.vers li { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e2ec; font-size: 13px; }
+.vers li > span { display: grid; }
+.vers small { color: var(--ink-2); font-size: 11px; }
+.conf { border: var(--b2); border-radius: var(--r-in); padding: 10px 12px; margin: 0 0 12px; background: var(--white); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+.vs > div { border: var(--b2); border-radius: 10px; padding: 6px 8px; display: grid; }
+.vs small { font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.vs span { font-size: 15px; font-weight: 900; word-break: break-word; }
+.vs-a { background: var(--warn); } .vs-b { background: var(--ok); }
+.printprev { border: var(--b2); border-radius: 12px; background: var(--white); padding: 10px 14px; font-size: 12px; max-height: 360px; overflow: auto; }
+.printprev h1 { font-size: 18px; } .printprev h2 { font-size: 14px; margin: 10px 0 4px; }
+.printprev table, .print-view table { width: 100%; border-collapse: collapse; }
+.printprev td, .print-view td { border-bottom: 1px solid #ddd; padding: 4px; vertical-align: top; }
+.printprev td:first-child, .print-view td:first-child { width: 90px; font-weight: 800; white-space: nowrap; }
+.toast { position: absolute; left: 12px; right: 12px; bottom: 84px; z-index: 30; background: var(--ink); color: var(--white); border-radius: 14px; padding: 10px 14px; font-size: 13px; font-weight: 700; box-shadow: 3px 3px 0 var(--hot); display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.toast button { background: var(--yellow); border: 0; border-radius: 999px; padding: 4px 10px; font-weight: 900; color: var(--ink); }
+
+/* ---------- panel de simulación */
+.panel { position: fixed; inset: auto 0 0 0; max-height: 82dvh; overflow-y: auto; background: var(--white); border-top: var(--b); border-radius: 24px 24px 0 0; padding: 12px 14px 24px; z-index: 60; transform: translateY(105%); transition: transform .25s ease; box-shadow: 0 -6px 0 var(--ink); }
+.panel.open { transform: none; }
+@media (min-width: 1000px) {
+  .panel { position: sticky; top: 72px; inset: auto; transform: none; border: var(--b); border-radius: var(--r); max-height: calc(100vh - 92px); box-shadow: var(--sh-lg); }
+  .sp-x { display: none; }
+}
+.panel-btn { position: fixed; top: 8px; right: 10px; z-index: 61; min-height: 40px; border: var(--b2); border-radius: 999px; background: var(--yellow); font-weight: 900; padding: 0 12px; box-shadow: var(--sh-sm); display: inline-flex; gap: 6px; align-items: center; }
+.panel-btn i { font-style: normal; background: var(--hot); color: var(--white); border-radius: 999px; padding: 0 6px; font-size: 12px; }
+@media (max-width: 999px) { .demo-flag { display: none; } .demo-top { padding-right: 140px; } .demo-top h1 span { display: none; } .demo-top h1 em { margin-left: 4px; } }
+.sp-head { display: flex; justify-content: space-between; align-items: center; }
+.sp-head h2 { font-size: 18px; font-weight: 900; }
+.sp-x { width: 40px; height: 40px; border: var(--b2); border-radius: 12px; background: var(--white); font-weight: 900; }
+.sp-safe { font-size: 11px; font-weight: 800; background: var(--ok); border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 8px; margin: 8px 0; }
+.panel section { margin: 14px 0; }
+.panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+.sp-dev { border: var(--b2); border-radius: 12px; padding: 8px 10px; margin: 0 0 8px; background: var(--page); }
+.sp-dev.on { background: #fff8d6; box-shadow: var(--sh-sm); }
+.sp-dev-h { display: flex; justify-content: space-between; gap: 6px; font-size: 14px; }
+.sp-dev-h span { font-size: 12px; color: var(--ink-2); }
+.sp-dev-r { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 4px 0; }
+.sp-dev-b { display: flex; gap: 6px; }
+.sp-dev-b button, .sp-row button, .sp-reset { min-height: 36px; border: var(--b2); border-radius: 999px; background: var(--white); font-weight: 800; font-size: 12px; padding: 0 10px; }
+.sp-dev-b button:disabled { opacity: .45; }
+.sp-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.sp-row .pri { background: var(--hot); color: var(--white); }
+.sp-st { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; border: 1.5px solid var(--ink); }
+.sp-st-ok { background: var(--ok); } .sp-st-busy { background: #e9e0ff; } .sp-st-warn { background: var(--warn); } .sp-st-off { background: var(--off); } .sp-st-err { background: var(--err); }
+.sw { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 32px; }
+.sw input { width: 20px; height: 20px; accent-color: var(--hot); }
+.sp-fine { font-size: 12px; color: var(--ink-2); margin: 0 0 8px; }
+.sp-log { font: 11px/1.4 ui-monospace, Menlo, monospace; padding-left: 16px; margin: 4px 0; color: var(--ink-2); }
+.sp-sc { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.sp-sc > li { border: var(--b2); border-radius: 12px; overflow: hidden; }
+.sp-sc > li.on { box-shadow: var(--sh); background: #fff8d6; }
+.sp-sc-b { width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px; display: grid; gap: 1px; }
+.sp-sc-b b { font-size: 14px; } .sp-sc-b span { font-size: 12px; color: var(--ink-2); }
+.sp-steps { margin: 0 10px 6px 28px; padding: 0; font-size: 12px; }
+.sp-steps li { margin: 4px 0; color: var(--ink-2); }
+.sp-steps li.done { text-decoration: line-through; opacity: .6; }
+.sp-steps li.cur { color: var(--ink); font-weight: 800; background: var(--yellow); border-radius: 6px; padding: 2px 4px; }
+.sp-sc .sp-row { padding: 0 10px 8px; }
+.sp-checks { list-style: none; margin: 4px 10px 10px; padding: 0; font-size: 12px; font-weight: 800; }
+.sp-checks li { padding: 3px 6px; border-radius: 6px; margin: 2px 0; }
+.sp-checks .ok { background: var(--ok); } .sp-checks .ko { background: var(--err); }
+.sp-reset { width: 100%; }
+
+/* ---------- impresión: solo el itinerario */
+.print-view { display: none; }
+@media print {
+  body { background: #fff; }
+  .demo-top, .demo, .panel-btn { display: none !important; }
+  .print-view { display: block; font: 12pt/1.4 -apple-system, "Segoe UI", Arial, sans-serif; color: #000; }
+  .print-view h1 { font-size: 20pt; } .print-view h2 { font-size: 13pt; margin: 14pt 0 4pt; }
+  .pfoot { margin-top: 16pt; font-size: 9pt; color: #555; }
+}
+</style>
+</head>
+<body>
+<header class="demo-top">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="5.5" y="9.5" width="53" height="48" rx="11" fill="#fff" stroke="#1a1033" stroke-width="3"/><path d="M5.5 26V20.5a11 11 0 0 1 11-11h31a11 11 0 0 1 11 11V26z" fill="#ff3d81" stroke="#1a1033" stroke-width="3"/><circle cx="20" cy="41" r="5" fill="#ffd23f" stroke="#1a1033" stroke-width="2.5"/><circle cx="32" cy="41" r="5" fill="#4fd6c8" stroke="#1a1033" stroke-width="2.5"/><circle cx="44" cy="41" r="5" fill="#a78bfa" stroke="#1a1033" stroke-width="2.5"/><rect x="16" y="2" width="6" height="13" rx="3" fill="#1a1033"/><rect x="42" y="2" width="6" height="13" rx="3" fill="#1a1033"/></svg>
+    <h1>Planika <span>· Mi Plan <em>next</em></span></h1></div>
+  <p class="demo-flag">SIMULACIÓN · datos ficticios · no conectada a producción</p>
+</header>
+<main class="demo">
+  <aside id="panel" class="panel" aria-label="Panel de simulación"></aside>
+  <div id="stage" class="stage"></div>
+</main>
+<button type="button" id="panelBtn" class="panel-btn" aria-controls="panel" aria-expanded="false">🧪 <span>Simulación</span></button>
+<div id="printView" class="print-view" aria-hidden="true"></div>
+<script>
+/* Planika · «Mi Plan» next — NÚCLEO DE LA SIMULACIÓN (sin red, sin Supabase, sin credenciales).
+ *
+ * Todo lo de este archivo es lógica pura y se prueba en Node (tests/): modelo de plan v2, permisos por rol,
+ * un «servidor» simulado en memoria (MockCloud) con revisiones e historial, dispositivos con caché local y
+ * cambios pendientes (Device), fusión a tres bandas sin pérdida silenciosa (merge3), planificador por reglas
+ * (planner), y exportación (.ics, Google Calendar, texto, JSON).
+ *
+ * El MockCloud imita el contrato que tendría el producto real (RPC/tabla con versión y validación por rol),
+ * pero NO hace ninguna llamada externa.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PlanikaCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- utilidades
+  var seq = 0;
+  function uid(prefix) { seq += 1; return (prefix || 'id') + '_' + seq.toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clone(x) { return x == null ? x : JSON.parse(JSON.stringify(x)); }
+  function stable(x) {  // JSON con claves ordenadas: para comparar sin depender del orden
+    if (Array.isArray(x)) return '[' + x.map(stable).join(',') + ']';
+    if (x && typeof x === 'object') return '{' + Object.keys(x).sort().filter(function (k) { return x[k] !== undefined; })
+      .map(function (k) { return JSON.stringify(k) + ':' + stable(x[k]); }).join(',') + '}';
+    return JSON.stringify(x === undefined ? null : x);
+  }
+  function eq(a, b) { return stable(a) === stable(b); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDay(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(iso, n) { var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoDay(d); }
+  function mins(t) { return t && /^\d{2}:\d{2}$/.test(t) ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null; }
+  function hhmm(m) { m = Math.max(0, Math.min(m, 23 * 60 + 59)); return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  var DAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  function fmtDay(iso) { var d = new Date(iso + 'T12:00:00'); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function values(o) { return Object.keys(o || {}).map(function (k) { return o[k]; }); }
+
+  // ---------------------------------------------------------------- roles y permisos
+  var ROLES = {
+    owner: { label: 'Propietario', can: ['view', 'edit', 'propose', 'vote', 'comment', 'decide', 'share', 'manage', 'delete', 'archive'] },
+    editor: { label: 'Editor', can: ['view', 'edit', 'propose', 'vote', 'comment', 'decide', 'share', 'archive'] },
+    participant: { label: 'Participante', can: ['view', 'propose', 'vote', 'comment'] },
+    viewer: { label: 'Solo lectura', can: ['view'] }
+  };
+  function can(role, action) { return !!(ROLES[role] && ROLES[role].can.indexOf(action) >= 0); }
+  function roleOf(plan, userId) { return plan && plan.members ? plan.members[userId] || null : null; }
+
+  // ---------------------------------------------------------------- modelo de plan (v2)
+  // Diferencias clave con el actual: actividades con id propio (no índices), copia de los datos del evento
+  // (si sale de la agenda no se pierde), autor, estado (confirmada/propuesta/rechazada), votos y comentarios.
+  var KINDS = { personal: '🙋 Personal', pareja: '💞 En pareja', familia: '👨‍👩‍👧 Familia', amigos: '🎉 Amigos' };
+  function newPlan(o) {
+    o = o || {};
+    return {
+      id: o.id || uid('plan'), name: (o.name || 'Plan sin nombre').slice(0, 60), emoji: o.emoji || '🗓', kind: o.kind || 'personal',
+      archived: false, deletedAt: null, publicToken: null,
+      members: o.members || (function () { var m = {}; m[o.owner] = 'owner'; return m; })(),
+      items: {}, log: {}, createdAt: o.at || 0, createdBy: o.owner
+    };
+  }
+  function itemFromEvent(ev, day, by, status) {
+    return {
+      id: uid('it'), kind: 'event', eventId: ev.id, title: ev.title, place: ev.venue || '', city: ev.city || '', lat: ev.lat, lon: ev.lon,
+      day: day, start: ev.time || '', end: ev.end || (ev.time && ev.dur ? hhmm(mins(ev.time) + ev.dur) : ''), flexible: false,
+      cat: ev.cat || '', price: ev.price || '', url: ev.url || '', note: '', by: by, status: status || 'ok', votes: {}, comments: {}
+    };
+  }
+  function customItem(o, by, status) {
+    return {
+      id: uid('it'), kind: 'custom', eventId: null, title: String(o.title || 'Actividad').slice(0, 80), place: o.place || '', city: o.city || '',
+      lat: o.lat == null ? null : o.lat, lon: o.lon == null ? null : o.lon, day: o.day, start: o.start || '', end: o.end || '',
+      flexible: o.flexible !== false, cat: 'propia', price: '', url: '', note: o.note || '', by: by, status: status || 'ok', votes: {}, comments: {}
+    };
+  }
+  function activeItems(plan) { return values(plan.items).filter(function (i) { return i.status !== 'rejected'; }); }
+  function confirmedItems(plan) { return values(plan.items).filter(function (i) { return i.status === 'ok'; }); }
+  function sortItems(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.day !== b.day) return a.day < b.day ? -1 : 1;
+      var x = mins(a.start), y = mins(b.start);
+      if (x == null && y == null) return a.title < b.title ? -1 : 1;
+      if (x == null) return -1; if (y == null) return 1;
+      return x - y;
+    });
+  }
+  function planDays(plan) {
+    var d = {};
+    activeItems(plan).forEach(function (i) { d[i.day] = 1; });
+    return Object.keys(d).sort();
+  }
+  function planSummary(plan, today, nowMin) {
+    var days = planDays(plan), items = sortItems(confirmedItems(plan));
+    var next = items.filter(function (i) { return i.day > today || (i.day === today && (mins(i.start) == null || mins(i.start) >= (nowMin || 0))); })[0] || null;
+    return {
+      days: days, first: days[0] || null, last: days[days.length - 1] || null,
+      count: items.length, proposals: values(plan.items).filter(function (i) { return i.status === 'proposed'; }).length,
+      people: Object.keys(plan.members).length, next: next,
+      past: !!days.length && days[days.length - 1] < today
+    };
+  }
+  function logEntry(plan, by, text, at) { var id = uid('log'); plan.log[id] = { id: id, at: at, by: by, text: text }; return id; }
+
+  // ---------------------------------------------------------------- fusión a tres bandas
+  // base: lo último que este dispositivo sabía del servidor; mine: lo local; theirs: lo que hay ahora en el servidor.
+  // Lo que solo cambió en un lado se aplica solo. Si los dos cambiaron lo mismo de forma distinta, NO se elige en
+  // silencio: se devuelve un conflicto con las dos versiones y, hasta que la persona decida, se muestra la suya.
+  var PLAN_FIELDS = ['name', 'emoji', 'kind', 'archived', 'deletedAt', 'publicToken'];
+  var ITEM_FIELDS = ['title', 'place', 'city', 'lat', 'lon', 'day', 'start', 'end', 'flexible', 'note', 'status'];
+  function pick3(b, m, t) { if (eq(m, b)) return { v: t }; if (eq(t, b)) return { v: m }; if (eq(m, t)) return { v: m }; return { conflict: true, v: m }; }
+  function mergeMapUnion(b, m, t) {  // log y comentarios: solo se añaden; se borran si un lado los borró
+    var out = {}, keys = {};
+    [b, m, t].forEach(function (x) { Object.keys(x || {}).forEach(function (k) { keys[k] = 1; }); });
+    Object.keys(keys).forEach(function (k) {
+      var inB = b && k in b, inM = m && k in m, inT = t && k in t;
+      if (inB && (!inM || !inT)) return;  // borrado en algún lado
+      out[k] = inM ? m[k] : t[k];
+    });
+    return out;
+  }
+  function mergeVotes(b, m, t) {
+    var out = {}, keys = {};
+    [b, m, t].forEach(function (x) { Object.keys(x || {}).forEach(function (k) { keys[k] = 1; }); });
+    Object.keys(keys).forEach(function (k) { var r = pick3((b || {})[k], (m || {})[k], (t || {})[k]); if (r.v != null) out[k] = r.v; });
+    return out;  // cada voto solo lo cambia su autor: un «conflicto» aquí es el mismo usuario en dos móviles → gana el local
+  }
+  function merge3(base, mine, theirs) {
+    base = base || {}; var out = clone(theirs), conflicts = [];
+    PLAN_FIELDS.forEach(function (f) {
+      var r = pick3(base[f], mine[f], theirs[f]);
+      out[f] = r.v;
+      if (r.conflict) conflicts.push({ id: 'plan.' + f, scope: 'plan', field: f, mine: mine[f], theirs: theirs[f], base: base[f] });
+    });
+    // miembros: cada clave por separado
+    out.members = {};
+    var mk = {};
+    [base.members, mine.members, theirs.members].forEach(function (x) { Object.keys(x || {}).forEach(function (k) { mk[k] = 1; }); });
+    Object.keys(mk).forEach(function (k) { var r = pick3((base.members || {})[k], (mine.members || {})[k], (theirs.members || {})[k]); if (r.v) out.members[k] = r.v; });
+    out.log = mergeMapUnion(base.log, mine.log, theirs.log);
+    out.items = {};
+    var ids = {};
+    [base.items, mine.items, theirs.items].forEach(function (x) { Object.keys(x || {}).forEach(function (k) { ids[k] = 1; }); });
+    Object.keys(ids).forEach(function (id) {
+      var b = (base.items || {})[id], m = (mine.items || {})[id], t = (theirs.items || {})[id];
+      if (!b) { out.items[id] = clone(m || t); return; }  // nuevo en un lado (o en los dos con el mismo id: es el mismo)
+      if (!m && !t) return;  // borrado en los dos
+      if (!m || !t) {  // borrado en un lado: si el otro no lo tocó, se borra; si lo cambió, conflicto
+        var kept = m || t;
+        if (eq(kept, b)) return;
+        out.items[id] = clone(kept);
+        conflicts.push({ id: 'item.' + id + '.deleted', scope: 'item', itemId: id, field: '_deleted', title: kept.title,
+          mine: m ? clone(m) : null, theirs: t ? clone(t) : null, base: clone(b) });
+        return;
+      }
+      var it = clone(t);
+      ITEM_FIELDS.forEach(function (f) {
+        var r = pick3(b[f], m[f], t[f]);
+        it[f] = r.v;
+        if (r.conflict) conflicts.push({ id: 'item.' + id + '.' + f, scope: 'item', itemId: id, field: f, title: m.title, mine: m[f], theirs: t[f], base: b[f] });
+      });
+      it.votes = mergeVotes(b.votes, m.votes, t.votes);
+      it.comments = mergeMapUnion(b.comments, m.comments, t.comments);
+      out.items[id] = it;
+    });
+    return { doc: out, conflicts: conflicts };
+  }
+  // Aplica la decisión: 'mine' | 'theirs' | 'both' (solo actividades: se guardan las dos versiones)
+  function resolveConflict(doc, c, choice, by) {
+    if (c.scope === 'plan') { doc[c.field] = choice === 'theirs' ? c.theirs : c.mine; return doc; }
+    if (c.field === '_deleted') {
+      var keep = choice === 'theirs' ? c.theirs : c.mine;
+      if (choice === 'both') keep = c.mine || c.theirs;
+      if (keep) doc.items[c.itemId] = clone(keep); else delete doc.items[c.itemId];
+      return doc;
+    }
+    var item = doc.items[c.itemId];
+    if (!item) return doc;
+    if (choice === 'both') {
+      item[c.field] = c.theirs;
+      var copy = clone(item); copy.id = uid('it'); copy[c.field] = c.mine; copy.title = copy.title + ' (mi versión)'; copy.by = by || copy.by; copy.votes = {}; copy.comments = {};
+      doc.items[copy.id] = copy;
+    } else item[c.field] = choice === 'theirs' ? c.theirs : c.mine;
+    return doc;
+  }
+
+  // ---------------------------------------------------------------- validación en el servidor (como haría la RPC real)
+  function diffForRole(role, userId, before, after) {
+    if (!role) return 'No eres miembro de este plan';
+    if (can(role, 'edit')) {
+      if (!can(role, 'manage') && !eq(before.members, after.members)) return 'Solo quien creó el plan gestiona los permisos';
+      if (!can(role, 'delete') && before.deletedAt !== after.deletedAt) return 'Solo quien creó el plan puede eliminarlo';
+      return null;
+    }
+    if (role === 'viewer') return eq(before, after) ? null : 'Tienes acceso de solo lectura';
+    // participante: proponer (actividades nuevas «propuesta» suyas), votar y comentar
+    var err = null;
+    PLAN_FIELDS.concat(['members']).forEach(function (f) { if (!eq(before[f], after[f])) err = 'Un participante no puede cambiar el plan'; });
+    Object.keys(after.items).forEach(function (id) {
+      var b = before.items[id], a = after.items[id];
+      if (!b) { if (a.status !== 'proposed' || a.by !== userId) err = 'Un participante solo puede proponer actividades'; return; }
+      var x = clone(a), y = clone(b);
+      if (x.votes[userId] !== y.votes[userId]) { delete x.votes[userId]; delete y.votes[userId]; }
+      Object.keys(x.comments).forEach(function (k) { if (!y.comments[k] && x.comments[k].by === userId) delete x.comments[k]; });
+      if (!eq(x, y) && !(b.by === userId && b.status === 'proposed')) err = 'Un participante no puede editar actividades confirmadas';
+    });
+    Object.keys(before.items).forEach(function (id) { if (!after.items[id] && !(before.items[id].by === userId && before.items[id].status === 'proposed')) err = 'Un participante no puede quitar actividades'; });
+    return err;
+  }
+
+  // ---------------------------------------------------------------- «servidor» simulado
+  function MockCloud(opts) {
+    opts = opts || {};
+    this.clock = opts.clock || function () { return Date.now(); };
+    this.plans = {};      // id → { rev, doc, history: [{ rev, doc, at, by, device, note }] }
+    this.invites = {};    // token → { planId, role, by }
+    this.failNext = 0;    // n.º de sincronizaciones que fallarán (simulación de error de red/servidor)
+    this.requests = 0;
+    this.log = [];
+  }
+  MockCloud.prototype._note = function (t) { this.log.unshift({ at: this.clock(), text: t }); if (this.log.length > 80) this.log.pop(); };
+  MockCloud.prototype._take = function () { this.requests += 1; if (this.failNext > 0) { this.failNext -= 1; var e = new Error('Error 503 simulado del servidor'); e.code = 'NETWORK'; throw e; } };
+  MockCloud.prototype._record = function (p, doc, by, device, note) {
+    p.rev += 1; p.doc = clone(doc);
+    p.history.unshift({ rev: p.rev, doc: clone(doc), at: this.clock(), by: by, device: device, note: note || '' });
+    if (p.history.length > 50) p.history.pop();  // en real: 30 días o 50 versiones
+    return p.rev;
+  };
+  MockCloud.prototype.listFor = function (userId) {
+    this._take();
+    var self = this;
+    return Object.keys(this.plans).map(function (id) { return self.plans[id]; })
+      .filter(function (p) { return roleOf(p.doc, userId); })
+      .map(function (p) { return { id: p.doc.id, rev: p.rev, doc: clone(p.doc) }; });
+  };
+  MockCloud.prototype.create = function (userId, deviceId, doc) {
+    this._take();
+    if (this.plans[doc.id]) return this.push(userId, deviceId, doc.id, 0, doc);
+    if (roleOf(doc, userId) !== 'owner') return { error: 'Solo puedes crear planes tuyos' };
+    var p = this.plans[doc.id] = { rev: 0, doc: null, history: [] };
+    var rev = this._record(p, doc, userId, deviceId, 'Plan creado');
+    this._note('Plan «' + doc.name + '» creado (rev ' + rev + ')');
+    return { ok: true, rev: rev };
+  };
+  MockCloud.prototype.historyDoc = function (id, rev) {
+    var p = this.plans[id]; if (!p) return null;
+    var h = p.history.filter(function (x) { return x.rev === rev; })[0];
+    return h ? h.doc : null;
+  };
+  // Guardado con control de concurrencia optimista: si la versión base no es la actual, se devuelve lo que hay
+  // para que el dispositivo fusione. Nunca «gana el último» sin más.
+  MockCloud.prototype.push = function (userId, deviceId, id, baseRev, doc, note) {
+    this._take();
+    var p = this.plans[id];
+    if (!p) return { error: 'El plan ya no existe' };
+    var before = this.historyDoc(id, baseRev) || p.doc;
+    var err = diffForRole(roleOf(p.doc, userId), userId, before, doc);
+    if (err) { this._note('Rechazado: ' + err); return { error: err, forbidden: true }; }
+    if (baseRev !== p.rev) { this._note('Conflicto de versión en «' + p.doc.name + '» (base ' + baseRev + ', actual ' + p.rev + ')'); return { conflict: true, rev: p.rev, doc: clone(p.doc) }; }
+    if (eq(doc, p.doc)) return { ok: true, rev: p.rev };
+    var rev = this._record(p, doc, userId, deviceId, note);
+    this._note('«' + doc.name + '» guardado (rev ' + rev + ')');
+    return { ok: true, rev: rev };
+  };
+  MockCloud.prototype.history = function (userId, id) {
+    var p = this.plans[id];
+    if (!p || !roleOf(p.doc, userId)) return [];
+    return p.history.map(function (h) { return { rev: h.rev, at: h.at, by: h.by, device: h.device, note: h.note, items: Object.keys(h.doc.items).length, name: h.doc.name, deleted: !!h.doc.deletedAt }; });
+  };
+  // Restaurar nunca borra historia: crea una versión nueva con el contenido antiguo
+  MockCloud.prototype.restore = function (userId, deviceId, id, rev) {
+    this._take();
+    var p = this.plans[id], role = p && roleOf(p.doc, userId);
+    if (!p || !can(role, 'edit')) return { error: 'No puedes restaurar este plan' };
+    var old = this.historyDoc(id, rev);
+    if (!old) return { error: 'Esa versión ya no está' };
+    var doc = clone(old); doc.members = clone(p.doc.members); doc.deletedAt = null;
+    var r = this._record(p, doc, userId, deviceId, 'Restaurada la versión ' + rev);
+    this._note('«' + doc.name + '» restaurado a la versión ' + rev);
+    return { ok: true, rev: r, doc: clone(doc) };
+  };
+  MockCloud.prototype.purge = function (userId, id) {
+    var p = this.plans[id];
+    if (!p || roleOf(p.doc, userId) !== 'owner') return { error: 'Solo quien lo creó puede eliminarlo del todo' };
+    delete this.plans[id]; this._note('Plan eliminado definitivamente');
+    return { ok: true };
+  };
+  MockCloud.prototype.createInvite = function (userId, id, role) {
+    var p = this.plans[id];
+    if (!p || !can(roleOf(p.doc, userId), 'share')) return { error: 'No puedes invitar a este plan' };
+    if (role === 'owner') return { error: 'Solo hay un propietario' };
+    if (role === 'editor' && !can(roleOf(p.doc, userId), 'manage')) return { error: 'Solo el propietario invita editores' };
+    var token = 'inv_' + Math.random().toString(36).slice(2, 10);
+    this.invites[token] = { planId: id, role: role, by: userId };
+    this._note('Invitación creada (' + ROLES[role].label + ')');
+    return { ok: true, token: token };
+  };
+  MockCloud.prototype.acceptInvite = function (userId, deviceId, token) {
+    this._take();
+    var inv = this.invites[token]; if (!inv) return { error: 'La invitación no existe o ha caducado' };
+    var p = this.plans[inv.planId]; if (!p) return { error: 'El plan ya no existe' };
+    if (p.doc.members[userId]) return { ok: true, planId: inv.planId, already: true };
+    var doc = clone(p.doc); doc.members[userId] = inv.role;
+    logEntry(doc, userId, 'se ha unido al plan como ' + ROLES[inv.role].label.toLowerCase(), this.clock());
+    this._record(p, doc, userId, deviceId, 'Nueva persona en el plan');
+    this._note('Invitación aceptada');
+    return { ok: true, planId: inv.planId };
+  };
+  MockCloud.prototype.setPublic = function (userId, id, on) {
+    var p = this.plans[id];
+    if (!p || !can(roleOf(p.doc, userId), 'share')) return { error: 'No puedes compartir este plan' };
+    var doc = clone(p.doc); doc.publicToken = on ? (doc.publicToken || 'pub_' + Math.random().toString(36).slice(2, 10)) : null;
+    this._record(p, doc, userId, 'web', on ? 'Vista pública activada' : 'Vista pública desactivada');
+    return { ok: true, token: doc.publicToken, rev: p.rev };
+  };
+  // Vista pública: sin nombres de participantes, sin comentarios ni propuestas, sin notas privadas
+  MockCloud.prototype.publicView = function (token) {
+    var self = this, hit = null;
+    Object.keys(this.plans).forEach(function (id) { var d = self.plans[id].doc; if (d.publicToken === token && !d.deletedAt) hit = d; });
+    if (!hit) return null;
+    var d = clone(hit);
+    d.items = {}; confirmedItems(hit).forEach(function (i) { var x = clone(i); x.comments = {}; x.votes = {}; x.note = ''; x.by = null; d.items[i.id] = x; });
+    d.members = {}; d.log = {};
+    return { name: d.name, emoji: d.emoji, kind: d.kind, people: Object.keys(hit.members).length, doc: d };
+  };
+
+  // ---------------------------------------------------------------- dispositivo (móvil, tablet, navegador)
+  // Guarda una copia local de cada plan con: doc (lo que ves), base y baseRev (lo último sincronizado),
+  // pending (cambios sin subir) y conflicts. Funciona igual sin conexión; al volver, sube y fusiona.
+  function Device(o) {
+    this.id = o.id; this.name = o.name; this.icon = o.icon || '📱'; this.userId = o.userId || null;
+    this.cloud = o.cloud; this.clock = o.clock || o.cloud.clock;
+    this.online = o.online !== false; this.cache = {}; this.status = this.userId ? 'idle' : 'signedout';
+    this.lastSync = null; this.lastError = null; this.listeners = [];
+  }
+  Device.prototype.on = function (fn) { this.listeners.push(fn); };
+  Device.prototype.emit = function () { var self = this; this.listeners.forEach(function (fn) { fn(self); }); };
+  Device.prototype.plans = function (opts) {
+    var self = this; opts = opts || {};
+    return Object.keys(this.cache).map(function (k) { return self.cache[k]; })
+      .filter(function (c) { return opts.deleted ? !!c.doc.deletedAt : !c.doc.deletedAt; })
+      .filter(function (c) { return roleOf(c.doc, self.userId); })
+      .map(function (c) { return c.doc; });
+  };
+  Device.prototype.get = function (id) { return this.cache[id] ? this.cache[id].doc : null; };
+  Device.prototype.entry = function (id) { return this.cache[id] || null; };
+  Device.prototype.pendingCount = function () { var n = 0, c = this.cache; Object.keys(c).forEach(function (k) { n += c[k].pending; }); return n; };
+  Device.prototype.conflictCount = function () { var n = 0, c = this.cache; Object.keys(c).forEach(function (k) { n += c[k].conflicts.length; }); return n; };
+  Device.prototype.role = function (id) { return roleOf(this.get(id), this.userId); };
+  Device.prototype.syncState = function () {
+    if (!this.userId) return 'signedout';
+    if (this.status === 'syncing') return 'syncing';
+    if (this.conflictCount()) return 'conflict';
+    if (!this.online) return this.pendingCount() ? 'offline-pending' : 'offline';
+    if (this.status === 'error') return 'error';
+    if (this.pendingCount()) return 'pending';
+    return 'synced';
+  };
+  Device.prototype.planState = function (id) {
+    var e = this.cache[id]; if (!e) return 'none';
+    if (e.conflicts.length) return 'conflict';
+    if (e.pending) return this.online ? (this.status === 'error' ? 'error' : 'pending') : 'offline-pending';
+    return 'synced';
+  };
+  Device.prototype.createPlan = function (o) {
+    var p = newPlan({ name: o.name, emoji: o.emoji, kind: o.kind, owner: this.userId, at: this.clock() });
+    logEntry(p, this.userId, 'ha creado el plan', this.clock());
+    this.cache[p.id] = { doc: p, base: null, baseRev: 0, pending: 1, conflicts: [] };
+    this.emit();
+    return p;
+  };
+  // Toda edición pasa por aquí: comprueba el permiso, aplica sobre una copia y deja el cambio pendiente
+  Device.prototype.edit = function (id, action, fn, text) {
+    var e = this.cache[id]; if (!e) throw new Error('Plan desconocido');
+    var role = roleOf(e.doc, this.userId);
+    if (!can(role, action)) { var err = new Error('Tu rol (' + (ROLES[role] ? ROLES[role].label : 'ninguno') + ') no permite esta acción'); err.code = 'FORBIDDEN'; throw err; }
+    var d = clone(e.doc), out = fn(d);
+    if (text) logEntry(d, this.userId, text, this.clock());
+    e.doc = d; e.pending += 1; this.status = this.status === 'error' ? 'error' : 'idle';
+    this.emit();
+    return out;
+  };
+  Device.prototype.signIn = function (userId) { this.userId = userId; this.status = 'idle'; this.emit(); };
+  Device.prototype.signOut = function () { this.userId = null; this.cache = {}; this.status = 'signedout'; this.emit(); };
+  // «Borrar datos del navegador»: se pierde la caché local. Lo ya sincronizado se recupera al volver a entrar.
+  Device.prototype.clearLocalData = function () { var lost = this.pendingCount(); this.cache = {}; this.userId = null; this.status = 'signedout'; this.emit(); return lost; };
+  Device.prototype.setOnline = function (on) { this.online = !!on; if (on && this.status === 'error') this.status = 'idle'; this.emit(); };
+  Device.prototype.sync = function () {
+    if (!this.userId) return { state: 'signedout' };
+    if (!this.online) { this.emit(); return { state: this.syncState() }; }
+    var self = this, cloud = this.cloud, report = { pushed: 0, merged: 0, conflicts: 0, pulled: 0, errors: [] };
+    try {
+      Object.keys(this.cache).forEach(function (id) {
+        var e = self.cache[id];
+        if (!e.pending || e.conflicts.length) return;
+        var res = e.baseRev === 0 ? cloud.create(self.userId, self.id, e.doc) : cloud.push(self.userId, self.id, id, e.baseRev, e.doc);
+        for (var guard = 0; res.conflict && guard < 3; guard++) {
+          var m = merge3(e.base, e.doc, res.doc);
+          e.base = res.doc; e.baseRev = res.rev; e.doc = m.doc;
+          if (m.conflicts.length) { e.conflicts = m.conflicts; report.conflicts += m.conflicts.length; return; }
+          report.merged += 1;
+          res = cloud.push(self.userId, self.id, id, e.baseRev, e.doc, 'Cambios fusionados automáticamente');
+        }
+        if (res.ok) { e.base = clone(e.doc); e.baseRev = res.rev; e.pending = 0; report.pushed += 1; }
+        else if (res.error) {
+          report.errors.push(res.error);
+          if (res.forbidden) {  // el servidor no lo acepta: se vuelve a lo bueno, avisando (no se pierde en silencio: queda en el informe)
+            e.rejected = { at: self.clock(), error: res.error, doc: e.doc };
+            e.doc = clone(e.base); e.pending = 0;
+          }
+        }
+      });
+      cloud.listFor(this.userId).forEach(function (r) {
+        var e = self.cache[r.id];
+        if (!e) { self.cache[r.id] = { doc: r.doc, base: clone(r.doc), baseRev: r.rev, pending: 0, conflicts: [] }; report.pulled += 1; return; }
+        if (e.pending || e.conflicts.length) return;
+        if (r.rev !== e.baseRev) { e.doc = r.doc; e.base = clone(r.doc); e.baseRev = r.rev; report.pulled += 1; }
+      });
+      // planes de los que te han quitado (o eliminados del todo): fuera de la caché si no tienen cambios tuyos
+      var visible = {}; cloud.listFor(this.userId).forEach(function (r) { visible[r.id] = 1; });
+      Object.keys(this.cache).forEach(function (id) { var e = self.cache[id]; if (!visible[id] && e.baseRev > 0 && !e.pending) delete self.cache[id]; });
+      this.status = 'idle'; this.lastError = report.errors[0] || null; this.lastSync = this.clock();
+    } catch (err) {
+      this.status = 'error'; this.lastError = err.message; report.error = err.message;
+    }
+    this.emit();
+    report.state = this.syncState();
+    return report;
+  };
+  Device.prototype.resolve = function (planId, conflictId, choice) {
+    var e = this.cache[planId]; if (!e) return;
+    var c = e.conflicts.filter(function (x) { return x.id === conflictId; })[0]; if (!c) return;
+    resolveConflict(e.doc, c, choice, this.userId);
+    e.conflicts = e.conflicts.filter(function (x) { return x !== c; });
+    if (!e.conflicts.length) logEntry(e.doc, this.userId, 'ha resuelto un conflicto de edición', this.clock());
+    e.pending += 1; this.emit();
+  };
+  Device.prototype.restore = function (planId, rev) {
+    if (!this.online) return { error: 'Necesitas conexión para recuperar versiones' };
+    var res = this.cloud.restore(this.userId, this.id, planId, rev);
+    if (res.ok) { this.cache[planId] = { doc: res.doc, base: clone(res.doc), baseRev: res.rev, pending: 0, conflicts: [] }; this.emit(); }
+    return res;
+  };
+
+  // ---------------------------------------------------------------- planificador por reglas (demo, no IA)
+  var DEFAULT_DUR = { event: 90, custom: 60 };
+  function km(a, b) {
+    if (a.lat == null || b.lat == null) return null;
+    var R = 6371, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  // Estimación sencilla: 1,3 × línea recta; a pie (4,8 km/h) hasta 2 km; si no, transporte/coche (25 km/h de media
+  // en ciudad, 70 km/h entre ciudades) + 10 min de margen. En producción: API de rutas.
+  function travel(a, b) {
+    var d = km(a, b);
+    if (d == null) return { km: null, min: 15, mode: 'unknown', label: '≈15 min (sin ubicación)' };
+    d = d * 1.3;
+    if (d < 0.15) return { km: d, min: 0, mode: 'same', label: 'En el mismo sitio' };
+    if (d <= 2) { var w = Math.max(2, Math.round(d / 4.8 * 60)); return { km: d, min: w, mode: 'walk', label: '🚶 ' + w + ' min a pie' }; }
+    var speed = d > 20 ? 70 : 25, t = Math.round(10 + d / speed * 60);
+    return { km: d, min: t, mode: d > 20 ? 'car' : 'transit', label: (d > 20 ? '🚗 ' : '🚌 ') + t + ' min (' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' km)' };
+  }
+  function span(i) {
+    var s = mins(i.start); if (s == null) return null;
+    var e = mins(i.end); if (e == null || e <= s) e = s + (DEFAULT_DUR[i.kind] || 60);
+    return { s: s, e: e };
+  }
+  function analyzeDay(items) {
+    var list = sortItems(items), timed = list.filter(function (i) { return span(i); }), issues = [], legs = {};
+    for (var k = 1; k < timed.length; k++) {
+      var a = timed[k - 1], b = timed[k], A = span(a), B = span(b), tr = travel(a, b), gap = B.s - A.e;
+      legs[b.id] = { from: a.id, travel: tr, gap: gap };
+      if (B.s < A.e) issues.push({ type: 'overlap', a: a.id, b: b.id, need: A.e - B.s, msg: '«' + b.title + '» empieza antes de que acabe «' + a.title + '» (' + hhmm(A.e) + ')' });
+      else if (gap < tr.min) issues.push({ type: 'travel', a: a.id, b: b.id, need: tr.min, have: gap, msg: 'No da tiempo a llegar a «' + b.title + '»: necesitas ' + tr.label.replace(/^\S+ /, '') + ' y tienes ' + gap + ' min' });
+    }
+    var busy = timed.reduce(function (s, i) { var x = span(i); return s + (x.e - x.s); }, 0);
+    var trav = Object.keys(legs).reduce(function (s, k) { return s + legs[k].travel.min; }, 0);
+    if (list.length >= 6 || busy + trav > 9 * 60) issues.push({ type: 'overload', msg: 'Día muy cargado: ' + list.length + ' actividades y ' + Math.round((busy + trav) / 60) + ' h entre actividades y desplazamientos', busy: busy + trav });
+    return { items: list, legs: legs, issues: issues, busy: busy, travel: trav };
+  }
+  function freeSlot(dayItems, ignoreId, dur, after, from) {  // primer hueco libre (con desplazamiento) a partir de «after»
+    var list = sortItems(dayItems.filter(function (i) { return i.id !== ignoreId && span(i); }));
+    var t = after;
+    for (var k = 0; k <= list.length; k++) {
+      var nx = list[k], prev = list[k - 1];
+      var tin = prev ? travel(prev, from).min : 0, start = Math.max(t, prev ? span(prev).e + tin : t);
+      if (!nx) return start + dur <= 23 * 60 ? start : null;
+      var tout = travel(from, nx).min;
+      if (start + dur + tout <= span(nx).s && start >= after) return start;
+      t = Math.max(t, span(nx).e);
+    }
+    return null;
+  }
+  // Propuestas: cada una es una lista de cambios que se puede aplicar (y deshacer) de una vez
+  function suggest(plan, catalog, today) {
+    var items = activeItems(plan).filter(function (i) { return i.status === 'ok'; }), byDay = {}, out = [], days;
+    items.forEach(function (i) { (byDay[i.day] = byDay[i.day] || []).push(i); });
+    days = Object.keys(byDay).sort();
+    var catById = {}; (catalog || []).forEach(function (e) { catById[e.id] = e; });
+    days.forEach(function (day) {
+      var an = analyzeDay(byDay[day]);
+      an.issues.forEach(function (is) {
+        if (is.type === 'overload') {
+          var flex = byDay[day].filter(function (i) { return i.flexible; })[0], lighter = days.filter(function (d) { return d !== day && byDay[d].length < byDay[day].length - 1; })[0];
+          if (flex && lighter) out.push({ id: 'ov-' + flex.id, kind: 'overload', day: day, title: 'Aligera el ' + fmtDay(day),
+            desc: 'Mueve «' + flex.title + '» al ' + fmtDay(lighter) + ', que va más tranquilo.', changes: [{ itemId: flex.id, set: { day: lighter } }] });
+          return;
+        }
+        var a = plan.items[is.a], b = plan.items[is.b], mover = b.flexible ? b : a.flexible ? a : null;
+        if (mover) {
+          var dur = span(mover).e - span(mover).s, other = mover === b ? a : b;
+          var at = freeSlot(byDay[day], mover.id, dur, mover === b ? span(a).e : 9 * 60, mover);
+          if (at != null) at = Math.ceil(at / 5) * 5;
+          if (at != null) out.push({ id: 'mv-' + mover.id, kind: is.type, day: day, title: 'Cambia la hora de «' + mover.title + '»',
+            desc: is.msg + '. Propuesta: pasarla a las ' + hhmm(at) + ', con tiempo para ' + (other ? 'llegar' : 'moverte') + '.',
+            changes: [{ itemId: mover.id, set: { start: hhmm(at), end: hhmm(at + dur) } }] });
+          return;
+        }
+        // Las dos tienen hora fija: otra sesión del mismo evento o una alternativa parecida
+        var ev = catById[b.eventId], fixed = false;
+        (ev && ev.sessions || []).forEach(function (s) {
+          if (fixed || (s.day === b.day && s.time === b.start)) return;
+          var dayItems = (byDay[s.day] || []).filter(function (i) { return i.id !== b.id; }).concat([Object.assign({}, b, { day: s.day, start: s.time, end: hhmm(mins(s.time) + (ev.dur || 90)) })]);
+          if (!analyzeDay(dayItems).issues.some(function (x) { return x.type !== 'overload' && (x.a === b.id || x.b === b.id); })) {
+            fixed = true;
+            out.push({ id: 'ss-' + b.id, kind: is.type, day: day, title: 'Ve a otra sesión de «' + b.title + '»',
+              desc: is.msg + '. Hay otra sesión el ' + fmtDay(s.day) + ' a las ' + s.time + ' que encaja sin prisas.',
+              changes: [{ itemId: b.id, set: { day: s.day, start: s.time, end: hhmm(mins(s.time) + (ev.dur || 90)) } }] });
+          }
+        });
+        if (fixed) return;
+        var alt = (catalog || []).filter(function (e) {
+          return e.id !== b.eventId && e.cat === b.cat && e.day === day && !items.some(function (i) { return i.eventId === e.id; });
+        }).map(function (e) {
+          var cand = Object.assign({}, b, { id: '_alt', eventId: e.id, title: e.title, lat: e.lat, lon: e.lon, start: e.time, end: hhmm(mins(e.time) + (e.dur || 90)) });
+          var test = byDay[day].filter(function (i) { return i.id !== b.id; }).concat([cand]);
+          return { e: e, ok: !analyzeDay(test).issues.some(function (x) { return x.type !== 'overload' && (x.a === '_alt' || x.b === '_alt'); }) };
+        }).filter(function (x) { return x.ok; })[0];
+        if (alt) out.push({ id: 'alt-' + b.id, kind: is.type, day: day, title: 'Cambia «' + b.title + '» por «' + alt.e.title + '»',
+          desc: is.msg + '. «' + alt.e.title + '» (' + alt.e.time + ', ' + alt.e.city + ') es del mismo tipo y encaja.',
+          changes: [{ itemId: b.id, replaceWith: alt.e.id }] });
+        else out.push({ id: 'warn-' + b.id, kind: is.type, day: day, title: 'Elige entre «' + a.title + '» y «' + b.title + '»', desc: is.msg + '. No hay otra sesión que encaje.', changes: [] });
+      });
+      // Orden recomendado: actividades flexibles sin hora que obligan a ir y volver
+      var loose = byDay[day].filter(function (i) { return i.flexible && !span(i) && i.lat != null; });
+      if (loose.length >= 3) {
+        var cost = function (arr) { var c = 0; for (var k = 1; k < arr.length; k++) c += travel(arr[k - 1], arr[k]).min; return c; };
+        var best = null;
+        (function perm(rest, acc) {
+          if (!rest.length) { var c = cost(acc); if (!best || c < best.c) best = { c: c, o: acc }; return; }
+          rest.forEach(function (x, k) { perm(rest.slice(0, k).concat(rest.slice(k + 1)), acc.concat([x])); });
+        })(loose.slice(0, 6), []);
+        var now = cost(loose);
+        if (best && now - best.c >= 10) {
+          var t0 = 10 * 60;
+          out.push({ id: 'ord-' + day, kind: 'order', day: day, title: 'Mejor orden para el ' + fmtDay(day),
+            desc: 'Haciendo ' + best.o.map(function (i) { return '«' + i.title + '»'; }).join(' → ') + ' ahorras unos ' + (now - best.c) + ' min de desplazamientos.',
+            changes: best.o.map(function (i, k) { return { itemId: i.id, set: { start: hhmm(t0 + k * 90), end: hhmm(t0 + k * 90 + 60) } }; }) });
+        }
+      }
+    });
+    return out;
+  }
+  // Recomendaciones para huecos libres (≥ 2 h 30 min entre 10:00 y 22:00) según ciudad del día, fechas y tipo de plan
+  var KIND_CATS = { familia: ['infantil', 'naturaleza', 'fiestas'], pareja: ['musica', 'gastro', 'escena', 'expos'], amigos: ['musica', 'gastro', 'fiestas', 'deporte'], personal: [] };
+  function recommend(plan, catalog) {
+    var items = confirmedItems(plan), all = values(plan.items), out = [];
+    var days = Object.keys(items.reduce(function (o, i) { o[i.day] = 1; return o; }, {})).sort();
+    var prefer = KIND_CATS[plan.kind] || [];
+    days.forEach(function (day) {
+      var list = sortItems(items.filter(function (i) { return i.day === day && span(i); }));
+      var city = (list[0] || {}).city, cursor = 10 * 60, gaps = [];
+      list.forEach(function (i) { var s = span(i); if (s.s - cursor >= 150) gaps.push([cursor, s.s]); cursor = Math.max(cursor, s.e); });
+      if (22 * 60 - cursor >= 150) gaps.push([cursor, 22 * 60]);
+      gaps.forEach(function (g) {
+        var cands = (catalog || []).filter(function (e) {
+          var t = mins(e.time);
+          return e.day === day && t != null && t >= g[0] + 30 && t + (e.dur || 90) <= g[1] - 15 && (!city || e.city === city) && !all.some(function (i) { return i.eventId === e.id; });
+        }).sort(function (a, b) { return (prefer.indexOf(b.cat) >= 0) - (prefer.indexOf(a.cat) >= 0) || mins(a.time) - mins(b.time); });
+        if (cands[0]) out.push({ day: day, from: hhmm(g[0]), to: hhmm(g[1]), event: cands[0],
+          why: 'Tienes libre de ' + hhmm(g[0]) + ' a ' + hhmm(g[1]) + (city ? ' en ' + city : '') + (prefer.indexOf(cands[0].cat) >= 0 ? ' y encaja con un plan ' + plan.kind : '') });
+      });
+    });
+    return out;
+  }
+  function applySuggestion(doc, sug, catalog, by) {
+    var catById = {}; (catalog || []).forEach(function (e) { catById[e.id] = e; });
+    sug.changes.forEach(function (c) {
+      var it = doc.items[c.itemId]; if (!it) return;
+      if (c.replaceWith) { var e = catById[c.replaceWith]; var n = itemFromEvent(e, e.day, by, 'ok'); n.id = it.id; doc.items[it.id] = n; return; }
+      Object.keys(c.set).forEach(function (k) { it[k] = c.set[k]; });
+    });
+    return doc;
+  }
+
+  // ---------------------------------------------------------------- exportación
+  function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, function (c) { return '\\' + c; }); }
+  function itemTimes(i) {
+    var d = i.day.replace(/-/g, ''), s = span(i);
+    if (!s) return { allDay: true, start: d, end: addDays(i.day, 1).replace(/-/g, '') };
+    var endDay = s.e >= 24 * 60 ? addDays(i.day, 1) : i.day;
+    return { allDay: false, start: d + 'T' + hhmm(s.s).replace(':', '') + '00', end: endDay.replace(/-/g, '') + 'T' + hhmm(s.e % (24 * 60)).replace(':', '') + '00' };
+  }
+  function toICS(plan, stampIso) {
+    var stamp = (stampIso || '20260101T000000Z');
+    var ev = sortItems(confirmedItems(plan)).map(function (i) {
+      var t = itemTimes(i);
+      return ['BEGIN:VEVENT', 'UID:' + i.id + '@demo.planikaapp.com', 'DTSTAMP:' + stamp,
+        t.allDay ? 'DTSTART;VALUE=DATE:' + t.start : 'DTSTART;TZID=Europe/Madrid:' + t.start,
+        t.allDay ? 'DTEND;VALUE=DATE:' + t.end : 'DTEND;TZID=Europe/Madrid:' + t.end,
+        'SUMMARY:' + icsEscape(i.title), 'LOCATION:' + icsEscape([i.place, i.city].filter(Boolean).join(', ')),
+        'DESCRIPTION:' + icsEscape('«' + plan.name + '» · Planika (demo)' + (i.note ? '\n' + i.note : '')), 'END:VEVENT'].join('\r\n');
+    });
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Planika//Mi Plan demo//ES', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + icsEscape(plan.name)].concat(ev, ['END:VCALENDAR']).join('\r\n') + '\r\n';
+  }
+  function gcalLink(plan, i) {
+    var t = itemTimes(i), enc = encodeURIComponent;
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(i.title) + '&dates=' + t.start + '/' + t.end +
+      '&location=' + enc([i.place, i.city].filter(Boolean).join(', ')) + '&details=' + enc('«' + plan.name + '» · Planika') + '&ctz=Europe/Madrid';
+  }
+  function itineraryText(plan, dayName) {
+    var lines = [plan.emoji + ' ' + plan.name + ' (Planika)'], last = '';
+    sortItems(confirmedItems(plan)).forEach(function (i) {
+      if (i.day !== last) { lines.push('', dayName ? dayName(i.day) : i.day); last = i.day; }
+      lines.push('· ' + (i.start ? i.start + (i.end ? '–' + i.end : '') : 'Todo el día') + ' ' + i.title + (i.place || i.city ? ' (' + (i.place || i.city) + ')' : ''));
+    });
+    return lines.join('\n');
+  }
+  var EXPORT_FORMAT = 'planika-mis-planes';
+  function exportJSON(plans, at) { return JSON.stringify({ format: EXPORT_FORMAT, version: 2, exportedAt: at || null, plans: plans.map(clone) }, null, 2); }
+  // Importar: valida, nunca sobrescribe (si el id ya existe, entra como copia) y te hace propietario
+  function parseImport(text, userId, existingIds) {
+    var data; try { data = JSON.parse(text); } catch (e) { return { error: 'El archivo no es JSON válido' }; }
+    if (!data || data.format !== EXPORT_FORMAT || !Array.isArray(data.plans)) return { error: 'No es una copia de «Mis planes» de Planika' };
+    var plans = [], skipped = 0;
+    data.plans.slice(0, 50).forEach(function (p) {
+      if (!p || typeof p.name !== 'string' || !p.items || typeof p.items !== 'object') { skipped++; return; }
+      var q = newPlan({ name: p.name, emoji: p.emoji, kind: KINDS[p.kind] ? p.kind : 'personal', owner: userId });
+      if (existingIds && existingIds[p.id]) q.name = (p.name + ' (importado)').slice(0, 60);
+      values(p.items).slice(0, 80).forEach(function (i) {
+        if (!i || !/^\d{4}-\d{2}-\d{2}$/.test(i.day || '') || typeof i.title !== 'string') return;
+        var n = clone(i); n.id = uid('it'); n.by = userId; n.status = i.status === 'proposed' ? 'proposed' : 'ok';
+        n.votes = {}; n.comments = {}; q.items[n.id] = n;
+      });
+      plans.push(q);
+    });
+    return { plans: plans, skipped: skipped };
+  }
+
+  return {
+    uid: uid, clone: clone, fmtDay: fmtDay, eq: eq, stable: stable, mins: mins, hhmm: hhmm, addDays: addDays, isoDay: isoDay, values: values,
+    ROLES: ROLES, KINDS: KINDS, can: can, roleOf: roleOf,
+    newPlan: newPlan, itemFromEvent: itemFromEvent, customItem: customItem, activeItems: activeItems, confirmedItems: confirmedItems,
+    sortItems: sortItems, planDays: planDays, planSummary: planSummary, logEntry: logEntry,
+    merge3: merge3, resolveConflict: resolveConflict, diffForRole: diffForRole,
+    MockCloud: MockCloud, Device: Device,
+    km: km, travel: travel, span: span, analyzeDay: analyzeDay, suggest: suggest, recommend: recommend, applySuggestion: applySuggestion,
+    toICS: toICS, gcalLink: gcalLink, itineraryText: itineraryText, exportJSON: exportJSON, parseImport: parseImport
+  };
+});
+</script>
+<script>
+/* Planika · «Mi Plan» next — DATOS FICTICIOS Y ESCENARIOS DE LA DEMO.
+ * Personas, eventos y planes inventados. Las fechas se calculan desde «hoy» (el próximo fin de semana), así la demo
+ * siempre tiene planes futuros. Los escenarios son guiones que la interfaz reproduce paso a paso y que las pruebas
+ * ejecutan de principio a fin.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'));
+  else root.PlanikaDemo = factory(root.PlanikaCore);
+})(typeof self !== 'undefined' ? self : this, function (C) {
+  'use strict';
+
+  var USERS = {
+    alex: { id: 'alex', name: 'Alex', short: 'Tú', color: '#ff3d81' },
+    marta: { id: 'marta', name: 'Marta', color: '#4fd6c8' },
+    ane: { id: 'ane', name: 'Ane', color: '#a78bfa' },
+    carmen: { id: 'carmen', name: 'Amama Carmen', color: '#ffd23f' },
+    iker: { id: 'iker', name: 'Iker', color: '#ff9f1c' },
+    lucia: { id: 'lucia', name: 'Lucía', color: '#2ec4b6' }
+  };
+
+  function nextSaturday(today) {
+    var d = new Date(today + 'T12:00:00'), add = (6 - d.getDay() + 7) % 7 || 7;
+    return C.addDays(today, add);
+  }
+
+  // Coordenadas reales aproximadas de lugares conocidos; los eventos son inventados para la demo
+  function catalog(sat) {
+    var sun = C.addDays(sat, 1), V = 'Vitoria-Gasteiz', B = 'Bilbao';
+    var E = [
+      ['e1', 'Mercado de Navidad de la Virgen Blanca', 'gastro', V, 'Plaza de la Virgen Blanca', 42.8467, -2.6727, sat, '11:00', 120, 'Gratis'],
+      ['e2', 'Visita guiada a la Catedral de Santa María', 'naturaleza', V, 'Catedral de Santa María', 42.8513, -2.6729, sat, '12:00', 75, '9 €', [[sat, '12:00'], [sat, '17:30'], [sun, '11:00']]],
+      ['e3', 'Exposición «Luz y materia»', 'expos', V, 'Artium Museoa', 42.8497, -2.6681, sat, '12:30', 90, '5 €', [[sat, '12:30'], [sun, '12:30']]],
+      ['e4', 'Concierto de Navidad de la Banda Municipal', 'musica', V, 'Teatro Principal', 42.8460, -2.6725, sat, '19:00', 90, 'Gratis'],
+      ['e5', 'Cuentacuentos de Olentzero', 'infantil', V, 'Biblioteca de la Florida', 42.8455, -2.6745, sat, '17:00', 60, 'Gratis'],
+      ['e6', 'Sinfónica de Bilbao: «Noche de invierno»', 'musica', B, 'Palacio Euskalduna', 43.2665, -2.9474, sat, '19:30', 120, '25 €'],
+      ['e7', 'Baloncesto: Baskonia – Real Madrid', 'deporte', V, 'Buesa Arena', 42.8565, -2.6480, sun, '18:00', 120, 'desde 30 €'],
+      ['e8', 'Paseo por Salburua: aves en invierno', 'naturaleza', V, 'Ataria · Salburua', 42.8540, -2.6230, sun, '10:30', 120, 'Gratis'],
+      ['e9', 'Taller de pintxos navideños', 'gastro', V, 'Mercado de Abastos', 42.8478, -2.6705, sun, '13:00', 90, '15 €'],
+      ['e10', 'Jam de jazz', 'musica', V, 'Sala Jimmy Jazz', 42.8500, -2.6735, sat, '22:00', 120, '12 €'],
+      ['e11', 'Pista de hielo de la Florida', 'infantil', V, 'Parque de la Florida', 42.8440, -2.6750, sun, '17:00', 90, '4 €', [[sat, '10:30'], [sun, '17:00']]],
+      ['e12', 'Guggenheim: visita a la colección', 'expos', B, 'Museo Guggenheim', 43.2687, -2.9340, sun, '11:00', 120, '18 €'],
+      ['e13', 'Teatro familiar «El bosque de los inviernos»', 'infantil', V, 'Teatro Principal', 42.8460, -2.6725, sun, '12:00', 60, '8 €', [[sun, '12:00'], [sun, '19:00']]],
+      ['e14', 'Mercado de artesanía', 'gastro', V, 'Plaza de los Fueros', 42.8457, -2.6707, sat, '16:00', 150, 'Gratis'],
+      ['e15', 'Txistu y gaita en el Casco Viejo', 'fiestas', V, 'Calle Cuchillería', 42.8492, -2.6716, sat, '18:00', 45, 'Gratis'],
+      ['e16', 'Paseo en barco por la ría', 'naturaleza', B, 'Muelle de Ripa', 43.2600, -2.9260, sun, '16:30', 75, '14 €']
+    ];
+    return E.map(function (x) {
+      return { id: x[0], title: x[1], cat: x[2], city: x[3], venue: x[4], lat: x[5], lon: x[6], day: x[7], time: x[8], dur: x[9], price: x[10],
+        sessions: (x[11] || []).map(function (s) { return { day: s[0], time: s[1] }; }), url: 'https://planikaapp.com/' };
+    });
+  }
+  var CATS = { gastro: '🍷', naturaleza: '🥾', expos: '🖼️', musica: '🎵', infantil: '🧒', deporte: '⚽', fiestas: '🎉', escena: '🎭', propia: '📌' };
+
+  // Simulación completa: un «servidor», tres dispositivos y planes de partida ya sincronizados
+  function createSim(opts) {
+    opts = opts || {};
+    var t = opts.start || Date.now(), clock = opts.clock || function () { t += 1000; return t; };
+    var today = opts.today || C.isoDay(new Date());
+    var sat = nextSaturday(today), sun = C.addDays(sat, 1), cat = catalog(sat);
+    var cloud = new C.MockCloud({ clock: clock });
+    var byId = {}; cat.forEach(function (e) { byId[e.id] = e; });
+    var devices = {
+      'alex-phone': new C.Device({ id: 'alex-phone', name: 'iPhone de Alex', icon: '📱', userId: 'alex', cloud: cloud }),
+      'alex-new': new C.Device({ id: 'alex-new', name: 'Móvil nuevo de Alex', icon: '📲', userId: null, cloud: cloud }),
+      'marta-phone': new C.Device({ id: 'marta-phone', name: 'Móvil de Marta', icon: '📱', userId: 'marta', cloud: cloud })
+    };
+    var sim = { C: C, cloud: cloud, devices: devices, users: USERS, catalog: cat, byId: byId, today: today, sat: sat, sun: sun, clock: clock };
+
+    // Planes de partida (creados «hace días» desde el iPhone de Alex y por otras personas)
+    function seedPlan(owner, o, members, items) {
+      var p = C.newPlan({ name: o.name, emoji: o.emoji, kind: o.kind, owner: owner, at: clock() });
+      Object.keys(members || {}).forEach(function (u) { p.members[u] = members[u]; });
+      C.logEntry(p, owner, 'ha creado el plan', clock());
+      (items || []).forEach(function (x) {
+        var it = x.ev ? C.itemFromEvent(byId[x.ev], x.day || byId[x.ev].day, x.by || owner, x.status) : C.customItem(x, x.by || owner, x.status);
+        if (x.votes) it.votes = x.votes;
+        if (x.comment) { var cid = C.uid('c'); it.comments[cid] = { id: cid, by: x.comment[0], at: clock(), text: x.comment[1] }; }
+        p.items[it.id] = it;
+        if (x.by && x.by !== owner) C.logEntry(p, x.by, (x.status === 'proposed' ? 'ha propuesto «' : 'ha añadido «') + it.title + '»', clock());
+      });
+      if (o.archived) p.archived = true;
+      cloud.create(owner, 'seed', p);
+      return p;
+    }
+    var past = C.addDays(today, -24);
+    sim.seed = {
+      family: seedPlan('alex', { name: 'Navidad con los primos', emoji: '🎄', kind: 'familia' }, { ane: 'editor', carmen: 'viewer' }, [
+        { ev: 'e8' }, { ev: 'e13' },
+        { title: 'Comida en casa de la amama', day: sun, start: '14:00', end: '16:30', place: 'Casa de la amama', city: 'Vitoria-Gasteiz', lat: 42.8430, lon: -2.6800, flexible: false, by: 'ane' },
+        { ev: 'e11' },
+        { ev: 'e5', status: 'proposed', by: 'ane', votes: { ane: 1, alex: 1 }, comment: ['ane', '¡A los peques les encantó el año pasado!'] }
+      ]),
+      friends: seedPlan('iker', { name: 'Cumple de Iker en Bilbao', emoji: '🎂', kind: 'amigos' }, { alex: 'editor', lucia: 'participant' }, [
+        { ev: 'e12', day: sun },
+        { title: 'Pintxos por el Casco Viejo', day: sun, start: '14:00', end: '16:00', place: 'Plaza Nueva', city: 'Bilbao', lat: 43.2590, lon: -2.9235 },
+        { ev: 'e16', status: 'proposed', by: 'lucia', votes: { lucia: 1, iker: 1 } }
+      ]),
+      past: seedPlan('alex', { name: 'Fin de semana en Donostia', emoji: '🌊', kind: 'pareja' }, { marta: 'editor' }, [
+        { title: 'Paseo por la Concha', day: past, start: '11:00', end: '12:30', city: 'Donostia' },
+        { title: 'Pintxos en la Parte Vieja', day: past, start: '13:30', end: '15:30', city: 'Donostia' },
+        { title: 'Atardecer en el Peine del Viento', day: C.addDays(past, 1), start: '17:30', end: '18:30', city: 'Donostia' }
+      ]),
+      ideas: seedPlan('alex', { name: 'Ideas para enero', emoji: '💡', kind: 'personal', archived: true }, {}, [
+        { title: 'Probar el nuevo rocódromo', day: C.addDays(today, 40), city: 'Vitoria-Gasteiz' }
+      ])
+    };
+    devices['alex-phone'].sync();
+    devices['marta-phone'].sync();
+    return sim;
+  }
+
+  // ------------------------------------------------------------------ escenarios
+  // Cada paso: { text, who (dispositivo que se ve), run(sim) }. check(sim) → [{ ok, label }]
+  function planByName(dev, name) { return dev.plans().filter(function (p) { return p.name === name; })[0] || dev.plans({ deleted: true }).filter(function (p) { return p.name === name; })[0]; }
+  function addEvent(dev, planId, evId, sim, day, status) {
+    var e = sim.byId[evId];
+    return dev.edit(planId, status === 'proposed' ? 'propose' : 'edit', function (d) { var it = C.itemFromEvent(e, day || e.day, dev.userId, status || 'ok'); d.items[it.id] = it; return it; },
+      (status === 'proposed' ? 'ha propuesto «' : 'ha añadido «') + e.title + '»');
+  }
+  function addCustom(dev, planId, o, status) {
+    return dev.edit(planId, status === 'proposed' ? 'propose' : 'edit', function (d) { var it = C.customItem(o, dev.userId, status || 'ok'); d.items[it.id] = it; return it; },
+      (status === 'proposed' ? 'ha propuesto «' : 'ha añadido «') + o.title + '»');
+  }
+  function itemByTitle(doc, title) { return C.values(doc.items).filter(function (i) { return i.title.indexOf(title) === 0; })[0]; }
+
+  var SCENARIOS = [
+    { id: 1, title: 'Plan personal', goal: 'Crear un plan de fin de semana, añadir 4 eventos y una actividad propia, y reorganizar horarios.', devices: ['alex-phone'],
+      steps: [
+        { text: 'En el iPhone de Alex: «＋ Nuevo plan» → «Fin de semana en Vitoria» (personal).', who: 'alex-phone', run: function (s) { s.devices['alex-phone'].createPlan({ name: 'Fin de semana en Vitoria', emoji: '🏙️', kind: 'personal' }); } },
+        { text: 'Desde Explorar, añade 4 eventos: mercado de Navidad, Artium, mercado de artesanía y concierto de la Banda.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Fin de semana en Vitoria'); ['e1', 'e3', 'e14', 'e4'].forEach(function (e) { addEvent(d, p.id, e, s); }); } },
+        { text: 'Añade una actividad propia: «Comida en el Casco Viejo», 13:30–15:00.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Fin de semana en Vitoria'); addCustom(d, p.id, { title: 'Comida en el Casco Viejo', day: s.sat, start: '13:30', end: '15:00', place: 'Calle Cuchillería', city: 'Vitoria-Gasteiz', lat: 42.8492, lon: -2.6716 }); } },
+        { text: 'Avisos: el Artium (12:30) empieza antes de que acabe el mercado y choca con la comida. Reorganiza: Artium al domingo (otra sesión) y comida a las 13:15.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Fin de semana en Vitoria'), it = itemByTitle(p, 'Comida en el Casco Viejo'), art = itemByTitle(p, 'Exposición «Luz y materia»');
+          d.edit(p.id, 'edit', function (x) { x.items[art.id].day = s.sun; }, 'ha pasado «Exposición «Luz y materia»» al domingo');
+          d.edit(p.id, 'edit', function (x) { x.items[it.id].start = '13:15'; x.items[it.id].end = '14:45'; }, 'ha cambiado la hora de «Comida en el Casco Viejo»'); } },
+        { text: 'Sincroniza (se hace solo con conexión).', who: 'alex-phone', run: function (s) { s.devices['alex-phone'].sync(); } }
+      ],
+      check: function (s) {
+        var d = s.devices['alex-phone'], p = planByName(d, 'Fin de semana en Vitoria');
+        var issues = p ? [].concat.apply([], C.planDays(p).map(function (day) { return C.analyzeDay(C.confirmedItems(p).filter(function (i) { return i.day === day; })).issues.filter(function (i) { return i.type !== 'overload'; }); })) : [1];
+        return [
+          { ok: !!p && C.confirmedItems(p).filter(function (i) { return i.kind === 'event'; }).length === 4, label: '4 eventos de Planika en el plan' },
+          { ok: !!p && C.confirmedItems(p).filter(function (i) { return i.kind === 'custom'; }).length === 1, label: '1 actividad propia' },
+          { ok: issues.length === 0, label: 'Sin solapes ni desplazamientos imposibles tras reorganizar' },
+          { ok: d.syncState() === 'synced' && !!p && !!s.cloud.plans[p.id], label: 'Guardado en la nube (simulada)' }
+        ];
+      } },
+    { id: 2, title: 'Cambio de dispositivo', goal: 'Crear un plan en un móvil, entrar desde otro y ver lo mismo.', devices: ['alex-phone', 'alex-new'],
+      steps: [
+        { text: 'En el iPhone: crea «Escapada a Bilbao» con el Guggenheim y el barco por la ría.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = d.createPlan({ name: 'Escapada a Bilbao', emoji: '🚆', kind: 'pareja' }); addEvent(d, p.id, 'e12', s); addEvent(d, p.id, 'e16', s); d.sync(); } },
+        { text: 'Alex estrena móvil: en el «Móvil nuevo» entra con su cuenta (enlace mágico al correo, simulado).', who: 'alex-new', run: function (s) { s.devices['alex-new'].signIn('alex'); } },
+        { text: 'El móvil nuevo descarga los planes.', who: 'alex-new', run: function (s) { s.devices['alex-new'].sync(); } }
+      ],
+      check: function (s) {
+        var a = s.devices['alex-phone'], b = s.devices['alex-new'], pa = planByName(a, 'Escapada a Bilbao'), pb = pa && b.get(pa.id);
+        return [
+          { ok: !!pb, label: 'El plan aparece en el móvil nuevo' },
+          { ok: !!pb && C.eq(pa, pb), label: 'Misma información en los dos (comparación exacta)' },
+          { ok: b.plans().length === a.plans().length, label: 'Están todos los planes (' + a.plans().length + ')' }
+        ];
+      } },
+    { id: 3, title: 'Sin conexión', goal: 'Desconectar, añadir actividades y ver cómo se sincronizan al volver.', devices: ['alex-phone', 'alex-new'],
+      steps: [
+        { text: 'Quita la conexión del iPhone de Alex (interruptor del panel).', who: 'alex-phone', run: function (s) { s.devices['alex-phone'].setOnline(false); } },
+        { text: 'Sin conexión, añade a «Navidad con los primos» el taller de pintxos y «Chocolate con churros» (propia).', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'); addEvent(d, p.id, 'e9', s);
+          addCustom(d, p.id, { title: 'Chocolate con churros', day: s.sun, start: '18:45', end: '19:30', place: 'Calle Dato', city: 'Vitoria-Gasteiz', lat: 42.8466, lon: -2.6720 }); d.sync(); } },
+        { text: 'Mira el estado: «Sin conexión · cambios pendientes». Nada se pierde.', who: 'alex-phone', run: function () {} },
+        { text: 'Vuelve la conexión: el iPhone sube los cambios.', who: 'alex-phone', run: function (s) { s.devices['alex-phone'].setOnline(true); s.devices['alex-phone'].sync(); } },
+        { text: 'Los demás los ven al sincronizar (Ane, editora, en su móvil; aquí, el de Alex nuevo si ya entró).', who: 'alex-phone', run: function (s) { if (s.devices['alex-new'].userId) s.devices['alex-new'].sync(); } }
+      ],
+      check: function (s) {
+        var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'), cp = p && s.cloud.plans[p.id].doc;
+        return [
+          { ok: d.syncState() === 'synced', label: 'Estado final: sincronizado' },
+          { ok: !!cp && !!itemByTitle(cp, 'Taller de pintxos') && !!itemByTitle(cp, 'Chocolate con churros'), label: 'Las 2 actividades hechas sin conexión están en la nube' },
+          { ok: d.pendingCount() === 0, label: 'Sin cambios pendientes' }
+        ];
+      } },
+    { id: 4, title: 'Colaboración en pareja', goal: 'Invitar a Marta, que propone actividades; Alex acepta o rechaza.', devices: ['alex-phone', 'marta-phone'],
+      steps: [
+        { text: 'Alex crea «Puente con Marta» (pareja) con el concierto de la Banda Municipal.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = d.createPlan({ name: 'Puente con Marta', emoji: '💞', kind: 'pareja' }); addEvent(d, p.id, 'e4', s); d.sync(); } },
+        { text: 'Compartir → Invitar → rol «Participante» (puede proponer, votar y comentar).', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Puente con Marta'); s.lastInvite = s.cloud.createInvite('alex', p.id, 'participant').token; } },
+        { text: 'Marta abre el enlace en su móvil y se une al plan.', who: 'marta-phone', run: function (s) { s.cloud.acceptInvite('marta', 'marta-phone', s.lastInvite); s.devices['marta-phone'].sync(); s.devices['alex-phone'].sync(); } },
+        { text: 'Marta propone la jam de jazz y «Cena en Perretxico» (20:45), y comenta.', who: 'marta-phone', run: function (s) {
+          var d = s.devices['marta-phone'], p = planByName(d, 'Puente con Marta');
+          var j = addEvent(d, p.id, 'e10', s, null, 'proposed');
+          addCustom(d, p.id, { title: 'Cena en Perretxico', day: s.sat, start: '20:45', end: '21:45', place: 'Calle San Antonio', city: 'Vitoria-Gasteiz', lat: 42.8465, lon: -2.6745 }, 'proposed');
+          d.edit(p.id, 'comment', function (x) { var c = C.uid('c'); x.items[j.id].comments[c] = { id: c, by: 'marta', at: s.clock(), text: 'Dicen que el sábado toca un trío muy bueno 🎷' }; x.items[j.id].votes.marta = 1; });
+          d.sync(); s.devices['alex-phone'].sync(); } },
+        { text: 'Alex acepta la cena y rechaza el jazz (mejor otro día).', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Puente con Marta');
+          var cena = itemByTitle(p, 'Cena en Perretxico'), jazz = itemByTitle(p, 'Jam de jazz');
+          d.edit(p.id, 'decide', function (x) { x.items[cena.id].status = 'ok'; }, 'ha aceptado «Cena en Perretxico»');
+          d.edit(p.id, 'decide', function (x) { x.items[jazz.id].status = 'rejected'; x.items[jazz.id].votes.alex = -1; }, 'ha descartado «Jam de jazz»');
+          d.sync(); s.devices['marta-phone'].sync(); } }
+      ],
+      check: function (s) {
+        var m = s.devices['marta-phone'], p = planByName(m, 'Puente con Marta');
+        var forbidden = false;
+        try { m.edit(p.id, 'edit', function () {}); } catch (e) { forbidden = e.code === 'FORBIDDEN'; }
+        return [
+          { ok: !!p && C.roleOf(p, 'marta') === 'participant', label: 'Marta está en el plan como participante' },
+          { ok: !!p && itemByTitle(p, 'Cena en Perretxico').status === 'ok' && itemByTitle(p, 'Cena en Perretxico').by === 'marta', label: 'La cena (propuesta de Marta) está aceptada y firmada por ella' },
+          { ok: !!p && itemByTitle(p, 'Jam de jazz').status === 'rejected', label: 'El jazz está descartado (sigue visible en «Descartadas»)' },
+          { ok: forbidden, label: 'Marta no puede editar directamente (su rol solo propone)' }
+        ];
+      } },
+    { id: 5, title: 'Conflicto de edición', goal: 'Cambiar lo mismo a la vez en dos dispositivos y resolverlo sin perder nada.', devices: ['alex-phone', 'alex-new'],
+      steps: [
+        { text: 'Prepara: Alex entra también en el móvil nuevo y los dos tienen «Navidad con los primos».', who: 'alex-new', run: function (s) { var n = s.devices['alex-new']; if (!n.userId) n.signIn('alex'); n.sync(); s.devices['alex-phone'].sync(); } },
+        { text: 'Los dos se quedan sin conexión (p. ej., en el tren).', who: 'alex-phone', run: function (s) { s.devices['alex-phone'].setOnline(false); s.devices['alex-new'].setOnline(false); } },
+        { text: 'iPhone: la comida en casa de la amama pasa a las 14:30 y añade «Llevar el turrón» como nota.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'), it = itemByTitle(p, 'Comida en casa de la amama');
+          d.edit(p.id, 'edit', function (x) { x.items[it.id].start = '14:30'; x.items[it.id].end = '17:00'; x.items[it.id].note = 'Llevar el turrón'; }, 'ha cambiado la hora de la comida'); } },
+        { text: 'Móvil nuevo: la misma comida pasa a las 13:30 y se añade el taller de pintxos.', who: 'alex-new', run: function (s) {
+          var d = s.devices['alex-new'], p = planByName(d, 'Navidad con los primos'), it = itemByTitle(p, 'Comida en casa de la amama');
+          d.edit(p.id, 'edit', function (x) { x.items[it.id].start = '13:30'; x.items[it.id].end = '16:00'; }, 'ha cambiado la hora de la comida');
+          addEvent(d, p.id, 'e9', s); } },
+        { text: 'Vuelve la conexión: el iPhone sincroniza primero; el móvil nuevo detecta el conflicto.', who: 'alex-new', run: function (s) {
+          s.devices['alex-phone'].setOnline(true); s.devices['alex-phone'].sync(); s.devices['alex-new'].setOnline(true); s.devices['alex-new'].sync(); } },
+        { text: 'Resuelve: elige qué hora vale. La nota y el taller se han fusionado solos.', who: 'alex-new', run: function (s) {
+          var d = s.devices['alex-new'], p = planByName(d, 'Navidad con los primos'), e = d.entry(p.id);
+          e.conflicts.slice().forEach(function (c) { d.resolve(p.id, c.id, 'theirs'); }); d.sync(); s.devices['alex-phone'].sync(); } }
+      ],
+      check: function (s) {
+        var a = s.devices['alex-phone'], b = s.devices['alex-new'], pa = planByName(a, 'Navidad con los primos'), pb = pa && b.get(pa.id);
+        var com = pa && itemByTitle(pa, 'Comida en casa de la amama');
+        var hist = pa ? s.cloud.history('alex', pa.id) : [];
+        var lost = pa ? !s.cloud.plans[pa.id].history.some(function (h) { var it = itemByTitle(h.doc, 'Comida en casa de la amama'); return it && it.start === '14:30'; }) : true;
+        return [
+          { ok: !!com && com.note === 'Llevar el turrón' && !!itemByTitle(pa, 'Taller de pintxos'), label: 'Lo que no chocaba se fusionó solo (nota + taller)' },
+          { ok: !!pb && C.eq(pa, pb), label: 'Los dos dispositivos acaban iguales' },
+          { ok: !lost && hist.length > 1, label: 'La versión descartada sigue en el historial (no hay pérdida silenciosa)' },
+          { ok: b.conflictCount() === 0, label: 'Conflicto resuelto' }
+        ];
+      } },
+    { id: 6, title: 'Planificación inteligente', goal: 'Añadir actividades incompatibles y aplicar las propuestas del planificador.', devices: ['alex-phone'],
+      steps: [
+        { text: 'Crea «Sábado a tope» con: mercado de Navidad (11:00), catedral (12:00), comida propia (12:30), artesanía (16:00) y la Sinfónica en Bilbao (19:30).', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = d.createPlan({ name: 'Sábado a tope', emoji: '⚡', kind: 'amigos' });
+          ['e1', 'e2', 'e14', 'e6'].forEach(function (e) { addEvent(d, p.id, e, s); });
+          addCustom(d, p.id, { title: 'Comer algo rápido', day: s.sat, start: '12:30', end: '13:30', place: 'Plaza de España', city: 'Vitoria-Gasteiz', lat: 42.8468, lon: -2.6710 }); } },
+        { text: 'El planificador marca solapes y que no da tiempo a llegar a Bilbao.', who: 'alex-phone', run: function () {} },
+        { text: 'Aplica todas las propuestas de mejora.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Sábado a tope');
+          for (var k = 0; k < 6; k++) {
+            var sug = C.suggest(d.get(p.id), s.catalog).filter(function (x) { return x.changes.length; })[0];
+            if (!sug) break;
+            d.edit(p.id, 'edit', function (x) { C.applySuggestion(x, sug, s.catalog, 'alex'); }, 'ha aplicado una propuesta: ' + sug.title);
+          }
+          d.sync(); } }
+      ],
+      check: function (s) {
+        var p = planByName(s.devices['alex-phone'], 'Sábado a tope'), bad = 0;
+        if (p) C.planDays(p).forEach(function (day) { bad += C.analyzeDay(C.confirmedItems(p).filter(function (i) { return i.day === day; })).issues.filter(function (i) { return i.type !== 'overload'; }).length; });
+        return [
+          { ok: !!p, label: 'Plan creado' },
+          { ok: !!p && bad === 0, label: 'Itinerario sin solapes ni desplazamientos imposibles' },
+          { ok: !!p && C.confirmedItems(p).length === 5, label: 'Se conservan 5 actividades (se mueven o sustituyen, no se borran)' }
+        ];
+      } },
+    { id: 7, title: 'Recuperación', goal: 'Borrar un plan por error y recuperarlo desde una versión anterior.', devices: ['alex-phone'],
+      steps: [
+        { text: 'Por error, Alex quita 3 actividades de «Navidad con los primos»…', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos');
+          d.edit(p.id, 'edit', function (x) { C.confirmedItems(x).slice(0, 3).forEach(function (i) { delete x.items[i.id]; }); }, 'ha quitado 3 actividades'); d.sync(); } },
+        { text: '…y después elimina el plan. Va a la Papelera (30 días).', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos');
+          d.edit(p.id, 'delete', function (x) { x.deletedAt = s.clock(); }, 'ha eliminado el plan'); d.sync(); } },
+        { text: 'Cuenta → Papelera → «Navidad con los primos» → Versiones → restaura la de antes de quitar nada.', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'), h = s.cloud.history('alex', p.id);
+          var good = h.filter(function (x) { return !x.deleted; }).sort(function (a, b) { return b.items - a.items || b.rev - a.rev; })[0];
+          s.restoredFrom = good.rev; d.restore(p.id, good.rev); } }
+      ],
+      check: function (s) {
+        var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'), orig = s.seed.family;
+        return [
+          { ok: !!p && !p.deletedAt, label: 'El plan vuelve a «Mis planes»' },
+          { ok: !!p && Object.keys(p.items).length >= Object.keys(orig.items).length, label: 'Recupera todas sus actividades (' + (p ? Object.keys(p.items).length : 0) + ')' },
+          { ok: !!p && s.cloud.history('alex', p.id).some(function (h) { return h.deleted; }), label: 'El borrado también queda en el historial' }
+        ];
+      } },
+    { id: 8, title: 'Compartir (vista pública)', goal: 'Generar un enlace de solo lectura y ver cómo lo ve alguien sin cuenta.', devices: ['alex-phone'],
+      steps: [
+        { text: 'En «Navidad con los primos»: Compartir → «Enlace público de solo lectura».', who: 'alex-phone', run: function (s) {
+          var d = s.devices['alex-phone'], p = planByName(d, 'Navidad con los primos'); s.publicToken = s.cloud.setPublic('alex', p.id, true).token; d.sync(); } },
+        { text: 'Abre el enlace como lo vería otra persona (sin cuenta).', who: 'alex-phone', run: function (s) { s.showPublic = s.publicToken; } }
+      ],
+      check: function (s) {
+        var v = s.publicToken && s.cloud.publicView(s.publicToken);
+        return [
+          { ok: !!v, label: 'La vista pública existe' },
+          { ok: !!v && Object.keys(v.doc.members).length === 0, label: 'No muestra quién participa' },
+          { ok: !!v && !C.values(v.doc.items).some(function (i) { return i.status !== 'ok' || Object.keys(i.comments).length || i.note; }), label: 'Sin propuestas, comentarios ni notas privadas' }
+        ];
+      } }
+  ];
+
+  function runScenario(sim, sc) { sc.steps.forEach(function (st) { st.run(sim); }); return sc.check(sim); }
+
+  return { USERS: USERS, CATS: CATS, catalog: catalog, nextSaturday: nextSaturday, createSim: createSim, SCENARIOS: SCENARIOS, runScenario: runScenario,
+    helpers: { planByName: planByName, addEvent: addEvent, addCustom: addCustom, itemByTitle: itemByTitle } };
+});
+</script>
+<script>
+/* Planika · «Mi Plan» next — INTERFAZ DE LA SIMULACIÓN.
+ * Una «app» por dispositivo simulado (se pueden ver dos a la vez en pantallas anchas) y un panel de simulación con
+ * los dispositivos, el «servidor» y los 8 escenarios guiados. Sin red: todo pasa en memoria (PlanikaCore).
+ */
+(function () {
+  'use strict';
+  var C = window.PlanikaCore, D = window.PlanikaDemo;
+  var U = D.USERS, CATS = D.CATS;
+  var sim, apps = {}, visible = ['alex-phone'], active = 'alex-phone', autoSync = true, scen = null, panelOpen = false, pollT = null;
+  var KIND_COLOR = { personal: 'var(--yellow)', pareja: 'var(--pink)', familia: 'var(--teal)', amigos: 'var(--lilac)' };
+  var DEFAULT_USER = { 'alex-phone': 'alex', 'alex-new': 'alex', 'marta-phone': 'marta' };
+
+  // ------------------------------------------------------------------ utilidades
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function user(id) { return U[id] || { id: id, name: id, color: '#ccc' }; }
+  function uname(id, me) { return id === me ? 'Tú' : user(id).name; }
+  function byLabel(it, me) {
+    if (it.status === 'proposed') return it.by === me ? 'Tu propuesta' : 'Propuesta de ' + user(it.by).name;
+    return it.by === me ? 'Añadida por ti' : 'Añadida por ' + user(it.by).name;
+  }
+  function avatar(id, size) {
+    var u = user(id);
+    return '<span class="av' + (size ? ' av-' + size : '') + '" style="background:' + u.color + '" title="' + esc(u.name) + '">' + esc(u.name.replace('Amama ', '').charAt(0)) + '</span>';
+  }
+  function avatars(ids, max) {
+    max = max || 4;
+    return '<span class="avs">' + ids.slice(0, max).map(function (i) { return avatar(i); }).join('') + (ids.length > max ? '<span class="av av-more">+' + (ids.length - max) + '</span>' : '') + '</span>';
+  }
+  function ago(t) {
+    if (!t) return 'nunca';
+    var s = Math.round((Date.now() - t) / 1000);
+    if (s < 10) return 'ahora mismo'; if (s < 60) return 'hace ' + s + ' s';
+    var m = Math.round(s / 60); if (m < 60) return 'hace ' + m + ' min';
+    var h = Math.round(m / 60); if (h < 24) return 'hace ' + h + ' h';
+    return 'hace ' + Math.round(h / 24) + ' d';
+  }
+  function dayLong(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    var s = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function range(sum) {
+    if (!sum.first) return 'Sin fechas';
+    return sum.first === sum.last ? C.fmtDay(sum.first) : C.fmtDay(sum.first) + ' – ' + C.fmtDay(sum.last);
+  }
+  // En la demo publicada en claude.ai las descargas pasan por la capacidad «downloads» del visor; en local, Blob + <a download>
+  var dlNs = null;
+  try { if (window.claude && window.claude.use) window.claude.use('downloads').then(function (n) { dlNs = n; }, function () {}); } catch (e) { /* */ }
+  function download(name, text, type) {
+    if (dlNs) { dlNs.save({ filename: name, data: text }).catch(function () {}); return true; }
+    try {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type }));
+      a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      return true;
+    } catch (e) { return false; }
+  }
+  function copyText(t) { try { if (navigator.clipboard) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; }); } catch (e) { /* */ } return Promise.resolve(false); }
+  var SYNC = {
+    synced: ['✓', 'Sincronizado', 'ok'], syncing: ['⟳', 'Sincronizando…', 'busy'], pending: ['●', 'Cambios pendientes', 'warn'],
+    offline: ['⚡', 'Sin conexión', 'off'], 'offline-pending': ['⚡', 'Sin conexión', 'off'], error: ['⚠', 'Error de sincronización', 'err'],
+    conflict: ['⚠', 'Conflicto entre dispositivos', 'err'], signedout: ['○', 'Sin sesión', 'off'], none: ['', '', '']
+  };
+  function syncChip(dev, small) {
+    var st = dev.syncState(), s = SYNC[st], n = dev.pendingCount(), txt = s[1];
+    if ((st === 'offline-pending' || st === 'pending') && n) txt += ' · ' + n + (n === 1 ? ' cambio' : ' cambios');
+    if (st === 'conflict') txt = small ? 'Conflicto' : 'Conflicto: elige versión';
+    return '<button type="button" class="sync sync-' + s[2] + (st === 'syncing' ? ' spin' : '') + '" data-act="sync-sheet"><i aria-hidden="true">' + s[0] + '</i><span>' + esc(txt) + '</span></button>';
+  }
+  function planDot(dev, id) {
+    var st = dev.planState(id), s = SYNC[st === 'none' ? 'synced' : st];
+    var lab = { synced: 'Sincronizado', pending: 'Pendiente de subir', 'offline-pending': 'Guardado solo en este móvil', error: 'No se pudo subir', conflict: 'Conflicto' }[st] || '';
+    return '<span class="pdot pdot-' + s[2] + '" title="' + lab + '">' + s[0] + ' ' + lab + '</span>';
+  }
+
+  // ------------------------------------------------------------------ simulación global
+  function boot() {
+    sim = D.createSim();
+    Object.keys(sim.devices).forEach(function (k) { sim.devices[k].on(function () { schedule(); }); });
+    apps = {};
+    $('stage').innerHTML = '';  // cada reinicio monta apps nuevas (las anteriores apuntaban a la simulación vieja)
+    Object.keys(sim.devices).forEach(function (k) { apps[k] = new App(sim.devices[k]); });
+    clearInterval(pollT);
+    pollT = setInterval(function () {
+      if (!autoSync) return;
+      Object.keys(sim.devices).forEach(function (k) { var d = sim.devices[k]; if (d.online && d.userId && d.status !== 'syncing') d.sync(); });
+    }, 5000);
+    renderAll();
+  }
+  var raf = null;
+  function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = null; renderAll(); }); }
+  // «Tiempo real» simulado: tras subir cambios, los demás dispositivos conectados los reciben
+  var syncT = {};
+  function autoPush(dev) {
+    if (!dev.online || !dev.userId) return;  // lo tuyo se sube siempre que hay conexión; «automática» controla el resto
+    clearTimeout(syncT[dev.id]);
+    syncT[dev.id] = setTimeout(function () {
+      dev.status = 'syncing'; dev.emit();
+      setTimeout(function () {
+        var r = dev.sync();
+        if (r && r.conflicts) apps[dev.id].toast('⚠ Conflicto: el plan cambió en otro dispositivo. Elige qué versión vale.');
+        if (autoSync) setTimeout(function () {
+          Object.keys(sim.devices).forEach(function (k) { var o = sim.devices[k]; if (o !== dev && o.online && o.userId) o.sync(); });
+        }, 350);
+      }, 650);
+    }, 250);
+  }
+
+  // ------------------------------------------------------------------ app de un dispositivo
+  function App(dev) {
+    this.dev = dev; this.screen = 'plans'; this.planId = null; this.tab = 'itinerary'; this.filter = 'upcoming'; this.dayFilter = '';
+    this.sheet = null; this.toastMsg = ''; this.toastT = null; this.reorder = false; this.exploreQ = ''; this.exploreCat = ''; this.publicToken = null; this.undo = null;
+  }
+  App.prototype.toast = function (m) { var self = this; this.toastMsg = m; clearTimeout(this.toastT); this.toastT = setTimeout(function () { self.toastMsg = ''; schedule(); }, 3200); schedule(); };
+  App.prototype.mutate = function (planId, action, fn, text) {
+    try { var r = this.dev.edit(planId, action, fn, text); autoPush(this.dev); return r; }
+    catch (e) { this.toast('🔒 ' + e.message); return null; }
+  };
+  App.prototype.plan = function () { return this.planId ? this.dev.get(this.planId) : null; };
+  App.prototype.role = function () { return this.dev.role(this.planId); };
+  App.prototype.open = function (sheet) { this.sheet = sheet; schedule(); };
+
+  App.prototype.html = function () {
+    var dev = this.dev, body;
+    if (this.screen === 'public') body = this.vPublic();
+    else if (!dev.userId) body = this.vSignedOut();
+    else if (this.screen === 'plan' && this.plan()) body = this.vPlan();
+    else if (this.screen === 'explore') body = this.vExplore();
+    else if (this.screen === 'activity') body = this.vActivity();
+    else if (this.screen === 'account') body = this.vAccount();
+    else { this.screen = 'plans'; body = this.vPlans(); }
+    var nav = dev.userId && this.screen !== 'public' ? this.vNav() : '';
+    return '<div class="statusbar"><span>9:41</span><span class="sb-dev">' + esc(dev.icon + ' ' + dev.name) + '</span><span>' + (dev.online ? '📶 🔋' : '✈︎ 🔋') + '</span></div>' +
+      '<div class="screen" data-screen="' + this.screen + '">' + body + '</div>' + nav +
+      (this.sheet ? '<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(this.sheet.title || 'Panel') + '">' +
+        '<div class="grab" aria-hidden="true"></div><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Cerrar">✕</button>' + this.vSheet() + '</div>' : '') +
+      (this.toastMsg ? '<div class="toast" role="status">' + esc(this.toastMsg) + (this.undo ? ' <button type="button" data-act="undo">Deshacer</button>' : '') + '</div>' : '');
+  };
+  App.prototype.vNav = function () {
+    var s = this.screen === 'plan' ? 'plans' : this.screen, pend = this.dev.plans().reduce(function (n, p) { return n + C.values(p.items).filter(function (i) { return i.status === 'proposed'; }).length; }, 0);
+    var b = function (id, ico, lab, badge) { return '<button type="button" class="nav-b' + (s === id ? ' on' : '') + '" data-act="go" data-to="' + id + '"' + (s === id ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + ico + '</i><span>' + lab + '</span>' + (badge ? '<b class="nav-badge">' + badge + '</b>' : '') + '</button>'; };
+    return '<nav class="nav" aria-label="Navegación">' + b('explore', '🔎', 'Explorar') + b('plans', '🗓', 'Mis planes') +
+      '<button type="button" class="nav-add" data-act="quick-add" aria-label="Añadir rápido">＋</button>' +
+      b('activity', '🔔', 'Actividad', pend) + b('account', '👤', 'Cuenta', this.dev.conflictCount() || (this.dev.syncState() === 'error' ? '!' : '')) + '</nav>';
+  };
+  App.prototype.header = function (title, left, right) {
+    return '<header class="ahead">' + (left || '<span class="logo-mini" aria-hidden="true"><i></i><i></i><i></i></span>') + '<h2>' + title + '</h2>' + (right || syncChip(this.dev, true)) + '</header>';
+  };
+  App.prototype.conflictBanner = function () {
+    var n = this.dev.conflictCount(); if (!n) return '';
+    var id = Object.keys(this.dev.cache).filter(function (k) { return this.dev.cache[k].conflicts.length; }, this)[0];
+    return '<div class="banner banner-err"><b>⚠ ' + n + (n === 1 ? ' cambio choca' : ' cambios chocan') + ' con otro dispositivo</b><span>No se ha descartado nada. Elige qué versión vale.</span><button type="button" class="btn sm primary" data-act="conflicts" data-plan="' + id + '">Resolver</button></div>';
+  };
+  App.prototype.errorBanner = function () {
+    var st = this.dev.syncState();
+    if (st === 'error') return '<div class="banner banner-err"><b>⚠ No se ha podido sincronizar</b><span>' + esc(this.dev.lastError || '') + '. Tus cambios siguen guardados en este móvil.</span><button type="button" class="btn sm" data-act="sync-now">Reintentar</button></div>';
+    if (st === 'offline-pending') return '<div class="banner banner-off"><b>⚡ Sin conexión</b><span>' + this.dev.pendingCount() + ' cambios guardados en este móvil. Se subirán solos al volver la conexión.</span></div>';
+    return '';
+  };
+
+  // ---------- sin sesión
+  App.prototype.vSignedOut = function () {
+    var who = user(DEFAULT_USER[this.dev.id]);
+    return '<div class="welcome"><div class="logo-big" aria-hidden="true"><i></i><i></i><i></i></div><h2 class="sticker">Tus planes, en todos tus dispositivos</h2>' +
+      '<p>Entra para guardar tus planes en la nube, recuperarlos si cambias de móvil y compartirlos con quien quieras.</p>' +
+      '<button type="button" class="btn primary block" data-act="signin">Continuar con Google <small>(simulado · ' + esc(who.name) + ')</small></button>' +
+      '<button type="button" class="btn block" data-act="signin">✉️ Recibir un enlace por correo <small>(simulado)</small></button>' +
+      '<p class="fine">Demo: no se conecta a Google ni envía correos. En el producto real: Supabase Auth (Google, Apple y enlace mágico).</p></div>';
+  };
+
+  // ---------- mis planes
+  App.prototype.vPlans = function () {
+    var dev = this.dev, today = sim.today, self = this;
+    var all = dev.plans(), list;
+    var counts = { upcoming: 0, past: 0, archived: 0 };
+    var cls = function (p) { var s = C.planSummary(p, today); return p.archived ? 'archived' : s.past ? 'past' : 'upcoming'; };
+    all.forEach(function (p) { counts[cls(p)]++; });
+    list = all.filter(function (p) { return cls(p) === self.filter; }).sort(function (a, b) {
+      var x = C.planSummary(a, today).first || '9', y = C.planSummary(b, today).first || '9';
+      return self.filter === 'past' ? (x < y ? 1 : -1) : (x < y ? -1 : x > y ? 1 : 0);
+    });
+    var seg = function (id, lab) { return '<button type="button" class="seg' + (self.filter === id ? ' on' : '') + '" data-act="filter" data-v="' + id + '">' + lab + ' <small>' + counts[id] + '</small></button>'; };
+    var h = this.header('Mis planes') + this.conflictBanner() + this.errorBanner() +
+      '<div class="segs" role="group" aria-label="Filtrar planes">' + seg('upcoming', 'Próximos') + seg('past', 'Pasados') + seg('archived', 'Archivados') + '</div>';
+    if (!list.length) {
+      h += '<div class="empty"><div class="empty-ico" aria-hidden="true">' + (this.filter === 'upcoming' ? '🗺️' : this.filter === 'past' ? '📸' : '🗄️') + '</div><b>' +
+        (this.filter === 'upcoming' ? 'Aún no tienes planes' : this.filter === 'past' ? 'Aquí verás tus planes pasados' : 'Nada archivado') + '</b><span>' +
+        (this.filter === 'upcoming' ? 'Crea uno o pulsa «＋ Mi plan» en cualquier evento de Explorar.' : this.filter === 'past' ? 'Se quedan como recuerdo; nunca se borran solos.' : 'Archiva los planes que no quieras ver, sin borrarlos.') + '</span>' +
+        (this.filter === 'upcoming' ? '<button type="button" class="btn primary" data-act="new-plan">＋ Nuevo plan</button>' : '') + '</div>';
+    } else {
+      h += '<div class="cards">' + list.map(function (p, k) { return self.planCard(p, k); }).join('') + '</div>' +
+        (this.filter === 'upcoming' ? '<button type="button" class="btn primary block" data-act="new-plan">＋ Nuevo plan</button>' : '');
+    }
+    return h;
+  };
+  App.prototype.planCard = function (p, k) {
+    var s = C.planSummary(p, sim.today), role = C.roleOf(p, this.dev.userId), nx = s.next;
+    return '<article class="pcard" style="--k:' + KIND_COLOR[p.kind] + '">' +
+      '<button type="button" class="pcard-main" data-act="open-plan" data-plan="' + p.id + '">' +
+        '<span class="pemoji" aria-hidden="true">' + esc(p.emoji) + '</span>' +
+        '<span class="pbody"><b class="pname">' + esc(p.name) + '</b>' +
+        '<span class="pmeta">📅 ' + esc(range(s)) + ' · ' + s.count + (s.count === 1 ? ' actividad' : ' actividades') + '</span>' +
+        (nx && !s.past ? '<span class="pnext">Próxima: <b>' + esc(C.fmtDay(nx.day) + (nx.start ? ' ' + nx.start : '')) + '</b> · ' + esc(nx.title) + '</span>' : '') +
+        '<span class="prow">' + avatars(Object.keys(p.members)) + '<span class="pkind">' + esc(C.KINDS[p.kind]) + '</span>' +
+        (role !== 'owner' ? '<span class="tag">' + esc(C.ROLES[role].label) + '</span>' : '') +
+        (s.proposals ? '<span class="tag tag-hot">' + s.proposals + (s.proposals === 1 ? ' propuesta' : ' propuestas') + '</span>' : '') + '</span>' +
+        planDot(this.dev, p.id) + '</span></button>' +
+      '<button type="button" class="pmenu" data-act="plan-menu" data-plan="' + p.id + '" aria-label="Opciones de ' + esc(p.name) + '">⋯</button></article>';
+  };
+
+  // ---------- un plan
+  App.prototype.vPlan = function () {
+    var p = this.plan(), role = this.role(), self = this, tab = this.tab;
+    var props = C.values(p.items).filter(function (i) { return i.status === 'proposed'; }).length;
+    var e = this.dev.entry(p.id), st = this.dev.planState(p.id);
+    var line = st === 'synced' ? '✓ Guardado en la nube · ' + Object.keys(p.members).length + (Object.keys(p.members).length === 1 ? ' persona' : ' personas')
+      : st === 'offline-pending' ? '⚡ Sin conexión: guardado en este móvil (' + e.pending + ' pendientes)'
+      : st === 'conflict' ? '⚠ Conflicto con otro dispositivo' : st === 'error' ? '⚠ No se pudo subir: se reintentará' : '● Subiendo cambios…';
+    var t = function (id, lab, n) { return '<button type="button" role="tab" class="tab' + (tab === id ? ' on' : '') + '" aria-selected="' + (tab === id) + '" data-act="tab" data-v="' + id + '">' + lab + (n ? ' <b class="nav-badge">' + n + '</b>' : '') + '</button>'; };
+    var h = '<header class="ahead">' + '<button type="button" class="back" data-act="go" data-to="plans" aria-label="Volver a Mis planes">‹</button>' +
+      '<h2 class="ptitle"><span aria-hidden="true">' + esc(p.emoji) + '</span> ' + esc(p.name) + '</h2>' +
+      '<button type="button" class="iconb" data-act="plan-menu" data-plan="' + p.id + '" aria-label="Opciones del plan">⋯</button></header>' +
+      '<div class="psub"><button type="button" class="linkish" data-act="tab" data-v="people">' + avatars(Object.keys(p.members), 5) + '</button>' +
+      '<span class="pline pl-' + st + '">' + line + '</span>' +
+      (C.can(role, 'share') ? '<button type="button" class="btn sm" data-act="share">↗ Compartir</button>' : '<span class="tag">' + esc(C.ROLES[role].label) + '</span>') + '</div>' +
+      (role === 'viewer' ? '<div class="banner banner-info">👀 Tienes acceso de solo lectura.</div>' : role === 'participant' ? '<div class="banner banner-info">💡 Como participante, lo que añadas llega como <b>propuesta</b>: votad y quien organiza decide.</div>' : '') +
+      this.conflictBanner() + '<div class="tabs" role="tablist">' + t('itinerary', 'Itinerario') + t('calendar', 'Calendario') + t('proposals', 'Propuestas', props) + t('people', 'Personas') + '</div>';
+    h += tab === 'calendar' ? this.vCalendar(p) : tab === 'proposals' ? this.vProposals(p) : tab === 'people' ? this.vPeople(p) : this.vItinerary(p);
+    if (C.can(role, 'propose') && (tab === 'itinerary' || tab === 'calendar')) h += '<button type="button" class="fab" data-act="add" aria-label="Añadir actividad">＋ Añadir</button>';
+    return h;
+  };
+  App.prototype.insightsBar = function (p) {
+    var issues = 0, sugs = C.suggest(p, sim.catalog), recs = C.recommend(p, sim.catalog);
+    C.planDays(p).forEach(function (d) { issues += C.analyzeDay(C.confirmedItems(p).filter(function (i) { return i.day === d; })).issues.length; });
+    if (!issues && !recs.length) return '<div class="ai ai-ok">🧠 <span><b>Itinerario sin choques.</b> Horarios y desplazamientos encajan.</span><em>demo</em></div>';
+    return '<button type="button" class="ai' + (issues ? ' ai-warn' : '') + '" data-act="insights">🧠 <span><b>' + (issues ? issues + (issues === 1 ? ' aviso' : ' avisos') + ' en tu itinerario' : 'Ideas para tus huecos libres') + '</b>' +
+      (sugs.length ? sugs.length + (sugs.length === 1 ? ' propuesta de mejora' : ' propuestas de mejora') : recs.length + (recs.length === 1 ? ' sugerencia' : ' sugerencias')) + ' · Ver</span><em>demo</em></button>';
+  };
+  App.prototype.vItinerary = function (p) {
+    var role = this.role(), self = this, ro = !C.can(role, 'edit');
+    var items = C.sortItems(C.confirmedItems(p)), days = C.planDays(p).filter(function (d) { return items.some(function (i) { return i.day === d; }); });
+    var rejected = C.values(p.items).filter(function (i) { return i.status === 'rejected'; });
+    if (!items.length) return this.insightsBar(p) + '<div class="empty"><div class="empty-ico" aria-hidden="true">🧭</div><b>Tu plan está vacío</b><span>Añade eventos de Planika o actividades propias (comer, quedar, el tren…). Todo se ordena por día y hora.</span>' +
+      (C.can(role, 'propose') ? '<button type="button" class="btn primary" data-act="add">＋ Añadir la primera</button>' : '') + '</div>';
+    var chips = '<div class="daychips" role="group" aria-label="Días"><button type="button" class="chip' + (!this.dayFilter ? ' on' : '') + '" data-act="day" data-v="">Todos</button>' +
+      days.map(function (d) { return '<button type="button" class="chip' + (self.dayFilter === d ? ' on' : '') + '" data-act="day" data-v="' + d + '">' + esc(C.fmtDay(d)) + '</button>'; }).join('') +
+      (ro ? '' : '<button type="button" class="chip chip-tool' + (this.reorder ? ' on' : '') + '" data-act="reorder" aria-pressed="' + this.reorder + '">↕ Reordenar</button>') + '</div>';
+    var h = this.insightsBar(p) + chips;
+    if (this.reorder) h += '<p class="hint">Con ↑ ↓ intercambias la hora de una actividad con la de al lado.</p>';
+    days.filter(function (d) { return !self.dayFilter || d === self.dayFilter; }).forEach(function (d) {
+      var di = items.filter(function (i) { return i.day === d; }), an = C.analyzeDay(di), over = an.issues.filter(function (x) { return x.type === 'overload'; })[0];
+      h += '<section class="day"><h3 class="dayh">' + esc(dayLong(d)) + '<small>' + di.length + (di.length === 1 ? ' actividad' : ' actividades') + (an.travel ? ' · ' + an.travel + ' min de desplazamientos' : '') + '</small></h3>' +
+        (over ? '<div class="warn warn-load">🥵 ' + esc(over.msg) + '</div>' : '');
+      an.items.forEach(function (it, k) {
+        var leg = an.legs[it.id], iss = an.issues.filter(function (x) { return x.b === it.id; })[0];
+        if (leg && !iss) h += '<div class="leg">' + esc(leg.travel.label) + (leg.gap > leg.travel.min + 60 ? ' · ' + Math.round((leg.gap - leg.travel.min) / 60 * 10) / 10 + ' h libres' : '') + '</div>';
+        if (iss) h += '<div class="warn">⚠ ' + esc(iss.msg) + '</div>';
+        h += self.itemCard(p, it, k, an.items);
+      });
+      h += '</section>';
+    });
+    if (rejected.length) h += '<details class="rejected"><summary>Descartadas (' + rejected.length + ')</summary>' + rejected.map(function (i) { return self.itemCard(p, i, 0, []); }).join('') + '</details>';
+    return h;
+  };
+  App.prototype.itemCard = function (p, it, k, dayList) {
+    var me = this.dev.userId, cm = Object.keys(it.comments).length, up = C.values(it.votes).filter(function (v) { return v > 0; }).length;
+    var reorder = this.reorder && it.status === 'ok' && it.start;
+    var idx = dayList.indexOf(it), prevOk = reorder && dayList[idx - 1] && dayList[idx - 1].start, nextOk = reorder && dayList[idx + 1] && dayList[idx + 1].start;
+    return '<div class="item' + (it.kind === 'custom' ? ' item-own' : ' pop' + (k % 4)) + (it.status !== 'ok' ? ' item-' + it.status : '') + '">' +
+      '<button type="button" class="item-main" data-act="item" data-item="' + it.id + '">' +
+        '<span class="tm">' + (it.start ? esc(it.start) + (it.end ? '<small>' + esc(it.end) + '</small>' : '') : '<small>Todo el día</small>') + '</span>' +
+        '<span class="ib"><b>' + (CATS[it.cat] ? '<span aria-hidden="true">' + CATS[it.cat] + '</span> ' : '') + esc(it.title) + '</b>' +
+        '<span class="ip">' + esc([it.place, it.city].filter(Boolean).join(' · ')) + (it.price ? ' · ' + esc(it.price) : '') + '</span>' +
+        (it.note ? '<span class="inote">📝 ' + esc(it.note) + '</span>' : '') +
+        '<span class="iby">' + avatar(it.by, 'xs') + (it.kind === 'custom' ? 'Propia · ' : '') + esc(byLabel(it, me)) +
+        (up ? ' · 👍 ' + up : '') + (cm ? ' · 💬 ' + cm : '') + (it.flexible && it.kind === 'custom' ? ' · hora flexible' : '') + '</span></span></button>' +
+      (reorder ? '<span class="ord"><button type="button" data-act="swap" data-item="' + it.id + '" data-dir="-1" aria-label="Subir" ' + (prevOk ? '' : 'disabled') + '>↑</button><button type="button" data-act="swap" data-item="' + it.id + '" data-dir="1" aria-label="Bajar" ' + (nextOk ? '' : 'disabled') + '>↓</button></span>' : '') + '</div>';
+  };
+  App.prototype.vCalendar = function (p) {
+    var items = C.sortItems(C.activeItems(p)), days = C.planDays(p);
+    if (!days.length) return '<div class="empty"><div class="empty-ico" aria-hidden="true">📆</div><b>Sin días todavía</b><span>Cuando añadas actividades verás aquí cada día por horas.</span></div>';
+    var first = days[0], last = days[days.length - 1], all = [], d = first;
+    while (d <= last && all.length < 7) { all.push(d); d = C.addDays(d, 1); }
+    var H0 = 9, H1 = 24, PX = 34, self = this;
+    var h = '<p class="hint">Cada columna es un día; las propuestas salen con borde discontinuo. Toca una actividad para editarla.</p><div class="cal"><div class="cal-hours">' +
+      Array.apply(null, Array(H1 - H0)).map(function (_, k) { return '<span style="top:' + (k * PX + 30) + 'px">' + (H0 + k) + ':00</span>'; }).join('') + '</div><div class="cal-cols">';
+    all.forEach(function (day) {
+      var di = items.filter(function (i) { return i.day === day; }), an = C.analyzeDay(di.filter(function (i) { return i.status === 'ok'; }));
+      var bad = {}; an.issues.forEach(function (x) { if (x.b) bad[x.b] = 1; if (x.a) bad[x.a] = 1; });
+      h += '<div class="cal-col"><div class="cal-dh">' + esc(C.fmtDay(day)) + '</div><div class="cal-body" style="height:' + ((H1 - H0) * PX) + 'px">';
+      var allday = di.filter(function (i) { return !C.span(i); });
+      allday.forEach(function (i, k) { h += '<button type="button" class="cal-ev cal-allday" style="top:' + (k * 20) + 'px" data-act="item" data-item="' + i.id + '">' + esc(i.title) + '</button>'; });
+      di.filter(function (i) { return C.span(i); }).forEach(function (i, k) {
+        var s = C.span(i), top = Math.max(0, (s.s / 60 - H0) * PX), ht = Math.max(18, (s.e - s.s) / 60 * PX - 2);
+        h += '<button type="button" class="cal-ev' + (i.kind === 'custom' ? ' own' : ' pop' + (k % 4)) + (i.status === 'proposed' ? ' prop' : '') + (bad[i.id] ? ' bad' : '') + '" style="top:' + top + 'px;height:' + ht + 'px" data-act="item" data-item="' + i.id + '"><b>' + esc(i.start) + '</b> ' + esc(i.title) + '</button>';
+      });
+      h += '</div></div>';
+    });
+    return h + '</div></div>';
+  };
+  App.prototype.vProposals = function (p) {
+    var role = this.role(), me = this.dev.userId, self = this;
+    var props = C.values(p.items).filter(function (i) { return i.status === 'proposed'; });
+    var h = '<p class="hint">' + (C.can(role, 'decide') ? 'Las propuestas no entran en el itinerario hasta que las aceptas. Votad y decidid juntos.' : 'Propón actividades; quien organiza las acepta o descarta. Puedes votar y comentar.') + '</p>';
+    if (!props.length) return h + '<div class="empty"><div class="empty-ico" aria-hidden="true">🗳️</div><b>No hay propuestas pendientes</b><span>Cuando alguien proponga algo, aparecerá aquí para votarlo.</span>' + (C.can(role, 'propose') ? '<button type="button" class="btn" data-act="add">＋ Proponer algo</button>' : '') + '</div>';
+    props.forEach(function (it) {
+      var up = Object.keys(it.votes).filter(function (k) { return it.votes[k] > 0; }), dn = Object.keys(it.votes).filter(function (k) { return it.votes[k] < 0; }), mine = it.votes[me] || 0;
+      var cms = C.values(it.comments).sort(function (a, b) { return a.at - b.at; });
+      h += '<article class="prop"><button type="button" class="prop-h" data-act="item" data-item="' + it.id + '"><b>' + esc(it.title) + '</b><span>' + esc(C.fmtDay(it.day) + (it.start ? ' · ' + it.start : '') + (it.city ? ' · ' + it.city : '')) + '</span>' +
+        '<span class="iby">' + avatar(it.by, 'xs') + esc(byLabel(it, me)) + '</span></button>' +
+        (cms.length ? '<div class="cms">' + cms.slice(-2).map(function (c) { return '<p>' + avatar(c.by, 'xs') + '<b>' + esc(uname(c.by, me)) + ':</b> ' + esc(c.text) + '</p>'; }).join('') + '</div>' : '') +
+        '<div class="prop-a">' + (C.can(role, 'vote') ? '<button type="button" class="vote' + (mine > 0 ? ' on' : '') + '" data-act="vote" data-item="' + it.id + '" data-v="1" aria-pressed="' + (mine > 0) + '">👍 ' + up.length + '</button>' +
+          '<button type="button" class="vote' + (mine < 0 ? ' on' : '') + '" data-act="vote" data-item="' + it.id + '" data-v="-1" aria-pressed="' + (mine < 0) + '">👎 ' + dn.length + '</button>' : '') +
+        (C.can(role, 'decide') ? '<button type="button" class="btn sm ok" data-act="decide" data-item="' + it.id + '" data-v="ok">✓ Aceptar</button><button type="button" class="btn sm" data-act="decide" data-item="' + it.id + '" data-v="rejected">Descartar</button>' : '') +
+        '</div></article>';
+    });
+    return h;
+  };
+  App.prototype.vPeople = function (p) {
+    var role = this.role(), me = this.dev.userId, self = this;
+    var logs = C.values(p.log).sort(function (a, b) { return b.at - a.at; }).slice(0, 8);
+    var h = '<ul class="people">' + Object.keys(p.members).map(function (u) {
+      var r = p.members[u];
+      return '<li>' + avatar(u, 'md') + '<span><b>' + esc(uname(u, me)) + '</b><small>' + esc(C.ROLES[r].label) + '</small></span>' +
+        (C.can(role, 'manage') && r !== 'owner' ? '<select data-act="role" data-user="' + u + '" aria-label="Rol de ' + esc(user(u).name) + '">' +
+          ['editor', 'participant', 'viewer'].map(function (x) { return '<option value="' + x + '"' + (x === r ? ' selected' : '') + '>' + C.ROLES[x].label + '</option>'; }).join('') +
+          '</select><button type="button" class="iconb" data-act="remove-member" data-user="' + u + '" aria-label="Quitar a ' + esc(user(u).name) + '">✕</button>' : '') + '</li>';
+    }).join('') + '</ul>';
+    if (C.can(role, 'share')) h += '<button type="button" class="btn primary block" data-act="share">＋ Invitar personas</button>';
+    h += '<details class="roles"><summary>¿Qué puede hacer cada rol?</summary><table><tr><th></th><th>Ver</th><th>Proponer, votar</th><th>Editar</th><th>Permisos</th></tr>' +
+      ['owner', 'editor', 'participant', 'viewer'].map(function (r) { return '<tr><th>' + C.ROLES[r].label + '</th><td>✓</td><td>' + (C.can(r, 'propose') ? '✓' : '—') + '</td><td>' + (C.can(r, 'edit') ? '✓' : '—') + '</td><td>' + (C.can(r, 'manage') ? '✓' : '—') + '</td></tr>'; }).join('') + '</table></details>';
+    h += '<h3 class="subh">Cambios recientes</h3><ul class="feed">' + logs.map(function (l) { return '<li>' + avatar(l.by, 'xs') + '<span><b>' + esc(uname(l.by, me)) + '</b> ' + esc(l.text) + '<small>' + ago(l.at) + '</small></span></li>'; }).join('') + '</ul>';
+    return h;
+  };
+
+  // ---------- explorar, actividad, cuenta, vista pública
+  App.prototype.vExplore = function () {
+    var self = this, q = this.exploreQ.toLowerCase(), cat = this.exploreCat, plans = this.dev.plans();
+    var list = sim.catalog.filter(function (e) { return (!cat || e.cat === cat) && (!q || (e.title + ' ' + e.city + ' ' + e.venue).toLowerCase().indexOf(q) >= 0); })
+      .sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : a.time < b.time ? -1 : 1; });
+    var cats = Object.keys(CATS).filter(function (c) { return c !== 'propia' && sim.catalog.some(function (e) { return e.cat === c; }); });
+    return this.header('Explorar') + '<form class="search" data-form="explore" role="search"><input type="search" name="q" value="' + esc(this.exploreQ) + '" placeholder="Buscar planes, salas, ciudades…" aria-label="Buscar"></form>' +
+      '<div class="daychips"><button type="button" class="chip' + (!cat ? ' on' : '') + '" data-act="ecat" data-v="">Todo</button>' + cats.map(function (c) { return '<button type="button" class="chip' + (cat === c ? ' on' : '') + '" data-act="ecat" data-v="' + c + '">' + CATS[c] + ' ' + c + '</button>'; }).join('') + '</div>' +
+      '<p class="hint">Eventos ficticios de la demo para el próximo fin de semana.</p>' +
+      list.map(function (e, k) {
+        var inP = plans.filter(function (p) { return C.values(p.items).some(function (i) { return i.eventId === e.id && i.status !== 'rejected'; }); });
+        return '<article class="ev pop' + (k % 4) + '"><div><span class="badge">' + CATS[e.cat] + ' ' + esc(e.cat) + '</span><b>' + esc(e.title) + '</b><span>📅 ' + esc(C.fmtDay(e.day) + ' · ' + e.time) + '</span><span>📍 ' + esc(e.venue + ' · ' + e.city) + ' · ' + esc(e.price) + '</span>' +
+          (e.sessions.length > 1 ? '<span class="fine">' + e.sessions.length + ' sesiones</span>' : '') + '</div>' +
+          '<button type="button" class="btn sm' + (inP.length ? ' on' : '') + '" data-act="add-ev" data-ev="' + e.id + '">' + (inP.length ? '✓ En ' + (inP.length === 1 ? 'tu plan' : inP.length + ' planes') : '＋ Mi plan') + '</button></article>';
+      }).join('');
+  };
+  App.prototype.vActivity = function () {
+    var me = this.dev.userId, rows = [];
+    this.dev.plans().forEach(function (p) { C.values(p.log).forEach(function (l) { rows.push({ l: l, p: p }); }); });
+    rows.sort(function (a, b) { return b.l.at - a.l.at; });
+    var props = [];
+    this.dev.plans().forEach(function (p) { C.values(p.items).forEach(function (i) { if (i.status === 'proposed') props.push({ i: i, p: p }); }); });
+    return this.header('Actividad') +
+      (props.length ? '<h3 class="subh">Esperando tu voto o decisión</h3>' + props.map(function (x) { return '<button type="button" class="feed-row hot" data-act="open-plan" data-plan="' + x.p.id + '" data-tab="proposals">' + avatar(x.i.by, 'xs') + '<span><b>' + esc(uname(x.i.by, me)) + '</b> ' + (x.i.by === me ? 'propones' : 'propone') + ' «' + esc(x.i.title) + '»<small>' + esc(x.p.emoji + ' ' + x.p.name) + '</small></span></button>'; }).join('') : '') +
+      '<h3 class="subh">Cambios recientes</h3>' + (rows.length ? rows.slice(0, 25).map(function (r) {
+        return '<button type="button" class="feed-row" data-act="open-plan" data-plan="' + r.p.id + '">' + avatar(r.l.by, 'xs') + '<span><b>' + esc(uname(r.l.by, me)) + '</b> ' + esc(r.l.text) + '<small>' + esc(r.p.emoji + ' ' + r.p.name) + ' · ' + ago(r.l.at) + '</small></span></button>';
+      }).join('') : '<div class="empty"><b>Sin actividad todavía</b></div>');
+  };
+  App.prototype.vAccount = function () {
+    var dev = this.dev, u = user(dev.userId), st = dev.syncState(), mine = Object.keys(sim.devices).map(function (k) { return sim.devices[k]; }).filter(function (d) { return d.userId === dev.userId; });
+    var trash = dev.plans({ deleted: true });
+    return this.header('Cuenta') + this.conflictBanner() +
+      '<div class="acct">' + avatar(dev.userId, 'lg') + '<span><b>' + esc(u.name) + '</b><small>' + esc(u.id) + '@ejemplo.com · cuenta simulada</small></span></div>' +
+      '<section class="box"><h3>☁️ Sincronización</h3><p class="big-state">' + syncChip(dev) + '</p><dl><dt>Última sincronización</dt><dd>' + ago(dev.lastSync) + '</dd><dt>Cambios pendientes</dt><dd>' + dev.pendingCount() + '</dd><dt>Planes en este dispositivo</dt><dd>' + dev.plans().length + '</dd></dl>' +
+        '<button type="button" class="btn block" data-act="sync-now"' + (dev.online ? '' : ' disabled') + '>⟳ Sincronizar ahora</button></section>' +
+      '<section class="box"><h3>📱 Tus dispositivos</h3><ul class="devs">' + mine.map(function (d) { return '<li>' + esc(d.icon + ' ' + d.name) + (d === dev ? ' <span class="tag">Este</span>' : '') + '<small>' + esc(SYNC[d.syncState()][1]) + '</small></li>'; }).join('') + '</ul><p class="fine">Entra con la misma cuenta en otro móvil o navegador y tendrás los mismos planes.</p></section>' +
+      '<section class="box"><h3>💾 Copia de seguridad</h3><p class="fine">Descarga todos tus planes en un archivo y recupéralos donde quieras. Al importar nunca se sobrescribe nada: entran como planes nuevos.</p>' +
+        '<div class="row2"><button type="button" class="btn" data-act="export-all">⬇ Exportar (.json)</button><label class="btn">⬆ Importar<input type="file" accept="application/json,.json" data-act="import" hidden></label></div></section>' +
+      '<section class="box"><h3>🗑 Papelera <small>(30 días)</small></h3>' + (trash.length ? trash.map(function (p) {
+        return '<div class="trash"><span>' + esc(p.emoji + ' ' + p.name) + '<small>' + Object.keys(p.items).length + ' actividades</small></span><button type="button" class="btn sm" data-act="untrash" data-plan="' + p.id + '">Recuperar</button><button type="button" class="btn sm" data-act="versions" data-plan="' + p.id + '">Versiones</button></div>';
+      }).join('') : '<p class="fine">Vacía. Lo que elimines se queda aquí 30 días.</p>') + '</section>' +
+      '<section class="box box-danger"><h3>🧪 Simular «borrar datos del navegador»</h3><p class="fine">Hoy, en Planika, esto borra tus planes para siempre. Con cuenta, vuelven al entrar de nuevo (lo no sincronizado sí se pierde, y se avisa antes).</p><button type="button" class="btn block" data-act="wipe">Borrar datos de este dispositivo</button></section>' +
+      '<button type="button" class="btn block ghost" data-act="signout">Cerrar sesión</button>';
+  };
+  App.prototype.vPublic = function () {
+    var v = sim.cloud.publicView(this.publicToken);
+    var h = '<header class="ahead pub"><button type="button" class="back" data-act="go" data-to="plans" aria-label="Volver">‹</button><h2>Plan compartido</h2><span class="tag">Solo lectura</span></header>';
+    if (!v) return h + '<div class="empty"><b>Este enlace ya no está activo</b><span>Quien lo compartió lo ha desactivado.</span></div>';
+    var items = C.sortItems(C.confirmedItems(v.doc)), last = '';
+    h += '<div class="pubhead"><span class="pemoji">' + esc(v.emoji) + '</span><b>' + esc(v.name) + '</b><span>' + esc(C.KINDS[v.kind]) + ' · ' + v.people + ' personas · ' + items.length + ' actividades</span></div>';
+    items.forEach(function (i, k) {
+      if (i.day !== last) { h += '<h3 class="dayh">' + esc(dayLong(i.day)) + '</h3>'; last = i.day; }
+      h += '<div class="item' + (i.kind === 'custom' ? ' item-own' : ' pop' + (k % 4)) + '"><div class="item-main"><span class="tm">' + esc(i.start || '—') + '</span><span class="ib"><b>' + esc(i.title) + '</b><span class="ip">' + esc([i.place, i.city].filter(Boolean).join(' · ')) + '</span></span></div></div>';
+    });
+    return h + '<p class="fine center">Vista pública: sin nombres, comentarios, votos ni propuestas.</p><button type="button" class="btn primary block" data-act="noop">Guardar una copia en Planika</button>';
+  };
+
+  // ---------- paneles (sheets)
+  App.prototype.vSheet = function () {
+    var s = this.sheet, f = this['s_' + s.type];
+    return f ? f.call(this, s) : '';
+  };
+  App.prototype.s_newPlan = function (s) {
+    var kinds = Object.keys(C.KINDS), ems = ['🗓', '🏙️', '🎄', '🎂', '💞', '🌊', '⛰️', '🎉'];
+    return '<h3>' + (s.rename ? 'Renombrar plan' : 'Nuevo plan') + '</h3><form data-form="plan" class="form">' +
+      '<label>Nombre<input name="name" maxlength="60" required value="' + esc(s.name || '') + '" placeholder="Sábado en Bilbao, Navidad con los primos…" autofocus></label>' +
+      '<fieldset><legend>Icono</legend><div class="emojis">' + ems.map(function (e) { return '<label><input type="radio" name="emoji" value="' + e + '"' + ((s.emoji || '🗓') === e ? ' checked' : '') + '><span>' + e + '</span></label>'; }).join('') + '</div></fieldset>' +
+      '<fieldset><legend>Para quién</legend><div class="kinds">' + kinds.map(function (k) { return '<label><input type="radio" name="kind" value="' + k + '"' + ((s.kind || 'personal') === k ? ' checked' : '') + '><span>' + C.KINDS[k] + '</span></label>'; }).join('') + '</div></fieldset>' +
+      '<button class="btn primary block">' + (s.rename ? 'Guardar' : 'Crear plan') + '</button></form>';
+  };
+  App.prototype.s_planMenu = function (s) {
+    var p = this.dev.get(s.planId), r = C.roleOf(p, this.dev.userId);
+    var b = function (act, lab, ok, cls) { return ok ? '<button type="button" class="menu-b' + (cls ? ' ' + cls : '') + '" data-act="' + act + '" data-plan="' + p.id + '">' + lab + '</button>' : ''; };
+    return '<h3>' + esc(p.emoji + ' ' + p.name) + '</h3><div class="menu">' +
+      b('rename', '✏️ Renombrar', C.can(r, 'edit')) + b('duplicate', '⧉ Duplicar (como plan tuyo)', true) +
+      b('archive', p.archived ? '📤 Desarchivar' : '🗄️ Archivar', C.can(r, 'archive')) + b('share', '↗ Compartir y exportar', true) +
+      b('versions', '🕘 Historial de versiones', C.can(r, 'edit')) + b('print', '🖨 Vista imprimible', true) +
+      b('delete', '🗑 Eliminar', C.can(r, 'delete'), 'danger') + b('leave', '🚪 Salir del plan', r !== 'owner', 'danger') + '</div>';
+  };
+  App.prototype.s_confirm = function (s) {
+    return '<h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p><div class="row2"><button type="button" class="btn" data-act="close-sheet">Cancelar</button><button type="button" class="btn primary' + (s.danger ? ' danger' : '') + '" data-act="confirm-yes">' + esc(s.yes) + '</button></div>';
+  };
+  App.prototype.s_add = function (s) {
+    var p = this.plan(), role = this.role(), prop = !C.can(role, 'edit'), self = this, days = C.planDays(p);
+    if (!days.length) days = [sim.sat, sim.sun];
+    var tab = s.tab || 'planika';
+    var h = '<h3>' + (prop ? 'Proponer' : 'Añadir') + ' a «' + esc(p.name) + '»</h3>' + (prop ? '<p class="hint">Llegará como propuesta para votar.</p>' : '') +
+      '<div class="segs"><button type="button" class="seg' + (tab === 'planika' ? ' on' : '') + '" data-act="add-tab" data-v="planika">De Planika</button><button type="button" class="seg' + (tab === 'own' ? ' on' : '') + '" data-act="add-tab" data-v="own">Actividad propia</button></div>';
+    if (tab === 'own') {
+      return h + '<form data-form="own" class="form"><label>¿Qué?<input name="title" required maxlength="80" placeholder="Comer, quedar, el tren…" autofocus></label>' +
+        '<div class="row2"><label>Día<select name="day">' + days.concat([C.addDays(days[days.length - 1], 1)]).map(function (d) { return '<option value="' + d + '">' + esc(C.fmtDay(d)) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Lugar<input name="place" maxlength="60" placeholder="Opcional"></label></div>' +
+        '<div class="row2"><label>Desde<input type="time" name="start"></label><label>Hasta<input type="time" name="end"></label></div>' +
+        '<label class="check"><input type="checkbox" name="flexible" checked> Hora flexible (el asistente puede proponer moverla)</label>' +
+        '<button class="btn primary block">' + (prop ? 'Proponer' : 'Añadir al plan') + '</button></form>';
+    }
+    var evs = sim.catalog.filter(function (e) { return days.indexOf(e.day) >= 0 || e.sessions.some(function (x) { return days.indexOf(x.day) >= 0; }); });
+    return h + '<p class="hint">Eventos de esos días. ' + (evs.length ? '' : 'No hay eventos en esas fechas.') + '</p>' + evs.map(function (e, k) {
+      var inP = C.values(p.items).some(function (i) { return i.eventId === e.id && i.status !== 'rejected'; });
+      return '<div class="ev ev-sm pop' + (k % 4) + '"><div><b>' + CATS[e.cat] + ' ' + esc(e.title) + '</b><span>' + esc(C.fmtDay(e.day) + ' · ' + e.time + ' · ' + e.city) + '</span></div>' +
+        (inP ? '<span class="tag">✓ Ya está</span>' : '<button type="button" class="btn sm" data-act="add-ev-here" data-ev="' + e.id + '">＋</button>') + '</div>';
+    }).join('');
+  };
+  App.prototype.s_pick = function (s) {
+    var e = sim.byId[s.ev], self = this, plans = this.dev.plans().filter(function (p) { return !p.archived && !C.planSummary(p, sim.today).past && C.can(C.roleOf(p, self.dev.userId), 'propose'); });
+    return '<h3>¿A qué plan?</h3><p class="hint">' + esc(e.title + ' · ' + C.fmtDay(e.day) + ' ' + e.time) + '</p><div class="menu">' + plans.map(function (p) {
+      var has = C.values(p.items).some(function (i) { return i.eventId === e.id && i.status !== 'rejected'; }), r = C.roleOf(p, self.dev.userId);
+      return '<button type="button" class="menu-b" data-act="pick" data-plan="' + p.id + '"' + (has ? ' disabled' : '') + '>' + esc(p.emoji + ' ' + p.name) + '<small>' + (has ? 'Ya está' : C.can(r, 'edit') ? C.planSummary(p, sim.today).count + ' actividades' : 'Irá como propuesta') + '</small></button>';
+    }).join('') + '<button type="button" class="menu-b hot" data-act="pick-new">＋ En un plan nuevo</button></div>';
+  };
+  App.prototype.s_item = function (s) {
+    var p = this.plan(), it = p && p.items[s.itemId], role = this.role(), me = this.dev.userId;
+    if (!it) return '<p>Esta actividad ya no está en el plan.</p>';
+    var mineProp = it.status === 'proposed' && it.by === me, ed = C.can(role, 'edit') || mineProp, days = C.planDays(p);
+    if (days.indexOf(it.day) < 0) days.push(it.day);
+    days = days.concat([C.addDays(days[days.length - 1], 1)]).filter(function (d, k, a) { return a.indexOf(d) === k; }).sort();
+    var cms = C.values(it.comments).sort(function (a, b) { return a.at - b.at; }), ev = it.eventId && sim.byId[it.eventId];
+    var h = '<h3>' + (CATS[it.cat] || '') + ' ' + esc(it.title) + '</h3><p class="iby">' + avatar(it.by, 'xs') + esc(byLabel(it, me)) +
+      (it.kind === 'event' ? ' · Evento de Planika' : ' · Actividad propia') + (it.status === 'rejected' ? ' · <b>Descartada</b>' : '') + '</p>';
+    if (ev && ev.sessions.length > 1) h += '<p class="hint">Sesiones: ' + ev.sessions.map(function (x) { return esc(C.fmtDay(x.day) + ' ' + x.time); }).join(' · ') + '</p>';
+    h += '<form data-form="item" class="form"><fieldset' + (ed ? '' : ' disabled') + '>' +
+      (it.kind === 'custom' ? '<label>Nombre<input name="title" maxlength="80" value="' + esc(it.title) + '" required></label>' : '') +
+      '<div class="row2"><label>Día<select name="day">' + days.map(function (d) { return '<option value="' + d + '"' + (d === it.day ? ' selected' : '') + '>' + esc(C.fmtDay(d)) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Lugar<input name="place" maxlength="60" value="' + esc(it.place) + '"' + (it.kind === 'event' ? ' readonly' : '') + '></label></div>' +
+      '<div class="row2"><label>Desde<input type="time" name="start" value="' + esc(it.start) + '"></label><label>Hasta<input type="time" name="end" value="' + esc(it.end) + '"></label></div>' +
+      '<label>Notas<textarea name="note" maxlength="200" rows="2" placeholder="Entradas, quién lleva qué…">' + esc(it.note) + '</textarea></label>' +
+      (ed ? '<button class="btn primary block">Guardar cambios</button>' : '') + '</fieldset></form>';
+    h += '<div class="row2">' + (it.status === 'ok' ? '<a class="btn" href="' + esc(C.gcalLink(p, it)) + '" target="_blank" rel="noopener">＋ Google Calendar</a>' : '') +
+      (C.can(role, 'edit') || mineProp ? '<button type="button" class="btn danger" data-act="del-item" data-item="' + it.id + '">Quitar del plan</button>' : '') + '</div>';
+    if (it.status === 'rejected' && C.can(role, 'decide')) h += '<button type="button" class="btn block" data-act="decide" data-item="' + it.id + '" data-v="ok">↩ Recuperar al itinerario</button>';
+    h += '<h4 class="subh">Comentarios</h4>' + (cms.length ? '<div class="cms">' + cms.map(function (c) { return '<p>' + avatar(c.by, 'xs') + '<b>' + esc(uname(c.by, me)) + ':</b> ' + esc(c.text) + ' <small>' + ago(c.at) + '</small></p>'; }).join('') + '</div>' : '<p class="fine">Sin comentarios.</p>') +
+      (C.can(role, 'comment') ? '<form data-form="comment" class="cform"><input name="text" maxlength="200" placeholder="Escribe un comentario…" aria-label="Comentario" required><button class="btn sm">Enviar</button></form>' : '');
+    return h;
+  };
+  App.prototype.s_share = function (s) {
+    var p = this.plan() || this.dev.get(s.planId), role = C.roleOf(p, this.dev.userId), others = Object.keys(U).filter(function (u) { return !p.members[u]; });
+    var h = '<h3>Compartir «' + esc(p.name) + '»</h3>';
+    if (C.can(role, 'share')) {
+      h += '<section class="box"><h4>👥 Invitar a colaborar</h4><form data-form="invite" class="form"><label>Permiso<select name="role">' +
+        (C.can(role, 'manage') ? '<option value="editor">Editor: cambia todo el plan</option>' : '') +
+        '<option value="participant" selected>Participante: propone, vota y comenta</option><option value="viewer">Solo lectura</option></select></label>' +
+        '<button class="btn primary block">Crear enlace de invitación</button></form>';
+      if (s.invite) h += '<div class="linkbox"><code>planikaapp.com/i/' + esc(s.invite.token) + '</code><button type="button" class="btn sm" data-act="copy" data-text="https://planikaapp.com/i/' + esc(s.invite.token) + '">Copiar</button></div>' +
+        '<p class="fine">Demo: no se envía nada. Simula que alguien lo abre:</p><div class="menu">' + others.map(function (u) {
+          var dev = Object.keys(sim.devices).map(function (k) { return sim.devices[k]; }).filter(function (d) { return d.userId === u; })[0];
+          return '<button type="button" class="menu-b" data-act="accept-invite" data-user="' + u + '">' + avatar(u, 'xs') + ' ' + esc(user(u).name) + ' abre el enlace<small>' + (dev ? 'en ' + esc(dev.name) : 'sin dispositivo en la demo') + '</small></button>';
+        }).join('') + '</div>';
+      h += '</section><section class="box"><h4>🌐 Enlace público de solo lectura</h4><p class="fine">Cualquiera con el enlace ve el itinerario, sin cuenta. No ve nombres, comentarios, votos, propuestas ni notas.</p>' +
+        (p.publicToken ? '<div class="linkbox"><code>planikaapp.com/p/' + esc(p.publicToken) + '</code></div><div class="row2"><button type="button" class="btn" data-act="view-public">👀 Ver como invitado</button><button type="button" class="btn" data-act="public-off">Desactivar</button></div>'
+          : '<button type="button" class="btn block" data-act="public-on">Activar enlace público</button>') + '</section>';
+    }
+    var items = C.sortItems(C.confirmedItems(p));
+    h += '<section class="box"><h4>📤 Exportar</h4><div class="grid2">' +
+      '<button type="button" class="btn" data-act="ics">📅 Calendario (.ics)</button><button type="button" class="btn" data-act="itin">💬 Copiar itinerario</button>' +
+      '<button type="button" class="btn" data-act="print">🖨 Vista imprimible</button><button type="button" class="btn" data-act="export-plan">⬇ Plan completo (.json)</button></div>' +
+      '<details><summary>Google Calendar, una a una (' + items.length + ')</summary><div class="menu">' + items.map(function (i) { return '<a class="menu-b" target="_blank" rel="noopener" href="' + esc(C.gcalLink(p, i)) + '">＋ ' + esc(C.fmtDay(i.day) + ' ' + (i.start || '') + ' · ' + i.title) + '</a>'; }).join('') + '</div></details>' +
+      (s.text ? '<textarea class="itin" readonly rows="8" aria-label="Itinerario en texto">' + esc(s.text) + '</textarea>' : '') + '</section>';
+    return h;
+  };
+  App.prototype.s_insights = function () {
+    var p = this.plan(), role = this.role(), self = this, sugs = C.suggest(p, sim.catalog), recs = C.recommend(p, sim.catalog), issues = [];
+    C.planDays(p).forEach(function (d) { C.analyzeDay(C.confirmedItems(p).filter(function (i) { return i.day === d; })).issues.forEach(function (x) { issues.push({ d: d, x: x }); }); });
+    var h = '<h3>🧠 Asistente de planificación</h3><p class="demo-note">DEMOSTRACIÓN · reglas sencillas (horarios, distancias en línea recta × 1,3, velocidades medias). No es IA ni usa mapas reales.</p>';
+    h += '<h4 class="subh">Avisos (' + issues.length + ')</h4>' + (issues.length ? issues.map(function (i) { return '<div class="warn' + (i.x.type === 'overload' ? ' warn-load' : '') + '"><b>' + esc(C.fmtDay(i.d)) + ':</b> ' + esc(i.x.msg) + '</div>'; }).join('') : '<p class="fine">Nada que avisar.</p>');
+    var ed = C.can(role, 'edit');
+    h += '<h4 class="subh">Propuestas de mejora (' + sugs.length + ')</h4>' + sugs.map(function (s) {
+      return '<article class="sug"><b>' + esc(s.title) + '</b><p>' + esc(s.desc) + '</p>' + (s.changes.length && ed ? '<button type="button" class="btn sm primary" data-act="apply-sug" data-sug="' + esc(s.id) + '">Aplicar</button>' : s.changes.length ? '<span class="fine">Solo quien edita puede aplicarla</span>' : '<span class="fine">Decide tú: no hay alternativa automática.</span>') + '</article>';
+    }).join('');
+    if (sugs.filter(function (s) { return s.changes.length; }).length > 1 && ed) h += '<button type="button" class="btn block" data-act="apply-all">Aplicar todas</button>';
+    h += '<h4 class="subh">Para tus huecos libres</h4>' + (recs.length ? recs.map(function (r) {
+      return '<article class="sug sug-rec"><b>' + CATS[r.event.cat] + ' ' + esc(r.event.title) + '</b><p>' + esc(C.fmtDay(r.day) + ' · ' + r.event.time + ' · ' + r.event.venue) + '. ' + esc(r.why) + '.</p>' +
+        (C.can(role, 'propose') ? '<button type="button" class="btn sm" data-act="add-ev-here" data-ev="' + r.event.id + '">＋ ' + (ed ? 'Añadir' : 'Proponer') + '</button>' : '') + '</article>';
+    }).join('') : '<p class="fine">Sin huecos de más de 2 h 30 min con planes cerca.</p>');
+    return h;
+  };
+  App.prototype.s_versions = function (s) {
+    var self = this, h = sim.cloud.history(this.dev.userId, s.planId), p = this.dev.get(s.planId);
+    return '<h3>🕘 Versiones de «' + esc(p ? p.name : '') + '»</h3><p class="fine">Cada cambio guardado en la nube crea una versión (en el producto: 30 días). Restaurar no borra nada: crea una versión nueva.</p>' +
+      (this.dev.online ? '' : '<div class="banner banner-off">Necesitas conexión para ver y recuperar versiones.</div>') +
+      '<ol class="vers">' + h.map(function (v, k) {
+        return '<li><span><b>v' + v.rev + '</b> ' + esc(v.note || 'Cambios') + (v.deleted ? ' <span class="tag tag-hot">eliminado</span>' : '') + '<small>' + avatar(v.by, 'xs') + esc(uname(v.by, self.dev.userId)) + ' · ' + esc(v.device === 'seed' ? 'otro dispositivo' : (sim.devices[v.device] || { name: v.device }).name) + ' · ' + ago(v.at) + ' · ' + v.items + ' actividades</small></span>' +
+          (k === 0 ? '<span class="tag">Actual</span>' : '<button type="button" class="btn sm" data-act="restore" data-plan="' + s.planId + '" data-rev="' + v.rev + '"' + (self.dev.online ? '' : ' disabled') + '>Restaurar</button>') + '</li>';
+      }).join('') + '</ol>';
+  };
+  App.prototype.s_conflicts = function (s) {
+    var e = this.dev.entry(s.planId), self = this;
+    if (!e || !e.conflicts.length) return '<h3>✓ Sin conflictos</h3><p>Todo resuelto. Los cambios se subirán ahora.</p>';
+    var lab = { start: 'Hora de inicio', end: 'Hora de fin', day: 'Día', note: 'Notas', title: 'Nombre', place: 'Lugar', status: 'Estado', name: 'Nombre del plan', archived: 'Archivado', _deleted: 'Borrada en un lado y cambiada en el otro' };
+    var show = function (c, v) { if (c.field === '_deleted') return v ? 'Se conserva (con cambios)' : 'Borrada'; if (v === '' || v == null) return '—'; if (c.field === 'day') return C.fmtDay(v); return String(v); };
+    return '<h3>⚠ Conflicto en «' + esc(e.doc.name) + '»</h3><p class="hint">Este dispositivo y otro cambiaron lo mismo sin conexión. Lo que no chocaba ya se ha juntado solo. <b>Nada se descarta en silencio</b>: la opción que no elijas queda en el historial de versiones.</p>' +
+      e.conflicts.map(function (c) {
+        return '<article class="conf"><b>' + esc(lab[c.field] || c.field) + (c.title ? ' · «' + esc(c.title) + '»' : '') + '</b><div class="vs">' +
+          '<div class="vs-a"><small>📱 En este dispositivo</small><span>' + esc(show(c, c.mine)) + '</span></div><div class="vs-b"><small>☁️ Guardado desde otro</small><span>' + esc(show(c, c.theirs)) + '</span></div></div>' +
+          '<div class="row3"><button type="button" class="btn sm" data-act="resolve" data-c="' + esc(c.id) + '" data-v="mine">Quedarme con la mía</button><button type="button" class="btn sm" data-act="resolve" data-c="' + esc(c.id) + '" data-v="theirs">Usar la otra</button>' +
+          (c.scope === 'item' && c.field !== '_deleted' ? '<button type="button" class="btn sm" data-act="resolve" data-c="' + esc(c.id) + '" data-v="both">Conservar ambas</button>' : '') + '</div></article>';
+      }).join('');
+  };
+  App.prototype.s_sync = function () {
+    var d = this.dev, st = d.syncState(), txt = {
+      synced: 'Todo está guardado en la nube y en tus otros dispositivos.', syncing: 'Subiendo y bajando cambios…',
+      pending: 'Hay cambios guardados en este dispositivo que aún no se han subido.', offline: 'Sin conexión. Puedes seguir usando Planika con normalidad.',
+      'offline-pending': 'Sin conexión. Tus cambios están guardados aquí y se subirán solos al volver la conexión.',
+      error: 'El servidor no ha respondido (' + (d.lastError || 'error') + '). Tus cambios siguen guardados aquí; se reintentará.',
+      conflict: 'Otro dispositivo cambió lo mismo. Elige qué versión vale.', signedout: 'Entra con tu cuenta para sincronizar.'
+    }[st];
+    return '<h3>Estado de sincronización</h3><p class="big-state">' + syncChip(d) + '</p><p>' + esc(txt) + '</p><dl><dt>Última sincronización</dt><dd>' + ago(d.lastSync) + '</dd><dt>Cambios pendientes</dt><dd>' + d.pendingCount() + '</dd></dl>' +
+      (st === 'conflict' ? '<button type="button" class="btn primary block" data-act="conflicts">Resolver conflicto</button>' : '<button type="button" class="btn block" data-act="sync-now"' + (d.online && d.userId ? '' : ' disabled') + '>⟳ Sincronizar ahora</button>');
+  };
+  App.prototype.s_print = function (s) {
+    var p = this.plan() || this.dev.get(s.planId);
+    return '<h3>🖨 Vista imprimible</h3><p class="fine">Una hoja limpia con el itinerario, para imprimir o guardar como PDF. (Si la demo está incrustada, el navegador puede bloquear «Imprimir»: ábrela en su propia pestaña).</p><div class="printprev">' + printHTML(p) + '</div><button type="button" class="btn primary block" data-act="do-print">Imprimir o guardar como PDF</button>';
+  };
+  function printHTML(p) {
+    var last = '', h = '<h1>' + esc(p.emoji + ' ' + p.name) + '</h1><p>' + esc(C.KINDS[p.kind]) + ' · ' + Object.keys(p.members).map(function (u) { return user(u).name; }).join(', ') + '</p>';
+    C.sortItems(C.confirmedItems(p)).forEach(function (i) {
+      if (i.day !== last) { h += (last ? '</table>' : '') + '<h2>' + esc(dayLong(i.day)) + '</h2><table>'; last = i.day; }
+      h += '<tr><td>' + esc(i.start ? i.start + (i.end ? '–' + i.end : '') : 'Todo el día') + '</td><td><b>' + esc(i.title) + '</b><br>' + esc([i.place, i.city].filter(Boolean).join(' · ')) + (i.note ? '<br><i>' + esc(i.note) + '</i>' : '') + '</td></tr>';
+    });
+    return h + (last ? '</table>' : '') + '<p class="pfoot">Planika · planikaapp.com</p>';
+  }
+
+  // ---------- acciones
+  App.prototype.act = function (a, el, ev) {
+    var dev = this.dev, self = this, p = this.plan(), ds = el.dataset;
+    switch (a) {
+      case 'go': this.screen = ds.to; this.sheet = null; this.reorder = false; if (ds.to !== 'plan') this.planId = null; break;
+      case 'close-sheet': this.sheet = null; break;
+      case 'filter': this.filter = ds.v; break;
+      case 'open-plan': this.planId = ds.plan; this.screen = 'plan'; this.tab = ds.tab || 'itinerary'; this.dayFilter = ''; this.sheet = null; this.reorder = false; break;
+      case 'tab': this.tab = ds.v; break;
+      case 'day': this.dayFilter = ds.v; break;
+      case 'reorder': this.reorder = !this.reorder; break;
+      case 'signin': dev.signIn(DEFAULT_USER[dev.id]); dev.status = 'syncing'; dev.emit(); setTimeout(function () { var r = dev.sync(); self.toast(r.pulled ? '☁️ ' + r.pulled + (r.pulled === 1 ? ' plan recuperado' : ' planes recuperados') + ' de tu cuenta' : 'Sesión iniciada'); }, 700); break;
+      case 'signout': dev.signOut(); this.screen = 'plans'; break;
+      case 'sync-sheet': this.open({ type: 'sync', title: 'Sincronización' }); return;
+      case 'sync-now': if (dev.online) { dev.status = 'syncing'; dev.emit(); setTimeout(function () { dev.sync(); }, 600); } this.sheet = null; break;
+      case 'new-plan': case 'quick-add':
+        if (a === 'quick-add' && this.screen === 'plan' && p && C.can(this.role(), 'propose')) { this.open({ type: 'add', title: 'Añadir' }); return; }
+        this.open({ type: 'newPlan', title: 'Nuevo plan' }); return;
+      case 'plan-menu': this.open({ type: 'planMenu', planId: ds.plan, title: 'Opciones' }); return;
+      case 'rename': var rp = dev.get(ds.plan); this.planId = rp.id; this.open({ type: 'newPlan', rename: true, planId: rp.id, name: rp.name, emoji: rp.emoji, kind: rp.kind, title: 'Renombrar' }); return;
+      case 'duplicate':
+        var src = dev.get(ds.plan), cp = dev.createPlan({ name: (src.name + ' (copia)').slice(0, 60), emoji: src.emoji, kind: src.kind });
+        dev.edit(cp.id, 'edit', function (d) { C.confirmedItems(src).forEach(function (i) { var n = C.clone(i); n.id = C.uid('it'); n.votes = {}; n.comments = {}; n.by = dev.userId; d.items[n.id] = n; }); });
+        autoPush(dev); this.sheet = null; this.planId = cp.id; this.screen = 'plan'; this.toast('⧉ Copia creada: solo tuya, sin participantes'); break;
+      case 'archive': var ap = dev.get(ds.plan), arch = !ap.archived;
+        this.mutate(ap.id, 'archive', function (d) { d.archived = arch; }, arch ? 'ha archivado el plan' : 'ha desarchivado el plan');
+        this.sheet = null; this.screen = 'plans'; this.planId = null; this.toast(arch ? '🗄️ Archivado. Lo tienes en «Archivados».' : 'De vuelta en «Próximos»'); break;
+      case 'delete': var dp = dev.get(ds.plan);
+        this.open({ type: 'confirm', title: '¿Eliminar «' + dp.name + '»?', text: 'Irá a la Papelera durante 30 días y desaparecerá para ' + (Object.keys(dp.members).length - 1 ? 'todas las personas del plan' : 'ti') + '. Puedes recuperarlo desde Cuenta → Papelera.', yes: 'Eliminar', danger: true,
+          run: function () { self.mutate(dp.id, 'delete', function (d) { d.deletedAt = Date.now(); }, 'ha eliminado el plan'); self.screen = 'plans'; self.planId = null; self.toast('🗑 Enviado a la Papelera'); } }); return;
+      case 'leave': var lp = dev.get(ds.plan);
+        this.open({ type: 'confirm', title: '¿Salir de «' + lp.name + '»?', text: 'Dejarás de verlo. Quien lo creó puede volver a invitarte.', yes: 'Salir', danger: true,
+          run: function () { var res = sim.cloud.plans[lp.id]; if (res) { var doc = C.clone(res.doc); delete doc.members[dev.userId]; C.logEntry(doc, dev.userId, 'ha salido del plan', Date.now()); sim.cloud._record(res, doc, dev.userId, dev.id, 'Salida del plan'); } delete dev.cache[lp.id]; dev.sync(); self.screen = 'plans'; self.planId = null; } }); return;
+      case 'confirm-yes': var run = this.sheet && this.sheet.run; this.sheet = null; if (run) run(); break;
+      case 'untrash': this.mutate(ds.plan, 'delete', function (d) { d.deletedAt = null; }, 'ha recuperado el plan de la Papelera'); this.toast('♻️ Recuperado'); break;
+      case 'versions': this.open({ type: 'versions', planId: ds.plan, title: 'Versiones' }); return;
+      case 'restore':
+        var res = dev.restore(ds.plan, +ds.rev);
+        if (res.error) this.toast(res.error); else { this.toast('↩ Restaurada la versión ' + ds.rev + ' (como versión nueva)'); this.sheet = null; this.planId = ds.plan; this.screen = 'plan'; setTimeout(function () { Object.keys(sim.devices).forEach(function (k) { if (sim.devices[k].online) sim.devices[k].sync(); }); }, 400); }
+        break;
+      case 'share': if (ds.plan) this.planId = ds.plan; this.open({ type: 'share', planId: this.planId, title: 'Compartir' }); return;
+      case 'print': if (ds.plan) this.planId = ds.plan; this.open({ type: 'print', planId: this.planId, title: 'Imprimir' }); return;
+      case 'do-print': $('printView').innerHTML = printHTML(p); window.print(); return;
+      case 'add': this.open({ type: 'add', tab: 'planika', title: 'Añadir' }); return;
+      case 'add-tab': this.sheet.tab = ds.v; break;
+      case 'add-ev-here': this.addEvent(this.planId, ds.ev); return;
+      case 'add-ev': this.open({ type: 'pick', ev: ds.ev, title: 'Elegir plan' }); return;
+      case 'pick-new':
+        var np = dev.createPlan({ name: 'Plan del ' + C.fmtDay(sim.byId[this.lastPickEv].day), emoji: '🗓', kind: 'personal' });
+        this.sheet = null; this.addEvent(np.id, this.lastPickEv); this.planId = np.id; this.screen = 'plan'; return;
+      case 'item': this.open({ type: 'item', itemId: ds.item, title: 'Actividad' }); return;
+      case 'del-item': var di = p.items[ds.item], back = C.clone(di);
+        this.mutate(p.id, C.can(this.role(), 'edit') ? 'edit' : 'propose', function (d) { delete d.items[ds.item]; }, 'ha quitado «' + di.title + '»');
+        this.sheet = null; this.undo = { planId: p.id, item: back }; this.toast('Quitada «' + di.title + '»'); return;
+      case 'undo': var u = this.undo; this.undo = null; if (u) this.mutate(u.planId, 'edit', function (d) { d.items[u.item.id] = u.item; }, 'ha recuperado «' + u.item.title + '»'); this.toastMsg = ''; break;
+      case 'swap':
+        var list = C.sortItems(C.confirmedItems(p).filter(function (i) { return i.day === p.items[ds.item].day && i.start; })), k = list.map(function (i) { return i.id; }).indexOf(ds.item), o = list[k + (+ds.dir)];
+        if (!o) return;
+        var A = list[k], E = +ds.dir > 0 ? A : o, L = +ds.dir > 0 ? o : A;  // E: el que iba antes; L: el que iba después
+        this.mutate(p.id, 'edit', function (d) {
+          var e = d.items[E.id], l = d.items[L.id], se = C.span(e), sl = C.span(l), le = se.e - se.s, ll = sl.e - sl.s, gap = Math.max(sl.s - se.e, 15);
+          l.start = C.hhmm(se.s); l.end = C.hhmm(se.s + ll); e.start = C.hhmm(se.s + ll + gap); e.end = C.hhmm(se.s + ll + gap + le);
+        }, 'ha reordenado «' + A.title + '»');
+        var fixed = [E, L].filter(function (i) { return i.kind === 'event'; })[0];
+        if (fixed) { this.toast('Ojo: «' + fixed.title + '» tiene hora fija en la agenda'); return; }
+        break;
+      case 'vote': var v = +ds.v, me = dev.userId;
+        this.mutate(p.id, 'vote', function (d) { var it = d.items[ds.item]; if (it.votes[me] === v) delete it.votes[me]; else it.votes[me] = v; }); break;
+      case 'decide': var it2 = p.items[ds.item];
+        this.mutate(p.id, 'decide', function (d) { d.items[ds.item].status = ds.v; }, (ds.v === 'ok' ? 'ha aceptado «' : 'ha descartado «') + it2.title + '»');
+        this.toast(ds.v === 'ok' ? '✓ Añadida al itinerario' : 'Descartada (la tienes en «Descartadas»)'); if (this.sheet && this.sheet.type === 'item') this.sheet = null; return;
+      case 'role': this.mutate(p.id, 'manage', function (d) { d.members[ds.user] = el.value; }, 'ha cambiado el permiso de ' + user(ds.user).name); return;
+      case 'remove-member': this.mutate(p.id, 'manage', function (d) { delete d.members[ds.user]; }, 'ha quitado a ' + user(ds.user).name + ' del plan'); break;
+      case 'insights': this.open({ type: 'insights', title: 'Asistente' }); return;
+      case 'apply-sug': case 'apply-all':
+        var sugs = C.suggest(p, sim.catalog).filter(function (x) { return x.changes.length && (a === 'apply-all' || x.id === ds.sug); }), before = C.clone(p.items), n = 0;
+        sugs.forEach(function () {
+          var cur = C.suggest(dev.get(p.id), sim.catalog).filter(function (x) { return x.changes.length && (a === 'apply-all' || x.id === ds.sug); })[0];
+          if (!cur) return;
+          self.mutate(p.id, 'edit', function (d) { C.applySuggestion(d, cur, sim.catalog, dev.userId); }, 'ha aplicado una propuesta del asistente: ' + cur.title); n++;
+        });
+        this.undoItems = { planId: p.id, items: before };
+        this.sheet = { type: 'insights', title: 'Asistente' }; this.toast('✨ ' + n + (n === 1 ? ' propuesta aplicada' : ' propuestas aplicadas')); return;
+      case 'conflicts': var cid = ds.plan || Object.keys(dev.cache).filter(function (k2) { return dev.cache[k2].conflicts.length; })[0]; this.open({ type: 'conflicts', planId: cid, title: 'Conflicto' }); return;
+      case 'resolve': dev.resolve(this.sheet.planId, ds.c, ds.v); if (!dev.entry(this.sheet.planId).conflicts.length) { this.sheet = null; this.toast('✓ Conflicto resuelto. Subiendo…'); autoPush(dev); } return;
+      case 'public-on': case 'public-off':
+        var r = sim.cloud.setPublic(dev.userId, p.id, a === 'public-on'); if (r.error) this.toast(r.error); dev.sync(); break;
+      case 'view-public': this.publicToken = p.publicToken; this.screen = 'public'; this.sheet = null; break;
+      case 'accept-invite':
+        var tok = this.sheet.invite.token, uDev = Object.keys(sim.devices).map(function (k2) { return sim.devices[k2]; }).filter(function (d) { return d.userId === ds.user; })[0];
+        var ar = sim.cloud.acceptInvite(ds.user, uDev ? uDev.id : 'web', tok);
+        if (ar.error) { this.toast(ar.error); return; }
+        dev.sync(); if (uDev) { uDev.sync(); if (visible.indexOf(uDev.id) < 0 && window.innerWidth >= 1000) { visible = [dev.id, uDev.id]; } apps[uDev.id].toast('🎉 Te has unido a «' + p.name + '»'); }
+        this.sheet = null; this.tab = 'people'; this.toast(user(ds.user).name + ' se ha unido al plan'); return;
+      case 'copy': copyText(ds.text).then(function (ok) { self.toast(ok ? 'Enlace copiado' : 'Copia el enlace a mano'); }); return;
+      case 'ics': this.exportFile((p.name.replace(/[^\wáéíóúñü ]+/gi, '').trim() || 'plan').replace(/\s+/g, '_') + '.ics', C.toICS(p, new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '')), 'text/calendar', '📅 Ábrelo en el móvil para añadir todo el plan a tu calendario (iPhone, Android, Outlook).'); return;
+      case 'itin': var txt = C.itineraryText(p, dayLong); this.sheet.text = txt; copyText(txt).then(function (ok) { self.toast(ok ? 'Itinerario copiado: pégalo en WhatsApp' : 'Itinerario listo para copiar'); }); break;
+      case 'export-plan': this.exportFile('plan_' + p.id + '.json', C.exportJSON([p], new Date().toISOString()), 'application/json', 'Plan completo, con actividades, notas, votos y comentarios.'); return;
+      case 'export-all': this.exportFile('planika_mis_planes.json', C.exportJSON(dev.plans().concat(dev.plans({ deleted: true })), new Date().toISOString()), 'application/json', 'Copia de seguridad de tus ' + dev.plans().length + ' planes. Guárdala; con «Importar» los recuperas en cualquier dispositivo.'); return;
+      case 'dl': download(this.sheet.name, this.sheet.text, this.sheet.mime); this.toast('Si tu navegador bloquea la descarga, usa «Copiar»'); return;
+      case 'copy-file': copyText(this.sheet.text).then(function (ok) { self.toast(ok ? 'Copiado al portapapeles' : 'Selecciona el texto y cópialo'); }); return;
+      case 'wipe':
+        var pend = dev.pendingCount();
+        this.open({ type: 'confirm', title: '¿Borrar los datos de este dispositivo?', danger: true, yes: 'Borrar',
+          text: pend ? '⚠ Hay ' + pend + ' cambios sin subir que se perderían. Sincroniza antes si puedes.' : 'Todo está sincronizado: al volver a entrar recuperarás tus planes.',
+          run: function () { dev.clearLocalData(); self.screen = 'plans'; self.planId = null; self.toast('Datos borrados. Entra de nuevo para recuperar tus planes.'); } }); return;
+      case 'noop': this.toast('Demo: aquí se guardaría una copia en tu cuenta'); return;
+      default: return;
+    }
+    schedule();
+  };
+  // Exportar: el archivo se descarga y, además, se enseña para copiarlo (en algunos visores la descarga está bloqueada)
+  App.prototype.exportFile = function (name, text, mime, note) {
+    download(name, text, mime);
+    this.open({ type: 'file', name: name, text: text, mime: mime, note: note, title: 'Exportar', back: this.sheet });
+  };
+  App.prototype.s_file = function (s) {
+    return '<h3>⬇ ' + esc(s.name) + '</h3><p class="hint">' + esc(s.note || '') + '</p>' +
+      '<textarea class="itin" readonly rows="10" aria-label="Contenido del archivo">' + esc(s.text) + '</textarea>' +
+      '<div class="row2"><button type="button" class="btn primary" data-act="dl">Descargar</button><button type="button" class="btn" data-act="copy-file">Copiar</button></div>' +
+      '<p class="fine">' + Math.round(s.text.length / 102.4) / 10 + ' KB · generado en el dispositivo, sin enviar nada.</p>';
+  };
+  App.prototype.addEvent = function (planId, evId) {
+    var dev = this.dev, p = dev.get(planId), e = sim.byId[evId], role = C.roleOf(p, dev.userId), prop = !C.can(role, 'edit');
+    var days = C.planDays(p), day = e.day;
+    if (days.length && days.indexOf(day) < 0) { var s = e.sessions.filter(function (x) { return days.indexOf(x.day) >= 0; })[0]; if (s) day = s.day; }
+    var it = this.mutate(planId, prop ? 'propose' : 'edit', function (d) { var n = C.itemFromEvent(e, day, dev.userId, prop ? 'proposed' : 'ok'); if (s && s.day === day) { n.start = s.time; n.end = C.hhmm(C.mins(s.time) + e.dur); } d.items[n.id] = n; return n; },
+      (prop ? 'ha propuesto «' : 'ha añadido «') + e.title + '»');
+    if (!it) return;
+    var an = C.analyzeDay(C.confirmedItems(dev.get(planId)).filter(function (i) { return i.day === day; }));
+    var clash = an.issues.filter(function (x) { return x.b === it.id || x.a === it.id; })[0];
+    if (this.sheet && this.sheet.type === 'add') { /* se queda abierto para añadir más */ } else this.sheet = null;
+    this.toast(prop ? '🗳 Propuesta enviada' : clash ? '⚠ Añadido, pero ' + clash.msg.charAt(0).toLowerCase() + clash.msg.slice(1) : '✓ Añadido a «' + p.name + '»');
+  };
+  App.prototype.submit = function (form, ev) {
+    ev.preventDefault();
+    var f = form.dataset.form, fd = new FormData(form), dev = this.dev, self = this, p = this.plan();
+    var g = function (k) { return String(fd.get(k) || '').trim(); };
+    if (f === 'explore') { this.exploreQ = g('q'); schedule(); return; }
+    if (f === 'plan') {
+      if (!g('name')) return;
+      if (this.sheet.rename) { this.mutate(this.sheet.planId, 'edit', function (d) { d.name = g('name').slice(0, 60); d.emoji = g('emoji') || d.emoji; d.kind = g('kind') || d.kind; }, 'ha renombrado el plan'); this.sheet = null; schedule(); return; }
+      var np = dev.createPlan({ name: g('name'), emoji: g('emoji') || '🗓', kind: g('kind') || 'personal' });
+      autoPush(dev); this.sheet = null; this.planId = np.id; this.screen = 'plan'; this.tab = 'itinerary'; this.toast('✓ Plan creado. Añade actividades con «＋ Añadir».'); return;
+    }
+    if (f === 'own') {
+      var st = g('start'), en = g('end'); if (en && !st) { this.toast('Pon también la hora de inicio'); return; }
+      var prop = !C.can(this.role(), 'edit');
+      this.mutate(p.id, prop ? 'propose' : 'edit', function (d) {
+        var n = C.customItem({ title: g('title'), day: g('day'), start: st, end: en, place: g('place'), city: '', flexible: !!fd.get('flexible') }, dev.userId, prop ? 'proposed' : 'ok');
+        var near = C.confirmedItems(d).filter(function (i) { return i.day === n.day && i.lat != null; })[0];
+        if (near) { n.lat = near.lat; n.lon = near.lon; n.city = near.city; }  // demo: sin geocodificar, se ubica junto al resto del día
+        d.items[n.id] = n;
+      }, (prop ? 'ha propuesto «' : 'ha añadido «') + g('title') + '»');
+      this.sheet = null; this.toast(prop ? '🗳 Propuesta enviada' : '✓ Añadida'); return;
+    }
+    if (f === 'item') {
+      var id = this.sheet.itemId, it = p.items[id], s2 = g('start'), e2 = g('end');
+      if (e2 && !s2) { this.toast('Pon también la hora de inicio'); return; }
+      var mineProp = it.status === 'proposed' && it.by === dev.userId;
+      this.mutate(p.id, mineProp && !C.can(this.role(), 'edit') ? 'propose' : 'edit', function (d) {
+        var x = d.items[id]; x.day = g('day'); x.start = s2; x.end = e2; x.note = g('note'); if (x.kind === 'custom') { x.title = g('title') || x.title; x.place = g('place'); }
+      }, 'ha cambiado «' + it.title + '»');
+      this.sheet = null; this.toast('✓ Guardado'); return;
+    }
+    if (f === 'comment') {
+      var id3 = this.sheet.itemId, t = g('text'); if (!t) return;
+      this.mutate(p.id, 'comment', function (d) { var cid = C.uid('c'); d.items[id3].comments[cid] = { id: cid, by: dev.userId, at: Date.now(), text: t.slice(0, 200) }; }, 'ha comentado en «' + p.items[id3].title + '»');
+      return;
+    }
+    if (f === 'invite') {
+      var r = sim.cloud.createInvite(dev.userId, p.id, g('role'));
+      if (r.error) { this.toast(r.error); return; }
+      this.sheet.invite = { token: r.token, role: g('role') }; schedule(); return;
+    }
+  };
+  App.prototype.importFile = function (input) {
+    var file = input.files && input.files[0], dev = this.dev, self = this;
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var ids = {}; Object.keys(dev.cache).forEach(function (k) { ids[k] = 1; });
+      var r = C.parseImport(String(rd.result), dev.userId, ids);
+      if (r.error) { self.toast('⚠ ' + r.error); return; }
+      r.plans.forEach(function (p) { dev.cache[p.id] = { doc: p, base: null, baseRev: 0, pending: 1, conflicts: [] }; });
+      dev.emit(); autoPush(dev);
+      self.toast('⬆ ' + r.plans.length + ' planes importados como nuevos' + (r.skipped ? ' (' + r.skipped + ' no válidos)' : ''));
+    };
+    rd.readAsText(file);
+  };
+  App.prototype.mount = function (el) {
+    var self = this;
+    this.el = el;
+    el.addEventListener('click', function (ev) {
+      var t = ev.target.closest('[data-act]');
+      if (!t || !el.contains(t) || t.tagName === 'SELECT' || t.tagName === 'INPUT') return;
+      if (t.tagName === 'A' && t.getAttribute('href')) return;
+      if (t.dataset.act === 'pick') { self.sheet = null; self.addEvent(t.dataset.plan, self.lastPickEv); return; }
+      if (t.dataset.act === 'add-ev') self.lastPickEv = t.dataset.ev;
+      if (t.dataset.act === 'pick-new') { self.act('pick-new', t, ev); return; }
+      self.act(t.dataset.act, t, ev);
+    });
+    el.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.dataset.act === 'role') self.act('role', t, ev);
+      if (t.dataset.act === 'import') self.importFile(t);
+    });
+    el.addEventListener('submit', function (ev) { var f = ev.target.closest('[data-form]'); if (f) self.submit(f, ev); });
+    el.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && self.sheet) { self.sheet = null; schedule(); } });
+  };
+  App.prototype.render = function () {
+    if (!this.el) return;
+    var a = document.activeElement;
+    // No repintar mientras se escribe en un formulario del panel (la sincronización periódica no debe borrar lo que tecleas)
+    if (a && this.el.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio' && a.type !== 'file' && a.type !== 'search') return;
+    var scroll = this.el.querySelector('.screen'), st = scroll ? scroll.scrollTop : 0, sh = this.el.querySelector('.sheet'), sst = sh ? sh.scrollTop : 0;
+    var html = this.html();
+    if (html === this.lastHtml) return;
+    this.lastHtml = html; this.el.innerHTML = html;
+    var ns = this.el.querySelector('.screen'); if (ns && this.lastScreen === this.screen + this.planId) ns.scrollTop = st;
+    var nsh = this.el.querySelector('.sheet'); if (nsh && this.lastSheet === this.sheet) nsh.scrollTop = sst;
+    else if (nsh) { var af = nsh.querySelector('[autofocus]') || nsh.querySelector('h3'); if (af) { if (af.tagName === 'H3') af.setAttribute('tabindex', '-1'); af.focus({ preventScroll: true }); } }
+    this.lastScreen = this.screen + this.planId; this.lastSheet = this.sheet;
+  };
+
+  // ------------------------------------------------------------------ panel de simulación
+  function panelHTML() {
+    var devs = Object.keys(sim.devices).map(function (k) { return sim.devices[k]; }), wide = window.innerWidth >= 1000;
+    var h = '<div class="sp-head"><h2>🧪 Panel de simulación</h2><button type="button" class="sp-x" data-p="close" aria-label="Cerrar panel">✕</button></div>' +
+      '<p class="sp-safe">Datos ficticios · todo en memoria · sin Supabase, sin red, sin credenciales.</p>';
+    h += '<section><h3>Dispositivos</h3>' + devs.map(function (d) {
+      var shown = visible.indexOf(d.id) >= 0;
+      return '<div class="sp-dev' + (shown ? ' on' : '') + '"><div class="sp-dev-h"><b>' + esc(d.icon + ' ' + d.name) + '</b><span>' + esc(d.userId ? user(d.userId).name : 'sin sesión') + '</span></div>' +
+        '<div class="sp-dev-r"><label class="sw"><input type="checkbox" data-p="online" data-dev="' + d.id + '"' + (d.online ? ' checked' : '') + '><span>' + (d.online ? 'Con conexión' : 'Sin conexión') + '</span></label>' +
+        '<span class="sp-st sp-st-' + SYNC[d.syncState()][2] + '">' + esc(SYNC[d.syncState()][1]) + (d.pendingCount() ? ' · ' + d.pendingCount() : '') + '</span></div>' +
+        '<div class="sp-dev-b"><button type="button" data-p="show" data-dev="' + d.id + '">' + (wide ? (shown ? '👁 Visible' : 'Mostrar') : (active === d.id ? '👁 En pantalla' : 'Ver este')) + '</button>' +
+        '<button type="button" data-p="sync" data-dev="' + d.id + '"' + (d.online && d.userId ? '' : ' disabled') + '>⟳ Sincronizar</button></div></div>';
+    }).join('') + '</section>';
+    h += '<section><h3>«Servidor» simulado</h3><label class="sw"><input type="checkbox" data-p="auto"' + (autoSync ? ' checked' : '') + '><span>Sincronización automática y en tiempo real</span></label>' +
+      '<div class="sp-row"><button type="button" data-p="fail">⚠ Fallar la próxima sincronización</button>' + (sim.cloud.failNext ? '<span class="tag tag-hot">fallará ×' + sim.cloud.failNext + '</span>' : '') + '</div>' +
+      '<details><summary>Registro del servidor (' + sim.cloud.requests + ' peticiones)</summary><ul class="sp-log">' + sim.cloud.log.slice(0, 12).map(function (l) { return '<li>' + esc(l.text) + '</li>'; }).join('') + '</ul></details></section>';
+    h += '<section><h3>Escenarios guiados</h3><p class="sp-fine">Pulsa uno para prepararlo (reinicia la demo). Sigue los pasos a mano en el móvil o con «Siguiente paso».</p><ol class="sp-sc">' + D.SCENARIOS.map(function (sc) {
+      var on = scen && scen.id === sc.id;
+      var s = '<li class="' + (on ? 'on' : '') + '"><button type="button" class="sp-sc-b" data-p="scenario" data-id="' + sc.id + '"><b>' + sc.id + '. ' + esc(sc.title) + '</b><span>' + esc(sc.goal) + '</span></button>';
+      if (on) {
+        s += '<ol class="sp-steps">' + sc.steps.map(function (st, k) { return '<li class="' + (k < scen.step ? 'done' : k === scen.step ? 'cur' : '') + '">' + esc(st.text) + '</li>'; }).join('') + '</ol>';
+        if (scen.step < sc.steps.length) s += '<div class="sp-row"><button type="button" class="pri" data-p="next">Siguiente paso ▶</button><button type="button" data-p="all">Hasta el final ⏭</button></div>';
+        else s += '<ul class="sp-checks">' + sc.check(sim).map(function (c) { return '<li class="' + (c.ok ? 'ok' : 'ko') + '">' + (c.ok ? '✓ ' : '✗ ') + esc(c.label) + '</li>'; }).join('') + '</ul>';
+      }
+      return s + '</li>';
+    }).join('') + '</ol></section>';
+    return h + '<button type="button" class="sp-reset" data-p="reset">↺ Reiniciar la demo</button>';
+  }
+  function panelAct(t) {
+    var a = t.dataset.p, d = sim.devices[t.dataset.dev];
+    if (a === 'close') { panelOpen = false; }
+    else if (a === 'online') { d.setOnline(t.checked); if (t.checked) autoPush(d); apps[d.id].toast(t.checked ? '📶 Conexión recuperada' : '✈︎ Sin conexión: puedes seguir usando la app'); }
+    else if (a === 'show') {
+      if (window.innerWidth >= 1000) { if (visible.indexOf(d.id) >= 0) { if (visible.length > 1) visible = visible.filter(function (x) { return x !== d.id; }); } else visible = [visible[visible.length - 1], d.id].slice(-2); }
+      else { active = d.id; panelOpen = false; }
+    }
+    else if (a === 'sync') { d.status = 'syncing'; d.emit(); setTimeout(function () { d.sync(); }, 500); }
+    else if (a === 'auto') autoSync = t.checked;
+    else if (a === 'fail') sim.cloud.failNext += 1;
+    else if (a === 'reset') { scen = null; visible = ['alex-phone']; active = 'alex-phone'; boot(); return; }
+    else if (a === 'scenario') {
+      var sc = D.SCENARIOS.filter(function (x) { return x.id === +t.dataset.id; })[0];
+      if (scen && scen.id === sc.id) return;
+      boot(); scen = { id: sc.id, step: 0 }; autoSync = false;
+      visible = sc.devices.slice(0, 2); active = sc.steps[0].who; focusFor(sc.steps[0]);
+    }
+    else if (a === 'next' || a === 'all') {
+      var s2 = D.SCENARIOS.filter(function (x) { return x.id === scen.id; })[0];
+      do {
+        var st = s2.steps[scen.step];
+        try { st.run(sim); } catch (e) { apps[st.who].toast('⚠ ' + e.message); }
+        scen.step++;
+        focusFor(st);
+      } while (a === 'all' && scen.step < s2.steps.length);
+      if (scen.step >= s2.steps.length) { autoSync = true; if (sim.showPublic) { apps['alex-phone'].publicToken = sim.showPublic; apps['alex-phone'].screen = 'public'; sim.showPublic = null; } }
+      else if (window.innerWidth < 1000) active = s2.steps[scen.step].who;
+    }
+    renderAll();
+  }
+  // Tras cada paso, cada móvil enseña la pantalla que toca (el plan del escenario)
+  function focusFor(st) {
+    if (window.innerWidth < 1000) active = st.who;
+    else if (visible.indexOf(st.who) < 0) visible = [visible[0], st.who];
+    Object.keys(apps).forEach(function (k) {
+      var app = apps[k], dev = sim.devices[k]; if (!dev.userId) return;
+      var names = { 1: 'Fin de semana en Vitoria', 2: 'Escapada a Bilbao', 3: 'Navidad con los primos', 4: 'Puente con Marta', 5: 'Navidad con los primos', 6: 'Sábado a tope', 7: 'Navidad con los primos', 8: 'Navidad con los primos' };
+      var p = D.helpers.planByName(dev, names[scen.id]);
+      if (p && !p.deletedAt) { app.planId = p.id; app.screen = 'plan'; app.sheet = null; app.tab = scen.id === 4 && k === 'alex-phone' && scen.step === 4 ? 'proposals' : 'itinerary'; }
+      else if (p && p.deletedAt) { app.screen = 'account'; app.sheet = null; }
+      if (scen.id === 5 && dev.conflictCount()) { var e = Object.keys(dev.cache).filter(function (x) { return dev.cache[x].conflicts.length; })[0]; app.sheet = { type: 'conflicts', planId: e, title: 'Conflicto' }; }
+      if (scen.id === 6 && p && scen.step === 2) app.sheet = { type: 'insights', title: 'Asistente' };
+    });
+  }
+
+  function renderAll() {
+    var wide = window.innerWidth >= 1000, show = wide ? visible : [active];
+    var stage = $('stage');
+    stage.className = 'stage n' + show.length;
+    Object.keys(apps).forEach(function (k) {
+      var wrap = $('ph-' + k);
+      if (!wrap) { wrap = document.createElement('div'); wrap.id = 'ph-' + k; wrap.className = 'phone'; var inner = document.createElement('div'); inner.className = 'app'; wrap.appendChild(inner); stage.appendChild(wrap); apps[k].mount(inner); }
+      wrap.hidden = show.indexOf(k) < 0;
+      wrap.style.order = show.indexOf(k);
+      if (!wrap.hidden) apps[k].render();
+    });
+    var pn = $('panel'), a = document.activeElement, keepFocus = a && pn.contains(a) && a.dataset ? a.dataset.p + (a.dataset.dev || '') + (a.dataset.id || '') : null;
+    var ph = panelHTML();
+    if (ph !== pn.dataset.last) {
+      pn.innerHTML = ph; pn.dataset.last = ph;
+      if (keepFocus) { var back = pn.querySelector('[data-p="' + a.dataset.p + '"]' + (a.dataset.dev ? '[data-dev="' + a.dataset.dev + '"]' : '') + (a.dataset.id ? '[data-id="' + a.dataset.id + '"]' : '')); if (back) back.focus({ preventScroll: true }); }
+    }
+    pn.classList.toggle('open', panelOpen);
+    $('panelBtn').setAttribute('aria-expanded', String(panelOpen));
+    $('panelBtn').innerHTML = '🧪 <span>' + (scen ? 'Escenario ' + scen.id : 'Simulación') + '</span>' + (sim.devices[active].syncState() !== 'synced' && !wide ? '<i>' + esc(SYNC[sim.devices[active].syncState()][0]) + '</i>' : '');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    $('panel').addEventListener('click', function (ev) { var t = ev.target.closest('[data-p]'); if (t && t.tagName !== 'INPUT') panelAct(t); });
+    $('panel').addEventListener('change', function (ev) { var t = ev.target.closest('[data-p]'); if (t && t.tagName === 'INPUT') panelAct(t); });
+    $('panelBtn').addEventListener('click', function () { panelOpen = !panelOpen; renderAll(); });
+    var w = window.innerWidth;
+    window.addEventListener('resize', function () { if ((window.innerWidth >= 1000) !== (w >= 1000)) { w = window.innerWidth; renderAll(); } });
+    setInterval(schedule, 15000);  // «hace X min»
+    boot();
+  });
+  window.PlanikaDemoUI = { sim: function () { return sim; }, apps: function () { return apps; }, render: renderAll, panelAct: panelAct };
+})();
+</script>
+</body>
+</html>

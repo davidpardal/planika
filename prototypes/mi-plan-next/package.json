@@ -1,0 +1,11 @@
+{
+  "name": "planika-mi-plan-next-simulation",
+  "private": true,
+  "description": "Simulación aislada de la futura experiencia «Mi Plan» de Planika. Sin dependencias, sin red.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/core.test.js",
+    "test:browser": "node build.mjs && python3 tests/browser_check.py",
+    "serve": "node build.mjs && python3 -m http.server 8766 -d dist"
+  }
+}
