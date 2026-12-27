@@ -182,6 +182,7 @@ _PAGE = """<!doctype html>
 %(cards)s
 %(more)s
 <nav class="foot" style="border:0;margin-top:30px"><h2>Otras páginas</h2>%(links)s
+<p>Blog: <a href="%(up)sblog/que-hacer-en-madrid-este-fin-de-semana.html">Qué hacer en Madrid este fin de semana</a> · <a href="%(up)sblog/planes-gratis-con-ninos.html">Planes gratis con niños</a> · <a href="%(up)sblog/publicar-evento-gratis-organizadores.html">Publicar tu evento gratis</a></p>
 <p><a href="%(up)spromociona-tu-evento.html">¿Organizas un evento o tienes un local de ocio? Publícalo gratis en Planika</a> · <a href="%(up)sprivacidad.html">Privacidad y cookies</a> · <a href="%(up)sprivacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="%(up)saviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
 </main></body></html>
 """
@@ -562,6 +563,50 @@ def _hub_texts(name, n, mes):
             "Planes en %s hoy y este fin de semana: %s planes y actividades de la agenda cultural y de ocio "
             "(conciertos, teatro, exposiciones, ferias, con niños y gratis), con fecha, lugar y enlace oficial."
             % (name, fmt_n(n)))
+
+
+SEO_INTRO = {
+    "gratis": "No hace falta gastar para salir de casa. En esta sección reunimos planes gratis en toda "
+              "España para hoy y para este fin de semana: conciertos al aire libre, exposiciones con "
+              "entrada libre, fiestas populares, mercados, rutas guiadas y actividades infantiles sin "
+              "coste. Cada plan indica ciudad, fecha, hora y lugar, y enlaza con la información oficial "
+              "del organizador para que confirmes si hace falta reserva previa, porque muchos planes "
+              "gratuitos tienen aforo limitado. Filtra por tu ciudad para ver solo lo que tienes cerca "
+              "y guarda tus favoritos para organizar el fin de semana. La lista se actualiza a diario "
+              "con planes nuevos, así que si hoy no encuentras nada que te encaje, vuelve mañana: "
+              "siempre hay algo gratis que hacer cerca de ti.",
+    "infantil": "¿Qué hacer con niños hoy o este fin de semana sin volverse loco buscando? Aquí tienes "
+                "planes en familia en toda España: teatro infantil, magia, talleres, cuentacuentos, "
+                "deporte y actividades al aire libre pensadas para peques de todas las edades. Cada "
+                "ficha indica la ciudad, la fecha, la hora, el precio y, cuando el organizador lo "
+                "publica, la edad recomendada, para que elijas en segundos el plan que encaja con tu "
+                "familia. Filtra por ciudad para ver solo los planes cercanos y por precio si buscas "
+                "actividades infantiles gratis. Enlazamos siempre con la fuente oficial para confirmar "
+                "horarios y reservar. La agenda se actualiza a diario, así que guarda esta página y "
+                "consúltala cada semana antes de planificar el fin de semana en familia.",
+    "fin-de-semana": "Este fin de semana no te quedes en casa. En Planika tienes la agenda completa de "
+                     "planes en España para el sábado y el domingo: conciertos, teatro, monólogos, "
+                     "fiestas populares, deporte, mercados y planes con niños, ordenados por ciudad y "
+                     "fecha. Elige tu ciudad, filtra por precio —también hay planes gratis este fin de "
+                     "semana— o por tipo de plan, y en cada ficha encontrarás hora, lugar y enlace "
+                     "oficial para comprar entradas o reservar. Si vas en familia, entra en la sección "
+                     "con niños; si buscas ahorrar, en la de planes gratis. La agenda se actualiza a "
+                     "diario hasta el mismo viernes, así que vuelve a mirar antes de salir: muchos "
+                     "planes se anuncian a última hora y las entradas vuelan.",
+}
+
+
+def _city_intro(name):
+    """Texto introductorio de ciudad del plan SEO, con el nombre real de cada ciudad."""
+    return ("<p class=\"intro\">¿Buscas planes en %s para hoy o para este fin de semana? En Planika "
+            "reunimos la agenda de ocio de %s actualizada a diario: conciertos, teatro, exposiciones, "
+            "fiestas populares, deporte y actividades para hacer con niños, con la fecha, la hora, el "
+            "lugar y el precio de cada plan en una sola ficha. Filtra por día si quieres salir hoy "
+            "mismo, por precio si buscas planes gratis en %s, o por tipo de plan si ya sabes lo que te "
+            "apetece. Cada ficha enlaza con la fuente oficial del organizador para que confirmes "
+            "horarios y compres tus entradas sin intermediarios. Guarda tus favoritos, compártelos con "
+            "quien quieras y vuelve cada semana: la agenda de %s se renueva constantemente con planes "
+            "nuevos.</p>" % (html.escape(name), html.escape(name), html.escape(name), html.escape(name)))
 
 
 FIRST_PAGE = 60      # tarjetas en la primera página de cada hub
@@ -1324,6 +1369,129 @@ def _experiences(site_dir, events, t0, updated):
                    tail='<script defer src="../experiencias.js"></script>' if items else "")
 
 
+
+BLOG = [
+    ("que-hacer-en-madrid-este-fin-de-semana",
+     "Qué hacer en Madrid este fin de semana: planes por presupuesto | Planika",
+     "Qué hacer en Madrid este fin de semana sin perderte: planes gratis, con niños y de pago, "
+     "con fecha, hora y enlace oficial, actualizados a diario.",
+     "Qué hacer en Madrid este fin de semana: planes por presupuesto",
+     [("Empieza por lo que hay hoy",
+       "La agenda de Madrid cambia cada día, así que el primer paso es mirar los "
+       "<a href=\"../p/madrid.html\">planes en Madrid hoy</a>: conciertos, teatro, exposiciones y "
+       "fiestas con su fecha, su hora y el enlace oficial del organizador. Filtra por el día que "
+       "te encaje y guarda tus favoritos para montar el fin de semana en minutos."),
+      ("Presupuesto cero: planes gratis en Madrid",
+       "Madrid tiene cada semana conciertos al aire libre, exposiciones con entrada libre y "
+       "actividades de barrio sin coste. En los <a href=\"../p/madrid-gratis.html\">planes gratis "
+       "en Madrid</a> los tienes reunidos y actualizados a diario; confirma en la ficha si hace "
+       "falta reserva previa, porque lo gratuito con aforo vuela."),
+      ("Con niños: planes en familia",
+       "Si vas en familia, entra en los <a href=\"../p/madrid-infantil.html\">planes con niños en "
+       "Madrid</a>: teatro infantil, magia, talleres y cuentacuentos con la edad recomendada "
+       "cuando el organizador la publica, para elegir sin volverte loco."),
+      ("Y si te apetece gastar un poco",
+       "Para conciertos y teatro con entrada, cada ficha enlaza con la venta oficial, sin "
+       "intermediarios: comparas precio y horario y compras donde lo vende el organizador. "
+       "Vuelve el viernes a mirar la agenda: muchos planes se anuncian a última hora.")]),
+    ("planes-gratis-con-ninos",
+     "Planes gratis con niños: cómo encontrarlos cada semana | Planika",
+     "Cómo encontrar planes gratis con niños cada semana sin pagar entradas: dónde mirar, "
+     "qué confirmar antes de ir y cómo organizar el fin de semana en familia.",
+     "Planes gratis con niños: cómo encontrarlos cada semana sin pagar entradas",
+     [("Dónde mirar cada semana",
+       "El truco no es buscar más, es mirar en el sitio adecuado: en los "
+       "<a href=\"../planes-gratis.html\">planes gratis</a> de Planika reunimos cada día "
+       "conciertos, exposiciones con entrada libre, fiestas populares y actividades infantiles "
+       "sin coste en toda España, y en los <a href=\"../t/infantil.html\">planes con niños</a> "
+       "tienes solo los pensados para peques, con fecha, hora y precio en cada ficha."),
+      ("Cruza los dos filtros",
+       "Entra en tu ciudad, filtra por gratis y por infantil, y quédate con tres o cuatro "
+       "opciones para el fin de semana. Guarda tus favoritos y compártelos con quien venga: "
+       "decidir entre cuatro planes es fácil; entre cuarenta, no."),
+      ("Antes de salir, confirma",
+       "Muchos planes gratuitos tienen aforo limitado o piden reserva previa. Cada ficha enlaza "
+       "con la información oficial del organizador: confirma allí horario, edad recomendada y si "
+       "hay que apuntarse. Dos minutos de comprobación ahorran el paseo en balde."),
+      ("Vuelve cada semana",
+       "La agenda se actualiza a diario con planes nuevos, así que guarda esta página y "
+       "consúltala antes de planificar el fin de semana en familia: siempre hay algo gratis que "
+       "hacer cerca de ti.")]),
+    ("publicar-evento-gratis-organizadores",
+     "Cómo publicar tu evento gratis y llenar tu sala | Planika",
+     "Guía para organizadores: publica tu evento gratis en Planika, consigue tu ficha con "
+     "enlace a tus entradas y destaca tu plan en tu provincia y tu categoría.",
+     "Cómo publicar tu evento gratis y llenar tu sala: guía para organizadores",
+     [("Publica tu evento gratis en dos minutos",
+       "Si organizas conciertos, teatro, talleres o tienes un local de ocio, puedes "
+       "<a href=\"../promociona-tu-evento.html\">publica tu evento gratis</a> en Planika sin "
+       "registro: nombre, fecha, lugar, precio y enlace a tus entradas. Lo revisamos a mano y "
+       "suele estar en la web en 24-48 horas."),
+      ("Tu ficha, en tu provincia y tu categoría",
+       "Cada evento tiene su ficha propia con horario, web y enlace de reservas, y sale en los "
+       "planes de tu ciudad, tu provincia y tu tipo de plan. Quien busca qué hacer este fin de "
+       "semana te encuentra a ti, no a un intermediario."),
+      ("Destaca tu evento en Planika",
+       "Durante el lanzamiento, publicar y destacar es gratis hasta nueva fecha. Al "
+       "<a href=\"../promociona-tu-evento.html\">destaca tu evento en Planika</a> sales arriba "
+       "de la lista con la etiqueta «Destacado» y, en las opciones con reel, te hacemos un reel "
+       "con tu plan para nuestro Instagram. Antes de cobrar nada, te escribiremos."),
+      ("Consejos que llenan salas",
+       "Pon la hora exacta, el precio desde y una descripción corta que diga qué se va a "
+       "encontrar el público. Enlaza siempre tu venta oficial y actualiza la ficha si cambia "
+       "algo: reenviando el formulario con «Corrección» al principio de la descripción.")]),
+]
+
+
+def _blog_pages(site_dir):
+    """Escribe site/blog/*.html y devuelve [(ruta, html)] para el sitemap. Artículos evergreen del
+    plan SEO: enlazan a las agendas vivas, sin planes ni precios concretos que caduquen."""
+    os.makedirs(os.path.join(site_dir, "blog"), exist_ok=True)
+    out = []
+    for slug, title, desc, h1, sections in BLOG:
+        for mad, alt in (("../p/madrid-gratis.html", "../planes-gratis.html"),
+                         ("../p/madrid-infantil.html", "../t/infantil.html"),
+                         ("../p/madrid.html", "../planes-este-fin-de-semana.html")):
+            if not os.path.exists(os.path.join(site_dir, mad[3:])):
+                sections = [(h, p.replace(mad, alt)) for h, p in sections]
+        fn = "blog/%s.html" % slug
+        canonical = "%s/%s" % (SITE_URL, fn)
+        body = "".join("<h2>%s</h2><p>%s</p>" % (html.escape(h), p) for h, p in sections)
+        ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": h1,
+                         "description": desc, "inLanguage": "es", "mainEntityOfPage": canonical,
+                         "author": {"@type": "Organization", "name": "Planika", "url": SITE_URL + "/"}},
+                        ensure_ascii=False).replace("<", "\\u003c")
+        page = ("<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\">"
+                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+                "<title>%s</title><meta name=\"description\" content=\"%s\">"
+                "<link rel=\"canonical\" href=\"%s\">"
+                "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">"
+                "<meta property=\"og:title\" content=\"%s\"><meta property=\"og:description\" content=\"%s\">"
+                "<meta property=\"og:url\" content=\"%s\"><meta property=\"og:image\" content=\"%s/og.jpg\">"
+                "<meta name=\"theme-color\" content=\"#ffd23f\">"
+                "<link rel=\"stylesheet\" href=\"../styles.css\"><link rel=\"icon\" href=\"../icon.svg\" type=\"image/svg+xml\">"
+                "<script type=\"application/ld+json\">%s</script>%s</head><body>"
+                "<header class=\"hero\"><div class=\"wrap\">__BRAND__<p class=\"tagline\">Blog</p></div></header>"
+                "<main class=\"wrap\"><nav class=\"crumbs\" aria-label=\"Migas de pan\">"
+                "<a href=\"../\">Inicio</a> › <span aria-current=\"page\">%s</span></nav>"
+                "<article><h1>%s</h1><p class=\"lead\">%s</p>%s</article>"
+                "<nav class=\"foot\"><p><a href=\"../\">Buscar planes en Planika</a> · "
+                "<a href=\"../planes-este-fin-de-semana.html\">Planes este fin de semana</a> · "
+                "<a href=\"../planes-gratis.html\">Planes gratis</a> · "
+                "<a href=\"../promociona-tu-evento.html\">Publica tu evento gratis</a> · "
+                "<a href=\"../privacidad.html\">Privacidad y cookies</a> · "
+                "<a href=\"../privacidad.html#cookies\" data-privacy-settings>Configurar cookies</a> · "
+                "<a href=\"../aviso-legal.html\">Aviso legal</a></p></nav>"
+                "</main></body></html>\n"
+                % (html.escape(title), html.escape(desc), canonical, html.escape(title),
+                   html.escape(desc), canonical, SITE_URL, ld, static.BEACON,
+                   html.escape(h1), html.escape(h1), html.escape(desc), body)).replace("__BRAND__", brand("../"))
+        with open(os.path.join(site_dir, fn), "w", encoding="utf-8") as fh:
+            fh.write(page)
+        out.append((fn, page))
+    return out
+
+
 def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, fichas_path=None, cancelled=None,
                 archive_path=None):
     """Genera hubs, fichas, sitemaps y robots.txt. state_path: archivo donde se guarda la huella de cada URL
@@ -1624,7 +1792,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, fn)], params=params,
                        t0=t0, updated=upd,
-                       intro=(quick + _intro(items, "en %s" % cname, t0, cities=False)
+                       intro=(quick + _city_intro(cname) + _intro(items, "en %s" % cname, t0, cities=False)
                               + _featured_section(cname, items, t0)
                               + _intent_blocks(cname, items, t0, cfile,
                                                lambda suf: (code, ncity, suf) in city_subs)),
@@ -1717,6 +1885,12 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
             desc = "%s en toda España: %s, con horario, dirección y web, por provincia." % (
                 intent, "1 local" if len(items) == 1 else "%s locales y planes" % fmt_n(len(items)))
         intro = _intro(items, "de Navidad en España" if key == "navidad" else "de %s en España" % intent.lower(), t0)
+        if key == "infantil":
+            seo_t = "Planes con niños hoy y este fin de semana | Planika"
+            h1 = "%s Planes con niños hoy y este fin de semana" % icon
+            desc = ("Planes en familia hoy y este finde: teatro infantil, talleres, magia y actividades "
+                    "para niños cerca de ti, con fecha y precio.")
+            intro = '<p class="intro">%s</p>' % SEO_INTRO["infantil"] + intro
         if key in LOCAL_ASK:  # estas listas las llenan los propios locales
             intro += ('<p class="hint">¿Tienes %s? <a href="../promociona-tu-evento.html?tipo=lugar#publicar">Publícalo gratis en Planika</a>.</p>'
                       % LOCAL_ASK[key])
@@ -1773,7 +1947,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     t1 = iso(datetime.strptime(t0, "%Y-%m-%d") + timedelta(days=1))
     tomorrow = {x[0]: x for x in dated_pages(t1)}
     national = dated_pages(t0) + [
-        ("planes-gratis.html", "Planes gratis en España: actividades gratuitas", "Planes gratis en España",
+        ("planes-gratis.html", "Planes gratis hoy y este fin de semana | Planika", "Planes gratis en España",
          [e for e in upcoming(events) if e.get("free") and not is_permanent(e)], "free=1", "gratis", "gratis"),
     ]
     if len(festivals) >= 20:
@@ -1789,10 +1963,17 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 continue
             target = "p/%s-%s.html" % (prov_slug[code], sub) if sub and (code, sub) in extras else "p/%s.html" % prov_slug[code]
             plinks.append('<a href="%s">%s</a> (%s)' % (target, html.escape(name), fmt_n(byp[code])))
+        seo_desc = {"planes-gratis.html": "Planes y eventos gratis en España hoy y este fin de semana. "
+                                          "Filtra por ciudad y fecha y encuentra tu plan sin gastar un euro.",
+                    "planes-este-fin-de-semana.html": "Agenda de este fin de semana en España: conciertos, "
+                                                      "teatro, fiestas y planes gratis y con niños. Elige ciudad y fecha."}.get(fn)
+        seo_intro = {"planes-gratis.html": SEO_INTRO["gratis"],
+                     "planes-este-fin-de-semana.html": SEO_INTRO["fin-de-semana"]}.get(fn)
         page = _render(site_dir, fn, "", seo_title=ttl, h1=h1,
-                       desc="%s: %s planes %s en toda España, por provincia, con fechas, lugar y enlace oficial." % (h1, fmt_n(len(items)), scope),
+                       desc=seo_desc or "%s: %s planes %s en toda España, por provincia, con fechas, lugar y enlace oficial." % (h1, fmt_n(len(items)), scope),
                        items=items, crumbs=[("Inicio", ""), (h1, fn)], params=params, t0=day, updated=upd, tail=tail, write=write,
-                       intro=_intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html") if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>",
+                       intro=(('<p class="intro">%s</p>' % seo_intro if seo_intro else "")
+                              + _intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html")) if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>",
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"./?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "",
                        links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")), drain=True,
                        robots=ROBOTS_INDEX if indexable else ROBOTS_NOINDEX)
@@ -1927,6 +2108,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         fh.write(src_page)
     entries.append(("fuentes.html", "paginas", seo.digest(src_page)))
     pages.append("fuentes.html")
+    for fn, page in _blog_pages(site_dir):
+        done(fn, page)
     for fn in legal.write_legal_pages(site_dir):
         with open(os.path.join(site_dir, fn), encoding="utf-8") as fh:
             done(fn, fh.read())

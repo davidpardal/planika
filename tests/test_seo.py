@@ -970,3 +970,37 @@ class TestArquitecturaSeo(unittest.TestCase):
         self.assertEqual(ld["location"]["@type"], "VirtualLocation")
         self.assertEqual(ld["location"]["url"], "https://entradas.example/x")
         self.assertIn("OnlineEventAttendanceMode", ld["eventAttendanceMode"])
+
+
+class TestPlanSeo2712(unittest.TestCase):
+    """Plan SEO 27/12/2026 sección 1: FAQ de ficha = schema, offers solo con precio real, blog."""
+
+    def test_ficha_faq_visible_y_schema_sin_inventar_precio(self):
+        e = rich(1, tickets_url="https://entradas.example/1")
+        page = static.event_page(e, t0=util.iso(util.today()))
+        self.assertIn("Preguntas frecuentes", page)
+        self.assertIn("El organizador no ha publicado el precio", page)
+        ld = json.loads(re.search(r'application/ld\+json">(.*?)</script>', page, re.S).group(1))
+        types = [x["@type"] for x in ld["@graph"]]
+        self.assertIn("FAQPage", types)
+        faq = [x for x in ld["@graph"] if x["@type"] == "FAQPage"][0]
+        for q in faq["mainEntity"]:
+            self.assertIn(q["name"], page)
+            self.assertIn(q["acceptedAnswer"]["text"], page)
+        # entradas sin precio: sin offers (antes salía oferta sin precio)
+        self.assertNotIn("offers", static.event_jsonld(e, SITE + "/e/x.html"))
+        free = rich(2, free=True)
+        self.assertEqual(static.event_jsonld(free, SITE + "/e/y.html")["offers"]["price"], "0")
+
+    def test_blog_tres_articulos_con_anchors_reales(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = publish._blog_pages(tmp)
+            self.assertEqual(len(out), 3)
+            todo = "".join(p for _, p in out)
+            for anchor in ("planes en Madrid hoy", "planes gratis en Madrid", "planes con niños en Madrid",
+                           "planes gratis", "planes con niños", "publica tu evento gratis",
+                           "destaca tu evento en Planika"):
+                self.assertIn(anchor, todo)
+            for fn, page in out:
+                self.assertEqual(page.count("<h1"), 1, fn)
+                self.assertIn('rel="canonical" href="%s/%s"' % (SITE, fn), page)

@@ -3768,11 +3768,11 @@
 "Onde o gardas?",
 "Where do you save it?"
 ],
-"Encuentra planes y eventos cerca de ti": [
-"Aurkitu planak eta ekitaldiak zure inguruan",
-"Troba plans i esdeveniments a prop teu",
-"Atopa plans e eventos preto de ti",
-"Find plans and events near you"
+"Planes y eventos en España hoy y este fin de semana": [
+"Planak eta ekitaldiak Espainian gaur eta asteburu honetan",
+"Plans i esdeveniments a Espanya avui i aquest cap de setmana",
+"Plans e eventos en España hoxe e esta fin de semana",
+"Plans and events in Spain today and this weekend"
 ],
 "Buscando tu ubicación…": [
 "Zure kokapena bilatzen…",

@@ -449,12 +449,11 @@ def event_jsonld(e, canonical, t0=None):
         ld["isAccessibleForFree"] = True
     tickets = safe_url(e.get("tickets_url"))
     p = price_num(e)
-    if e.get("free") or tickets or p is not None:
-        # Sin "availability": las fuentes no dicen si quedan entradas y no se inventa. Con precio conocido
-        # aunque no haya enlace de entradas, la oferta apunta a la web oficial (o a la ficha si no hay).
-        offer = {"@type": "Offer", "url": tickets or official or canonical, "priceCurrency": "EUR"}
-        if p is not None:
-            offer["price"] = ("%.2f" % p).rstrip("0").rstrip(".") if p else "0"
+    if e.get("free") or p is not None:
+        # offers solo con precio real (0 si es gratis; omitido si no consta) y sin "availability":
+        # las fuentes no dicen si quedan entradas y no se inventa.
+        offer = {"@type": "Offer", "url": tickets or official or canonical, "priceCurrency": "EUR",
+                 "price": "0" if e.get("free") else ("%.2f" % p).rstrip("0").rstrip(".")}
         ld["offers"] = offer
     return ld
 
@@ -545,6 +544,7 @@ _EVENT_PAGE = """<!doctype html>
 <div class="actions">%(actions)s</div>
 %(body)s
 %(answer)s
+%(faq)s
 <div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
 </div></article>
 <nav class="foot evnav"><h2 class="sticker">Más planes</h2>%(related)s
@@ -654,6 +654,33 @@ def whatsapp_button(e, when, label="Compartir por WhatsApp"):
             % (quote(message, safe=""), html.escape(label)))
 
 
+
+def event_faq(e, t0):
+    """Preguntas frecuentes de la ficha, solo con datos que constan (fecha, precio, lugar, entradas).
+    El mismo texto se pinta visible y se declara en FAQPage; sin precio no se inventa: se dice que
+    el organizador no lo ha publicado. Los locales permanentes no llevan FAQ de evento."""
+    if is_permanent(e):
+        return []
+    title = display_title(e)
+    where = " · ".join(x for x in (e.get("venue"), e.get("address"), e.get("city")) if x)
+    faq = [("¿Cuándo es %s?" % title, "%s es el %s." % (title, _when(e, t0)))]
+    if e.get("free"):
+        faq.append(("¿Cuánto cuesta %s?" % title, "%s es gratis." % title))
+    elif e.get("price"):
+        faq.append(("¿Cuánto cuesta %s?" % title,
+                    "Precio: %s. Comprueba el precio final en la web oficial del organizador."
+                    % " ".join(str(e["price"]).split())))
+    else:
+        faq.append(("¿Cuánto cuesta %s?" % title,
+                    "El organizador no ha publicado el precio; consúltalo en su web oficial."))
+    if where:
+        faq.append(("¿Dónde se celebra %s?" % title, "Se celebra en %s." % where))
+    if safe_url(e.get("tickets_url")):
+        faq.append(("¿Hay que reservar para %s?" % title,
+                    "Las entradas se venden en el enlace oficial de esta ficha; confirma allí la disponibilidad."))
+    return faq
+
+
 def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None, updated="", indexable=None, title_full=False, stale_from="",
                season=None, prov_cat=False, show_range=False, heading=None):
     """city: (nombre, archivo sin .html) si la ciudad tiene página propia. title_place: lugar para el <title>
@@ -736,8 +763,15 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": city[0],
                        "item": "%s/c/%s.html" % (SITE_URL, city[1])})
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": title, "item": canonical})
-    ld_doc = {"@context": "https://schema.org", "@graph": [ld_event,
-              {"@type": "BreadcrumbList", "itemListElement": crumbs}]}
+    faq = event_faq(e, t0)
+    graph = [ld_event, {"@type": "BreadcrumbList", "itemListElement": crumbs}]
+    if faq:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    ld_doc = {"@context": "https://schema.org", "@graph": graph}
+    faq_html = ('<section class="faq"><h2>Preguntas frecuentes</h2>%s</section>'
+                % "".join("<h3>%s</h3><p>%s</p>" % (esc(q), esc(a)) for q, a in faq)) if faq else ""
     ld = json.dumps(ld_doc, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return _EVENT_PAGE % dict(
         title=esc(title), seo_title=esc(heading), page_title=esc(_page_title(heading)), desc=esc(desc), canonical=esc(canonical),
@@ -757,6 +791,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         province=esc(e.get("province") or "España"), prov_file=esc(prov_slug) + ".html", pop=_pop(e["id"]),
         img=('<img src="%s" alt="%s" fetchpriority="high" decoding="async" onerror="this.remove()">' % (esc(image), esc(title))) if image else "",
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
+        faq=faq_html,
         answer=('<details><summary>Resumen del plan</summary><p class="answer">%s</p></details>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
         facts=('<div class="evfacts">%s</div>' % "".join(facts)) if facts else "",
         body=(('<p class="desc">%s</p>' % esc(description)) if description else "") +

@@ -38,7 +38,7 @@ class Resp(io.BytesIO):
 
 class TestAvisarPublicados(unittest.TestCase):
     def setUp(self):
-        self.rows = [row("aab5cc2e-1111-4222-8333-444455556666", "Torneo Kill Team"),
+        self.rows = [row("11111111-1111-4222-8333-444455556666", "Torneo Kill Team"),
                      row("bbbbbbbb-1111-4222-8333-444455556666", "Ya pasó", start="2000-01-01", end="2000-01-01"),
                      row("cccccccc-1111-4222-8333-444455556666", "Escape Room Prueba", kind="lugar", start="", end="",
                          address="Calle Mayor 1", category="ocio", horario="De martes a domingo")]

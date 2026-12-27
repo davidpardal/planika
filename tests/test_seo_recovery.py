@@ -117,7 +117,7 @@ class TestTicketmasterMetadata(unittest.TestCase):
         self.assertEqual(ld["organizer"]["name"], "Promotora real")
         self.assertEqual(ld["performer"], [{"@type":"Person", "name":"Artista A"}])
         self.assertIn("Artista B", static.event_page(e))
-        self.assertNotIn("availability", ld["offers"])
+        self.assertNotIn("offers", ld)  # entradas sin precio: offers solo con precio real (plan SEO 27/12)
 
 
 if __name__ == "__main__":

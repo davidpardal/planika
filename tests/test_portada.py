@@ -35,7 +35,7 @@ class TestPortada(unittest.TestCase):
         for key in ("Empezar", "Usa tu ubicación", "Empieza por aquí", "Planes para este fin de semana", "Planes a tu alrededor",
                     "Usando tu ubicación", "Escribe tu localidad", "¿Buscas algo concreto?", "No hemos podido usar tu ubicación.",
                     "Dinos dónde, cuándo y con quién: te montamos el día", "Distancia", "Qué hacer hoy", "Cerca de mí", "Hazme un plan",
-                    "Encuentra planes y eventos cerca de ti",
+                    "Planes y eventos en España hoy y este fin de semana",
                     "Buscando tu ubicación…", "Reintentar", "No has dado permiso para usar tu ubicación.",
                     "Tienes la ubicación bloqueada para Planika en el navegador.", "Tu navegador no permite usar la ubicación.",
                     "Título original:", "Francia", "Texto en {l}, sin traducir", "Título en {l}, sin traducir",

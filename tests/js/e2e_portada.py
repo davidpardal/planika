@@ -524,8 +524,8 @@ def main():
                     json.loads(t)
                 except ValueError:
                     ok = False
-            check(h1 == ["Encuentra planes y eventos cerca de ti"] and canon and lds and ok,
-                  "un H1 «Encuentra planes y eventos cerca de ti», canonical y JSON-LD válido (%s, %s, %d)" % (h1, canon, len(lds)))
+            check(h1 == ["Planes y eventos en España hoy y este fin de semana"] and canon and lds and ok,
+                  "un H1 «Planes y eventos en España hoy y este fin de semana», canonical y JSON-LD válido (%s, %s, %d)" % (h1, canon, len(lds)))
             check("Planika" in pg.title() and pg.inner_text(".hero .brandname") == "Planika", "la marca sigue en el título y en el logotipo")
             ctx.close()
             b.close()
