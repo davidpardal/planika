@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-space-zone-jump-b614c6.mp4",
+   "poster": "destacado-space-zone-jump-b614c6.jpg",
+   "kind": "destacado",
+   "made": "2026-12-27",
+   "until": "2027-01-26",
+   "title": "Destacado: Space Zone Jump (la Pobla de Vallbona)",
+   "caption": "⭐ Plan destacado en la Pobla de Vallbona: Space Zone Jump\n\n🗓️ Abierto todo el año\n📍 Space Zone Jump · la Pobla de Vallbona\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #LaPoblaDeVallbona #PlanesLaPoblaDeVallbona #QueHacerEnLaPoblaDeVallbona #PlanesConNiños",
+   "sub": "d42cfa31b614c6",
+   "tag": ""
+  },
+  {
    "file": "destacado-mr-maph-and-friends-the-soul-experience-d8435e.mp4",
    "poster": "destacado-mr-maph-and-friends-the-soul-experience-d8435e.jpg",
    "kind": "destacado",
