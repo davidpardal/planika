@@ -166,7 +166,7 @@
    },
    {
     "date": "2026-12-27",
-    "count": 1022,
+    "count": 1030,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4503,7 +4503,7 @@
    },
    {
     "date": "2026-12-27",
-    "count": 46,
+    "count": 47,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5021,7 +5021,7 @@
    },
    {
     "date": "2026-12-27",
-    "count": 210,
+    "count": 207,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5130,7 +5130,7 @@
    }
   ]
  },
- "updated_at": "2026-12-27T14:30",
+ "updated_at": "2026-12-27T23:16",
  "alerts": [
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 234 planes recuperados (el más antiguo del 2026-12-23)"
  ]
