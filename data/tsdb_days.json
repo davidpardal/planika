@@ -1,8 +1,4 @@
 {
-"4408|2026-12-26": {
-"events": [],
-"fetched": "2026-12-21"
-},
 "4408|2026-12-27": {
 "events": [
 {
@@ -170,7 +166,7 @@
 },
 "4408|2027-01-01": {
 "events": [],
-"fetched": "2026-12-19"
+"fetched": "2026-12-27"
 },
 "4408|2027-01-02": {
 "events": [
@@ -660,9 +656,62 @@
 ],
 "fetched": "2026-12-26"
 },
-"4534|2026-12-26": {
-"events": [],
-"fetched": "2026-12-21"
+"4408|2027-01-09": {
+"events": [
+{
+"dateEvent": "2027-01-09",
+"dateEventLocal": null,
+"idAPIfootball": "513134",
+"idAwayTeam": "144690",
+"idEvent": "2571869",
+"idHomeTeam": "135083",
+"idLeague": "4408",
+"idVenue": "30808",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "17",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "Força Lleida CE",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/xmypxg1786723117.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "Joventut Badalona vs Força Lleida CE",
+"strEventAlternate": "Força Lleida CE @ Joventut Badalona",
+"strFanart": null,
+"strFilename": "Spanish Liga ACB 2027-01-09 Joventut Badalona vs Força Lleida CE",
+"strGroup": null,
+"strHomeTeam": "Joventut Badalona",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/vuqqry1425410580.png",
+"strLeague": "Spanish Liga ACB",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " Joventut Badalona Quarters:<br>    <br><br>Força Lleida CE Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "",
+"strStatus": "NS",
+"strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/gwl6zf1786723473.jpg",
+"strThumbAlternate": null,
+"strTime": "18:30:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-09T18:30:00",
+"strTweet1": null,
+"strVenue": "Palau Municipal d'Esports de Badalona",
+"strVideo": null,
+"strWeather": null
+}
+],
+"fetched": "2026-12-27"
 },
 "4534|2026-12-27": {
 "events": [],
@@ -674,7 +723,7 @@
 },
 "4534|2027-01-01": {
 "events": [],
-"fetched": "2026-12-19"
+"fetched": "2026-12-27"
 },
 "4534|2027-01-02": {
 "events": [],
@@ -692,9 +741,9 @@
 "events": [],
 "fetched": "2026-12-26"
 },
-"5486|2026-12-26": {
+"4534|2027-01-09": {
 "events": [],
-"fetched": "2026-12-21"
+"fetched": "2026-12-27"
 },
 "5486|2026-12-27": {
 "events": [],
@@ -706,7 +755,7 @@
 },
 "5486|2027-01-01": {
 "events": [],
-"fetched": "2026-12-19"
+"fetched": "2026-12-27"
 },
 "5486|2027-01-02": {
 "events": [],
@@ -880,5 +929,166 @@
 "5486|2027-01-08": {
 "events": [],
 "fetched": "2026-12-26"
+},
+"5486|2027-01-09": {
+"events": [
+{
+"dateEvent": "2027-01-09",
+"dateEventLocal": null,
+"idAPIfootball": "505502",
+"idAwayTeam": "149095",
+"idEvent": "2588967",
+"idHomeTeam": "149094",
+"idLeague": "5486",
+"idVenue": "0",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "17",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "Ensino Lugo CB Women",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/wna3hq1721546684.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "CD Ibaeta Women vs Ensino Lugo CB Women",
+"strEventAlternate": "Ensino Lugo CB Women @ CD Ibaeta Women",
+"strFanart": null,
+"strFilename": "Spanish Liga Femenina de Baloncesto 2027-01-09 CD Ibaeta Women vs Ensino Lugo CB Women",
+"strGroup": null,
+"strHomeTeam": "CD Ibaeta Women",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/tzrdgg1721545955.png",
+"strLeague": "Spanish Liga Femenina de Baloncesto",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/igl7v11721543579.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " CD Ibaeta Women Quarters:<br>    <br><br>Ensino Lugo CB Women Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "",
+"strStatus": "NS",
+"strThumb": "",
+"strThumbAlternate": null,
+"strTime": "17:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-09T17:00:00",
+"strTweet1": null,
+"strVenue": "",
+"strVideo": null,
+"strWeather": null
+},
+{
+"dateEvent": "2027-01-09",
+"dateEventLocal": null,
+"idAPIfootball": "505505",
+"idAwayTeam": "144026",
+"idEvent": "2588969",
+"idHomeTeam": "153201",
+"idLeague": "5486",
+"idVenue": "34682",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "17",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "Valencia Basket Women",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/u0zuhi1757704054.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "CAB Estepona Women vs Valencia Basket Women",
+"strEventAlternate": "Valencia Basket Women @ CAB Estepona Women",
+"strFanart": null,
+"strFilename": "Spanish Liga Femenina de Baloncesto 2027-01-09 CAB Estepona Women vs Valencia Basket Women",
+"strGroup": null,
+"strHomeTeam": "CAB Estepona Women",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/xl0z2w1758049088.png",
+"strLeague": "Spanish Liga Femenina de Baloncesto",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/igl7v11721543579.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " CAB Estepona Women Quarters:<br>    <br><br>Valencia Basket Women Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "",
+"strStatus": "NS",
+"strThumb": "",
+"strThumbAlternate": null,
+"strTime": "16:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-09T16:00:00",
+"strTweet1": null,
+"strVenue": "Pabellón José Antonio Pineda",
+"strVideo": null,
+"strWeather": null
+},
+{
+"dateEvent": "2027-01-09",
+"dateEventLocal": null,
+"idAPIfootball": "505506",
+"idAwayTeam": "147008",
+"idEvent": "2588970",
+"idHomeTeam": "156333",
+"idLeague": "5486",
+"idVenue": "34679",
+"intAwayScore": null,
+"intAwayScoreExtra": null,
+"intHomeScore": null,
+"intHomeScoreExtra": null,
+"intRound": "17",
+"intScore": null,
+"intScoreVotes": null,
+"intSpectators": null,
+"strAwayTeam": "Uni Ferrol Women",
+"strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/860sq31721546290.png",
+"strBanner": "",
+"strCity": null,
+"strCountry": "Spain",
+"strDescriptionEN": null,
+"strEvent": "Baloncesto Mallorca Women vs Uni Ferrol Women",
+"strEventAlternate": "Uni Ferrol Women @ Baloncesto Mallorca Women",
+"strFanart": null,
+"strFilename": "Spanish Liga Femenina de Baloncesto 2027-01-09 Baloncesto Mallorca Women vs Uni Ferrol Women",
+"strGroup": null,
+"strHomeTeam": "Baloncesto Mallorca Women",
+"strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/g7b65s1785177800.png",
+"strLeague": "Spanish Liga Femenina de Baloncesto",
+"strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/igl7v11721543579.png",
+"strLocked": "unlocked",
+"strMap": null,
+"strOfficial": null,
+"strPoster": "",
+"strPostponed": "no",
+"strResult": " Baloncesto Mallorca Women Quarters:<br>    <br><br>Uni Ferrol Women Quarters:<br>    ",
+"strSeason": "2026-2027",
+"strSport": "Basketball",
+"strSquare": "",
+"strStatus": "NS",
+"strThumb": "",
+"strThumbAlternate": null,
+"strTime": "18:00:00",
+"strTimeLocal": null,
+"strTimestamp": "2027-01-09T18:00:00",
+"strTweet1": null,
+"strVenue": "Palau Municipal d'Esports Son Moix",
+"strVideo": null,
+"strWeather": null
+}
+],
+"fetched": "2026-12-27"
 }
 }
