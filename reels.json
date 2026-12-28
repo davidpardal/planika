@@ -2,6 +2,28 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-xvi-5k-10k-fraga-memorial-joaquin-calucho-4b8874.mp4",
+   "poster": "destacado-xvi-5k-10k-fraga-memorial-joaquin-calucho-4b8874.jpg",
+   "kind": "destacado",
+   "made": "2026-12-28",
+   "until": "2027-03-21",
+   "title": "Destacado: XVI 5K 10K Fraga Memorial Joaquín Calucho",
+   "caption": "⭐ Plan destacado en Fraga: XVI 5K 10K Fraga Memorial Joaquín Calucho\n\n🗓️ Domingo 21 de marzo de 2027 · 09:30\n📍 Pistas de atletismo de Fraga (Camino Ae) · Fraga\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Fraga #PlanesFraga #QueHacerEnFraga #Deporte",
+   "sub": "dfccbd654b8874",
+   "tag": ""
+  },
+  {
+   "file": "destacado-viii-carrera-y-caminata-por-la-igualdad-5k-10k-t-c9315a.mp4",
+   "poster": "destacado-viii-carrera-y-caminata-por-la-igualdad-5k-10k-t-c9315a.jpg",
+   "kind": "destacado",
+   "made": "2026-12-28",
+   "until": "2027-03-07",
+   "title": "Destacado: VIII Carrera y Caminata por la Igualdad 5K 10K. Todos los Días Cuentan (Zaragoza)",
+   "caption": "⭐ Plan destacado en Zaragoza: VIII Carrera y Caminata por la Igualdad 5K 10K. Todos los Días Cuentan\n\n🗓️ Domingo 7 de marzo de 2027 · 09:30\n📍 Parque del Agua Luis Buñuel · Zaragoza\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Zaragoza #PlanesZaragoza #QueHacerEnZaragoza #Deporte",
+   "sub": "c0d1664cc9315a",
+   "tag": ""
+  },
+  {
    "file": "destacado-space-zone-jump-b614c6.mp4",
    "poster": "destacado-space-zone-jump-b614c6.jpg",
    "kind": "destacado",
