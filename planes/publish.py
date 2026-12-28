@@ -6,7 +6,7 @@ import os
 import re
 from datetime import datetime, timedelta
 
-from . import legal, rank, seo, static, temporada
+from . import boletin, legal, rank, seo, static, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY
 from .marca import brand
 from .util import AGENDA_DAYS, PROVINCIAS, country, display_title, featured_priority, is_permanent, iso, norm, now_madrid, stamp, today
@@ -815,7 +815,31 @@ def _card(e, up="../", t0=None, *, show_actions=True):
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
 
-def prerender_index(site_dir, events, t0=None, n=24):
+def _music_agendas(events, cities, t0, pages):
+    """Hasta seis agendas indexables con conciertos próximos en la propia localidad."""
+    from collections import Counter
+    provinces = {code: name for code, name, _ in PROVINCIAS}
+    until = iso(datetime.strptime(t0, "%Y-%m-%d") + timedelta(days=29))
+    counts = Counter()
+    for e in events:
+        if not e.get("city") or not in_cat(e, "musica") or not in_window(e, t0, until):
+            continue
+        code, name = e["province_code"], norm(e["city"])
+        if (code, name) in cities:
+            label, base = cities[(code, name)]
+            path = "c/%s-musica.html" % base
+        elif code in provinces and norm(provinces[code]) == name:
+            label = provinces[code]
+            path = "p/%s-musica.html" % slug(label)
+        else:
+            continue
+        if path in pages:
+            counts[(path, label)] += 1
+    choices = sorted(counts, key=lambda x: (-counts[x], norm(x[1])))[:6]
+    return _p(['<a href="%s">Conciertos en %s</a>' % (path, html.escape(label)) for path, label in choices])
+
+
+def prerender_index(site_dir, events, t0=None, n=24, *, pages=()):
     """Pinta en la portada (index.html) los primeros planes de la lista y el recuento, en HTML estático.
     Sin esto la portada llega vacía hasta que se descargan los datos (core.js, varios MB): los buscadores
     ven una página sin planes y en el móvil el contenido tarda en aparecer. La app sustituye esta lista
@@ -846,9 +870,12 @@ def prerender_index(site_dir, events, t0=None, n=24):
     out = re.sub(r'(<span id="temporadaLinks">).*?(</span>)', lambda m: m.group(1) + season + m.group(2), out, count=1, flags=re.S)
     menu = "".join(season_links(events, t0))
     out = re.sub(r'(<span[^>]*id="temporadaMenu">).*?(</span>)', lambda m: m.group(1) + menu + m.group(2), out, count=1, flags=re.S)
+    cities = find_cities(events, t0)
     agendas = ['<a href="c/%s.html">%s</a>' % (html.escape(city_file), html.escape(name))
-               for name, city_file in sorted(find_cities(events, t0).values(), key=lambda city: norm(city[0]))]
-    city_nav = "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas) if agendas else ""
+               for name, city_file in sorted(cities.values(), key=lambda city: norm(city[0]))]
+    city_nav = _music_agendas(events, cities, t0, set(pages))
+    if agendas:
+        city_nav += "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas)
     out = re.sub(r'(<nav id="agendaCiudades" aria-label="Agendas por ciudad">).*?(</nav>)',
                  lambda m: m.group(1) + city_nav + m.group(2), out, count=1, flags=re.S)
     if out != page:
@@ -1290,20 +1317,34 @@ SEASON_Q = {
 }
 
 
-def _by_city(items, t0, question, up=""):
+def _season_places(items):
+    """Un destino por localidad, estable aunque cambien el orden o la oferta de otras ciudades."""
+    groups = {}
+    for e in items:
+        name = e.get("city") or e.get("province") or ""
+        if slug(name):
+            anchor = "horario-%s-%s" % (slug(e.get("province_code")) or "es", slug(name))
+            groups.setdefault(anchor, (name, []))[1].append(e)
+    return sorted(((key, name, rows) for key, (name, rows) in groups.items()), key=lambda x: (norm(x[1]), x[0]))
+
+
+def _season_nav(items):
+    links = ['<a href="#%s">%s</a>' % (anchor, html.escape(name))
+             for anchor, name, _ in _season_places(items)]
+    if not links:
+        return ""
+    return ('<nav class="timetable" aria-label="Buscar por ciudad" id="buscar-ciudad">'
+            '<h2>Elige tu ciudad</h2>%s</nav>') % _p(links)
+
+
+def _by_city(items, t0, question, up="", agendas=None):
     """Respuesta directa por ciudad (por orden alfabético, para encontrar la tuya): día, hora y lugar de cada plan,
     con enlace a la ficha. Solo con los datos del plan: sin hora publicada, se dice."""
-    cities = {}
-    for e in items:
-        c = e.get("city") or e.get("province") or ""
-        if c:
-            cities.setdefault(c, []).append(e)
-    out, anchors = [], []
-    for i, c in enumerate(sorted(cities, key=norm), 1):
-        anchor = "ciudad-%d-%s" % (i, slug(c))
-        anchors.append('<a href="#%s">%s</a>' % (anchor, html.escape(c)))
+    out = []
+    for i, (anchor, c, group) in enumerate(_season_places(items), 1):
+        legacy = "ciudad-%d-%s" % (i, slug(c))
         rows = []
-        for e in cities[c]:
+        for e in group:
             hour, venue = temporada.published_time(e), e.get("venue") or ""
             if norm(venue) in norm(display_title(e)):
                 venue = ""  # agendas que repiten el nombre del plan como lugar
@@ -1311,16 +1352,60 @@ def _by_city(items, t0, question, up=""):
                 up, html.escape(static.event_file(e)), html.escape(display_title(e)), html.escape(_day_long(_first_day(e, t0))),
                 (" a las " + html.escape(hour)) if hour else " (hora aún sin publicar)",
                 (", " + html.escape(venue)) if venue and norm(venue) != norm(c) else ""))
-        out.append('<div id="%s"><h3 class="bc-q">%s</h3><ul class="bc-a">%s</ul></div>' %
-                   (anchor, html.escape(question % c), "".join(rows)))
-    return '<section class="timetable bycity"><h2 style="margin:22px 0 6px">Por ciudad</h2>%s%s</section>' % (
-        '<nav aria-label="Buscar por ciudad">%s</nav>' % _p(anchors), "".join(out))
+        links = []
+        if anchor in (agendas or {}):
+            path, label = agendas[anchor]
+            links.append('<a href="%s%s">Más planes en %s</a>' % (up, html.escape(path), html.escape(label)))
+        links.append('<a href="#buscar-ciudad">Cambiar de ciudad</a>')
+        out.append('<div id="%s"><span id="%s"></span><h3 class="bc-q">%s</h3><ul class="bc-a">%s</ul>%s</div>' %
+                   (anchor, legacy, html.escape(question % c), "".join(rows), _p(links)))
+    return '<section class="timetable bycity"><h2 style="margin:22px 0 6px">Por ciudad</h2>%s</section>' % "".join(out)
+
+
+def _parade_description(items, t0, year, where, default):
+    """La fecha más habitual solo encabeza el resumen si concentra más de la mitad de los planes."""
+    from collections import Counter
+    counts = Counter(_first_day(e, t0) for e in items)
+    day, n = counts.most_common(1)[0]
+    if n * 2 <= len(items) or not where or int(day[:4]) != year:
+        return default
+    return ("%s de las %s cabalgatas de Reyes de %d están previstas para el %s. "
+            "Consulta fechas, horarios y lugares en %s." %
+            (fmt_n(n), fmt_n(len(items)), year, _day_long(day).lower(), where))
 
 
 def season_links(events, t0, up=""):
     """Enlaces a las páginas de temporada que hoy se publican (portada, hubs y menú)."""
     on = temporada.active(events, t0)
     return ['<a href="%s%s">%s</a>' % (up, temporada.PAGES[k][0], temporada.PAGES[k][1]) for k in temporada.ORDER if k in on]
+
+
+def _weekend_fallbacks(site_dir, events, t0, updated, wa, wb):
+    """Conservar enlaces del boletín sin indexar agendas vacías ni reutilizar fechas antiguas."""
+    for folder, place in sorted(boletin.archived_weekends(site_dir)):
+        base = "%s/%s" % (folder, place)
+        path = base + "-fin-de-semana.html"
+        if os.path.isfile(os.path.join(site_dir, path)):
+            continue  # la agenda normal tiene prioridad
+        field = "city" if folder == "c" else "province"
+        nearby = [e for e in events if e["end"] >= t0 and not is_permanent(e) and slug(e.get(field, "")) == place]
+        name = nearby[0][field] if nearby else place.replace("-", " ").title()
+        nearby.sort(key=lambda e: (max(static.next_session(e, t0), t0), e.get("time") or "99"))
+        weekend = [e for e in nearby if in_window(e, wa, wb)]
+        title = "Planes este fin de semana en %s" % name
+        when = _short_range(wa, wb)
+        desc = ("Agenda de %s (%s). Consulta las fechas y los lugares de los planes publicados." % (name, when)
+                if weekend else "Aún no tenemos planes publicados en %s para este fin de semana (%s)." % (name, when))
+        crumbs = [("Inicio", "")]
+        more = '<a class="btn primary" href="../planes-este-fin-de-semana.html">Ver el fin de semana en toda España</a>'
+        if os.path.isfile(os.path.join(site_dir, base + ".html")):
+            crumbs.append((name, base + ".html"))
+            more = '<a class="btn primary" href="%s.html">Ver la agenda de %s</a>' % (place, html.escape(name))
+        heading = "Este fin de semana" if weekend else "Próximas fechas en %s" % html.escape(name)
+        _render(site_dir, path, "../", seo_title=title, h1=title, desc=desc, items=weekend or nearby[:6],
+                crumbs=crumbs + [("Fin de semana", path)], params="", t0=t0, updated=updated,
+                robots=ROBOTS_NOINDEX, cta=more, cards=None if nearby else _p(['<a href="../">Explorar otras fechas y lugares</a>']),
+                list_title=heading if nearby else "Otras agendas", links=_p(['<a href="../planes-hoy.html">Planes de hoy</a>']))
 
 
 def _experiences(site_dir, events, t0, updated):
@@ -1639,6 +1724,28 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         nat_links.insert(2, '<a href="%spuente-diciembre.html">Puente de diciembre</a>')
     # Temporada de Navidad (luces, cabalgatas, Nochevieja): enlazadas desde todos los hubs mientras se publican
     season_on = temporada.active(events, t0)
+    # Enlaces de ida y vuelta solo a horarios publicados y agendas locales indexables.
+    local_guides, guide_agendas = {}, {}
+    for key in SEASON_Q:
+        filename, label = temporada.PAGES[key][:2]
+        for anchor, name, group in _season_places(season_on.get(key, ())):
+            code = group[0]["province_code"]
+            place = (code, norm(name))
+            if code not in prov_slug:
+                continue
+            agenda = ("p/%s.html" % prov_slug[code], prov_name[code])
+            if city_index.get(place):
+                agenda = ("c/%s.html" % cities[place][1], cities[place][0])
+            guide_agendas[anchor] = agenda
+            link = '<a href="../%s#%s">%s en %s</a>' % (filename, anchor, html.escape(label), html.escape(name))
+            local_guides.setdefault((code, None), []).append(link)
+            if place in cities:
+                local_guides.setdefault(place, []).append(link)
+
+    def local_hours(code, ncity=None):
+        links = local_guides.get((code, ncity))
+        return '<p class="hint quick">Horarios de Navidad · %s</p>' % " · ".join(links) if links else ""
+
     for k in reversed(temporada.ORDER):
         if k in season_on:
             nat_links.insert(3 if puente_on else 2, '<a href="%%s%s">%s</a>' % (temporada.PAGES[k][0], temporada.PAGES[k][1]))
@@ -1701,6 +1808,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 for k, _, _ in CATEGORIES if (code, k) in combos]
         seo_t, h1, desc = _hub_texts(name, len(items), mes)
         quick = _quick(base, lambda suf: (code, suf) in extras or (code, suf) in combos)
+        quick += local_hours(code)
         faq_html, faq = _prov_faq(name, items, t0, base, lambda suf: (code, suf) in extras or (code, suf) in combos)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=crumbs, params="prov=%s" % code, t0=t0, updated=upd,
@@ -1762,7 +1870,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                        desc="%s en %s (%s): %s planes próximos con fechas, lugar, entradas y calendario." % (intent, name, ccaa, fmt_n(len(sub))),
                        items=sub, crumbs=[("Inicio", ""), (name, "p/%s.html" % base), ("%s en %s" % (intent, name), fn)],
                        params="prov=%s&cat=%s" % (code, key), t0=t0, updated=upd, intro=_intro(sub, "de %s en %s" % (intent.lower(), name), t0)
-                       + (_carnival_links(sub, t0) if key == "fiestas" else ""),
+                       + (_carnival_links(sub, t0) if key == "fiestas" else "")
+                       + (local_hours(code) if key == "navidad" else ""),
                        rss="../feeds/provincia-%s.xml" % code,
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?prov=%s&amp;cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), code, key)) if len(sub) > FIRST_PAGE else "",
                        links=_p(sib) + _p(city_links("../", code, key)), drain=True,
@@ -1787,6 +1896,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         quick = _quick(cfile, lambda suf: (code, ncity, suf) in city_subs)
         faq_html, faq = _prov_faq(cname, items, t0, cfile, lambda suf: (code, ncity, suf) in city_subs)
         quick += _carnival_links(items, t0)
+        quick += local_hours(code, ncity)
         if cfile == "vitoria-gasteiz":
             quick += _vitoria_upcoming(items, t0)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
@@ -1839,7 +1949,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                   if up_prov else []) + ['<a href="../%s">%s en toda España</a>' % (nat_fn, html.escape(nat_lab))]
         page = _render(site_dir, fn, "../", seo_title=ttl, h1=h1, desc=dsc, items=sub,
                        crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, "c/%s.html" % cfile), (h1, fn)],
-                       params=params, t0=t0, updated=upd, intro=_intro(sub, scope, t0, cities=False, soon=suf != "fin-de-semana"),
+                       params=params, t0=t0, updated=upd, intro=_intro(sub, scope, t0, cities=False, soon=suf != "fin-de-semana")
+                       + (local_hours(code, ncity) if suf == "navidad" else ""),
                        more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(sub)), html.escape(params))) if len(sub) > FIRST_PAGE else "",
                        links=_p(links) + _p(links2), drain=True,
                        robots=ROBOTS_INDEX if city_sub_index[(code, ncity, suf)] else ROBOTS_NOINDEX)
@@ -2071,12 +2182,16 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
             faq_html, faq = _season_faq(key, its, t0, yr)
             schedule = _timetable(its, t0)
             if key in SEASON_Q:
-                schedule += _by_city(its, t0, SEASON_Q[key])
+                intro += _season_nav(its)
+                schedule += _by_city(its, t0, SEASON_Q[key], agendas=guide_agendas)
             intro += faq_html + schedule if key == "cabalgatas" else schedule + faq_html
+            desc = "%s %d: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
+                label, yr, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
+                "" if len(cities_) <= 4 else " y %s ciudades más" % fmt_n(len(cities_) - 4))
+            if key == "cabalgatas":
+                desc = _parade_description(its, t0, yr, where, desc)
             page = _render(site_dir, fn, "", seo_title=ttl % yr, h1="%s %s %d" % (icon, label, yr),
-                           desc="%s %d: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
-                               label, yr, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
-                               "" if len(cities_) <= 4 else " y %s ciudades más" % fmt_n(len(cities_) - 4)),
+                           desc=desc,
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
                            intro=intro, faq=faq,
                            list_title="Cada plan, con todos los detalles (%s)" % fmt_n(len(its)),
@@ -2094,6 +2209,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                     cards=None if (its and temporada.in_season(key, t0)) else _p(nat("") + others),
                     links=_p(type_links("")))
 
+    _weekend_fallbacks(site_dir, events, t0, upd, wa, wb)
     experiences = _experiences(site_dir, events, t0, upd)
     if 'content="noindex,follow"' not in experiences:
         done("t/experiencias-todo-el-ano.html", experiences, "experiencias")

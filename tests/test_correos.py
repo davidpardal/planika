@@ -10,6 +10,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -42,7 +43,9 @@ class TestAvisarPublicados(unittest.TestCase):
                      row("bbbbbbbb-1111-4222-8333-444455556666", "Ya pasó", start="2000-01-01", end="2000-01-01"),
                      row("cccccccc-1111-4222-8333-444455556666", "Escape Room Prueba", kind="lugar", start="", end="",
                          address="Calle Mayor 1", category="ocio", horario="De martes a domingo")]
-        self.events = src_organizadores.fetch(lambda m: None, rows=self.rows)
+        # Los envíos sintéticos no deben depender de la agenda versionada.
+        with patch.object(src_organizadores, "load", return_value=[]):
+            self.events = src_organizadores.fetch(lambda m: None, rows=self.rows)
 
     def test_items_are_the_published_pages_of_each_submission(self):
         other = util.event("Otra fuente", "x", "Torneo Kill Team", "2099-05-10", province_code="01")

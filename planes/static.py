@@ -14,7 +14,7 @@ except ImportError:  # pragma: no cover - Python < 3.9
     ZoneInfo = None
 
 from . import seo, temporada
-from .classify import CATEGORIES, ORGANIZER_ONLY
+from .classify import CATEGORIES, ORGANIZER_ONLY, classify
 from .marca import evbrand
 from .util import SMALL_WORDS, clean_title, country, display_title, is_permanent, iso, norm, series_split, today
 
@@ -984,14 +984,24 @@ def _gone_when(m):
     return "del %s al %s" % (fmt_day(m["s"]), fmt_day(m["e"]))
 
 
-def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, historic=False):
+def _archive_category(m):
+    """Las fichas antiguas pueden conservar «infantil» por el antiguo tratamiento de «familiar»."""
+    if m["k"] in ("infantil", "otros") and re.match(r"^(?:gran )?(?:conciertos?|concerts?|kontzertua?)\b", norm(m["t"])):
+        if classify([], m["t"]) == "musica":
+            return "musica"
+    return m["k"]
+
+
+def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, historic=False,
+              *, available_hubs=()):
     """m["x"]: «cancelado» o «aplazado» si la fuente lo marcó así antes de quitarlo."""
     """Ficha de un plan que ya no está en la agenda: aviso, planes parecidos próximos y enlaces, con noindex.
     Si el plan sigue en la agenda con otra dirección (cambió el título), redirige a su ficha nueva."""
     from .util import norm
     esc = html.escape
     title = clean_title(m["t"], m.get("v") or "", m.get("c") or "")
-    cat = "%s %s" % (CAT_ICON.get(m["k"], "✨"), CAT_NAME.get(m["k"], "Otros planes"))
+    category = _archive_category(m)
+    cat = "%s %s" % (CAT_ICON.get(category, "✨"), CAT_NAME.get(category, "Otros planes"))
     where = " · ".join(x for x in (m.get("v"), m.get("c"), m.get("p") if m.get("p") != m.get("c") else "") if x) or "España"
     canonical, refresh = "%s/e/%s" % (SITE_URL, fn), ""
     if moved_to:
@@ -1019,17 +1029,30 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
         msg = ("Este plan ya no aparece en la agenda de la que lo tomamos: puede que se haya cancelado, cambiado de fecha "
                "o que la fuente lo haya retirado. Consulta la web del organizador antes de ir.")
         actions = '<a class="btn primary" href="../">Buscar planes en Planika</a>'
-    # Parecidos: misma ciudad y tipo, luego misma provincia y tipo, luego misma provincia.
-    pool, seen = [], set()
+    # Para música no se rellenan los huecos con actividades de otro tipo.
+    pool, seen = [], {m.get("id")}
     ncity = norm(m.get("c") or "")
-    for test in (lambda e: e["category"] == m["k"] and norm(e.get("city") or "") == ncity and ncity,
-                 lambda e: e["category"] == m["k"], lambda e: True):
+    tests = [lambda e: e["category"] == category and ncity and norm(e.get("city")) == ncity,
+             lambda e: e["category"] == category]
+    if category != "musica":
+        tests.append(lambda e: True)
+    for test in tests:
         for e in upcoming:
             if len(pool) >= 6:
                 break
-            if e["province_code"] == m["pc"] and e["id"] not in seen and test(e):
+            if e["province_code"] == m["pc"] and e["id"] not in seen and e["end"] >= t0 and test(e):
                 seen.add(e["id"])
                 pool.append(e)
+    primary_hub = None
+    if category == "musica" and state == "ya pasó":
+        # Solo enlazar agendas publicadas e indexables. Una subpágina puede desaparecer al bajar la oferta.
+        primary_hub, scope = "t/musica.html", "España"
+        if city and "c/%s-musica.html" % city[1] in available_hubs:
+            primary_hub, scope = "c/%s-musica.html" % city[1], city[0]
+        elif prov_slug and m.get("p") and "p/%s-musica.html" % prov_slug in available_hubs:
+            primary_hub, scope = "p/%s-musica.html" % prov_slug, m["p"]
+        actions = '<a class="btn primary" href="../%s">Próximos conciertos en %s</a>' % (esc(primary_hub), esc(scope))
+        msg = "Este plan ya pasó. Consulta la agenda de música para encontrar nuevas fechas."
     related = ""
     if pool:
         related = "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a> · %s%s</li>' % (
@@ -1040,7 +1063,8 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
         links.append('<a href="../c/%s.html">Planes en %s</a>' % (esc(city[1]), esc(city[0])))
     if prov_slug:
         links.append('<a href="../p/%s.html">Todos los planes en %s</a>' % (esc(prov_slug), esc(m.get("p") or "la provincia")))
-    links.append('<a href="../t/%s.html">%s en toda España</a>' % (esc(m["k"]), esc(cat)))
+    if primary_hub != "t/%s.html" % category:
+        links.append('<a href="../t/%s.html">%s en toda España</a>' % (esc(category), esc(cat)))
     links.append('<a href="../">Buscar en Planika</a>')
     # Título con ciudad y fecha con año, como la ficha viva: quien busca «encendido luces pamplona 2026»
     # tras el día sigue encontrando qué fue y cuándo, aunque la ficha ya sea noindex.
@@ -1102,8 +1126,13 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
         by_key.pop(k, None)
     limit = iso(datetime.strptime(t0, "%Y-%m-%d") - timedelta(days=GONE_DAYS))
     archive = load_archive(archive_path) if archive_path else None
-    upcoming = sorted((e for e in events if not is_permanent(e) and e["end"] >= t0),
-                      key=lambda e: (max(e["start"], t0), e.get("time") or "99"))
+    upcoming = {}
+    for e in events:
+        if (not is_permanent(e) and e["end"] >= t0 and not (cancelled or {}).get(e["id"])
+                and (not e.get("sessions") or next_session(e, t0) >= t0)):
+            upcoming.setdefault(e["province_code"], []).append(e)
+    for candidates in upcoming.values():
+        candidates.sort(key=lambda e: (max(next_session(e, t0), t0), e.get("time") or "99"))
     indexed = set(indexable_paths)
     parents = set(history_parents)
     state = {fn: ficha_meta(e, "e/" + fn in indexed) for fn, e in current.items()}
@@ -1136,7 +1165,8 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
                     options.append("c/%s.html" % city[1])
                 options.append("p/%s.html" % prov_slugs.get(m.get("pc"), ""))
                 parent = next((p for p in options if p in parents and len(historical.get(p, ())) < HISTORY_MAX_PER_HUB), None)
-        page = gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved, historic=bool(parent))
+        page = gone_page(fn, m, t0, upcoming.get(m.get("pc"), ()), prov_slugs.get(m.get("pc"), ""),
+                         city, moved, historic=bool(parent), available_hubs=parents)
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(page)
         if parent:
