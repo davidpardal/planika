@@ -371,7 +371,9 @@ def fill_venue_coords(events):
 
 def write_site(args, site_dir, payload):
     """Todo lo que se deriva de events.json: datos troceados para la web, feeds RSS y páginas estáticas."""
-    events = static.default_order(static.unique_ids(payload["events"]))
+    # Conserva el dato bruto para poder recuperar la ficha municipal si falta la del organizador.
+    events = static.public_race_list(static.unique_ids(payload["events"]), iso(today()), payload.get("cancelled"))
+    events = static.default_order(events)
     for e in events:
         e["xmas"] = classify.is_xmas(e)
     # Portada general: destacados primero. Dentro de cada grupo, fecha y relevancia (planes/rank.py).

@@ -54,6 +54,39 @@ def event_file(e):
     return "%s%s.html" % (s + "-" if s else "", e["id"])
 
 
+# Fichas contrastadas con la inscripción de Fartleck para la edición indicada.
+# El identificador de destino permite que cambie el título sin romper el enlace antiguo.
+_RACE_ALIASES = {
+    "xvii-carrera-popular-villa-de-muel-cc10011710ec09.html": ("95c16c77d32179", "2027-01-10"),
+    "iii-carrera-global-humanitaria-4k-8k-por-los-derechos-de-la-31898c23aa8949.html": ("15c53a758eb7f2", "2027-01-17"),
+    "xi-5k-10k-frio-extremo-2027-monreal-del-campo-15a3ea66449408.html": ("23998cf3e0069f", "2027-02-06"),
+    "i-zaragoza-late-corre-y-anda-por-tu-corazon-5f5122f4aee7b4.html": ("e794025ff5670e", "2027-02-14"),
+    "xi-5k-10k-ciudad-de-carinena-8ab16452c8b307.html": ("0b398761d12f36", "2027-02-21"),
+    "xvi-5k-10k-ciudad-de-teruel-8c63be68887dde.html": ("4ec92b339da514", "2027-02-28"),
+    "xliv-subida-al-santuario-de-rodanas-0cf31e33124da1.html": ("db3de06f37cd17", "2027-03-07"),
+    "xvi-5k-10k-fraga-memorial-joaquin-calucho-49b007138e9013.html": ("dfccbd654b8874", "2027-03-21"),
+}
+
+
+def _race_alias_targets(events, t0, cancelled=None):
+    from .src_organizadores import NAME
+    keys = set(_RACE_ALIASES.values())
+    candidates = {(e["id"], e["start"]): e for e in events
+                  if (e["id"], e["start"]) in keys and e.get("source") == NAME and e["start"] >= t0
+                  and not (cancelled or {}).get(e["id"])
+                  and urlsplit(safe_url(e.get("tickets_url"))).hostname in ("fartlecksport.com", "www.fartlecksport.com")}
+    return {old: candidates[key] for old, key in _RACE_ALIASES.items() if key in candidates}
+
+
+def public_race_list(events, t0, cancelled=None):
+    """No quitar la copia de entrada si falta la ficha vigente y verificable del organizador."""
+    aliases = _race_alias_targets(events, t0, cancelled)
+    if not aliases:
+        return events
+    removed = {(fn.rsplit("-", 1)[-1][:-5], event["start"]) for fn, event in aliases.items()}
+    return [e for e in events if (e["id"], e["start"]) not in removed]
+
+
 def unique_ids(events):
     """Quita planes con id repetido (rompen favoritos, enlaces y páginas); se queda con el primero."""
     seen = set()
@@ -1129,9 +1162,29 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
     state = {fn: ficha_meta(e, "e/" + fn in indexed) for fn, e in current.items()}
     out_dir = os.path.join(site_dir, "e")
     n = 0
+    aliases = _race_alias_targets(events, t0, cancelled)
+    legacy_ids = {(fn.rsplit("-", 1)[-1][:-5], e["start"]): e for fn, e in aliases.items()}
+    for fn, meta in old.items():
+        replacement = legacy_ids.get((meta.get("id"), meta.get("s")))
+        if replacement is not None and fn.endswith(".html") and _ID_RE.fullmatch(fn[:-5]):
+            aliases.setdefault(fn, replacement)
+    for fn, event in aliases.items():
+        if fn in current:
+            continue
+        meta = ficha_meta(event)
+        prior = old.get(fn) or dict(meta, id=fn.rsplit("-", 1)[-1][:-5])
+        state[fn] = dict(prior, g=prior.get("g") or t0)
+        if archive is not None:
+            archive.pop(fn, None)
+        city = cities.get((meta["pc"], norm(meta.get("c") or "")))
+        page = gone_page(fn, meta, t0, upcoming, prov_slugs.get(meta["pc"], ""), city, moved_to=event_file(event),
+                         hub_paths=parents if parents else None)
+        with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
+            fh.write(page)
+        n += 1
     # Prioriza las ediciones más recientes y limita el archivo enlazado desde cada hub.
     for fn, m in sorted(old.items(), key=lambda pair: (pair[1].get("e", ""), pair[0]), reverse=True):
-        if fn in current or not (fn.endswith(".html") and _ID_RE.match(fn[:-5])):
+        if fn in current or fn in aliases or not (fn.endswith(".html") and _ID_RE.match(fn[:-5])):
             continue
         gone = m.get("g") or t0
         if gone < limit:
