@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-musica-del-mar-2027-festival-internacional-de-mu-1bc47c.mp4",
+   "poster": "destacado-musica-del-mar-2027-festival-internacional-de-mu-1bc47c.jpg",
+   "kind": "destacado",
+   "made": "2026-12-29",
+   "until": "2027-06-30",
+   "title": "Destacado: Música del Mar 2027 – Festival internacional de música y canto (Lloret de Mar)",
+   "caption": "⭐ Plan destacado en Lloret de Mar: Música del Mar 2027 – Festival internacional de música y canto\n\n🗓️ Del 27 al 30 de junio de 2027\n📍 Varias sedes en Lloret de Mar, gala en Tossa de Mar · Lloret de Mar\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #LloretDeMar #PlanesLloretDeMar #QueHacerEnLloretDeMar #Conciertos",
+   "sub": "00214c0f1bc47c",
+   "tag": ""
+  },
+  {
    "file": "destacado-xvi-5k-10k-fraga-memorial-joaquin-calucho-4b8874.mp4",
    "poster": "destacado-xvi-5k-10k-fraga-memorial-joaquin-calucho-4b8874.jpg",
    "kind": "destacado",
