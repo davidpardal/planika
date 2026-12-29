@@ -129,6 +129,7 @@
 "01|vitoria gasteiz|plaza de la provincia": {"checked": "2026-11-26", "ok": false},
 "01|vitoria gasteiz|plaza de la virgen blanca y plaza del arca": {"checked": "2026-12-14", "ok": false},
 "01|vitoria gasteiz|plaza de los celedones de oro": {"checked": "2026-11-21", "ok": false},
+"01|vitoria gasteiz|plaza de san pedro y plaza celedones de oro": {"checked": "2026-12-29", "ok": false},
 "01|vitoria gasteiz|plaza del renacimiento": {"checked": "2026-12-17", "ok": false},
 "01|vitoria gasteiz|plaza nueva": {"checked": "2026-11-26", "lat": 42.846469, "lon": -2.672405, "nombre": "Plaza de España", "ok": true, "osm": "way/23714763", "q": "Plaza Nueva", "tipo": "place=square"},
 "01|vitoria gasteiz|plaza nueva vitoria gasteiz": {"checked": "2026-12-16", "lat": 42.846469, "lon": -2.672405, "nombre": "Plaza de España", "ok": true, "osm": "way/23714763", "q": "Plaza Nueva", "tipo": "place=square"},
