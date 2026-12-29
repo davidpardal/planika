@@ -19,6 +19,15 @@ HOME = "https://www.barcelona.cat/ca/que-pots-fer-a-bcn/agenda"
 GUIA = "https://guia.barcelona.cat/es/detall/%s_%s.html"
 
 
+def _category(raw_types, title, description=""):
+    """Prioriza el formato explícito de una exposición frente a etiquetas musicales temáticas."""
+    category = classify(raw_types, title, description)
+    if category == "musica" and re.match(r"^(?:exposicio|exposicion|exposicions|exposiciones)\b",
+                                        norm(strip_html(title))):
+        return "expos"
+    return category
+
+
 def fetch(log):
     t0 = iso(today())
     try:
@@ -74,7 +83,7 @@ def fetch(log):
         ev = event(
             NAME, r.get("register_id"), title, start, end=end, time=tm,
             description=r.get("body"), subtype=(cls_clean[0] if cls_clean else (sec[0] if sec else "")),
-            category=classify(cls_clean + sec, title, strip_html(r.get("body"), 200)),
+            category=_category(cls_clean + sec, title, strip_html(r.get("body"), 200)),
             province_code="08", city=(addr.get("town") or "Barcelona").title(),
             venue=addr.get("place"), address=" ".join(str(x) for x in (addr.get("address_name"), addr.get("street_number_1")) if x),
             lat=lat, lon=lon, free=free, price="Gratuït" if free else "", url=web or (addr.get("related_entity_data") or {}).get("canonical_url") or HOME,
@@ -170,7 +179,7 @@ def _fetch_datastore(log, t0):
                 web = GUIA % (slug, rid)
             ev = event(
                 NAME, rid, title, start, end=end, time=tm,
-                description=desc, subtype=sec[0] if sec else "", category=classify(sec, title, desc),
+                description=desc, subtype=sec[0] if sec else "", category=_category(sec, title, desc),
                 province_code="08", city=(r.get("addresses_town") or "Barcelona").title(),
                 address=" ".join(str(x) for x in (r.get("addresses_road_name"), r.get("addresses_start_street_number")) if x),
                 lat=r.get("geo_epgs_4326_lat"), lon=r.get("geo_epgs_4326_lon"), url=web or HOME, tickets_url=tickets,

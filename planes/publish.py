@@ -1244,8 +1244,8 @@ SEASON_TEXT = {
     "cabalgatas": ("👑", "Cabalgata de Reyes %d: qué día es y horarios por ciudad",
                    "Día y hora de las cabalgatas de Reyes %d en %s, según las agendas oficiales que recoge Planika.",
                    "cabalgatas de Reyes"),
-    "nochevieja": ("🥂", "Nochevieja y Año Nuevo %d: qué hacer por ciudad",
-                   "Fiestas, conciertos y carreras de San Silvestre de Nochevieja y Año Nuevo %d en %s, según las agendas oficiales que recoge Planika.",
+    "nochevieja": ("🥂", "Nochevieja %d y Año Nuevo %d: qué hacer por ciudad",
+                   "Fiestas, conciertos y carreras de San Silvestre de Nochevieja %d y Año Nuevo %d en %s, según las agendas oficiales que recoge Planika.",
                    "planes de Nochevieja y Año Nuevo"),
 }
 
@@ -2057,6 +2057,9 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         fn, label, _, _, need = temporada.PAGES[key]
         icon, ttl, lead, what = SEASON_TEXT[key]
         yr = temporada.season_label_year(key, t0)
+        years = (yr, yr + 1) if key == "nochevieja" else (yr,)
+        dated_label = ("Nochevieja %d y Año Nuevo %d" % years if key == "nochevieja"
+                       else "%s %d" % (label, yr))
         its = sorted(temporada.items(key, events, t0), key=lambda e: (_first_day(e, t0), temporada.published_time(e) or "99", norm(e.get("city") or "")))
         others = [l for l in season_links(events, t0) if fn not in l] + ['<a href="t/navidad.html">Todos los planes de Navidad</a>']
         crumbs = [("Inicio", ""), (label, fn)]
@@ -2067,15 +2070,15 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 if c and c not in cities_:
                     cities_.append(c)
             where = ("%s ciudades" % fmt_n(len(cities_))) if len(cities_) > 4 else _join_es(cities_)
-            intro = '<p class="intro">%s Se actualiza cada día: si tu ciudad aún no sale, vuelve en unos días.</p>' % html.escape(lead % (yr, where))
+            intro = '<p class="intro">%s Se actualiza cada día: si tu ciudad aún no sale, vuelve en unos días.</p>' % html.escape(lead % (years + (where,)))
             faq_html, faq = _season_faq(key, its, t0, yr)
             schedule = _timetable(its, t0)
             if key in SEASON_Q:
                 schedule += _by_city(its, t0, SEASON_Q[key])
             intro += faq_html + schedule if key == "cabalgatas" else schedule + faq_html
-            page = _render(site_dir, fn, "", seo_title=ttl % yr, h1="%s %s %d" % (icon, label, yr),
-                           desc="%s %d: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
-                               label, yr, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
+            page = _render(site_dir, fn, "", seo_title=ttl % years, h1="%s %s" % (icon, dated_label),
+                           desc="%s: día y hora en %s%s, con lugar y enlace a la agenda oficial." % (
+                               dated_label, _join_es(cities_[:4]) if len(cities_) <= 4 else ", ".join(cities_[:4]),
                                "" if len(cities_) <= 4 else " y %s ciudades más" % fmt_n(len(cities_) - 4)),
                            items=its, crumbs=crumbs, params="", t0=t0, updated=upd,
                            intro=intro, faq=faq,

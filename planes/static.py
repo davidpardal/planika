@@ -14,7 +14,7 @@ except ImportError:  # pragma: no cover - Python < 3.9
     ZoneInfo = None
 
 from . import seo, temporada
-from .classify import CATEGORIES, ORGANIZER_ONLY
+from .classify import CATEGORIES, ORGANIZER_ONLY, classify as classify_category
 from .marca import evbrand
 from .util import SMALL_WORDS, clean_title, country, display_title, is_permanent, iso, norm, series_split, today
 
@@ -984,14 +984,23 @@ def _gone_when(m):
     return "del %s al %s" % (fmt_day(m["s"]), fmt_day(m["e"]))
 
 
-def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, historic=False):
+def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, historic=False, hub_paths=None):
     """m["x"]: «cancelado» o «aplazado» si la fuente lo marcó así antes de quitarlo."""
     """Ficha de un plan que ya no está en la agenda: aviso, planes parecidos próximos y enlaces, con noindex.
     Si el plan sigue en la agenda con otra dirección (cambió el título), redirige a su ficha nueva."""
     from .util import norm
     esc = html.escape
     title = clean_title(m["t"], m.get("v") or "", m.get("c") or "")
-    cat = "%s %s" % (CAT_ICON.get(m["k"], "✨"), CAT_NAME.get(m["k"], "Otros planes"))
+    # Las fichas anteriores a la corrección del clasificador conservan solo el título
+    # y el tipo antiguo. Si el título identifica inequívocamente un concierto y no
+    # indica público infantil/familiar, usa música para el contexto y recomendaciones.
+    # No modifica el dato archivado ni inventa la audiencia del evento.
+    kind = m["k"]
+    if (kind == "infantil" and m["e"] < t0 and not moved_to
+            and re.search(r"\b(concierto|concert|kontzertu|recital)\b", norm(title))
+            and classify_category([], title) == "musica"):
+        kind = "musica"
+    cat = "%s %s" % (CAT_ICON.get(kind, "✨"), CAT_NAME.get(kind, "Otros planes"))
     where = " · ".join(x for x in (m.get("v"), m.get("c"), m.get("p") if m.get("p") != m.get("c") else "") if x) or "España"
     canonical, refresh = "%s/e/%s" % (SITE_URL, fn), ""
     if moved_to:
@@ -1022,8 +1031,8 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
     # Parecidos: misma ciudad y tipo, luego misma provincia y tipo, luego misma provincia.
     pool, seen = [], set()
     ncity = norm(m.get("c") or "")
-    for test in (lambda e: e["category"] == m["k"] and norm(e.get("city") or "") == ncity and ncity,
-                 lambda e: e["category"] == m["k"], lambda e: True):
+    for test in (lambda e: e["category"] == kind and norm(e.get("city") or "") == ncity and ncity,
+                 lambda e: e["category"] == kind, lambda e: True):
         for e in upcoming:
             if len(pool) >= 6:
                 break
@@ -1036,11 +1045,22 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
             esc(event_file(r)), esc(display_title(r)), esc(_when(r, t0)),
             (" · " + esc(r["city"])) if r.get("city") else "") for r in pool)
     links = []
+    # Los hubs locales y temáticos retienen la demanda cuando una ficha caduca.
+    # Enlaza únicamente destinos indexables que se generaron en esta ejecución.
+    def hub(path, label):
+        if hub_paths is None or path in hub_paths:
+            links.append('<a href="../%s">%s</a>' % (esc(path), esc(label)))
+
+    if hub_paths is not None:
+        if city:
+            hub("c/%s-%s.html" % (city[1], kind), "%s en %s" % (CAT_NAME.get(kind, "Planes"), city[0]))
+        if prov_slug:
+            hub("p/%s-%s.html" % (prov_slug, kind), "%s en %s" % (CAT_NAME.get(kind, "Planes"), m.get("p") or "la provincia"))
     if city:
-        links.append('<a href="../c/%s.html">Planes en %s</a>' % (esc(city[1]), esc(city[0])))
+        hub("c/%s.html" % city[1], "Planes en %s" % city[0])
     if prov_slug:
-        links.append('<a href="../p/%s.html">Todos los planes en %s</a>' % (esc(prov_slug), esc(m.get("p") or "la provincia")))
-    links.append('<a href="../t/%s.html">%s en toda España</a>' % (esc(m["k"]), esc(cat)))
+        hub("p/%s.html" % prov_slug, "Todos los planes en %s" % (m.get("p") or "la provincia"))
+    hub("t/%s.html" % kind, "%s en toda España" % cat)
     links.append('<a href="../">Buscar en Planika</a>')
     # Título con ciudad y fecha con año, como la ficha viva: quien busca «encendido luces pamplona 2026»
     # tras el día sigue encontrando qué fue y cuándo, aunque la ficha ya sea noindex.
@@ -1136,7 +1156,8 @@ def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=N
                     options.append("c/%s.html" % city[1])
                 options.append("p/%s.html" % prov_slugs.get(m.get("pc"), ""))
                 parent = next((p for p in options if p in parents and len(historical.get(p, ())) < HISTORY_MAX_PER_HUB), None)
-        page = gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved, historic=bool(parent))
+        page = gone_page(fn, m, t0, upcoming, prov_slugs.get(m.get("pc"), ""), city, moved, historic=bool(parent),
+                         hub_paths=parents if parents else None)
         with open(os.path.join(out_dir, fn), "w", encoding="utf-8") as fh:
             fh.write(page)
         if parent:

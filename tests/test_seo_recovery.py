@@ -3,10 +3,11 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from planes import classify, publish, static, temporada, util
+from planes import classify, publish, static, temporada, util, src_barcelona
 from planes.src_ticketmaster import _convert
-from test_seo import _Day, read, rich, sitemap_locs, SITE
+from test_seo import _Day, build, read, rich, sitemap_locs, SITE
 from tools import seo_check
 
 
@@ -51,6 +52,45 @@ class TestSeasonRecovery(unittest.TestCase):
         self.assertEqual(classify.classify([], "Concierto de jazz", audience="Familias"), "musica")
         self.assertEqual(classify.classify(["Concierto"], "Concierto para niños", audience="Familias"), "infantil")
         self.assertEqual(classify.classify(["Concierto"], "x", audience="Niños, Familias"), "infantil")
+
+
+    def test_new_year_hub_names_both_calendar_years(self):
+        for day in ("2026-12-29", "2027-01-01"):
+            events = [util.event("Agenda", i, "Concierto de Año Nuevo %d" % i, "2027-01-01",
+                                 city="Madrid", province_code="28", category="musica",
+                                 venue="Sala %d" % i, time="17:00", url="https://agenda.example/%d" % i)
+                      for i in range(12)]
+            with _Day(day), tempfile.TemporaryDirectory() as tmp:
+                pages = build(tmp, events)
+                self.assertIn("nochevieja.html", pages)
+                page = read(tmp, "nochevieja.html")
+                correct = "Nochevieja 2026 y Año Nuevo 2027"
+                self.assertIn("<title>" + correct + ": qué hacer por ciudad", page)
+                self.assertIn(correct + ": día y hora", page)
+                self.assertIn(correct + " en", page)
+                self.assertNotIn("Año Nuevo 2026", page)
+                self.assertEqual(seo_check.check(tmp, SITE)[0], [])
+
+
+class TestBarcelonaSource(unittest.TestCase):
+    def test_musical_theme_does_not_change_exhibition_format(self):
+        for title in ('Exposició "Andy Warhol. Pop Icons"',
+                      'Exposició "30 anys de música normal Gràcia Territori Sonor 1996-2026"',
+                      'Exposición sobre el jazz'):
+            self.assertEqual(src_barcelona._category(["Música"], title), "expos")
+        self.assertEqual(src_barcelona._category(["Música"], "Concert de jazz"), "musica")
+        self.assertEqual(src_barcelona._category(["Exposicions"], "Exposició de fotografia"), "expos")
+
+    def test_both_barcelona_import_paths_use_corrected_category(self):
+        title = 'Exposició "Andy Warhol. Pop Icons"'
+        full = dict(status="published", start_date="2027-01-01", end_date="2027-01-21",
+                    register_id="123", name=title, secondary_filters_data=[{"name":"Música"}])
+        fallback = dict(start_date="2027-01-01", end_date="2027-01-21",
+                        register_id="123", name=title, secondary_filters_name="Música")
+        with _Day("2026-12-29"), patch.object(src_barcelona, "http_json", return_value=[full]):
+            self.assertEqual(src_barcelona.fetch(lambda _: None)[0]["category"], "expos")
+        with patch.object(src_barcelona, "http_json", return_value={"result":{"records":[fallback], "total":1}}):
+            self.assertEqual(src_barcelona._fetch_datastore(lambda _: None, "2026-12-29")[0]["category"], "expos")
 
 
 class TestHistoryRecovery(unittest.TestCase):
@@ -103,6 +143,35 @@ class TestHistoryRecovery(unittest.TestCase):
         self.assertNotIn("a", static.ficha_meta(e, indexable=True))
         self.assertNotIn("a", static.ficha_meta(dict(e, description="x"*150, venue="Plaza",
                          url="https://agenda.example/1"), indexable=False))
+
+
+class TestArchiveNavigation(unittest.TestCase):
+    def test_legacy_concert_points_to_relevant_indexable_hub(self):
+        old = util.event("Agenda", "old", "Concierto Estrella Morente", "2026-12-16",
+                         province_code="28", city="Madrid", category="infantil")
+        m = static.ficha_meta(old)
+        concerts = [util.event("Agenda", str(i), "Concierto futuro %d" % i, "2026-12-29",
+                               province_code="28", city="Madrid", category="musica") for i in range(6)]
+        workshop = util.event("Agenda", "workshop", "Taller infantil", "2026-12-28",
+                              province_code="28", city="Madrid", category="infantil")
+        page = static.gone_page(static.event_file(old), m, "2026-12-28", [workshop] + concerts,
+                                "madrid", hub_paths={"p/madrid-musica.html", "p/madrid.html", "t/musica.html"})
+        self.assertIn('href="../p/madrid-musica.html"', page)
+        self.assertIn('href="../t/musica.html"', page)
+        self.assertIn("Concierto futuro", page)
+        self.assertNotIn("Taller infantil", page)
+        self.assertNotIn('href="../t/infantil.html"', page)
+        self.assertIn("noindex,follow", page)
+        self.assertEqual(m["k"], "infantil")  # no se reescribe el archivo histórico
+
+    def test_explicit_child_concert_preserves_category_and_no_missing_hub(self):
+        event = util.event("Agenda", "child", "Concierto para niños", "2026-12-16",
+                           province_code="28", city="Madrid", category="infantil")
+        page = static.gone_page(static.event_file(event), static.ficha_meta(event), "2026-12-28",
+                                [], "madrid", hub_paths={"t/infantil.html"})
+        self.assertIn('href="../t/infantil.html"', page)
+        self.assertNotIn('href="../p/madrid.html"', page)
+        self.assertNotIn('href="../p/madrid-musica.html"', page)
 
 
 class TestTicketmasterMetadata(unittest.TestCase):
