@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-sala-txokoberri-0e18af.mp4",
+   "poster": "destacado-sala-txokoberri-0e18af.jpg",
+   "kind": "destacado",
+   "made": "2026-12-30",
+   "until": "2027-01-29",
+   "title": "Destacado: Sala TxokoBerri (Berriozar)",
+   "caption": "⭐ Plan destacado en Berriozar: Sala TxokoBerri\n\n🗓️ Abierto todo el año\n📍 Sala TxokoBerri · Berriozar\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Berriozar #PlanesBerriozar #QueHacerEnBerriozar #PlanesConNiños",
+   "sub": "72fb3a130e18af",
+   "tag": ""
+  },
+  {
    "file": "destacado-musica-del-mar-2027-festival-internacional-de-mu-1bc47c.mp4",
    "poster": "destacado-musica-del-mar-2027-festival-internacional-de-mu-1bc47c.jpg",
    "kind": "destacado",
