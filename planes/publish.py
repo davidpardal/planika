@@ -248,24 +248,13 @@ _PROMO = """<!doctype html>
 <header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Publica tu evento gratis</h1>
 %(launch)s
-<p class="lead">¿Organizas conciertos, teatro, fiestas o talleres? ¿Tienes un escape room, una bolera o un parque de bolas? Publícalo en Planika y llega a la gente que está buscando planes en tu provincia.</p>
+<p class="lead">Publica un evento con fecha o un local abierto todo el año en la agenda de tu provincia.</p>
 <p class="meta"><a class="btn primary" href="#publicar">Publicar mi evento</a> &nbsp; <a class="btn" href="?tipo=lugar#publicar">Publicar mi local</a> &nbsp; <a class="btn" href="#precios">Ver precios</a></p>
 <p class="meta">%(n_events)s planes de %(n_provs)d provincias · Actualización diaria · Sin registro</p></div></header>
 <main class="wrap">
-<h2 style="margin:22px 0 10px">Así quedará tu evento</h2>
-<p>Una ficha propia que Google entiende (fecha, lugar y entradas), y tu evento en los listados de su provincia, su ciudad y su tipo de plan. Este es un plan publicado hoy:</p>
-%(example)s
-<h2 id="locales" style="margin:26px 0 10px">¿Tienes un local de ocio?</h2>
-<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas, glampings… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios">tarifas</a>:</p>
-<p>%(local_cats)s</p>
-<p><a class="btn primary" href="?tipo=lugar#publicar">Publicar mi local</a></p>
 <h2 style="margin:26px 0 10px">¿Tu evento ya está en Planika?</h2>
 <p>Muchos eventos llegan solos desde las agendas de ayuntamientos y diputaciones. Búscalo antes de enviarlo: si ya está y ves algo mal, mándanos la corrección con el formulario.</p>
 <form class="find" action="./" method="get" role="search"><input type="search" name="q" placeholder="Nombre del evento o del local" aria-label="Buscar tu evento" required><button class="btn" type="submit">Buscar</button></form>
-<h2 id="precios" style="margin:26px 0 10px">Precios <small style="font-weight:600">(al mes)</small></h2>
-<p>%(price_intro)s</p>
-<div class="pr-grid">%(prices)s</div>
-<p class="src">Precios con IVA incluido. Mientras dure la oferta de lanzamiento no se cobra nada; antes de cobrar, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
 <h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
 <form class="pf" id="pf" novalidate>
 %(plan_block)s
@@ -297,6 +286,18 @@ _PROMO = """<!doctype html>
 <p class="msg" id="pfMsg" role="status" hidden></p>
 <button class="btn primary" type="submit" id="pfSend">Enviar</button>
 </form>
+<h2 style="margin:22px 0 10px">Así quedará tu evento</h2>
+<p>Una ficha propia que Google entiende (fecha, lugar y entradas), y tu evento en los listados de su provincia, su ciudad y su tipo de plan. Este es un plan publicado hoy:</p>
+%(example)s
+<h2 id="locales" style="margin:26px 0 10px">¿Tienes un local de ocio?</h2>
+<p>Escape rooms, boleras, karts, parques de bolas, multiaventura, spas, bodegas, glampings… Tu local sale en tu provincia y tu ciudad, con «Todo el año», tu horario y tu web, en su tipo de plan. Para destacarlo, mira las <a href="#precios">tarifas</a>:</p>
+<p>%(local_cats)s</p>
+<p><a class="btn primary" href="?tipo=lugar#publicar">Publicar mi local</a></p>
+<h2 id="precios" style="margin:26px 0 10px">Precios <small style="font-weight:600">(al mes)</small></h2>
+<p>%(price_intro)s</p>
+<div class="pr-grid">%(prices)s</div>
+<p class="src">Precios con IVA incluido. Mientras dure la oferta de lanzamiento no se cobra nada; antes de cobrar, te escribimos. Pagar solo cambia el orden dentro de Planika y siempre se marca como «Destacado»: la posición en Google no se puede comprar.</p>
+
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
 <ol>
 <li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
