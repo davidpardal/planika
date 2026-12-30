@@ -1031,3 +1031,66 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
   .home-top #goGrid .go-hazme .go-k::before{content:none}
   .home-top #goGrid .go-hazme .go-cta{padding:5px 8px}
 }
+
+/* Agendas locales y fichas */
+.city-view .hero,.evhero{padding:18px 0 0}
+.city-view .brand .brandname{font-size:clamp(29px,5vw,39px)}
+.city-view .brand .logo{width:39px;height:39px}
+.city-view .brand{gap:7px;margin-bottom:16px}
+.city-cover{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(155px,26vw,268px);padding:clamp(15px,3vw,30px);border:var(--b2);border-radius:20px;box-shadow:var(--sh);background:radial-gradient(#ffffff33 2px,transparent 2px) 0 0/14px 14px,linear-gradient(125deg,#4fd6c8,#7854cd 55%,#ff3d81);overflow:hidden}
+.city-cover img,.city-cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.city-cover:after{content:"";z-index:-1;background:linear-gradient(transparent 25%,#170e32c9)}
+.city-view .city-cover h1.tagline{font-size:clamp(23px,4vw,38px);margin:0;line-height:1.13;padding:7px 12px;text-wrap:balance;border:var(--b2)}
+.city-find{display:flex;gap:10px;margin:17px 0 12px}
+.city-find input{min-width:0;flex:1;background:white;border:var(--b2);box-shadow:var(--sh-sm);border-radius:14px;padding:12px;font:inherit;font-size:16px}
+.city-find .btn{border-radius:14px;background:var(--yellow);color:var(--ink);padding:8px 18px}
+.city-view .hero .lead{max-width:none;color:var(--ink-2);font-size:14px}
+.city-view .hero .meta .btn{background:transparent;color:var(--ink);box-shadow:none;padding:4px 0;border:none;text-decoration:underline;font-size:14px}
+.city-view .quick{display:flex;overflow:auto;align-items:center;gap:8px;padding:4px 4px 8px 0;font-size:0;scrollbar-width:thin}
+.city-view .quick a{flex:none;padding:9px 14px;background:white;border:var(--b2);border-radius:24px;box-shadow:var(--sh-sm);font-size:15px;text-decoration:none}
+.city-view .quick a:first-child{background:var(--yellow)}
+.city-view .quick a:nth-child(2){background:var(--teal)}
+.city-view .featured{padding:14px 18px;background:#fff3bf;border:var(--b2);border-radius:16px;box-shadow:var(--sh)}
+.city-view .featured h2{margin-top:0!important}
+.city-view .list{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.city-view .list .card{background:white;border:var(--b2);box-shadow:var(--sh-sm);border-radius:17px;display:grid;grid-template-columns:1fr;align-content:start}
+.city-view .list .card:has(.city-thumb){grid-template-columns:31% minmax(0,1fr)}
+.city-view .list .card .city-thumb{width:100%;height:100%;max-height:245px;object-fit:cover;aspect-ratio:auto}
+.city-view .list .card .body{min-width:0;padding:13px;gap:7px}
+.city-view .list .card h3{font-size:clamp(18px,2vw,22px);line-height:1.14;overflow-wrap:anywhere}
+.city-view .list .card h3 a{text-decoration:none}
+.city-view .list .card .desc{display:none}
+.city-view .card .actions{gap:5px;flex-wrap:wrap}
+.city-view .card .actions .btn{font-size:13px;padding:6px 9px;min-height:38px;box-shadow:var(--sh-sm)}
+.city-view .card .when,.evpage .when{color:#bb1656;font-weight:800}
+.evhero .wrap,.evhero+main.wrap{max-width:820px}
+.evhero .tagline{display:none}
+.evhero+main .crumbs{display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:6px 0;font-size:14px}
+.evhero+main .crumbs span{overflow:hidden;text-overflow:ellipsis}
+.evhero+main .evpage{margin:8px auto 0;background:#fff;border:var(--b2);border-radius:20px;box-shadow:var(--sh)}
+.evpage>img{width:100%;background:#f4f1fa;max-height:min(38vh,390px);object-fit:contain}
+.evpage .body{padding:clamp(15px,3vw,26px);gap:12px}
+.evpage .badges .badge:first-child{background:var(--teal);color:var(--ink)}
+.evpage .body h1{font-size:clamp(25px,5vw,36px);line-height:1.1;letter-spacing:-.035em}
+.evpage .actions{display:flex;flex-wrap:wrap;gap:9px}
+.evpage .actions .btn{flex:1 1 auto;border-radius:13px;box-shadow:var(--sh-sm);padding:8px 11px;font-size:14px;justify-content:center}
+.evpage .actions .btn.primary{order:-3;flex:1 0 100%;font-size:18px;background:var(--yellow);color:var(--ink);box-shadow:var(--sh);margin-bottom:4px}
+.evpage .actions .save-event{order:-2}
+.evpage .save-event[aria-pressed=true]{background:var(--yellow)}
+.evpage .actions .share-wa{order:-1}
+.evpage .actions a[href*="maps/dir"]{order:2;flex-basis:100%;background:#e2faf7}
+.evpage .actions a[href*="?e="]{display:none}
+.evpage .faq{border-top:1px solid #dedbe7;padding-top:12px}
+.evpage .faq h2{font-size:19px}
+.evpage .faq h3{font-size:16px}
+.evpage details summary{padding:8px 0}
+.evnav .nearby li{border-radius:14px;border:var(--b2);background:white;box-shadow:var(--sh-sm);padding:12px}
+@media(max-width:640px){
+ .city-view .hero .lead,.city-view .hero .meta .upd{display:none}
+ .city-view .hero .meta{margin:0}
+ .city-view .quick{margin:8px 0}
+ .city-view .list .card .body{padding:11px}
+ .city-view .list .card .where{font-size:13px}
+ .city-view .list .card .city-thumb{max-height:215px}
+ .city-view .list .card .actions .btn{font-size:13px}
+}
