@@ -635,7 +635,8 @@ def _answer(e, t0):
     if is_permanent(e):
         return ""
     where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province")) if x)
-    out = "%s · %s" % (display_title(e), _when(e, t0))
+    when = _when(e, t0)
+    out = ("%s · %s" if when.startswith("Hasta el ") else "%s es el %s") % (display_title(e), when)
     if where:
         out += " en " + where
     if e.get("free"):
