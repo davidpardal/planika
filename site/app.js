@@ -101,7 +101,7 @@ function planikaStart() {
     }
     chunkState[n] = 'ok';
     hydrate(n);
-    if (state.q) { clearTimeout(rerenderT); rerenderT = setTimeout(rerender, 150); } // la búsqueda también mira la descripción
+    if (state.q) { clearTimeout(rerenderT); rerenderT = setTimeout(function () { syncUI(); rerender(); }, 150); } // la búsqueda también mira la descripción
   }
   // La web se actualiza a diario: si esta pestaña tiene datos de ayer y el bloque es de hoy, se recarga una vez.
   function staleReload() {
@@ -241,16 +241,6 @@ function planikaStart() {
     fillProvinces();
     fillWhere(ccaas);
     fillCities();
-    var nCat = {}; var nFree = 0;
-    current().forEach(function (e) {
-      nCat[e.category] = (nCat[e.category] || 0) + 1; if (e.xm && e.category !== 'navidad') nCat.navidad = (nCat.navidad || 0) + 1;
-      if (e.free && !isPermanent(e)) nFree++;
-    });
-    $('what').querySelectorAll('a.chip').forEach(function (a) {
-      var n = a.dataset.free ? nFree : (nCat[a.dataset.cat] || 0);
-      if (!n && a.dataset.cat) { a.hidden = true; return; }  // p. ej. Navidad fuera de temporada
-      a.insertAdjacentHTML('beforeend', ' <small>' + num(n) + '</small>');
-    });
     var chips = $('cats');
     DATA.categories.forEach(function (c) {
       var n = current().filter(function (e) { return e.category === c.key || (c.key === 'navidad' && e.xm); }).length;
@@ -555,7 +545,26 @@ function planikaStart() {
       if (b.dataset.tab === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
   }
+  // Facetas: cada tipo indica cuántos resultados tendría con el resto de filtros.
+  function syncFacets() {
+    var counts = Object.create(null), free = 0, selected = anyCat();
+    EVENTS.forEach(function (e) {
+      if (!matches(e, false, true)) return;
+      if (e.free && (!selected || state.cats[e.category] || (state.cats.navidad && e.xm))) free++;
+      if (state.free && !e.free) return;
+      counts[e.category] = (counts[e.category] || 0) + 1;
+      if (e.xm && e.category !== 'navidad') counts.navidad = (counts.navidad || 0) + 1;
+    });
+    document.querySelectorAll('#what a.chip, #cats button[data-cat]').forEach(function (chip) {
+      var key = chip.dataset.cat, n = key ? counts[key] || 0 : free;
+      chip.hidden = !!key && !n && !state.cats[key];
+      var badge = chip.querySelector('small');
+      if (!badge) { badge = document.createElement('small'); chip.appendChild(badge); }
+      badge.textContent = num(n);
+    });
+  }
   function syncUI() {
+    syncFacets();
     chipEdge();
     syncGo();
     syncTabs();
@@ -641,16 +650,16 @@ function planikaStart() {
     if (state.to && e.start > state.to) return false;
     return true;
   }
-  function matches(e, ignoreDates) {
+  function matches(e, ignoreDates, facets) {
     if (isOver(e)) return false;
     if (state.ccaa && e.ccaa !== state.ccaa) return false;
     if (state.prov && e.province_code !== state.prov) return false;
     if (state.city && norm(e.city) !== CITY_KEY) return false;
-    if (state.free && !e.free) return false;
+    if (!facets && state.free && !e.free) return false;
     if (state.tickets && !e.tk) return false;
     if (state.favs && !favSet.has(e.id)) return false;
     if (state.planOnly && !inPlan(e.id)) return false;
-    if (anyCat() && !state.cats[e.category] && !(state.cats.navidad && e.xm)) return false;
+    if (!facets && anyCat() && !state.cats[e.category] && !(state.cats.navidad && e.xm)) return false;
     if (state.tod) {
       if (!e.time) return false;
       var h = +e.time.slice(0, 2);
@@ -847,7 +856,20 @@ function planikaStart() {
     setCount(list.length, list.length !== current().length ? tr('de {n}', { n: num(current().length) }) : '', '');
     // En búsquedas y favoritos, todos los resultados van en la lista.
     var inCarousel = renderFeatured(state.q.trim() || state.favs ? [] : list);
-    if (!list.length) { el.innerHTML = '<div class="empty">' + tr('No hay planes con esos filtros. Prueba a ampliar las fechas o quitar algún filtro.') + '</div>'; $('more').hidden = true; return; }
+    if (!list.length) {
+      var empty = state.favs && !favSet.size;
+      el.innerHTML = '<div class="empty">' + (state.favs ? '<strong>☆ ' + tr('Guardados') + '</strong>' : '') +
+        (empty ? tr('Aún no tienes guardados: pulsa ☆ en un plan') :
+         tr('No hay planes con esos filtros. Prueba a ampliar las fechas o quitar algún filtro.')) +
+        (state.favs ? '<button type="button" class="btn primary">' + tr(empty ? 'Explorar' : 'Borrar filtros') + '</button>' : '') + '</div>';
+      if (state.favs) el.querySelector('button').onclick = function () {
+        if (!empty) { $('clearAll').click(); return; }
+        state.favs = $('favs').checked = false;
+        if (!filtered().length) { $('clearAll').click(); return; }
+        refresh();
+      };
+      $('more').hidden = true; return;
+    }
     // El contador incluye el carrusel, pero la paginación solo cuenta las demás tarjetas.
     if (inCarousel) list = list.filter(function (e) { return !inCarousel.has(e.id); });
     var page = list.slice(0, state.shown);
@@ -884,7 +906,7 @@ function planikaStart() {
       var sel = sd.indexOf(ds) >= 0, past = ds < TODAY;
       html += '<button type="button" class="day' + (out ? ' out' : '') + (past ? ' past' : '') + (s || o ? ' has' : '') + (ds === TODAY ? ' today' : '') + (sel ? ' sel' : '') + '" data-day="' + ds + '"' +
         (out || past ? ' tabindex="-1"' : ' aria-pressed="' + sel + '"') + '>' +
-        '<span class="n">' + cur.getDate() + '</span>' + (s ? '<span class="starts">' + s + '</span>' : '') + (o ? '<span class="ongoing">+' + o + ' ' + tr('en curso') + '</span>' : '') + '</button>';
+        '<span class="n">' + cur.getDate() + '</span>' + (s ? '<span class="starts">' + s + '</span>' : '') + (o ? '<span class="ongoing">+' + o + ' <span class="cal-word">' + tr('en curso') + '</span></span>' : '') + '</button>';
       cur.setDate(cur.getDate() + 1);
       if (i === 34 && cur.getMonth() !== m.getMonth()) break;
     }
@@ -934,7 +956,10 @@ function planikaStart() {
     var perms = filtered(true).filter(isPermanent).length;
     var extra = [longOnes ? tr(longOnes === 1 ? '{n} plan de larga duración (exposiciones, temporadas…)' : '{n} planes de larga duración (exposiciones, temporadas…)', { n: longOnes }) : '',
                  perms ? tr(perms === 1 ? '{n} visita permanente' : '{n} visitas permanentes', { n: perms }) : ''].filter(Boolean).join(' ' + tr('y') + ' ');
-    if (extra) h += '<p class="hint">' + tr('Además, {x}.', { x: extra }) + ' <button type="button" class="linklike" data-goview="list">' + tr('Verlos en la lista') + '</button></p>';
+    if (extra) {
+      setCount(total, '', '+ ' + extra);
+      h = h.replace('</h3>', '</h3><p class="cal-extra">' + esc(tr('Además, {x}.', { x: extra })) + '</p>');
+    }
     p.innerHTML = h; p.hidden = false;
   }
   // Toque en un día del calendario: lo añade o lo quita de los elegidos (días sueltos, no hace falta que sean seguidos).
@@ -1291,7 +1316,6 @@ function planikaStart() {
     }
     if (key === 'cal') { setView('cal'); to = 'calendar'; }
     if (key === 'favs') {
-      if (!favSet.size) { toast(tr('Aún no tienes guardados: pulsa ☆ en un plan')); return; }
       state.favs = true; $('favs').checked = true; setView('list'); to = 'list';
     }
     if (to) setTimeout(function () { window.scrollTo({ top: $(to).getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 60);
@@ -1468,7 +1492,7 @@ function planikaStart() {
     if (act === 'acct') { openAcct(); track('menu_acct'); return; }
     if (act === 'hazme') { openExp(); track('menu_hazme'); return; }
     if (act === 'install') { $('installBtn').click(); track('menu_install'); return; }
-    if (act === 'favs') { state.favs = true; $('favs').checked = true; refresh(); setView('list'); }
+    if (act === 'favs') { state.favs = true; $('favs').checked = true; setView('list'); }
     else if (act === 'cal' || act === 'map') setView(act);
     else if (act === 'near') { if (!state.geo) requestGeo('tap'); }
     var target = act === 'map' ? 'mapView' : act === 'cal' ? 'calendar' : act === 'near' ? 'goGrid' : 'list';
@@ -1586,7 +1610,7 @@ function planikaStart() {
     var full = store.p.filter(function (p) { return planSize(p) && !isPast(p); }).length, cur = plan && planSize(plan) && !isPast(plan) ? plan : null;
     // Barra fija abajo: el plan activo (nombre, día y cuántos) y «Mis planes» para ir a los demás
     $('planBar').classList.toggle('empty', !cur);
-    $('planPillT').textContent = cur ? (cur.n || tr('Mi plan')) : full ? tr('Mis planes') : tr('Mi plan');
+    $('planPillT').textContent = cur ? (cur.n || tr('Mi plan')) : tr('Mis planes');
     $('planPillS').textContent = cur ? planMeta(cur) : full ? (full === 1 ? tr('1 plan guardado') : tr('{n} planes guardados', { n: full }))
       : tr('Pulsa «＋ Mi plan» en lo que te guste');
     $('planBarAll').hidden = !cur;
@@ -1807,7 +1831,17 @@ function planikaStart() {
     if (!MOTOR) return;
     $('expWhere').innerHTML = expWhereOptions();
     $('expWhere').value = exp.where = expDefaultWhere();
-    if (!exp.when) exp.when = NOW_MIN < 17 * 60 ? 'hoy' : 'manana';
+    var days = selDays(), first = days[0] || state.from;
+    if (days.length === 2 && fromIso(first).getDay() === 6 && days[1] === addDays(first, 1) && first === rangeOf('weekend').from) exp.when = 'finde';
+    else if (first && first >= TODAY) {
+      exp.date = first;
+      exp.when = first === TODAY ? 'hoy' : first === addDays(TODAY, 1) ? 'manana' : 'dia';
+    } else if (!exp.when || (exp.when === 'dia' && exp.date < TODAY)) {
+      exp.when = NOW_MIN < 17 * 60 ? 'hoy' : 'manana';
+    }
+    if (state.free) exp.free = true;
+    $('expOptions').open = !!(exp.free || $('expTimed').checked || $('expBudget').value);
+
     expSyncForm();
     $('expForm').hidden = false; $('expOut').hidden = true; exp.swap = null; exp.save = null;
     if (!$('expDlg').open) $('expDlg').showModal();
@@ -3132,7 +3166,7 @@ function planikaStart() {
     if (document.hidden) return;
     if (isoDate(new Date()) !== TODAY) { location.reload(); return; }
     var m = nowMin(); if (m - NOW_MIN < 10) return;
-    NOW_MIN = m; CUR = null; rerender();
+    NOW_MIN = m; CUR = null; syncUI(); rerender();
   });
 }
 /* Punto 3 peso móvil: core.js trae solo el primer bloque; el resto (data/c/) se pide async
