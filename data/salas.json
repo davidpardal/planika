@@ -751,6 +751,7 @@
 "31|bera|casa de cultura de bera": {"checked": "2026-11-23", "lat": 43.280492, "lon": -1.683408, "nombre": "Casa de la Cultura", "ok": true, "osm": "way/188808578", "q": "Casa de Cultura de Bera", "tipo": "building=yes"},
 "31|berrioplano|casa de cultura maria de maeztu": {"checked": "2026-11-21", "ok": false},
 "31|berriozar|auditorio de berriozar": {"checked": "2026-11-21", "ok": false},
+"31|berriozar|sala txokoberri": {"checked": "2026-12-30", "ok": false},
 "31|burlada / burlata|casa de cultura de burlada": {"checked": "2026-11-21", "lat": 42.824636, "lon": -1.620979, "nombre": "Casa de Cultura de Burlada", "ok": true, "osm": "way/166299900", "q": "Casa de Cultura de Burlada", "tipo": "amenity=community_centre"},
 "31|caparroso|casa de cultura de caparroso": {"checked": "2026-11-21", "lat": 42.338313, "lon": -1.655695, "nombre": "Casa de Cultura", "ok": true, "osm": "way/641551169", "q": "Casa de Cultura de Caparroso", "tipo": "building=public"},
 "31|cintruenigo|centro de artes avenida de cintruenigo": {"checked": "2026-11-21", "ok": false},
