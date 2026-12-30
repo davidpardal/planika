@@ -1101,6 +1101,8 @@ def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t
         more = more + _soon_links(items, t0, up)
     if rss and not os.path.exists(os.path.normpath(os.path.join(site_dir, os.path.dirname(path), rss))):
         rss = ""  # sin planes en los próximos 30 días no hay feed: no se enlaza
+    is_city = path.startswith("c/") and "city=" in params
+    rendered_cards = cards if cards is not None else ("<!--city-cards-->" if is_city else _cards(items, up, t0))
     page = _PAGE % dict(
         cta=cta or '<a class="btn primary" href="%s?%s">Abrir en la app con filtros y calendario</a>' % (up or "./", html.escape(params)),
         seo_title=html.escape(seo_title), h1=html.escape(h1), desc=html.escape(desc), lead=html.escape(desc),
@@ -1111,7 +1113,29 @@ def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t
         jsonld=_jsonld(items, crumbs, faq), analytics=static.BEACON, params=html.escape(params),
         crumbs=_crumbs_html(crumbs, up), intro=intro,
         list_title=list_title or "Próximos planes (%s)" % fmt_n(len(items)),
-        cards=cards if cards is not None else _cards(items, up, t0), more=more, links=links)
+        cards=rendered_cards, more=more, links=links)
+    if is_city:
+        from urllib.parse import parse_qsl
+        fields = "".join('<input type="hidden" name="%s" value="%s">' %
+                         (html.escape(k), html.escape(v)) for k, v in parse_qsl(params) if k != "q")
+        search = ('<form class="city-find" action="../" method="get" role="search">' + fields +
+                  '<input type="search" name="q" aria-label="Buscar en esta agenda" placeholder="Artista, plan o lugar…">'
+                  '<button class="btn primary" type="submit">Buscar</button></form>')
+        pictures = [static.safe_url(e.get("image")) for e in items[:FIRST_PAGE]]
+        cover = next((pic for pic in pictures if pic), "")
+        photo = ('<img src="%s" alt="" fetchpriority="high" onerror="this.remove()">' % html.escape(cover)) if cover else ""
+        page = page.replace("<body>", '<body class="city-view">', 1)
+        page = page.replace('<h1 class="tagline">', '<div class="city-cover">' + photo + '<h1 class="tagline">', 1)
+        page = page.replace("</h1>", "</h1></div>" + search, 1)
+        if cards is None:
+            rows = []
+            for item, pic in zip(items, pictures):
+                row = _card(item, up, t0)
+                if pic:
+                    thumb = ('<img class="city-thumb" src="%s" alt="" loading="lazy" decoding="async" onerror="this.remove()">' % html.escape(pic))
+                    row = row.replace('<div class="body">', thumb + '<div class="body">', 1)
+                rows.append(row)
+            page = page.replace(rendered_cards, '<div class="list">' + "".join(rows) + '</div>', 1)
     if tail:
         page = page.replace("</body>", tail + "\n</body>", 1)
     if write:
@@ -1786,17 +1810,16 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
         seo_t, h1, desc = _hub_texts(cname, len(items), mes)
         quick = _quick(cfile, lambda suf: (code, ncity, suf) in city_subs)
         faq_html, faq = _prov_faq(cname, items, t0, cfile, lambda suf: (code, ncity, suf) in city_subs)
-        quick += _carnival_links(items, t0)
+        extra_city = _carnival_links(items, t0)
         if cfile == "vitoria-gasteiz":
-            quick += _vitoria_upcoming(items, t0)
+            extra_city += _vitoria_upcoming(items, t0)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=[("Inicio", ""), (pname, "p/%s.html" % base), (cname, fn)], params=params,
                        t0=t0, updated=upd,
-                       intro=(quick + _city_intro(cname) + _intro(items, "en %s" % cname, t0, cities=False)
-                              + _featured_section(cname, items, t0)
+                       intro=(quick + _featured_section(cname, items, t0)),
+                       more=(extra_city + _city_intro(cname) + _intro(items, "en %s" % cname, t0, cities=False)
                               + _intent_blocks(cname, items, t0, cfile,
-                                               lambda suf: (code, ncity, suf) in city_subs)),
-                       more=(("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "") + faq_html,
+                                               lambda suf: (code, ncity, suf) in city_subs) + (("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "") + faq_html),
                        links=_p(own) + _p(links) + _p([l for l in city_links("../") if 'c/%s.html"' % cfile not in l]),
                        faq=faq, drain=True,
                        robots=ROBOTS_INDEX if city_index[(code, ncity)] else ROBOTS_NOINDEX)
