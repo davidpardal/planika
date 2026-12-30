@@ -531,6 +531,7 @@ _EVENT_PAGE = """<!doctype html>
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
+<script defer src="../agenda-actions.js"></script>
 <header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
 <p class="tagline">%(cat)s en %(province)s</p></div></header>
 <main class="wrap">
@@ -541,7 +542,7 @@ _EVENT_PAGE = """<!doctype html>
 <div class="when">📅 %(when)s</div>%(sessions)s
 <div class="where">📍 %(where)s</div>
 %(facts)s
-<div class="actions">%(actions)s</div>
+<div class="actions">%(actions)s<button class="btn save-event" type="button" data-save-event="%(save_id)s" aria-pressed="false" hidden>☆ Guardar</button></div>
 %(body)s
 %(answer)s
 %(faq)s
@@ -634,7 +635,7 @@ def _answer(e, t0):
     if is_permanent(e):
         return ""
     where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province")) if x)
-    out = "%s es el %s" % (display_title(e), _when(e, t0))
+    out = "%s · %s" % (display_title(e), _when(e, t0))
     if where:
         out += " en " + where
     if e.get("free"):
@@ -663,7 +664,7 @@ def event_faq(e, t0):
         return []
     title = display_title(e)
     where = " · ".join(x for x in (e.get("venue"), e.get("address"), e.get("city")) if x)
-    faq = [("¿Cuándo es %s?" % title, "%s es el %s." % (title, _when(e, t0)))]
+    faq = [("¿Cuándo es %s?" % title, "%s." % _when(e, t0))]
     if e.get("free"):
         faq.append(("¿Cuánto cuesta %s?" % title, "%s es gratis." % title))
     elif e.get("price"):
@@ -791,12 +792,12 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         province=esc(e.get("province") or "España"), prov_file=esc(prov_slug) + ".html", pop=_pop(e["id"]),
         img=('<img src="%s" alt="%s" fetchpriority="high" decoding="async" onerror="this.remove()">' % (esc(image), esc(title))) if image else "",
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
-        faq=faq_html,
+        faq=('<details class="event-questions"><summary>Preguntas frecuentes</summary>' + faq_html + '</details>') if faq_html else "",
         answer=('<details><summary>Resumen del plan</summary><p class="answer">%s</p></details>' % esc(_answer(e, t0))) if _answer(e, t0) else "",
         facts=('<div class="evfacts">%s</div>' % "".join(facts)) if facts else "",
         body=(('<p class="desc">%s</p>' % esc(description)) if description else "") +
              "".join('<p class="desc">%s</p>' % esc(credit) for credit in credits),
-        actions="".join(actions), source=esc(e["source"]), related=rel,
+        save_id=esc(e["id"]), actions="".join(actions), source=esc(e["source"]), related=rel,
         srclink=(' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (
             esc(url or tickets), "ver la fuente" if e.get("source") == "Selección Planika" else "ver en la web oficial"))
                  if (url or tickets) else "")
