@@ -166,7 +166,9 @@ class TestStatic(unittest.TestCase):
         self.assertNotIn("javascript:alert", page)
         # solo los cierres propios: el bloque JSON-LD, consent.js (GA4 solo se carga si se acepta), i18n.js (idioma
         # de la interfaz) y el registro del service worker
-        self.assertEqual(page.count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
+        favorites = '<script defer src="../agenda-actions.js"></script>'
+        self.assertEqual(page.count(favorites), 1)
+        self.assertEqual(page.replace(favorites, "").count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
         self.assertIn("Teatro &lt;Real&gt;", page)
         ld = json.loads(page.split('<script type="application/ld+json">')[1].split("</script>")[0])
         self.assertIn("</script>", ld["@graph"][0]["description"])
