@@ -329,7 +329,7 @@
 "events": [
 {
 "dateEvent": "2027-01-04",
-"dateEventLocal": null,
+"dateEventLocal": "2027-01-04",
 "idAPIfootball": "513130",
 "idAwayTeam": "135092",
 "idEvent": "2571865",
@@ -347,21 +347,21 @@
 "strAwayTeam": "Real Madrid Baloncesto",
 "strAwayTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/g4ev2c1522175902.png",
 "strBanner": "",
-"strCity": null,
+"strCity": "",
 "strCountry": "Spain",
-"strDescriptionEN": null,
+"strDescriptionEN": "Defending Liga Endesa champions Valencia Basket host unbeaten league leaders Real Madrid at the Roig Arena in a clash between two of Spain's leading basketball teams. Pedro Martínez's side have already secured first place at the halfway point of the regular season after winning their opening 14 games. Valencia will aim to end Madrid's perfect domestic record and strengthen their position among the leading playoff contenders.",
 "strEvent": "Valencia Basket vs Real Madrid Baloncesto",
 "strEventAlternate": "Real Madrid Baloncesto @ Valencia Basket",
 "strFanart": null,
 "strFilename": "Spanish Liga ACB 2027-01-04 Valencia Basket vs Real Madrid Baloncesto",
-"strGroup": null,
+"strGroup": "",
 "strHomeTeam": "Valencia Basket",
 "strHomeTeamBadge": "https://r2.thesportsdb.com/images/media/team/badge/9qyc231536398868.png",
 "strLeague": "Spanish Liga ACB",
 "strLeagueBadge": "https://r2.thesportsdb.com/images/media/league/badge/4n3h6z1572778356.png",
 "strLocked": "unlocked",
 "strMap": null,
-"strOfficial": null,
+"strOfficial": "",
 "strPoster": "",
 "strPostponed": "no",
 "strResult": " Valencia Basket Quarters:<br>    <br><br>Real Madrid Baloncesto Quarters:<br>    ",
@@ -372,15 +372,15 @@
 "strThumb": "https://r2.thesportsdb.com/images/media/event/thumb/z4w6q41786723467.jpg",
 "strThumbAlternate": null,
 "strTime": "19:00:00",
-"strTimeLocal": null,
+"strTimeLocal": "20:00:00",
 "strTimestamp": "2027-01-04T19:00:00",
-"strTweet1": null,
+"strTweet1": "",
 "strVenue": "Roig Arena",
-"strVideo": null,
-"strWeather": null
+"strVideo": "",
+"strWeather": ""
 }
 ],
-"fetched": "2026-12-22"
+"fetched": "2026-12-30"
 },
 "4408|2027-01-08": {
 "events": [
@@ -727,7 +727,7 @@
 },
 "4534|2027-01-04": {
 "events": [],
-"fetched": "2026-12-22"
+"fetched": "2026-12-30"
 },
 "4534|2027-01-08": {
 "events": [],
@@ -916,7 +916,7 @@
 },
 "5486|2027-01-04": {
 "events": [],
-"fetched": "2026-12-22"
+"fetched": "2026-12-30"
 },
 "5486|2027-01-08": {
 "events": [],

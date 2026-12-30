@@ -2,11 +2,6 @@
  "history": {
   "madrid": [
    {
-    "date": "2026-11-28",
-    "count": 1355,
-    "error": ""
-   },
-   {
     "date": "2026-11-29",
     "count": 1263,
     "error": ""
@@ -174,14 +169,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 1036,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "barcelona": [
-   {
-    "date": "2026-11-28",
-    "count": 5076,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 5107,
@@ -350,14 +347,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 4622,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "euskadi": [
-   {
-    "date": "2026-11-28",
-    "count": 3573,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 3382,
@@ -526,14 +525,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 2914,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "catalunya": [
-   {
-    "date": "2026-11-28",
-    "count": 1326,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 1232,
@@ -702,14 +703,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 969,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "cyl": [
-   {
-    "date": "2026-11-28",
-    "count": 423,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 391,
@@ -878,14 +881,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 296,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "gva": [
-   {
-    "date": "2026-11-28",
-    "count": 99,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 93,
@@ -1054,14 +1059,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 9,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "malaga": [
-   {
-    "date": "2026-11-28",
-    "count": 46,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 40,
@@ -1230,14 +1237,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 153,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "andalucia": [
-   {
-    "date": "2026-11-28",
-    "count": 42,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 34,
@@ -1406,14 +1415,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 14,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "galicia": [
-   {
-    "date": "2026-11-28",
-    "count": 112,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 113,
@@ -1582,14 +1593,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 113,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "cartagena": [
-   {
-    "date": "2026-11-28",
-    "count": 30,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 26,
@@ -1758,6 +1771,13 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 31,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "lorca": [
@@ -1798,11 +1818,6 @@
    }
   ],
   "tenerife_deporte": [
-   {
-    "date": "2026-11-28",
-    "count": 14,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 8,
@@ -1971,14 +1986,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 37,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "sportsdb": [
-   {
-    "date": "2026-11-28",
-    "count": 19,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 21,
@@ -2147,14 +2164,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 16,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "ticketmaster": [
-   {
-    "date": "2026-11-28",
-    "count": 0,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 0,
@@ -2319,6 +2338,13 @@
    },
    {
     "date": "2026-12-29",
+    "count": 0,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
     "count": 0,
     "error": "",
     "reused_count": 0,
@@ -2327,11 +2353,6 @@
   ],
   "curated": [
    {
-    "date": "2026-11-28",
-    "count": 173,
-    "error": ""
-   },
-   {
     "date": "2026-11-29",
     "count": 173,
     "error": ""
@@ -2499,14 +2520,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 173,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "esmadrid": [
-   {
-    "date": "2026-11-28",
-    "count": 630,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 620,
@@ -2675,14 +2698,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 713,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "diba": [
-   {
-    "date": "2026-11-28",
-    "count": 373,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 348,
@@ -2851,14 +2876,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 232,
+    "error": "RuntimeError: ningún conjunto de datos disponible",
+    "reused_count": 232,
+    "stale_from": "2026-12-29"
    }
   ],
   "zaragoza": [
-   {
-    "date": "2026-11-28",
-    "count": 906,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 872,
@@ -3027,14 +3054,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 560,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "murcia": [
-   {
-    "date": "2026-11-28",
-    "count": 50,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 50,
@@ -3203,14 +3232,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 50,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "municipios": [
-   {
-    "date": "2026-11-28",
-    "count": 140,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 138,
@@ -3379,14 +3410,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 154,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "vitoria": [
-   {
-    "date": "2026-11-28",
-    "count": 19,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 11,
@@ -3555,14 +3588,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 130,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "deporte_pro": [
-   {
-    "date": "2026-11-28",
-    "count": 295,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 291,
@@ -3731,14 +3766,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 249,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "destacados": [
-   {
-    "date": "2026-11-28",
-    "count": 31,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 31,
@@ -3907,14 +3944,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 21,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "tribe": [
-   {
-    "date": "2026-11-28",
-    "count": 13,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 11,
@@ -4083,14 +4122,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 5,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "jimmyjazz": [
-   {
-    "date": "2026-11-28",
-    "count": 65,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 63,
@@ -4259,14 +4300,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 54,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "burdeos": [
-   {
-    "date": "2026-11-28",
-    "count": 199,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 200,
@@ -4435,14 +4478,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 40,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "organizadores": [
-   {
-    "date": "2026-11-28",
-    "count": 0,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 0,
@@ -4611,14 +4656,16 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 46,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "aaiicc": [
-   {
-    "date": "2026-11-28",
-    "count": 566,
-    "error": ""
-   },
    {
     "date": "2026-11-29",
     "count": 531,
@@ -4787,6 +4834,13 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 435,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "toulouse": [
@@ -4933,6 +4987,13 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 13,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "clm": [
@@ -5064,6 +5125,13 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 143,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "gijon": [
@@ -5177,6 +5245,13 @@
    {
     "date": "2026-12-29",
     "count": 226,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 220,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5296,9 +5371,18 @@
     "error": "",
     "reused_count": 0,
     "stale_from": ""
+   },
+   {
+    "date": "2026-12-30",
+    "count": 14,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ]
  },
- "updated_at": "2026-12-29T13:37",
- "alerts": []
+ "updated_at": "2026-12-30T13:04",
+ "alerts": [
+  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)"
+ ]
 }
