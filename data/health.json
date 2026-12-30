@@ -172,7 +172,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 1036,
+    "count": 1076,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -350,10 +350,10 @@
    },
    {
     "date": "2026-12-30",
-    "count": 4355,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour",
-    "reused_count": 4355,
-    "stale_from": "2026-12-30"
+    "count": 4622,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "euskadi": [
@@ -706,7 +706,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 969,
+    "count": 971,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -884,7 +884,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 302,
+    "count": 328,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4127,8 +4127,8 @@
     "date": "2026-12-30",
     "count": 5,
     "error": "",
-    "reused_count": 3,
-    "stale_from": "2026-12-30"
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "jimmyjazz": [
@@ -4303,7 +4303,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 54,
+    "count": 55,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4659,7 +4659,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 47,
+    "count": 48,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5251,7 +5251,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 216,
+    "count": 214,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5381,10 +5381,8 @@
    }
   ]
  },
- "updated_at": "2026-12-30T17:45",
+ "updated_at": "2026-12-30T22:18",
  "alerts": [
-  "Ajuntament de Barcelona: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour · 4355 planes recuperados (el más antiguo del 2026-12-30)",
-  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)",
-  "Agendas turísticas (Palma, Elche): sin datos nuevos · 3 planes recuperados (el más antiguo del 2026-12-30)"
+  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)"
  ]
 }

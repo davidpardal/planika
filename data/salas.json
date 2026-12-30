@@ -656,6 +656,7 @@
 "29|malaga|archivo municipal": {"checked": "2026-12-16", "lat": 36.717068, "lon": -4.423201, "nombre": "Biblioteca Auxiliar del Archivo Municipal de Málaga", "ok": true, "osm": "node/12858513710", "q": "Archivo Municipal", "tipo": "amenity=library"},
 "29|malaga|auditorio christine ruiz picasso museo picasso malaga": {"checked": "2026-11-27", "ok": false},
 "29|malaga|auditorio municipal cortijo de torres": {"checked": "2026-11-27", "ok": false},
+"29|malaga|bambu music drinks calle santa lucia 11": {"checked": "2026-12-30", "ok": false},
 "29|malaga|biblioteca p blica municipal crist 3bal cuevas bail n miraflores": {"checked": "2026-12-16", "ok": false},
 "29|malaga|biblioteca p blica municipal d maso alonso jard n de m laga": {"checked": "2026-12-16", "ok": false},
 "29|malaga|biblioteca p blica municipal jos moreno villa churriana": {"checked": "2026-12-16", "lat": 36.665818, "lon": -4.501278, "nombre": "Biblioteca Pública Municipal José Moreno Villa", "ok": true, "osm": "way/726095260", "q": "Biblioteca Churriana", "tipo": "amenity=library"},
