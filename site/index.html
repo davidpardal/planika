@@ -42,15 +42,18 @@
     <button type="button" class="sm-close" id="menuClose" aria-label="Cerrar menú">✕</button>
   </div>
   <label class="sm-lang"><span aria-hidden="true">🌐</span> <span>Idioma</span> <select class="lang-sel" aria-label="Idioma"></select></label>
-  <a class="sm-big lilac" href="./?favs=1" data-menu="favs"><span aria-hidden="true">⭐</span> Mis favoritos <span class="pill" id="menuFavCount"></span></a>
+  <a class="sm-big lilac" href="./?favs=1" data-menu="favs"><span aria-hidden="true">⭐</span> Guardados <span class="pill" id="menuFavCount"></span></a>
   <details class="sm-acc hot" open>
-    <summary><span aria-hidden="true">♥</span> Mi Planika</summary>
+    <summary><span aria-hidden="true">☰</span> Navegación</summary>
     <a href="./?hazme=1" data-menu="hazme" class="sm-hazme" hidden><span aria-hidden="true">✨</span> Hazme un plan</a>
     <a href="./" data-menu="plan"><span aria-hidden="true">✚</span> Mis planes <span class="pill" id="menuPlanCount"></span></a>
-    <a href="./" data-menu="acct"><span aria-hidden="true">☁️</span> Tu cuenta y copia en la nube</a>
-    <a href="./?view=cal" data-menu="cal"><span aria-hidden="true">▦</span> Calendario: elige tus días</a>
+    <a href="./?view=cal" data-menu="cal"><span aria-hidden="true">▦</span> Calendario</a>
     <a href="./?view=map" data-menu="map"><span aria-hidden="true">◎</span> Mapa de planes</a>
     <a href="./" data-menu="near"><span aria-hidden="true">➤</span> Planes cerca de mí</a>
+  </details>
+  <details class="sm-acc">
+    <summary><span aria-hidden="true">☁️</span> Tu cuenta</summary>
+    <a href="./" data-menu="acct"><span aria-hidden="true">☁️</span> Tu cuenta y copia en la nube</a>
     <a href="./" data-menu="install" id="smInstall" hidden><span aria-hidden="true">📲</span> Instala Planika en tu móvil</a>
   </details>
   <details class="sm-acc yellow">
@@ -251,7 +254,7 @@
   <button type="button" class="tb" data-tab="cal"><span class="tb-i" aria-hidden="true">📅</span><span class="tb-l">Calendario</span></button>
   <button type="button" class="tb tb-hazme" data-tab="hazme"><span class="tb-fab" aria-hidden="true">✨</span><span class="tb-l">Hazme plan</span></button>
   <button type="button" class="tb" data-tab="favs"><span class="tb-i" aria-hidden="true">☆</span><span class="tb-l">Guardados</span><span class="tb-badge" id="tabFavN"></span></button>
-  <button type="button" class="pb-main" id="planPill"><span class="pb-ico" aria-hidden="true">🗓</span><span class="pb-txt"><b id="planPillT">Mi plan</b><span class="pb-sub" id="planPillS">Pulsa «＋ Mi plan» en lo que te guste</span></span><span class="tb-l pb-tab" aria-hidden="true">Mi plan</span><span class="tb-badge" id="tabPlanN"></span></button>
+  <button type="button" class="pb-main" id="planPill"><span class="pb-ico" aria-hidden="true">🗓</span><span class="pb-txt"><b id="planPillT">Mis planes</b><span class="pb-sub" id="planPillS">Pulsa «＋ Mi plan» en lo que te guste</span></span><span class="tb-l pb-tab" aria-hidden="true">Mis planes</span><span class="tb-badge" id="tabPlanN"></span></button>
   <button type="button" class="pb-all" id="planBarAll" hidden><span class="pb-all-i" aria-hidden="true">🗂</span><span id="planBarAllT">Mis planes</span></button>
 </nav>
 <dialog id="planDlg" class="modal plan-dlg" aria-labelledby="planName">
@@ -312,7 +315,6 @@
   <button type="button" class="close" id="expClose" aria-label="Cerrar">✕</button>
   <h2 class="plans-h" id="expTitle">✨ Hazme un plan</h2>
   <form id="expForm" class="exp-form">
-    <p class="plans-sub">Dinos dónde, cuándo y con quién: armamos el día con planes de la agenda que encajan en horario y distancia.</p>
     <label class="field"><span>Dónde</span><select id="expWhere"></select></label>
     <div class="field"><span>Cuándo</span>
       <div class="segmented exp-seg" id="expWhen" role="group" aria-label="Cuándo">
@@ -330,6 +332,7 @@
         <button type="button" data-v="tranquilo">🐢 Tranquilo · 2</button><button type="button" data-v="normal">🙂 Normal · 3</button><button type="button" data-v="intenso">⚡ A tope · 4</button>
       </div>
     </div>
+    <details id="expOptions"><summary>Filtros</summary>
     <div class="exp-limits">
       <label class="exp-limit" for="expBudget"><span>Entradas por persona y día</span>
         <input id="expBudget" type="number" min="0" max="9999" step="0.01" inputmode="decimal" placeholder="Sin límite" aria-describedby="expPriceHelp"> €
@@ -338,6 +341,7 @@
       <label class="exp-free"><input type="checkbox" id="expFree"> Solo planes gratis</label>
       <label class="exp-free"><input type="checkbox" id="expTimed"> Solo con fecha y hora concretas</label>
     </div>
+    </details>
     <button type="submit" class="btn primary plans-new">✨ Armar mi plan</button>
   </form>
   <div id="expOut" class="exp-out" hidden></div>
