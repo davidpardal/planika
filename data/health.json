@@ -350,10 +350,10 @@
    },
    {
     "date": "2026-12-30",
-    "count": 4622,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 4355,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour",
+    "reused_count": 4355,
+    "stale_from": "2026-12-30"
    }
   ],
   "euskadi": [
@@ -4127,8 +4127,8 @@
     "date": "2026-12-30",
     "count": 5,
     "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "reused_count": 3,
+    "stale_from": "2026-12-30"
    }
   ],
   "jimmyjazz": [
@@ -5381,8 +5381,10 @@
    }
   ]
  },
- "updated_at": "2026-12-30T17:11",
+ "updated_at": "2026-12-30T17:45",
  "alerts": [
-  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)"
+  "Ajuntament de Barcelona: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour · 4355 planes recuperados (el más antiguo del 2026-12-30)",
+  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)",
+  "Agendas turísticas (Palma, Elche): sin datos nuevos · 3 planes recuperados (el más antiguo del 2026-12-30)"
  ]
 }
