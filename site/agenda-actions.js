@@ -30,3 +30,24 @@
     }
   });
 }());
+
+(() => {
+  const button = document.querySelector('[data-save-event]');
+  if (!button) return;
+  const id = button.dataset.saveEvent;
+  function refresh(change) {
+    try {
+      const favs = new Set(JSON.parse(localStorage.getItem('planika_favs') || '[]'));
+      if (change) {
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        localStorage.setItem('planika_favs', JSON.stringify([...favs]));
+      }
+      button.setAttribute('aria-pressed', String(favs.has(id)));
+      button.textContent = favs.has(id) ? '★ Guardado' : '☆ Guardar';
+      button.hidden = false;
+    } catch { button.hidden = true; }
+  }
+  refresh(false);
+  button.addEventListener('click', () => refresh(true));
+  window.addEventListener('pageshow', () => refresh(false));
+})();
