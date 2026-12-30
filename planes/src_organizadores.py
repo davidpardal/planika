@@ -16,6 +16,7 @@ no tiene día del evento: necesita destacado_hasta (30 días desde que se aprueb
 destacado que decide el panel al aprobar: los 20 primeros aprobados, y después los que eligieron destacado (hoy, todas las
 opciones lo son: tarifas al mes). Los locales salen destacados 30 días (15 con la antigua prueba de «Bienvenida»).
 """
+import base64
 import json
 import os
 import re
@@ -25,7 +26,7 @@ from datetime import date, timedelta
 
 from . import src_destacados
 from .classify import CATEGORY_KEYS
-from .util import PERMANENT_SUBTYPE, PROVINCIAS, event, iso, today
+from .util import PERMANENT_SUBTYPE, PROVINCIAS, event, iso, norm, today
 
 NAME = "Organizadores"
 HOME = "https://planikaapp.com/promociona-tu-evento.html"
@@ -43,6 +44,12 @@ PLANES = {"local_basico": "Básico (9,95 €/mes)", "local_plus": "Plus (14,95 �
 PROV = {c: n for c, n, _ in PROVINCIAS}
 PLACE_FEATURED_DAYS = 30
 WELCOME_DAYS = 15  # «Bienvenida» (envíos anteriores): 15 días de prueba
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Correcciones de cartel pedidas por el organizador tras aprobarse el envío. El JPG optimizado viaja en
+# data/carteles/*.jpg.b64 (texto, para poder subirlo al repo) y se materializa en site/carteles/ al generar.
+IMAGE_OVERRIDES = {
+    ("i zaragoza late corre y anda por tu corazon", "2027-02-14"): "i-zaragoza-late-2027.jpg",
+}
 
 
 def rotation(ids):
@@ -61,6 +68,27 @@ def rotation(ids):
         print("Rotación sin datos de impresiones. Se mantienen los destacados.")
         return []
     return sorted(selected)
+
+
+def _image_override(title, start):
+    name = IMAGE_OVERRIDES.get((norm(title), str(start or "")[:10]))
+    return "https://planikaapp.com/carteles/" + name if name else ""
+
+
+def _materialize_carteles():
+    for name in sorted(set(IMAGE_OVERRIDES.values())):
+        src = os.path.join(ROOT, "data", "carteles", name + ".b64")
+        dst = os.path.join(ROOT, "site", "carteles", name)
+        with open(src, encoding="ascii") as fh:
+            data = base64.b64decode(fh.read())
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        current = None
+        if os.path.exists(dst):
+            with open(dst, "rb") as fh:
+                current = fh.read()
+        if current != data:
+            with open(dst, "wb") as fh:
+                fh.write(data)
 
 
 def approved():
@@ -98,7 +126,7 @@ def from_submission(row, checked=None):
         "free": bool(d.get("free")),
         "url": url,
         "tickets_url": d.get("tickets_url") or "",
-        "image": d.get("image") or "",
+        "image": _image_override(d.get("title"), d.get("start")) or d.get("image") or "",
         "organizer": d.get("organizer") or "",
         "instagram": d.get("instagram") or "",
         "plan": row.get("plan") or "gratis",
@@ -167,6 +195,7 @@ def from_supabase():
 
 def fetch(log, rows=None):
     """rows: lo aprobado en el panel (por defecto, from_supabase()); se suma a lo que haya en el fichero."""
+    _materialize_carteles()
     out, seen, skipped = [], set(), 0
     now = iso(today())
     for raw in load() + (from_supabase() if rows is None else [from_submission(r) for r in rows]):
@@ -186,7 +215,9 @@ def fetch(log, rows=None):
         kw = dict(end=raw.get("end") or raw.get("start"), time=raw.get("time") or "", description=desc,
                   category=raw.get("category") or "otros", province=raw.get("province"), city=raw.get("city"),
                   venue=raw.get("venue") or "", address=raw.get("address") or "", url=raw["url"],
-                  tickets_url=raw.get("tickets_url") or "", image=raw.get("image") or "", price=raw.get("price") or "")
+                  tickets_url=raw.get("tickets_url") or "",
+                  image=_image_override(raw.get("title"), raw.get("start")) or raw.get("image") or "",
+                  price=raw.get("price") or "")
         if lugar:  # como las visitas permanentes: empieza hoy y se reescribe cada día
             kw.update(end=iso(today() + timedelta(days=400)), time="", subtype=PERMANENT_SUBTYPE)
         if raw.get("free") is not None:

@@ -552,6 +552,18 @@ class TestOrganizadores(unittest.TestCase):
         self.assertEqual(src_organizadores.problems(e), [])
         self.assertEqual(src_organizadores.problems(dict(e, instagram="mal usuario")), ["instagram no válido"])
 
+    def test_zaragoza_late_uses_the_updated_poster_sent_by_the_organizer(self):
+        from planes import src_organizadores
+        row = self._row(title="I Zaragoza Late Corre y Anda por tu Corazón", start="2027-02-14", end="2027-02-14",
+                        city="Zaragoza", province_code="50", image="https://example.org/cartel-viejo.jpg")
+        e = src_organizadores.from_submission(row)
+        self.assertEqual(e["image"], "https://planikaapp.com/carteles/i-zaragoza-late-2027.jpg")
+        src_organizadores._materialize_carteles()
+        poster = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                              "site", "carteles", "i-zaragoza-late-2027.jpg")
+        with open(poster, "rb") as fh:
+            self.assertEqual(fh.read(2), b"\xff\xd8")  # JPEG
+
     def test_panel_approvals_are_published_with_the_file_and_never_by_default_from_tests(self):
         from planes import src_organizadores
         self.assertEqual(src_organizadores.from_supabase(), [])  # sin PLANIKA_ORGANIZADORES_SUPABASE=1 no sale a la red
