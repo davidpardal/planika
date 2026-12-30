@@ -1748,8 +1748,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 for k, _, _ in CATEGORIES if (code, k) in combos]
         seo_t, h1, desc = _hub_texts(name, len(items), mes)
         quick = _quick(base, lambda suf: (code, suf) in extras or (code, suf) in combos)
-        today = '<a href="../?prov=%s&amp;from=%s&amp;to=%s">Hoy</a>' % (code, t0, t0)
-        quick = quick.replace("Atajos: ", today + " ") if quick else '<p class="hint quick">%s</p>' % today
+        today_link = '<a href="../?prov=%s&amp;from=%s&amp;to=%s">Hoy</a>' % (code, t0, t0)
+        quick = quick.replace("Atajos: ", today_link + " ") if quick else '<p class="hint quick">%s</p>' % today_link
         region = ['<a href="%s.html">%s</a>' % (prov_slug[c], html.escape(n))
                   for c, n, area, _ in prov_pages if area == ccaa and c != code and area]
         related = ('<p class="hint">Más provincias de %s: %s</p>' % (html.escape(ccaa), " · ".join(region))) if region else ""
