@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-nochevieja-2026-en-bambu-music-drinks-fb77d3.mp4",
+   "poster": "destacado-nochevieja-2026-en-bambu-music-drinks-fb77d3.jpg",
+   "kind": "destacado",
+   "made": "2026-12-30",
+   "until": "2026-12-31",
+   "title": "Destacado: Nochevieja 2026 en Bambú Music & Drinks (Málaga)",
+   "caption": "⭐ Plan destacado en Málaga: Nochevieja 2026 en Bambú Music & Drinks\n\n🗓️ Jueves 31 de diciembre · 22:00\n📍 Bambú Music & Drinks, Calle Santa Lucía 11 · Málaga\n💶 Desde 20 €\n🙌 Organiza: @bambu_malaga\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga #Fiestas",
+   "sub": "20686547fb77d3",
+   "tag": "@bambu_malaga"
+  },
+  {
    "file": "destacado-sala-txokoberri-0e18af.mp4",
    "poster": "destacado-sala-txokoberri-0e18af.jpg",
    "kind": "destacado",
