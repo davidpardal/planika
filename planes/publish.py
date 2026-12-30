@@ -1101,8 +1101,9 @@ def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t
         more = more + _soon_links(items, t0, up)
     if rss and not os.path.exists(os.path.normpath(os.path.join(site_dir, os.path.dirname(path), rss))):
         rss = ""  # sin planes en los próximos 30 días no hay feed: no se enlaza
-    is_city = path.startswith("c/") and "city=" in params
-    rendered_cards = cards if cards is not None else ("<!--city-cards-->" if is_city else _cards(items, up, t0))
+    agenda_view = (path.startswith(("p/", "t/")) or (path.startswith("c/") and "city=" in params)
+                   or path in ("planes-hoy.html", "planes-este-fin-de-semana.html", "planes-gratis.html"))
+    rendered_cards = cards if cards is not None else ("<!--city-cards-->" if agenda_view else _cards(items, up, t0))
     page = _PAGE % dict(
         cta=cta or '<a class="btn primary" href="%s?%s">Abrir en la app con filtros y calendario</a>' % (up or "./", html.escape(params)),
         seo_title=html.escape(seo_title), h1=html.escape(h1), desc=html.escape(desc), lead=html.escape(desc),
@@ -1114,11 +1115,27 @@ def _render(site_dir, path, up, *, seo_title, h1, desc, items, crumbs, params, t
         crumbs=_crumbs_html(crumbs, up), intro=intro,
         list_title=list_title or "Próximos planes (%s)" % fmt_n(len(items)),
         cards=rendered_cards, more=more, links=links)
-    if is_city:
+    if agenda_view:
         from urllib.parse import parse_qsl
         fields = "".join('<input type="hidden" name="%s" value="%s">' %
                          (html.escape(k), html.escape(v)) for k, v in parse_qsl(params) if k != "q")
-        search = ('<form class="city-find" action="../" method="get" role="search">' + fields +
+        filters = dict(parse_qsl(params))
+        if "city" not in filters:
+            local = "prov" in filters
+            key, label = ("city", "Todos los municipios") if local else ("prov", "Todas las provincias")
+            places = {}
+            for event in items:
+                value = event.get("city" if local else "province_code")
+                if value:
+                    name, count = places.get(value, (event.get("city" if local else "province") or value, 0))
+                    places[value] = name, count + 1
+            if places:
+                options = "".join('<option value="%s">%s (%s)</option>' %
+                                  (html.escape(value), html.escape(name), fmt_n(count))
+                                  for value, (name, count) in sorted(places.items(), key=lambda pair: norm(pair[1][0])))
+                fields += ('<select name="%s" aria-label="%s"><option value="">%s</option>%s</select>'
+                           % (key, "Municipio" if local else "Provincia", label, options))
+        search = ('<form class="city-find" action="%s" method="get" role="search">' % (up or "./") + fields +
                   '<input type="search" name="q" aria-label="Buscar en esta agenda" placeholder="Artista, plan o lugar…">'
                   '<button class="btn primary" type="submit">Buscar</button></form>')
         pictures = [static.safe_url(e.get("image")) for e in items[:FIRST_PAGE]]
@@ -1151,7 +1168,7 @@ try{new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',mon
 var now=o.year+'-'+o.month+'-'+o.day+'T'+o.hour+':'+o.minute,m=document.querySelector('main.wrap');if(now<T.getAttribute('data-at')||!m)return;
 if(now>=T.getAttribute('data-stale')){m.innerHTML='<p class="intro">Estamos actualizando esta página. Mientras tanto, tienes todos los planes al día en la <a href="./">app de Planika</a>.</p>';return;}
 var f=T.content;document.title=T.getAttribute('data-title');
-[['lead','p.lead'],['meta','p.meta']].forEach(function(k){var n=f.querySelector('[data-k="'+k[0]+'"]'),el=document.querySelector(k[1]);if(n&&el)el.outerHTML=n.innerHTML;});
+[['lead','p.lead'],['meta','p.meta'],['cover','.city-cover'],['search','form.city-find']].forEach(function(k){var n=f.querySelector('[data-k="'+k[0]+'"]'),el=document.querySelector(k[1]);if(n&&el)el.outerHTML=n.innerHTML;});
 var mm=f.querySelector('[data-k="main"]');if(mm)m.innerHTML=mm.innerHTML;})();</script>"""
 
 
@@ -1164,10 +1181,16 @@ def next_day_block(page, day):
     lead = re.search(r'<p class="lead">.*?</p>', page, re.S).group(0)
     meta = re.search(r'<p class="meta">.*?</p>', page, re.S).group(0)
     main = re.search(r'<main class="wrap">(.*)</main>', page, re.S).group(1)
+    header = ""
+    for key, pattern in (("cover", r'<div class="city-cover">.*?</h1></div>'),
+                         ("search", r'<form class="city-find".*?</form>')):
+        match = re.search(pattern, page, re.S)
+        if match:
+            header += '<div data-k="%s">%s</div>' % (key, match.group())
     stale = iso(datetime.strptime(day, "%Y-%m-%d") + timedelta(days=1))
     return ('<template id="next-day" data-at="%sT%s" data-stale="%sT%s" data-title="%s">'
-            '<div data-k="lead">%s</div><div data-k="meta">%s</div><div data-k="main">%s</div></template>\n%s'
-            % (day, SWITCH_HOUR, stale, SWITCH_HOUR, title.replace('"', "&quot;"), lead, meta, main, _NEXT_DAY_JS))
+            '<div data-k="lead">%s</div><div data-k="meta">%s</div>%s<div data-k="main">%s</div></template>\n%s'
+            % (day, SWITCH_HOUR, stale, SWITCH_HOUR, title.replace('"', "&quot;"), lead, meta, header, main, _NEXT_DAY_JS))
 
 
 _MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -1725,14 +1748,19 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 for k, _, _ in CATEGORIES if (code, k) in combos]
         seo_t, h1, desc = _hub_texts(name, len(items), mes)
         quick = _quick(base, lambda suf: (code, suf) in extras or (code, suf) in combos)
+        today = '<a href="../?prov=%s&amp;from=%s&amp;to=%s">Hoy</a>' % (code, t0, t0)
+        quick = quick.replace("Atajos: ", today + " ") if quick else '<p class="hint quick">%s</p>' % today
+        region = ['<a href="%s.html">%s</a>' % (prov_slug[c], html.escape(n))
+                  for c, n, area, _ in prov_pages if area == ccaa and c != code and area]
+        related = ('<p class="hint">Más provincias de %s: %s</p>' % (html.escape(ccaa), " · ".join(region))) if region else ""
+        details = (_intro(items, "en %s" % name, t0) + _intent_blocks(
+            name, items, t0, base, lambda suf: (code, suf) in extras or (code, suf) in combos))
         faq_html, faq = _prov_faq(name, items, t0, base, lambda suf: (code, suf) in extras or (code, suf) in combos)
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=crumbs, params="prov=%s" % code, t0=t0, updated=upd,
-                       intro=(quick + _intro(items, "en %s" % name, t0) + _featured_section(name, items, t0)
-                              + _intent_blocks(name, items, t0, base,
-                                               lambda suf: (code, suf) in extras or (code, suf) in combos)),
+                       intro=quick + _featured_section(name, items, t0),
                        list_title="Próximos planes en %s (%s)" % (name, fmt_n(len(items))),
-                       more=pager(1, "../") + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq, drain=True,
+                       more=pager(1, "../") + related + details + faq_html, rss="../feeds/provincia-%s.xml" % code, faq=faq, drain=True,
                        links=_p(sib) + _p(city_links("../", code)) + _p(nat("../")) + _p(type_links("../")) + _p(prov_links("../")))
         done(fn, page, "provincias")
         for k, a in enumerate(arch, 2):
@@ -1947,8 +1975,8 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                 intro += '<nav class="pages" aria-label="Secciones"><p>En esta página: %s</p></nav>%s' % (nav, "".join(blocks))
         page = _render(site_dir, fn, "../", seo_title=seo_t, h1=h1, desc=desc,
                        items=items, crumbs=[("Inicio", ""), (intent, fn)], params="cat=%s" % key, t0=t0, updated=upd,
-                       intro=intro, rss="../feeds/tipo-%s.xml" % key,
-                       more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), key)) if len(items) > FIRST_PAGE else "",
+                       intro='', rss="../feeds/tipo-%s.xml" % key,
+                       more=intro + (("<p class=\"hint\">Se muestran %d de %s. <a href=\"../?cat=%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), key)) if len(items) > FIRST_PAGE else ""),
                        links=_p(combo) + _p(city_links("../", None, key)) + _p(type_links("../")) + _p(nat("../")) + _p(prov_links("../")), drain=True,
                        robots=ROBOTS_INDEX if idx(fn, len(items), "provincia-categoria") else ROBOTS_NOINDEX)
         done(fn, page, "categorias", index_state[fn]["i"] == 1)
@@ -1992,12 +2020,18 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
                                                       "teatro, fiestas y planes gratis y con niños. Elige ciudad y fecha."}.get(fn)
         seo_intro = {"planes-gratis.html": SEO_INTRO["gratis"],
                      "planes-este-fin-de-semana.html": SEO_INTRO["fin-de-semana"]}.get(fn)
+        choices = (("planes-hoy.html", "Hoy"), ("planes-este-fin-de-semana.html", "Fin de semana"),
+                   ("planes-gratis.html", "Gratis"))
+        shortcuts = '<nav class="quick" aria-label="Otras agendas">%s</nav>' % "".join(
+            '<a href="%s">%s</a>' % (url, label) for url, label in choices if url != fn)
+        details = (('<p class="intro">%s</p>' % seo_intro if seo_intro else "")
+                              + _intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html")) if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>"
+        compact = items and fn in dict(choices)
         page = _render(site_dir, fn, "", seo_title=ttl, h1=h1,
                        desc=seo_desc or "%s: %s planes %s en toda España, por provincia, con fechas, lugar y enlace oficial." % (h1, fmt_n(len(items)), scope),
                        items=items, crumbs=[("Inicio", ""), (h1, fn)], params=params, t0=day, updated=upd, tail=tail, write=write,
-                       intro=(('<p class="intro">%s</p>' % seo_intro if seo_intro else "")
-                              + _intro(items, "%s en España" % scope, day, soon=sub not in (None, "fin-de-semana") or fn == "festivales.html")) if items else "<p class=\"intro\">Ahora mismo no hay planes con estas condiciones; prueba con las provincias o los tipos de plan.</p>",
-                       more=("<p class=\"hint\">Se muestran %d de %s. <a href=\"./?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else "",
+                       intro=shortcuts if compact else details,
+                       more=(details if compact else "") + (("<p class=\"hint\">Se muestran %d de %s. <a href=\"./?%s\">Ver todos en la app</a>.</p>" % (FIRST_PAGE, fmt_n(len(items)), html.escape(params))) if len(items) > FIRST_PAGE else ""),
                        links=_p(["Por provincia: " + " · ".join(plinks)] if plinks else []) + _p(city_links("", None, sub) if sub else city_links("")) + _p([l for l in nat("") if fn not in l]) + _p(type_links("")), drain=True,
                        robots=ROBOTS_INDEX if indexable else ROBOTS_NOINDEX)
         return page
