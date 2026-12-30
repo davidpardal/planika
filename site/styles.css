@@ -1094,3 +1094,8 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
  .city-view .list .card .city-thumb{max-height:215px}
  .city-view .list .card .actions .btn{font-size:13px}
 }
+
+.city-find{flex-wrap:wrap}
+.city-find select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:white;border:var(--b2);border-radius:14px;padding:10px;box-shadow:var(--sh-sm)}
+.city-view nav.quick{margin:12px 0}
+@media(min-width:740px){.city-find select{width:34%}}
