@@ -1099,3 +1099,27 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 .city-find select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:white;border:var(--b2);border-radius:14px;padding:10px;box-shadow:var(--sh-sm)}
 .city-view nav.quick{margin:12px 0}
 @media(min-width:740px){.city-find select{width:34%}}
+
+/* Agenda, guardados y creación de itinerarios */
+.calendar .day{min-height:66px;gap:1px;padding:5px}
+.calendar .day .starts{font-size:18px}
+.calendar .day .ongoing{display:block;line-height:1.15}
+.calendar .cal-extra{margin:4px 0 12px;color:var(--ink-2);font-weight:700}
+#list .empty,#plansList .empty{display:grid;justify-items:center;gap:12px;padding:20px 14px;background:#fff;border:var(--b2);border-radius:16px;text-align:center}
+#list .empty strong{font-size:1.2em}
+#expOptions summary{cursor:pointer;font-weight:800;padding:11px 12px;background:#f5f2ff;border-radius:12px}
+#expOptions[open] summary{border-radius:12px 12px 0 0}
+#expOptions .exp-limits{border-radius:0 0 12px 12px;padding-top:4px}
+.exp-form .exp-seg button{min-height:42px}
+.exp-day .tm{background:var(--yellow);border-radius:10px;padding:6px 3px;text-align:center;color:var(--ink)}
+.exp-day .plan-walk{border-left:2px dashed var(--ink-2);margin-left:18px;padding-left:12px}
+.sidemenu .sm-acc[open]{gap:4px}
+.sidemenu .sm-acc>a{padding-block:10px}
+@media(max-width:700px){
+  .calendar .day{min-height:58px;padding:3px 1px;align-items:center}
+  .calendar .day .starts{font-size:14px}
+  .calendar .day .ongoing{font-size:10px;font-weight:800;letter-spacing:-.03em}
+  .calendar .ongoing .cal-word{display:none}
+  .calendar .cal-grid{gap:3px}
+  .exp-form{gap:10px}
+}
