@@ -350,10 +350,10 @@
    },
    {
     "date": "2026-12-30",
-    "count": 4622,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 4355,
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour",
+    "reused_count": 4355,
+    "stale_from": "2026-12-30"
    }
   ],
   "euskadi": [
@@ -528,7 +528,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 2915,
+    "count": 2952,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -2701,7 +2701,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 713,
+    "count": 715,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -4837,7 +4837,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 436,
+    "count": 437,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5251,7 +5251,7 @@
    },
    {
     "date": "2026-12-30",
-    "count": 217,
+    "count": 216,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5381,8 +5381,9 @@
    }
   ]
  },
- "updated_at": "2026-12-30T13:35",
+ "updated_at": "2026-12-30T16:32",
  "alerts": [
+  "Ajuntament de Barcelona: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://opendata-ajuntament.barcelona.cat/data/api/3/action/datastore_search?resour · 4355 planes recuperados (el más antiguo del 2026-12-30)",
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 232 planes recuperados (el más antiguo del 2026-12-29)"
  ]
 }
