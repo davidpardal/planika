@@ -50,6 +50,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE_OVERRIDES = {
     ("i zaragoza late corre y anda por tu corazon", "2027-02-14"): "i-zaragoza-late-2027.jpg",
 }
+# Correcciones de datos pedidas por el organizador tras aprobarse el envío (30/12/2026, Bambú).
+EVENT_OVERRIDES = {
+    ("nochevieja 2026 en bambu music drinks", "2026-12-31"): {
+        "end": "2027-01-01", "time": "22:00", "end_time": "06:00",
+        "horario": "22:00 a 06:00", "audience": "Solo mayores de 21 años (+21)",
+    },
+}
+
+
+def _event_override(title, start):
+    return EVENT_OVERRIDES.get((norm(title), str(start or "")[:10]), {})
 
 
 def rotation(ids):
@@ -108,14 +119,17 @@ def from_submission(row, checked=None):
     url = d.get("url") or d.get("tickets_url") or ""
     lugar = d.get("kind") == "lugar"  # local abierto todo el año (escape room, parque de bolas…): sin fechas
     decided = str(row.get("decided_at") or "")[:10]
+    fix = {} if lugar else _event_override(d.get("title"), d.get("start"))
     out = {
         "id": "org-" + str(row["sub_id"])[:8],
         "kind": "lugar" if lugar else "",
         "title": d.get("title") or "",
         "start": "" if lugar else d.get("start") or "",
-        "end": "" if lugar else d.get("end") or d.get("start") or "",
-        "time": "" if lugar else d.get("time") or "",
-        "horario": d.get("horario") or "",
+        "end": "" if lugar else fix.get("end") or d.get("end") or d.get("start") or "",
+        "time": "" if lugar else fix.get("time") or d.get("time") or "",
+        "end_time": fix.get("end_time") or d.get("end_time") or "",
+        "horario": fix.get("horario") or d.get("horario") or "",
+        "audience": fix.get("audience") or d.get("audience") or "",
         "city": d.get("city") or "",
         "province": PROV.get(d.get("province_code") or "", ""),
         "venue": d.get("venue") or "",
@@ -209,10 +223,15 @@ def fetch(log, rows=None):
         lugar = raw.get("kind") == "lugar"
         if not lugar and (raw.get("end") or raw["start"]) < now:
             continue
+        fix = {} if lugar else _event_override(raw.get("title"), raw.get("start"))
         desc = raw.get("description") or ""
-        if raw.get("horario"):
-            desc = (desc.rstrip() + "\n\nHorario: " + raw["horario"].strip()).strip()
-        kw = dict(end=raw.get("end") or raw.get("start"), time=raw.get("time") or "", description=desc,
+        horario = fix.get("horario") or raw.get("horario") or ""
+        if horario:
+            desc = (desc.rstrip() + "\n\nHorario: " + horario.strip()).strip()
+        kw = dict(end=fix.get("end") or raw.get("end") or raw.get("start"),
+                  time=fix.get("time") or raw.get("time") or "",
+                  end_time=fix.get("end_time") or raw.get("end_time") or "",
+                  audience=fix.get("audience") or raw.get("audience") or "", description=desc,
                   category=raw.get("category") or "otros", province=raw.get("province"), city=raw.get("city"),
                   venue=raw.get("venue") or "", address=raw.get("address") or "", url=raw["url"],
                   tickets_url=raw.get("tickets_url") or "",

@@ -567,6 +567,9 @@ def event(source, source_id, title, start, **kw):
     t = kw.get("time") or ""
     if t == "00:00":
         t = ""
+    end_t = kw.get("end_time") or ""
+    if not re.match(r"^\d\d:\d\d$", end_t):
+        end_t = ""
     code, pname, ccaa = resolve_province(kw.get("province"), kw.get("city"), kw.get("province_code"))
     ev = {
         "id": make_id(source, source_id or title + start),
@@ -577,6 +580,7 @@ def event(source, source_id, title, start, **kw):
         "start": start,
         "end": end,
         "time": t,
+        **({"end_time": end_t} if end_t else {}),
         "province": pname or "",
         "province_code": code or "",
         "ccaa": ccaa or "",

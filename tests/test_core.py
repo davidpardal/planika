@@ -566,6 +566,23 @@ class TestOrganizadores(unittest.TestCase):
         with open(poster, "rb") as fh:
             self.assertEqual(fh.read(2), b"\xff\xd8")  # JPEG
 
+    def test_bambu_correction_age_and_overnight_hours(self):
+        from planes import src_organizadores, static
+        row = self._row(title="Nochevieja 2026 en Bambú Music & Drinks", start="2026-12-31", end="2026-12-31",
+                        time="22:00", city="Málaga", province_code="29", venue="Bambú Music & Drinks")
+        raw = src_organizadores.from_submission(row)
+        self.assertEqual((raw["end"], raw["end_time"]), ("2027-01-01", "06:00"))
+        self.assertIn("+21", raw["audience"])
+        evs = src_organizadores.fetch(lambda m: None, rows=[row])
+        # fetch descarta pasados; si el test corre después, basta la entrada corregida
+        evs = [e for e in evs if "Bambú" in e["title"]]
+        if evs:
+            ev = evs[0]
+            self.assertEqual(ev["end_time"], "06:00")
+            self.assertIn("22:00–06:00", static._when(ev, "2026-12-31"))
+            self.assertIn("20270101T060000", static._gcal(ev, "2026-12-31"))
+            self.assertIn("2027-01-01T06:00", static.event_jsonld(ev, "https://x", "2026-12-31")["endDate"])
+
     def test_panel_approvals_are_published_with_the_file_and_never_by_default_from_tests(self):
         from planes import src_organizadores
         self.assertEqual(src_organizadores.from_supabase(), [])  # sin PLANIKA_ORGANIZADORES_SUPABASE=1 no sale a la red

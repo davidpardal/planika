@@ -381,8 +381,8 @@ def write_data(out_dir, payload, qualities=None):
 
 # ---------------------------------------------------------------- schema.org/Event
 
-def _ld_date(e, day):
-    t = e.get("time") or ""
+def _ld_date(e, day, time=None):
+    t = time if time is not None else e.get("time") or ""
     if not re.match(r"^\d\d:\d\d$", t) or ZoneInfo is None:
         return day
     try:
@@ -425,7 +425,7 @@ def event_jsonld(e, canonical, t0=None):
     else:
         location = place
     ld = {"@context": "https://schema.org", "@type": LD_TYPE.get(e["category"], "Event"),
-          "name": display_title(e), "startDate": _ld_date(e, start), "endDate": end,
+          "name": display_title(e), "startDate": _ld_date(e, start), "endDate": _ld_date(e, end, e.get("end_time") or ""),
           "eventStatus": "https://schema.org/EventScheduled",
           "eventAttendanceMode": "https://schema.org/%sEventAttendanceMode" % ("Online" if online else "Offline"),
           "location": location, "url": canonical}
@@ -571,6 +571,8 @@ def _when(e, t0):
     if is_permanent(e):
         return permanent_label(e)
     t = (" · " + e["time"]) if e.get("time") else ""
+    if e.get("time") and e.get("end_time"):
+        return fmt_day(e["start"]) + " · " + e["time"] + "–" + e["end_time"]
     if e.get("sessions"):
         return fmt_day(next_session(e, t0)) + t
     if e["end"] != e["start"]:
@@ -588,13 +590,16 @@ def _gcal(e, t0):
         # Un recordatorio de un día, no un bloque de un año en el calendario.
         start = end = t0
     if re.match(r"^\d\d:\d\d$", e.get("time") or ""):
-        hh = int(e["time"][:2]) + 2
         s = start.replace("-", "") + "T" + e["time"].replace(":", "") + "00"
-        d2 = datetime.strptime(start, "%Y-%m-%d")
-        if hh >= 24:
-            hh -= 24
-            d2 = d2.fromordinal(d2.toordinal() + 1)
-        f = d2.strftime("%Y%m%d") + "T%02d%s00" % (hh, e["time"][3:])
+        if re.match(r"^\d\d:\d\d$", e.get("end_time") or ""):
+            f = end.replace("-", "") + "T" + e["end_time"].replace(":", "") + "00"
+        else:
+            hh = int(e["time"][:2]) + 2
+            d2 = datetime.strptime(start, "%Y-%m-%d")
+            if hh >= 24:
+                hh -= 24
+                d2 = d2.fromordinal(d2.toordinal() + 1)
+            f = d2.strftime("%Y%m%d") + "T%02d%s00" % (hh, e["time"][3:])
     else:
         s = start.replace("-", "")
         d2 = datetime.strptime(end, "%Y-%m-%d")
@@ -824,7 +829,7 @@ def _page_title(heading):
 
 def _event_digest(e, t0, indexable, heading=None, show_range=False):
     """Huella de lo que muestra la ficha del propio plan (no de la lista de "Más planes", que rota a diario)."""
-    keys = ("title", "title_es", "start", "end", "time", "venue", "address", "city", "province", "description",
+    keys = ("title", "title_es", "start", "end", "time", "end_time", "venue", "address", "city", "province", "description",
             "price", "free", "image", "url", "tickets_url", "category", "source", "audience", "language", "lat", "lon")
     core = [e.get(k) for k in keys] + [_when(e, t0), [d for d in e.get("sessions") or [] if d >= t0], indexable,
                                        display_title(e), title_when(e, t0), meta_description(e, t0), _answer(e, t0)]
