@@ -77,6 +77,16 @@ def main():
             pg.click("#view [data-view='cal']"); pg.wait_for_timeout(300)
             check(sel() == [] and panel() == "", "calendario con «Todo»: nada marcado ni lista debajo")
 
+            pg.fill("#q", "cascanueces")
+            pg.wait_for_selector("#list .card:visible")
+            check(pg.is_hidden("#calendar") and "El Cascanueces" in pg.inner_text("#list"),
+                  "una búsqueda muestra las fichas sin seleccionar día")
+            pg.fill("#q", "zzzinexistente")
+            pg.wait_for_selector("#list .empty:visible")
+            pg.fill("#q", "")
+            pg.wait_for_selector("#calendar:visible")
+            check(sel() == [], "al borrar la búsqueda vuelve el calendario sin elegir una fecha")
+
             pg.click("#quick [data-range='weekend']"); pg.wait_for_timeout(300)
             check(sel() == wk and on() == ["weekend"], "«Fin de semana» marca sus días en el calendario (%s)" % sel())
             t = panel()
