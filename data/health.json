@@ -174,10 +174,10 @@
    },
    {
     "date": "2026-12-31",
-    "count": 916,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
-    "reused_count": 916,
-    "stale_from": "2026-12-31"
+    "count": 1023,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "barcelona": [
@@ -714,7 +714,7 @@
    },
    {
     "date": "2026-12-31",
-    "count": 957,
+    "count": 958,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -2012,9 +2012,9 @@
    {
     "date": "2026-12-31",
     "count": 37,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6",
-    "reused_count": 37,
-    "stale_from": "2026-12-31"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "sportsdb": [
@@ -3452,9 +3452,9 @@
    {
     "date": "2026-12-31",
     "count": 145,
-    "error": "Ayuntamiento de Teruel, página 1 (HTTPError)",
-    "reused_count": 6,
-    "stale_from": "2026-12-31"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "vitoria": [
@@ -4173,8 +4173,8 @@
     "date": "2026-12-31",
     "count": 5,
     "error": "",
-    "reused_count": 3,
-    "stale_from": "2026-12-31"
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "jimmyjazz": [
@@ -4351,10 +4351,10 @@
    },
    {
     "date": "2026-12-31",
-    "count": 27,
-    "error": "ReadTimeout: HTTPSConnectionPool(host='jimmyjazzgasteiz.com', port=443): Read timed out. (read timeout=15)",
-    "reused_count": 27,
-    "stale_from": "2026-12-31"
+    "count": 55,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "burdeos": [
@@ -5463,13 +5463,8 @@
    }
   ]
  },
- "updated_at": "2026-12-31T15:47",
+ "updated_at": "2026-12-31T16:41",
  "alerts": [
-  "Ayuntamiento de Madrid: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json · 916 planes recuperados (el más antiguo del 2026-12-31)",
-  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 228 planes recuperados (el más antiguo del 2026-12-29)",
-  "Agendas turísticas (Palma, Elche): sin datos nuevos · 3 planes recuperados (el más antiguo del 2026-12-31)",
-  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError) · 6 planes recuperados (el más antiguo del 2026-12-31)",
-  "Salas Jimmy Jazz y Kubik: sin datos nuevos · ReadTimeout: HTTPSConnectionPool(host='jimmyjazzgasteiz.com', port=443): Read timed out. (read timeout=15) · 27 planes recuperados (el más antiguo del 2026-12-31)",
-  "Cabildo de Tenerife (deportes): sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6 · 37 planes recuperados (el más antiguo del 2026-12-31)"
+  "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 228 planes recuperados (el más antiguo del 2026-12-29)"
  ]
 }
