@@ -168,7 +168,12 @@ class TestStatic(unittest.TestCase):
         # de la interfaz) y el registro del service worker
         favorites = '<script defer src="../agenda-actions.js"></script>'
         self.assertEqual(page.count(favorites), 1)
-        self.assertEqual(page.replace(favorites, "").count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
+        calendar = '<script defer src="../calendar.js"></script>'
+        self.assertEqual(page.count(calendar), 1)
+        self.assertIn('data-calendar="%s"' % e["id"], page)
+        self.assertIn('>＋ Calendario</a>', page)
+        self.assertNotIn('>＋ Google Calendar', page)
+        self.assertEqual(page.replace(favorites, "").replace(calendar, "").count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
         self.assertIn("Teatro &lt;Real&gt;", page)
         ld = json.loads(page.split('<script type="application/ld+json">')[1].split("</script>")[0])
         self.assertIn("</script>", ld["@graph"][0]["description"])

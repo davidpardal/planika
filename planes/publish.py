@@ -172,6 +172,7 @@ _PAGE = """<!doctype html>
 %(rss_link)s<script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 <script defer src="%(up)sagenda-actions.js"></script>
+<script defer src="%(up)scalendar.js"></script>
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("%(home)s") + """
 <h1 class="tagline">%(h1)s</h1><p class="lead">%(lead)s</p>
@@ -776,7 +777,7 @@ def _card_actions(e, link, when, up, t0):
         buttons.append('<a class="btn primary" href="%s" target="_blank" rel="noopener">🎫 %s</a>' % (esc(tickets), label))
     if official and official != tickets:
         buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info</a>' % esc(official))
-    buttons.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Calendario</a>' % esc(static._gcal(e, t0)))
+    buttons.append(static.calendar_button(e, t0))
     buttons.append('<a class="btn" href="%s" data-share-card>Compartir</a>' % esc(link))
     buttons.append(static.whatsapp_button(e, when, "WhatsApp"))
     buttons.append('<a class="btn" href="%s?add=%s" rel="nofollow">＋ Mi plan</a>' % (up or "./", esc(e["id"])))

@@ -381,12 +381,16 @@ def write_data(out_dir, payload, qualities=None):
 
 # ---------------------------------------------------------------- schema.org/Event
 
+def _time_zone(e):
+    return "Atlantic/Canary" if e.get("province_code") in ("35", "38") else "Europe/Madrid"
+
+
 def _ld_date(e, day, time=None):
     t = time if time is not None else e.get("time") or ""
     if not re.match(r"^\d\d:\d\d$", t) or ZoneInfo is None:
         return day
     try:
-        tz = ZoneInfo("Atlantic/Canary" if e["province_code"] in ("35", "38") else "Europe/Madrid")
+        tz = ZoneInfo(_time_zone(e))
         return datetime.strptime(day + " " + t, "%Y-%m-%d %H:%M").replace(tzinfo=tz).isoformat()
     except Exception:  # noqa: BLE001 - sin base de zonas horarias se publica solo la fecha
         return day
@@ -503,7 +507,7 @@ def stamp_index(site_dir):
     except OSError:
         return False
     out = page
-    for name in ("styles.css", "i18n.js", "sync.js", "motor.js", "rank.js", "app.js", "data/core.js", "data/d/0.js"):
+    for name in ("styles.css", "i18n.js", "sync.js", "motor.js", "rank.js", "calendar.js", "app.js", "data/core.js", "data/d/0.js"):
         try:
             with open(os.path.join(site_dir, name), "rb") as fh:
                 v = hashlib.sha1(fh.read()).hexdigest()[:10]
@@ -532,6 +536,7 @@ _EVENT_PAGE = """<!doctype html>
 %(analytics)s
 </head><body>
 <script defer src="../agenda-actions.js"></script>
+<script defer src="../calendar.js"></script>
 <header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
 <p class="tagline">%(cat)s en %(province)s</p></div></header>
 <main class="wrap">
@@ -583,7 +588,6 @@ def _when(e, t0):
 
 
 def _gcal(e, t0):
-    from urllib.parse import quote
     start = next_session(e, t0)
     end = start if e.get("sessions") else e["end"]
     if is_permanent(e):
@@ -605,8 +609,14 @@ def _gcal(e, t0):
         d2 = datetime.strptime(end, "%Y-%m-%d")
         f = d2.fromordinal(d2.toordinal() + 1).strftime("%Y%m%d")
     loc = ", ".join(x for x in (e.get("venue"), e.get("address"), e.get("city"), e.get("province")) if x)
-    return ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=%s&dates=%s/%s&location=%s&ctz=Europe/Madrid"
-            % (quote(display_title(e)), s, f, quote(loc)))
+    return ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=%s&dates=%s/%s&location=%s&ctz=%s"
+            % (quote(display_title(e)), s, f, quote(loc), _time_zone(e)))
+
+
+def calendar_button(e, t0):
+    """Con JavaScript ofrece el selector de portada. Sin él sigue funcionando el enlace directo."""
+    return ('<a class="btn addcal" data-calendar="%s" href="%s" target="_blank" rel="noopener">＋ Calendario</a>'
+            % (html.escape(e["id"]), html.escape(_gcal(e, t0))))
 
 
 def meta_description(e, t0):
@@ -723,7 +733,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     actions.append(whatsapp_button(e, when))
     if url and url != tickets:
         actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">Más info ↗</a>' % esc(url))
-    actions.append('<a class="btn" href="%s" target="_blank" rel="noopener">＋ Google Calendar</a>' % esc(_gcal(e, t0)))
+    actions.append(calendar_button(e, t0))
     actions.append('<a class="btn" href="../?e=%s">Abrir en Planika</a>' % esc(e["id"]))
     # Lo añade a «Mis planes» en la app (se guarda en el móvil); nofollow: no es una página para buscadores
     actions.append('<a class="btn" href="../?add=%s" rel="nofollow">＋ Mi plan</a>' % esc(e["id"]))
