@@ -714,7 +714,7 @@
    },
    {
     "date": "2026-12-31",
-    "count": 958,
+    "count": 959,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -5463,7 +5463,7 @@
    }
   ]
  },
- "updated_at": "2026-12-31T16:41",
+ "updated_at": "2026-12-31T17:23",
  "alerts": [
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 228 planes recuperados (el más antiguo del 2026-12-29)"
  ]
