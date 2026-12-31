@@ -27,6 +27,108 @@
 
   /*DICT*/
   var K = {
+"Abre el archivo en tu calendario.": [
+"Ireki fitxategia zure egutegian.",
+"Obre el fitxer al calendari.",
+"Abre o ficheiro no teu calendario.",
+"Open the file in your calendar."
+],
+"Añadir al calendario": [
+"Gehitu egutegira",
+"Afegeix al calendari",
+"Engadir ao calendario",
+"Add to calendar"
+],
+"Recordatorio": [
+"Abisua",
+"Recordatori",
+"Lembrete",
+"Reminder"
+],
+"Según mi calendario": [
+"Nire egutegiaren arabera",
+"Segons el meu calendari",
+"Segundo o meu calendario",
+"Calendar default"
+],
+"Ese día a las 9:00": [
+"Egun horretan 09:00etan",
+"Aquell dia a les 9:00",
+"Ese día ás 9:00",
+"That day at 9 am"
+],
+"El día anterior a las 9:00": [
+"Bezperan 09:00etan",
+"El dia abans a les 9:00",
+"O día anterior ás 9:00",
+"The day before at 9 am"
+],
+"1 hora antes": [
+"Ordubete lehenago",
+"1 hora abans",
+"1 hora antes",
+"1 hour before"
+],
+"30 minutos antes": [
+"30 minutu lehenago",
+"30 minuts abans",
+"30 minutos antes",
+"30 minutes before"
+],
+"2 horas antes": [
+"2 ordu lehenago",
+"2 hores abans",
+"2 horas antes",
+"2 hours before"
+],
+"1 día antes": [
+"Egun bat lehenago",
+"1 dia abans",
+"1 día antes",
+"1 day before"
+],
+"Sin aviso": [
+"Abisurik gabe",
+"Sense avís",
+"Sen aviso",
+"No reminder"
+],
+"Otros calendarios": [
+"Beste egutegi batzuk",
+"Altres calendaris",
+"Outros calendarios",
+"Other calendars"
+],
+"Añadir a Google Calendar": [
+"Gehitu Google Calendar-era",
+"Afegeix a Google Calendar",
+"Engadir a Google Calendar",
+"Add to Google Calendar"
+],
+"Añadir a Calendario de Apple": [
+"Gehitu Apple egutegira",
+"Afegeix al Calendari d’Apple",
+"Engadir ao Calendario de Apple",
+"Add to Apple Calendar"
+],
+"Descargar para mi calendario": [
+"Deskargatu nire egutegirako",
+"Descarrega per al meu calendari",
+"Descargar para o meu calendario",
+"Download for my calendar"
+],
+"Abre el archivo y confirma el aviso en tu calendario.": [
+"Ireki fitxategia eta berretsi abisua egutegian.",
+"Obre el fitxer i confirma l’avís al calendari.",
+"Abre o ficheiro e confirma o aviso no calendario.",
+"Open the file and confirm the reminder in your calendar."
+],
+"Los calendarios web usan sus propios avisos.": [
+"Webeko egutegiek beren abisuak erabiltzen dituzte.",
+"Els calendaris web fan servir els seus propis avisos.",
+"Os calendarios web usan os seus propios avisos.",
+"Web calendars use their own reminders."
+],
 "+{n} fechas": [
 "+{n} data",
 "+{n} dates",

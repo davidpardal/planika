@@ -168,11 +168,11 @@ _PAGE = """<!doctype html>
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
 <meta property="og:title" content="%(seo_title)s"><meta property="og:description" content="%(desc)s"><meta property="og:url" content="%(canonical)s">
 <meta property="og:image" content="%(site)s/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(seo_title)s"><meta name="twitter:description" content="%(desc)s"><meta name="twitter:image" content="%(site)s/og.jpg"><meta name="theme-color" content="#ffd23f">
-<link rel="stylesheet" href="%(up)sstyles.css"><link rel="icon" href="%(up)sicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="%(up)sstyles.css?v=2"><link rel="icon" href="%(up)sicon.svg" type="image/svg+xml">
 %(rss_link)s<script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 <script defer src="%(up)sagenda-actions.js"></script>
-<script defer src="%(up)scalendar.js"></script>
+<script defer src="%(up)scalendar.js?v=2"></script>
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("%(home)s") + """
 <h1 class="tagline">%(h1)s</h1><p class="lead">%(lead)s</p>

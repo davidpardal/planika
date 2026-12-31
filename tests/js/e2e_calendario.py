@@ -63,7 +63,7 @@ def main():
             pg.wait_for_timeout(300)
 
             pg.locator("#list .addcal").first.click()
-            check(pg.is_visible("#menu [data-act=ics]") and pg.locator("#menu a").count() == 4,
+            check(pg.is_visible("#menu .cal-primary a") and pg.locator("#menu a").count() == 4,
                   "la portada ofrece el archivo de calendario y los cuatro servicios")
             pg.keyboard.press("Escape")
             check(pg.is_hidden("#menu"), "Escape cierra el selector de calendario")
