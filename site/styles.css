@@ -1147,7 +1147,7 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 
 /* Accesos de la agenda y novedades guardadas en el navegador. */
 .home-top .filters #fltBtn { background:var(--yellow); color:var(--ink); font-weight:800; }
-.home-top #goGrid .go-near { background:#ccf7ef; }
+.home-top #goGrid .go-near[aria-pressed=false] { background:#ccf7ef; }
 #nearToday { min-height:44px; background:var(--yellow); }
 #nearToday[aria-pressed=true] { background:var(--ink); color:white; }
 #planNews { padding:14px 18px; margin:0 0 20px; background:#ccf7ef; border:var(--b2); border-radius:var(--r-in); box-shadow:var(--sh-sm); }
