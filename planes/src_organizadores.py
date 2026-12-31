@@ -55,6 +55,8 @@ EVENT_OVERRIDES = {
     ("nochevieja 2026 en bambu music drinks", "2026-12-31"): {
         "end": "2027-01-01", "time": "22:00", "end_time": "06:00",
         "horario": "22:00 a 06:00", "audience": "Solo mayores de 21 años (+21)",
+        "price": "Desde 15 €",
+        "description_suffix": "Primeras entradas en puerta: 15 € con una copa y un chupito o dos cervezas, sujeto a disponibilidad. Anticipadas en Nyxell: 20 € con dos copas, según disponibilidad.",
     },
 }
 
@@ -134,9 +136,9 @@ def from_submission(row, checked=None):
         "province": PROV.get(d.get("province_code") or "", ""),
         "venue": d.get("venue") or "",
         "address": d.get("address") or "",
-        "description": d.get("description") or "",
+        "description": ((d.get("description") or "").rstrip() + ("\n\n" + fix["description_suffix"] if fix.get("description_suffix") and fix["description_suffix"] not in (d.get("description") or "") else "")).strip(),
         "category": d.get("category") or "otros",
-        "price": d.get("price") or "",
+        "price": fix.get("price") or d.get("price") or "",
         "free": bool(d.get("free")),
         "url": url,
         "tickets_url": d.get("tickets_url") or "",
@@ -226,6 +228,8 @@ def fetch(log, rows=None):
         fix = {} if lugar else _event_override(raw.get("title"), raw.get("start"))
         desc = raw.get("description") or ""
         horario = fix.get("horario") or raw.get("horario") or ""
+        if fix.get("description_suffix") and fix["description_suffix"] not in desc:
+            desc = (desc.rstrip() + "\n\n" + fix["description_suffix"]).strip()
         if horario:
             desc = (desc.rstrip() + "\n\nHorario: " + horario.strip()).strip()
         kw = dict(end=fix.get("end") or raw.get("end") or raw.get("start"),
@@ -236,7 +240,7 @@ def fetch(log, rows=None):
                   venue=raw.get("venue") or "", address=raw.get("address") or "", url=raw["url"],
                   tickets_url=raw.get("tickets_url") or "",
                   image=_image_override(raw.get("title"), raw.get("start")) or raw.get("image") or "",
-                  price=raw.get("price") or "")
+                  price=fix.get("price") or raw.get("price") or "")
         if lugar:  # como las visitas permanentes: empieza hoy y se reescribe cada día
             kw.update(end=iso(today() + timedelta(days=400)), time="", subtype=PERMANENT_SUBTYPE)
         if raw.get("free") is not None:

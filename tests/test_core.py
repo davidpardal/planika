@@ -578,6 +578,8 @@ class TestOrganizadores(unittest.TestCase):
         raw = src_organizadores.from_submission(row)
         self.assertEqual((raw["end"], raw["end_time"]), ("2027-01-01", "06:00"))
         self.assertIn("+21", raw["audience"])
+        self.assertEqual(raw["price"], "Desde 15 €")
+        self.assertIn("Primeras entradas en puerta: 15 €", raw["description"])
         evs = src_organizadores.fetch(lambda m: None, rows=[row])
         # fetch descarta pasados; si el test corre después, basta la entrada corregida
         evs = [e for e in evs if "Bambú" in e["title"]]
