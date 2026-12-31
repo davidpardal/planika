@@ -1208,7 +1208,9 @@ function planikaStart() {
 
   function rerender() { if (state.view === 'list') renderList(); else if (state.view === 'cal') renderCalendar(); else renderMap(); }
   function refresh() { state.shown = PAGE; writeURL(); if (state.q) loadAll(); syncUI(); rerender(); }
+  var returnToCalendar = false;
   function setView(v) {
+    returnToCalendar = false;
     state.view = v;
     $('view').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
     $('calendar').hidden = v !== 'cal'; $('list').hidden = v !== 'list'; $('more').hidden = v !== 'list'; $('mapView').hidden = v !== 'map';
@@ -1237,8 +1239,19 @@ function planikaStart() {
     if (from && state.view === 'cal') state.month = fromIso(from);  // que se vean los días marcados
     refresh();
   }
-  var qt;
-  $('q').addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(function () { state.q = $('q').value.trim(); refresh(); }, 180); });
+  var qt, searchTimer;
+  function showSearchResults() {
+    state.q = $('q').value.trim();
+    if (state.q && state.view === 'cal') {
+      setView('list');
+      returnToCalendar = true;
+    } else if (!state.q && returnToCalendar) setView('cal');
+    else refresh();
+  }
+  $('q').addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(showSearchResults, 180);
+  });
   $('ccaa').addEventListener('change', function () { state.ccaa = this.value; fillProvinces(); refresh(); });
   var wh = $('where');
   // En el móvil, el campo sube arriba de la pantalla para que la lista quepa encima del teclado.
@@ -1285,6 +1298,9 @@ function planikaStart() {
     if (ev.target.closest('#moreTypes')) { openFilters(); $('cats').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   $('clearAll').addEventListener('click', function () {
+    clearTimeout(searchTimer);
+    clearTimeout(qt);
+    returnToCalendar = false;
     state.planOnly = false;
     state.q = ''; state.ccaa = ''; state.prov = ''; state.city = ''; state.free = false; state.tickets = false; state.cats = {};
     state.tod = ''; state.aud = ''; state.pmax = ''; state.favs = false;
