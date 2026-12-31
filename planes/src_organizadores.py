@@ -56,7 +56,7 @@ EVENT_OVERRIDES = {
         "end": "2027-01-01", "time": "22:00", "end_time": "06:00",
         "horario": "22:00 a 06:00", "audience": "Solo mayores de 21 años (+21)",
         "price": "Desde 15 €",
-        "description_suffix": "Primeras entradas en puerta: 15 € con una copa y un chupito o dos cervezas, sujeto a disponibilidad. Anticipadas en Nyxell: 20 € con dos copas, según disponibilidad.",
+        "description": "Primeras entradas en puerta: 15 € con una copa y un chupito o dos cervezas, sujeto a disponibilidad. Anticipadas en Nyxell: 20 € con dos copas, según disponibilidad.",
     },
 }
 
@@ -136,7 +136,7 @@ def from_submission(row, checked=None):
         "province": PROV.get(d.get("province_code") or "", ""),
         "venue": d.get("venue") or "",
         "address": d.get("address") or "",
-        "description": ((d.get("description") or "").rstrip() + ("\n\n" + fix["description_suffix"] if fix.get("description_suffix") and fix["description_suffix"] not in (d.get("description") or "") else "")).strip(),
+        "description": fix.get("description") or d.get("description") or "",
         "category": d.get("category") or "otros",
         "price": fix.get("price") or d.get("price") or "",
         "free": bool(d.get("free")),
@@ -228,8 +228,7 @@ def fetch(log, rows=None):
         fix = {} if lugar else _event_override(raw.get("title"), raw.get("start"))
         desc = raw.get("description") or ""
         horario = fix.get("horario") or raw.get("horario") or ""
-        if fix.get("description_suffix") and fix["description_suffix"] not in desc:
-            desc = (desc.rstrip() + "\n\n" + fix["description_suffix"]).strip()
+        desc = fix.get("description") or desc
         if horario:
             desc = (desc.rstrip() + "\n\nHorario: " + horario.strip()).strip()
         kw = dict(end=fix.get("end") or raw.get("end") or raw.get("start"),
