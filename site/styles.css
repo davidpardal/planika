@@ -1144,3 +1144,17 @@ body.has-bar .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }  /* qu
 }
 
 .actions .btn.addcal { white-space: normal; text-align: center; }
+
+/* Accesos de la agenda y novedades guardadas en el navegador. */
+.home-top .filters #fltBtn { background:var(--yellow); color:var(--ink); font-weight:800; }
+.home-top #goGrid .go-near { background:#ccf7ef; }
+#nearToday { min-height:44px; background:var(--yellow); }
+#nearToday[aria-pressed=true] { background:var(--ink); color:white; }
+#planNews { padding:14px 18px; margin:0 0 20px; background:#ccf7ef; border:var(--b2); border-radius:var(--r-in); box-shadow:var(--sh-sm); }
+#planNews summary { font-weight:800; cursor:pointer; }
+#planNews ul { max-height:40vh; overflow:auto; padding-left:20px; }
+#planNews li { margin:10px 0; }
+.evpage .actions .btn { min-height:44px; }
+.evpage .actions .addcal { flex-basis:100%; background:#fff3bd; }
+.evpage .body > details { border-top:1px solid #dedbe5; padding-top:10px; }
+.evpage .body > details summary { cursor:pointer; font-weight:700; }

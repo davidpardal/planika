@@ -151,6 +151,14 @@ class TestEsMadrid(unittest.TestCase):
 
 
 class TestDiba(unittest.TestCase):
+    def test_retry_in_smaller_pages(self):
+        from unittest.mock import patch
+        rows = list(range(120))
+        with patch.object(src_diba, "http_json", side_effect=[
+                TimeoutError(), {"elements": rows[:100]}, {"elements": rows[100:]}]) as get:
+            self.assertEqual(src_diba._elements("escenari", 120, lambda msg: None), rows)
+            self.assertTrue(get.call_args.args[0].endswith("/pag-ini/101/pag-fi/120"))
+
     def test_parse(self):
         el = {"acte_id": "agendaturisme463102253", "titol": "Pessebre Vivent Parlat de Viladecans", "data_inici": "2026-12-18 00:00:00",
               "data_fi": "2026-12-20 23:59:59", "descripcio": "L’Associació del Pessebre Vivent", "imatge": [],

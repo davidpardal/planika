@@ -95,6 +95,26 @@ def main():
                 pg.wait_for_selector(".addplan", timeout=10000)
                 pg.wait_for_timeout(300)
 
+            # Avisos locales: solo las altas que encajan con la ciudad y la categoría guardadas.
+            ctx, pg = new_page()
+            ready(pg, "?prov=01&city=Vitoria-Gasteiz&cat=musica")
+            pg.click("#fltBtn"); pg.click("#prefsBtn"); pg.click("[data-prefs=news]")
+            pg.evaluate("""ids => {
+                const key = 'planika_seen_plans';
+                const seen = JSON.parse(localStorage.getItem(key));
+                localStorage.setItem(key, JSON.stringify(seen.filter(x => !ids.includes(x))));
+            }""", [ids["jazz"], ids["mercado"]])
+            ready(pg)
+            pg.click("#planNews summary")
+            check(pg.locator("#planNews li").count() == 1 and "Jam session" in pg.inner_text("#planNews"),
+                  "los avisos respetan las preferencias guardadas")
+            pg.click("#planNews button")
+            ready(pg)
+            check(pg.is_hidden("#planNews"), "las novedades leídas no se repiten")
+            pg.click("#fltBtn"); pg.click("#prefsBtn"); pg.click("[data-prefs=news]")
+            check(pg.evaluate("localStorage.getItem('planika_seen_plans') === null"), "desactivar borra la lista local")
+            ctx.close()
+
             # ---- móvil: Hoy y Fin de semana
             ctx, pg = new_page()
             ready(pg)
@@ -279,6 +299,10 @@ def main():
             pg.wait_for_timeout(1800)
             check(pg.get_attribute("#nearLine", "data-geo") == "on" and pg.evaluate(STATES) == ["nearOn"]
                   and first_int(pg.inner_text("#goNearN")) is not None, "activa: solo «Usando tu ubicación» y el número de planes cerca")
+            pg.click("#nearToday")
+            check(pg.get_attribute("#nearToday", "aria-pressed") == "true" and pg.is_visible("#nearOn"),
+                  "Hoy cerca de mí mantiene la ubicación y aplica el filtro de hoy")
+            pg.click("#nearToday")
             pg.evaluate("__setPerm('denied')"); pg.wait_for_timeout(400)
             check(pg.get_attribute("#nearLine", "data-geo") == "denied" and pg.evaluate(STATES) == ["nearFail"]
                   and "bloqueada" in pg.inner_text("#nearMsg") and pg.is_hidden("#nearRetry")

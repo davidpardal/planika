@@ -7,7 +7,7 @@ from datetime import datetime
 from .util import event, http_json
 
 NAME = "Diputació de Barcelona"
-API = "https://do.diba.cat/api/dataset/%s/format/json/pag-ini/1/pag-fi/%d"
+API = "https://do.diba.cat/api/dataset/%s/format/json/pag-ini/%d/pag-fi/%d"
 HOME = "https://www.diba.cat/web/agenda"
 MAX_DAYS = 60
 # (conjunto de datos, elementos a pedir, categoría por defecto, etiqueta)
@@ -57,16 +57,40 @@ def parse(elements, default_cat=None, tag=""):
     return out
 
 
+def _elements(ds, size, log):
+    def page(first, last):
+        rows = http_json(API % (ds, first, last), timeout=(15, 60), retries=1)["elements"]
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("respuesta vacía o inválida")
+        return rows
+
+    try:
+        return page(1, size)
+    except Exception as exc:
+        # Los ficheros grandes pueden agotarse en el servidor. No sustituir un lote por una descarga parcial.
+        response = getattr(exc, "response", None)
+        if response is not None and 400 <= response.status_code < 500:
+            raise
+        log("%s: reintentando %s en bloques de 100 (%s)" % (NAME, ds, type(exc).__name__))
+        rows = []
+        for first in range(1, size + 1, 100):
+            batch = page(first, min(first + 99, size))
+            rows.extend(batch)
+            if len(batch) < 100:
+                break
+        return rows
+
+
 def fetch(log):
     out, failed = [], []
     for ds, size, cat, tag in DATASETS:
         try:
-            data = http_json(API % (ds, size), timeout=(20, 180), retries=2)
+            rows = _elements(ds, size, log)
         except Exception as exc:  # noqa: BLE001
             failed.append(ds)
             log("%s: %s no disponible (%s)" % (NAME, ds, exc.__class__.__name__))
             continue
-        out.extend(parse(data.get("elements") or [], cat, tag))
+        out.extend(parse(rows, cat, tag))
     if failed and not out:
         raise RuntimeError("ningún conjunto de datos disponible")
     log("%s: %d eventos" % (NAME, len(out)))
