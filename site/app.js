@@ -768,7 +768,7 @@ function planikaStart() {
       '<div class="when">📅 ' + esc(whenText(e)) + '</div>' + sess +
       (where ? '<div class="where">📍 ' + esc(where) + '</div>' : '') +
       (e.description ? '<p class="desc"' + (lg.d ? ' lang="' + lg.code + '"' : '') + '>' + esc(e.description) + '</p>' : '') +
-      '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" aria-expanded="false" aria-controls="menu" data-id="' + e.id + '">＋ ' + tr('Calendario') + '</button>' +
+      '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" aria-expanded="false" aria-controls="menu" data-id="' + e.id + '">' + tr('Añadir al calendario') + '</button>' +
       '<button type="button" class="btn share" data-share="' + e.id + '" title="' + tr('Compartir este plan') + '">↗ ' + tr('Compartir') + '</button>' + whatsapp + planBtn(e.id) + '</div>' +
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';

@@ -531,12 +531,12 @@ _EVENT_PAGE = """<!doctype html>
 <meta property="og:title" content="%(seo_title)s"><meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(canonical)s"><meta property="og:image" content="%(og_image)s">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(seo_title)s"><meta name="twitter:description" content="%(desc)s"><meta name="twitter:image" content="%(og_image)s"><meta name="theme-color" content="#ffd23f">
-<link rel="stylesheet" href="../styles.css"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=2"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
 <script defer src="../agenda-actions.js"></script>
-<script defer src="../calendar.js"></script>
+<script defer src="../calendar.js?v=2"></script>
 <header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
 <p class="tagline">%(cat)s en %(province)s</p></div></header>
 <main class="wrap">
@@ -615,7 +615,7 @@ def _gcal(e, t0):
 
 def calendar_button(e, t0):
     """Con JavaScript ofrece el selector de portada. Sin él sigue funcionando el enlace directo."""
-    return ('<a class="btn addcal" data-calendar="%s" href="%s" target="_blank" rel="noopener">＋ Calendario</a>'
+    return ('<a class="btn addcal" data-calendar="%s" href="%s" target="_blank" rel="noopener">Añadir al calendario</a>'
             % (html.escape(e["id"]), html.escape(_gcal(e, t0))))
 
 

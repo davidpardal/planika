@@ -11,10 +11,10 @@
       yahoo: 'https://calendar.yahoo.com/?v=60&title=' + enc(tt) + '&st=' + t.start + (t.allDay ? '&dur=allday' : '&et=' + t.end) + '&desc=' + enc(det) + '&in_loc=' + enc(loc) };
   }
   // Aviso en el móvil: 2 horas antes; si es de todo el día, a las 9:00 de ese día
-  function icsAlarm(allDay, what) {
-    return ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + what, 'TRIGGER:' + (allDay ? 'PT9H' : '-PT2H'), 'END:VALARM'];
+  function icsAlarm(allDay, what, reminder) {
+    return ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + what, 'TRIGGER:' + (reminder || (allDay ? 'PT9H' : '-PT2H')), 'END:VALARM'];
   }
-  function icsText(e) {
+  function icsText(e, reminder) {
     var t = e.times;
     var f = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/\r\n?|\n/g, '\\n').replace(/[,;]/g, function (c) { return '\\' + c; }); };
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
@@ -25,84 +25,133 @@
       'SUMMARY:' + f(e.title), 'DESCRIPTION:' + f(e.description), 'LOCATION:' + f(e.location)];
     if (e.url || e.tickets_url) lines.push('URL:' + (e.tickets_url || e.url));
     if (e.lat != null && e.lon != null) lines.push('GEO:' + e.lat + ';' + e.lon);
-    lines = lines.concat(icsAlarm(t.allDay, f(e.title)));
+    if (reminder !== 'none') lines = lines.concat(icsAlarm(t.allDay, f(e.title), reminder));
     lines.push('END:VEVENT', 'END:VCALENDAR');
     return lines.join('\r\n');
   }
-  function downloadIcs(e) {
-    var blob = new Blob([icsText(e)], { type: 'text/calendar;charset=utf-8' });
+  function downloadIcs(e, reminder) {
+    var blob = new Blob([icsText(e, reminder)], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = (e.title.replace(/[^\w\dáéíóúñü ]+/gi, '').trim().slice(0, 60).replace(/\s+/g, '_') || 'Planika') + '.ics';
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  var menu = document.createElement('div'), active;
+  var menu = document.createElement('dialog'), active;
   menu.id = 'menu';
-  menu.className = 'menu';
-  menu.hidden = true;
+  menu.setAttribute('aria-labelledby', 'cal-heading');
   document.body.appendChild(menu);
-  // Qué dispositivo es: en iPhone y Android lo mejor es el archivo .ics (todo de una vez, con aviso; Google Calendar
-  // para Android lo abre desde octubre de 2025); en el ordenador, primero Google Calendar.
   var DEVICE = (function () {
     var ua = navigator.userAgent || '';
     if (/Android/i.test(ua)) return 'android';
     if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
     return 'desktop';
   })();
-  function close(restore) {
+  function close() {
     if (!active) return;
-    var btn = active;
+    menu.close();
+    active.setAttribute('aria-expanded', 'false');
+    active.focus({ preventScroll: true });
     active = null;
-    menu.hidden = true;
-    btn.setAttribute('aria-expanded', 'false');
-    if (restore) btn.focus({ preventScroll: true });
   }
 
-  function position() {
-    if (!active) return;
-    if (!active.isConnected) return close();
-    var r = active.getBoundingClientRect(), w = document.documentElement.clientWidth, h = window.innerHeight;
-    if (r.bottom < 0 || r.top > h) return close();
-    var above = r.top - 14, below = h - r.bottom - 14;
-    var up = below < menu.scrollHeight + 6 && above > below;
-    menu.style.maxHeight = Math.max(100, up ? above : below) + 'px';
-    menu.style.left = Math.max(8, Math.min(r.left, w - menu.offsetWidth - 10)) + 'px';
-    menu.style.top = Math.max(8, up ? r.top - menu.offsetHeight - 6 : r.bottom + 6) + 'px';
+  function when(t) {
+    var locale = document.documentElement.lang || 'es';
+    function day(s, offset) {
+      var date = new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + offset);
+      return date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    var start = day(t.start, 0);
+    if (!t.allDay) return start + ' · ' + t.start.slice(9, 11) + ':' + t.start.slice(11, 13);
+    var last = day(t.end, -1);
+    return start === last ? start : start + ' – ' + last;
   }
 
   function open(btn, e) {
-    if (active === btn) return close(true);
-    close();
     active = btn;
     btn.setAttribute('aria-expanded', 'true');
-    (btn.closest('dialog') || document.body).appendChild(menu);
     menu.replaceChildren();
-    var l = links(e), mobile = DEVICE !== 'desktop';
-    function link(label, url) {
-      var a = document.createElement('a');
-      a.textContent = label;
-      a.href = url;
+    function add(parent, tag, label, cls) {
+      var el = document.createElement(tag);
+      if (label) el.textContent = label;
+      if (cls) el.className = cls;
+      parent.appendChild(el);
+      return el;
+    }
+    function link(parent, label, href) {
+      var a = add(parent, 'a', label, 'btn');
+      a.href = href;
       a.target = '_blank';
       a.rel = 'noopener';
-      menu.appendChild(a);
+      return a;
     }
-    var ics = document.createElement('button');
-    ics.type = 'button';
-    ics.dataset.act = 'ics';
-    ics.textContent = (mobile ? '📱 ' + tr('Calendario del móvil (.ics)') : 'Apple Calendar / iCal (.ics)') + ' 🔔';
-    ics.onclick = function () { downloadIcs(e); close(true); };
-    if (mobile) menu.appendChild(ics);
-    link('Google Calendar', l.google);
-    if (!mobile) menu.appendChild(ics);
-    link('Outlook.com', l.outlook);
-    link('Microsoft 365', l.office);
-    link('Yahoo Calendar', l.yahoo);
-    menu.hidden = false;
+    var urls = links(e), apple = DEVICE === 'ios';
+    var panel = add(menu, 'div', '', 'cal-body');
+    add(panel, 'h2', tr('Añadir al calendario')).id = 'cal-heading';
+    add(panel, 'strong', e.title);
+    add(panel, 'p', '📅 ' + when(e.times));
+    if (e.location) add(panel, 'p', '📍 ' + e.location);
+    var label = add(panel, 'label', '🔔 ' + tr('Recordatorio'));
+    var select = add(label, 'select');
+    function option(value, text) { select.add(new Option(tr(text), value)); }
+    if (!apple) option('default', 'Según mi calendario');
+    if (e.times.allDay) {
+      option('PT9H', 'Ese día a las 9:00');
+      option('-PT15H', 'El día anterior a las 9:00');
+    } else {
+      option('-PT1H', '1 hora antes');
+      option('-PT30M', '30 minutos antes');
+      option('-PT2H', '2 horas antes');
+      option('-P1D', '1 día antes');
+    }
+    option('none', 'Sin aviso');
+    // Si la hora del aviso ya pasó, no preseleccionarlo en el iPhone.
+    if (apple) {
+      var now = new Intl.DateTimeFormat('sv-SE', { timeZone: e.zone, dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+      var start = isoLocal(e.times.start);
+      var alarm = e.times.allDay ? start + 'T09:00' :
+        new Date(Date.parse(start + 'Z') - 3600000).toISOString().slice(0, 16);
+      if (alarm <= now.replace(' ', 'T')) select.value = 'none';
+    }
+    var primary = add(panel, 'div', '', 'cal-primary');
+    var hint = add(panel, 'small');
+    var more = add(panel, 'details');
+    add(more, 'summary', tr('Otros calendarios'));
+    var other = add(more, 'div', '', 'cal-other');
+    var google = link(other, 'Google Calendar', urls.google);
+    var file = add(other, 'button', '', 'btn');
+    file.type = 'button';
+    file.dataset.act = 'ics';
+    file.onclick = function () {
+      downloadIcs(e, select.value === 'default' ? undefined : select.value);
+      close();
+    };
+    link(other, 'Outlook.com', urls.outlook);
+    link(other, 'Microsoft 365', urls.office);
+    link(other, 'Yahoo Calendar', urls.yahoo);
+    // Los enlaces web no permiten configurar alarmas. Un aviso personalizado viaja en el archivo.
+    function update() {
+      var useFile = select.value !== 'default';
+      google.textContent = useFile ? 'Google Calendar' : tr('Añadir a Google Calendar');
+      file.textContent = apple ? tr('Añadir a Calendario de Apple') : tr('Descargar para mi calendario');
+      other.prepend(useFile ? google : file);
+      primary.appendChild(useFile ? file : google);
+      hint.hidden = !useFile;
+      hint.textContent = select.value === 'none' ? tr('Abre el archivo en tu calendario.') : tr('Abre el archivo y confirma el aviso en tu calendario.');
+    }
+    select.onchange = update;
+    update();
+    add(other, 'small', tr('Los calendarios web usan sus propios avisos.'));
+    var cancel = add(panel, 'button', tr('Cancelar'), 'cal-cancel');
+    cancel.type = 'button';
+    cancel.onclick = close;
+    menu.showModal();
     menu.scrollTop = 0;
-    position();
-    menu.firstElementChild.focus({ preventScroll: true });
+    primary.firstChild.focus({ preventScroll: true });
   }
+  menu.oncancel = function (ev) { ev.preventDefault(); close(); };
+  menu.onclick = function (ev) {
+    if (ev.target === menu || ev.target.closest('a')) close();
+  };
 
-  // El enlace de reserva ya contiene las fechas exactas de la ficha, incluida la sesión elegida.
   function fromCard(btn) {
     var params = new URL(btn.href).searchParams;
     var dates = params.get('dates').split('/');
@@ -124,16 +173,10 @@
     if (btn && !ev.defaultPrevented && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.shiftKey) {
       ev.preventDefault();
       open(btn, fromCard(btn));
-    } else if (!ev.target.closest('.addcal')) close(!!ev.target.closest('#menu a'));
+    }
   });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && active) { ev.preventDefault(); close(true); }
     if (ev.key === ' ' && ev.target.closest('a[data-calendar]')) { ev.preventDefault(); ev.target.click(); }
   });
-  document.addEventListener('focusin', function (ev) {
-    if (active && !menu.contains(ev.target) && ev.target !== active) close();
-  });
-  window.addEventListener('resize', position);
-  document.addEventListener('scroll', position, true);
   window.PlanikaCalendar = { open: open, device: DEVICE, links: links, icsText: icsText, icsAlarm: icsAlarm };
 }());

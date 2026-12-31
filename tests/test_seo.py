@@ -742,7 +742,7 @@ class TestHubActions(unittest.TestCase):
             category = read(tmp, "t", "musica.html")
             for page in (province, category):
                 self.assertIn('src="../agenda-actions.js"', page)
-                self.assertIn('src="../calendar.js"', page)
+                self.assertIn('src="../calendar.js?v=2"', page)
                 self.assertIn('data-calendar="%s"' % ticket["id"], page)
                 self.assertIn('href="https://tickets.example/1"', page)
                 self.assertIn('href="../?add=%s"' % ticket["id"], page)
