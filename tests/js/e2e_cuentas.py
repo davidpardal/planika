@@ -113,9 +113,14 @@ def main():
                     pg.wait_for_timeout(150)
                 return False
 
+            def open_acct(pg):
+                pg.evaluate("document.querySelector('#menuBtn').click()")
+                pg.wait_for_selector("#sidemenu.open", timeout=5000)
+                pg.evaluate("document.querySelector('[data-menu=\"acct\"]').closest('details').open = true")  # «Tu cuenta» va en un desplegable cerrado
+                pg.click('[data-menu="acct"]')
+
             def login(pg, email):
-                pg.evaluate("document.querySelector('#menuBtn').click()"); pg.wait_for_timeout(300)
-                pg.click('[data-menu="acct"]'); pg.wait_for_selector("#acctMail")
+                open_acct(pg); pg.wait_for_selector("#acctMail")
                 pg.fill("#acctMail", email); pg.click("#acctMailForm button[type=submit]")
                 pg.wait_for_selector("#acctCode")
                 pg.fill("#acctCode", mail(email)["code"]); pg.click("#acctCodeForm button[type=submit]")
@@ -185,7 +190,7 @@ def main():
             bp.evaluate("PlanikaSync.syncNow()"); bp.wait_for_timeout(600)
             check(bp.evaluate("JSON.parse(localStorage.planika_plans).p.length") == 0, "desaparece en B")
             bp.evaluate("document.querySelectorAll('dialog[open]').forEach(d => d.close())")
-            bp.evaluate("document.querySelector('#menuBtn').click()"); bp.wait_for_timeout(300); bp.click('[data-menu="acct"]')
+            open_acct(bp)
             bp.wait_for_selector('[data-acct="restore"]')
             bp.screenshot(path=os.path.join(OUT, "cuenta-6-papelera.png"))
             bp.click('[data-acct="restore"]'); bp.wait_for_timeout(800)
@@ -199,7 +204,7 @@ def main():
             check(wait_state(bp, "synced"), "al volver la conexión, sube lo pendiente")
             # en inglés también
             a.goto(url + "?lang=en"); a.wait_for_selector(".addplan")
-            a.evaluate("document.querySelector('#menuBtn').click()"); a.wait_for_timeout(300); a.click('[data-menu="acct"]'); a.wait_for_selector(".acct-who")
+            open_acct(a); a.wait_for_selector(".acct-who")
             check("Signed in as" in a.inner_text("#acctBody") and "Your account" in a.inner_text("#acctTitle"), "traducido (inglés)")
             # cerrar sesión: este dispositivo queda limpio y la nube intacta
             a.once("dialog", lambda d: d.accept())

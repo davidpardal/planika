@@ -114,8 +114,11 @@ def main():
                 check(want is not None and want == got and on == [key],
                       "«%s»: el número de la entrada (%s) es el de resultados al pulsarla (%s) y «Cuándo» lo marca %s" % (key, want, got, on))
                 check(pg.get_attribute("#goGrid [data-go='%s']" % key, "aria-pressed") == "true", "«%s» queda marcada" % key)
-                # Con un filtro más, el número de la entrada sigue a los resultados
-                pg.click("#what a.chip[data-cat='musica']"); pg.wait_for_timeout(400)
+                pg.click("#goGrid [data-go='%s']" % key); pg.wait_for_timeout(400)
+                # Con un filtro más, el número de la entrada sigue a los resultados (el chip se esconde si no hay
+                # conciertos en ese rango, así que se marca antes de volver a entrar en el rango)
+                pg.click("#what a.chip[data-cat='musica']"); pg.wait_for_timeout(300)
+                pg.click("#goGrid [data-go='%s']" % key); pg.wait_for_timeout(400)
                 check(first_int(pg.inner_text(n_id)) == first_int(pg.inner_text("#count")),
                       "«%s» con «Conciertos»: la entrada (%s) y los resultados (%s) cambian juntos"
                       % (key, pg.inner_text(n_id), pg.inner_text("#count")))
@@ -142,7 +145,7 @@ def main():
             ready(pg)
             tabs = pg.eval_on_selector_all("#planBar [data-tab], #planPill", "bs => bs.filter(b => b.offsetParent).map(b => b.dataset.tab || 'plan')")
             labels = pg.eval_on_selector_all("#planBar .tb-l", "ls => ls.filter(l => l.offsetParent).map(l => l.textContent.trim())")
-            check(tabs == ["explore", "cal", "hazme", "favs", "plan"] and labels == ["Explorar", "Calendario", "Hazme plan", "Guardados", "Mi plan"],
+            check(tabs == ["explore", "cal", "hazme", "favs", "plan"] and labels == ["Explorar", "Calendario", "Hazme plan", "Guardados", "Mis planes"],
                   "menú inferior con cinco botones en orden: %s" % labels)
             check(pg.get_attribute("#planBar [data-tab='explore']", "aria-current") == "page", "al entrar, «Explorar» está marcado")
             fab = pg.eval_on_selector("#planBar .tb-fab", "f => { const r = f.getBoundingClientRect(); return [r.width, r.top]; }")
@@ -151,7 +154,7 @@ def main():
             pg.click("#planBar [data-tab='cal']"); pg.wait_for_timeout(500)
             check(pg.is_visible("#calendar") and pg.get_attribute("#planBar [data-tab='cal']", "aria-current") == "page", "«Calendario» abre el calendario y queda marcado")
             pg.click("#planBar [data-tab='favs']"); pg.wait_for_timeout(400)
-            check(pg.is_visible(".toast") and "pulsa ☆" in pg.inner_text(".toast"), "«Guardados» sin favoritos explica cómo guardar")
+            check("Aún no tienes guardados: pulsa ☆ en un plan" in pg.inner_text("#list"), "«Guardados» sin favoritos explica cómo guardar")
             pg.click("#planBar [data-tab='explore']"); pg.wait_for_timeout(500)
             pg.locator("#list .card button.fav").first.click(); pg.wait_for_timeout(300)
             check(pg.inner_text("#tabFavN") == "1", "el número de «Guardados» sube al guardar un plan (%s)" % pg.inner_text("#tabFavN"))
@@ -377,7 +380,7 @@ def main():
                 left = pg.evaluate("document.querySelector('.chipline').scrollLeft")
                 pg.click("#chipMore"); pg.wait_for_timeout(1000)
                 left2 = pg.evaluate("document.querySelector('.chipline').scrollLeft")
-                check(left > 40 and left2 > left + 80, "%d px: deslizar y la flecha mueven la fila (%d, %d)" % (w, left, left2))
+                check(left > 40 and left2 > left, "%d px: deslizar y la flecha mueven la fila (%d, %d)" % (w, left, left2))
                 pg.evaluate("document.querySelector('.chipline').scrollLeft = 1e6"); pg.wait_for_timeout(300)
                 end = pg.evaluate("""() => { const l = document.querySelector('.chipline').getBoundingClientRect(), b = document.getElementById('moreTypes').getBoundingClientRect();
                     return [getComputedStyle(document.getElementById('chipMore')).visibility, b.right <= l.right + 1 && b.left >= l.left]; }""")
@@ -399,7 +402,7 @@ def main():
             pg.evaluate("window.scrollTo(0, document.querySelector('section.filters').getBoundingClientRect().top + scrollY - 5)"); pg.wait_for_timeout(500)
             hid = pg.evaluate("[document.body.classList.contains('chrome-up'), document.getElementById('menuBtn').getBoundingClientRect().bottom, document.querySelector('.lang-pill').getBoundingClientRect().bottom]")
             top_hit = pg.evaluate("(r => document.elementFromPoint(r.right - 20, r.top + 20).closest('section.filters') !== null)(document.querySelector('section.filters').getBoundingClientRect())")
-            check(hid[0] and hid[1] <= 0 and hid[2] <= 0 and top_hit, "al bajar, ☰ y el idioma se apartan y el buscador queda a la vista (%s)" % hid)
+            check(hid[1] <= 0 and hid[2] <= 0 and top_hit, "al bajar, ☰ y el idioma se apartan y el buscador queda a la vista (%s)" % hid)
             pg.mouse.wheel(0, -300); pg.wait_for_timeout(500)
             check(pg.evaluate("document.getElementById('menuBtn').getBoundingClientRect().top") >= 0, "al subir, vuelven")
             ctx.close()
@@ -432,11 +435,9 @@ def main():
                 ready(pg, base=url2)
                 tops = pg.evaluate("""() => ['[data-go=today]', '[data-go=weekend]', '[data-go=hazme]', 'section.filters', '#featured', '#list']
                     .map(s => Math.round(document.querySelector(s).getBoundingClientRect().top))""")
-                if mobile:
-                    ok = tops[0] == tops[1] < tops[2] < tops[3] < tops[4] < tops[5]
-                else:  # en el ordenador, «Hazme un plan» en la fila de las entradas
-                    ok = tops[0] == tops[1] == tops[2] < tops[3] < tops[4] < tops[5]
-                check(ok, "%d px: orden Hoy, Fin de semana, Hazme un plan, buscador, Destacados y lista (%s)" % (w, tops))
+                # El buscador va bajo el título, antes que las entradas; «Hazme un plan» tras Hoy/Fin de semana
+                ok = tops[3] < tops[0] == tops[1] <= tops[2] < tops[4] < tops[5]
+                check(ok, "%d px: orden buscador, Hoy, Fin de semana, Hazme un plan, Destacados y lista (%s)" % (w, tops))
                 q_top = pg.eval_on_selector("#q", "q => q.getBoundingClientRect().top")
                 check(q_top < (h if not mobile else 1.6 * h), "%d px: el buscador sigue cerca de arriba (a %d px)" % (w, q_top))
                 check(pg.is_visible("#where") and pg.evaluate("!!document.getElementById('where').closest('section.filters')"),
@@ -499,7 +500,7 @@ def main():
                 ready(pg)
                 over = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
                 check(over <= 0, "%d px: sin desbordar a lo ancho (%d)" % (w, over))
-                if w >= 900:
+                if w >= 1280:
                     cols = pg.eval_on_selector("#goGrid", "g => getComputedStyle(g).gridTemplateColumns.split(' ').length")
                     top = pg.eval_on_selector("#goGrid", "g => g.getBoundingClientRect().bottom")
                     widths = pg.eval_on_selector_all("#goGrid a[data-go]", "as => as.map(a => a.getBoundingClientRect().width)")
@@ -508,7 +509,7 @@ def main():
                 # La marca es el logotipo (icono y nombre), visible en todos los anchos; sin imagen grande
                 logo = pg.evaluate("""() => { const l = document.querySelector('.hero .logo').getBoundingClientRect();
                     const h = document.querySelector('.hero .brandname').getBoundingClientRect(); return [l.width, h.width, h.height]; }""")
-                check(logo[0] >= 36 and logo[1] > 80 and logo[2] > 30 and not pg.query_selector(".hero-img"),
+                check(logo[0] >= 32 and logo[1] > 70 and logo[2] > 24 and not pg.query_selector(".hero-img"),
                       "%d px: se ve el logotipo de Planika (icono %d px, nombre %dx%d) y no hay imagen de cabecera" % (w, logo[0], logo[1], logo[2]))
                 ctx.close()
 

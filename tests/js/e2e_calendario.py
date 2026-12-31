@@ -83,7 +83,11 @@ def main():
             pg.click("#view [data-view='cal']"); pg.wait_for_timeout(300)
             check(sel() == [] and panel() == "", "calendario con «Todo»: nada marcado ni lista debajo")
 
-            pg.click("#quick [data-range='weekend']"); pg.wait_for_timeout(300)
+            def go(key):  # «Hoy» y «Fin de semana» viven en las tarjetas de cabecera; la barra rápida los lleva ocultos
+                pg.click("[data-go='%s']" % key); pg.wait_for_timeout(300)
+                pg.click("#view [data-view='cal']"); pg.wait_for_timeout(300)
+
+            go("weekend")
             check(sel() == wk and on() == ["weekend"], "«Fin de semana» marca sus días en el calendario (%s)" % sel())
             t = panel()
             check(all(x in t for x in ("Mercado de artesanía", "Concierto de Navidad", "El Cascanueces")),
@@ -98,13 +102,13 @@ def main():
             tap(d1)
             check(sel() == sorted(set(wk + [d3]) - {d1}), "tocar el domingo marcado lo quita (%s)" % sel())
 
-            pg.click("#quick [data-range='today']"); pg.wait_for_timeout(300)
+            go("today")
             check(sel() == [today] and on() == ["today"] and "dias=" not in pg.url, "«Hoy» marca solo hoy y deja los días elegidos")
             check(panel() != "", "y debajo sale la lista de hoy (o el aviso de que no hay nada)")
             tap(today)
             check(sel() == [] and on() == ["all"] and panel() == "", "tocar hoy otra vez lo quita: vuelve a «Todo»")
 
-            pg.click("#quick [data-range='weekend']"); pg.wait_for_timeout(300)
+            go("weekend")
             pg.click("#dayPanel [data-cleardays]"); pg.wait_for_timeout(300)
             check(sel() == [] and on() == ["all"] and panel() == "", "«✕ Quitar días» con el fin de semana vuelve a «Todo»")
 
@@ -115,7 +119,7 @@ def main():
             pg.click("#quickMore"); pg.click("#quick [data-range='30']"); pg.wait_for_timeout(300)
             check(sel() == [] and panel() == "", "«30 días» no marca el mes entero ni pinta una lista enorme")
 
-            pg.click("#quick [data-range='weekend']"); pg.click("#view [data-view='list']"); pg.wait_for_timeout(300)
+            pg.click("[data-go='weekend']"); pg.wait_for_timeout(300)
             check(pg.locator("#list .card").count() >= 5, "en la lista, «Fin de semana» sigue igual que antes")
             b.close()
     finally:
