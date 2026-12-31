@@ -17,7 +17,7 @@ class TestExperiencias(unittest.TestCase):
         (self.root / "t").mkdir()
         self.day = util.iso(util.today())
         self.page = self.root / "t/experiencias-todo-el-ano.html"
-        for name in ("styles.css", "experiencias.js", "sw.js", "consent.js", "agenda-actions.js"):
+        for name in ("styles.css", "experiencias.js", "sw.js", "consent.js", "agenda-actions.js", "calendar.js"):
             (self.root / name).write_bytes((Path(__file__).resolve().parents[1] / "site" / name).read_bytes())
         def place(i, title, city, code, category, **kw):
             return util.event("Organizadores", str(i), title, self.day, city=city, province_code=code,
@@ -48,7 +48,7 @@ class TestExperiencias(unittest.TestCase):
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            pg = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
+            pg = browser.new_page(**pw.devices["Pixel 5"], locale="es-ES")
             errors = []
             pg.on("pageerror", lambda exc: errors.append(str(exc)))
             handler = partial(SimpleHTTPRequestHandler, directory=str(self.root))
@@ -63,17 +63,28 @@ class TestExperiencias(unittest.TestCase):
             cards = pg.locator("#xpCards .card:visible")
             self.assertEqual(cards.count(), 2)
             self.assertTrue(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
-            pg.fill('[name=q]', 'ceramica')
+            pg.fill('#xpTools [name=q]', 'ceramica')
             self.assertEqual(cards.count(), 1)
             self.assertEqual(cards.locator("a.primary").get_attribute("href"), "https://example.org/reservar")
-            pg.select_option('[name=tipo]', 'experiencias')
+            pg.select_option('#xpTools [name=tipo]', 'experiencias')
             self.assertTrue(pg.is_visible("#xpEmpty"))
-            pg.click('button[type=reset]')
+            pg.click('#xpTools button[type=reset]')
             pg.wait_for_selector("#xpEmpty", state="hidden", timeout=2500)
-            pg.select_option('[name=reserva]', '1')
+            pg.select_option('#xpTools [name=reserva]', '1')
             self.assertEqual(cards.count(), 1)
             pg.reload()
             self.assertEqual(cards.count(), 1)
-            self.assertEqual(pg.locator('[name=prov] option').count(), 3)
+            self.assertEqual(pg.locator('#xpTools [name=prov] option').count(), 3)
+            button = cards.first.locator('[data-calendar]')
+            button.click()
+            menu = pg.locator('#menu')
+            self.assertIn("Calendario del móvil", menu.locator(":scope > :first-child").inner_text())
+            self.assertIn("calendar.google.com", menu.locator("a").first.get_attribute("href"))
+            with pg.expect_download() as download:
+                menu.locator('[data-act="ics"]').click()
+            data = download.value.path().read_text()
+            self.assertIn("UID:" + button.get_attribute("data-calendar") + "@planikaapp.com", data)
+            self.assertIn("DTSTART;VALUE=DATE:" + self.day.replace("-", ""), data)
+            self.assertTrue(menu.is_hidden())
             self.assertFalse(errors, errors)
             browser.close()

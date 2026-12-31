@@ -768,7 +768,7 @@ function planikaStart() {
       '<div class="when">📅 ' + esc(whenText(e)) + '</div>' + sess +
       (where ? '<div class="where">📍 ' + esc(where) + '</div>' : '') +
       (e.description ? '<p class="desc"' + (lg.d ? ' lang="' + lg.code + '"' : '') + '>' + esc(e.description) + '</p>' : '') +
-      '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" data-id="' + e.id + '">＋ ' + tr('Calendario') + '</button>' +
+      '<div class="actions">' + tickets + info + '<button type="button" class="btn addcal" aria-expanded="false" aria-controls="menu" data-id="' + e.id + '">＋ ' + tr('Calendario') + '</button>' +
       '<button type="button" class="btn share" data-share="' + e.id + '" title="' + tr('Compartir este plan') + '">↗ ' + tr('Compartir') + '</button>' + whatsapp + planBtn(e.id) + '</div>' +
       ((e.source || (e.subtype && !isPermanent(e))) ? '<div class="src">' + (e.source ? tr('Fuente:') + ' ' + esc(e.source) : '') + (e.subtype && !isPermanent(e) ? (e.source ? ' · ' : '') + esc(e.subtype) : '') + '</div>' : '') +
       '</div></article>';
@@ -1121,71 +1121,20 @@ function planikaStart() {
     parts.push((e.source ? tr('Fuente:') + ' ' + e.source + ' · ' : '') + tr('vía Planika'));
     return parts.join('\n');
   }
-  function location_(e) { return [e.venue, e.address, e.city, e.province].filter(Boolean).join(', '); }
-  function isoLocal(s) { return s.length === 8 ? s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8) : s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8) + 'T' + s.slice(9, 11) + ':' + s.slice(11, 13) + ':00'; }
-  function links(e) {
-    var t = calTimes(e), enc = encodeURIComponent, tt = title(e), det = details(e), loc = location_(e);
-    var google = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(tt) + '&dates=' + t.start + '/' + t.end + '&details=' + enc(det) + '&location=' + enc(loc) + '&ctz=Europe/Madrid';
-    var ol = '&subject=' + enc(tt) + '&startdt=' + enc(isoLocal(t.start)) + '&enddt=' + enc(isoLocal(t.end)) + '&body=' + enc(det) + '&location=' + enc(loc) + (t.allDay ? '&allday=true' : '');
-    return { google: google, outlook: 'https://outlook.live.com/calendar/0/action/compose?rru=addevent' + ol, office: 'https://outlook.office.com/calendar/0/action/compose?rru=addevent' + ol,
-      yahoo: 'https://calendar.yahoo.com/?v=60&title=' + enc(tt) + '&st=' + t.start + (t.allDay ? '&dur=allday' : '&et=' + t.end) + '&desc=' + enc(det) + '&in_loc=' + enc(loc) };
+  var calendar = window.PlanikaCalendar;
+  var DEVICE = calendar ? calendar.device : 'desktop';
+  function calendarEvent(e) {
+    return { id: e.id, times: calTimes(e), title: title(e), description: details(e),
+      location: [e.venue, e.address, e.city, e.province].filter(Boolean).join(', '),
+      zone: /^(35|38)$/.test(e.province_code) ? 'Atlantic/Canary' : 'Europe/Madrid',
+      url: e.url, tickets_url: e.tickets_url, lat: e.lat, lon: e.lon };
   }
-  // Aviso en el móvil: 2 horas antes; si es de todo el día, a las 9:00 de ese día
-  function icsAlarm(allDay, what) {
-    return ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + what, 'TRIGGER:' + (allDay ? 'PT9H' : '-PT2H'), 'END:VALARM'];
-  }
-  function icsText(e) {
-    var t = calTimes(e);
-    var f = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, function (c) { return '\\' + c; }); };
-    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Planika//planikaapp.com//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-      'UID:' + e.id + '@planikaapp.com', 'DTSTAMP:' + stamp,
-      t.allDay ? 'DTSTART;VALUE=DATE:' + t.start : 'DTSTART;TZID=Europe/Madrid:' + t.start,
-      t.allDay ? 'DTEND;VALUE=DATE:' + t.end : 'DTEND;TZID=Europe/Madrid:' + t.end,
-      'SUMMARY:' + f(title(e)), 'DESCRIPTION:' + f(details(e)), 'LOCATION:' + f(location_(e))];
-    if (e.url || e.tickets_url) lines.push('URL:' + (e.tickets_url || e.url));
-    if (e.lat != null && e.lon != null) lines.push('GEO:' + e.lat + ';' + e.lon);
-    lines = lines.concat(icsAlarm(t.allDay, f(title(e))));
-    lines.push('END:VEVENT', 'END:VCALENDAR');
-    return lines.join('\r\n');
-  }
-  function downloadIcs(e) {
-    var blob = new Blob([icsText(e)], { type: 'text/calendar;charset=utf-8' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = title(e).replace(/[^\w\dáéíóúñü ]+/gi, '').trim().slice(0, 60).replace(/\s+/g, '_') + '.ics';
-    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
-  var menu = $('menu');
-  // Qué dispositivo es: en iPhone y Android lo mejor es el archivo .ics (todo de una vez, con aviso; Google Calendar
-  // para Android lo abre desde octubre de 2025); en el ordenador, primero Google Calendar.
-  var DEVICE = (function () {
-    var ua = navigator.userAgent || '';
-    if (/Android/i.test(ua)) return 'android';
-    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
-    return 'desktop';
-  })();
-  function openMenu(btn, e) {
-    var l = links(e), mobile = DEVICE !== 'desktop';
-    var ics = '<button type="button" data-act="ics">' + (mobile ? '📱 ' + tr('Calendario del móvil (.ics)') : 'Apple Calendar / iCal (.ics)') + ' 🔔</button>';
-    var google = '<a href="' + l.google + '" target="_blank" rel="noopener">Google Calendar</a>';
-    menu.innerHTML = (mobile ? ics + google : google + ics) +
-      '<a href="' + l.outlook + '" target="_blank" rel="noopener">Outlook.com</a>' +
-      '<a href="' + l.office + '" target="_blank" rel="noopener">Microsoft 365</a>' +
-      '<a href="' + l.yahoo + '" target="_blank" rel="noopener">Yahoo Calendar</a>';
-    menu.querySelector('[data-act="ics"]').addEventListener('click', function () { downloadIcs(e); closeMenu(); });
-    menu.hidden = false;
-    var r = btn.getBoundingClientRect();
-    var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - menu.offsetWidth - 8);
-    menu.style.left = left + 'px'; menu.style.top = (r.bottom + window.scrollY + 6) + 'px';
-  }
-  function closeMenu() { menu.hidden = true; }
 
   // ---------- eventos de UI
   function byId(id) { return BY_ID[id]; }
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.addcal');
-    if (b) { ev.stopPropagation(); var e = byId(b.dataset.id); if (e && !e._d) { need([e]); toast(tr('Cargando el plan… vuelve a pulsar en un momento')); return; } if (e) openMenu(b, e); return; }
-    if (!ev.target.closest('#menu')) closeMenu();
+    var b = ev.target.closest('button.addcal[data-id]');
+    if (b) { ev.stopPropagation(); var e = byId(b.dataset.id); if (e && !e._d) { need([e]); toast(tr('Cargando el plan… vuelve a pulsar en un momento')); return; } if (e && calendar) calendar.open(b, calendarEvent(e)); else if (e) location.assign(evFile(e)); return; }
     var f = ev.target.closest('[data-fav]');
     if (f) { var id = f.dataset.fav; if (favSet.has(id)) favSet.delete(id); else favSet.add(id); saveFavs(); if (SYNC) SYNC.fav(id, favSet.has(id));
       document.querySelectorAll('[data-fav="' + id + '"]').forEach(function (x) { x.classList.toggle('on', favSet.has(id)); x.textContent = favSet.has(id) ? '★' : '☆'; });
@@ -1202,7 +1151,6 @@ function planikaStart() {
     var d = ev.target.closest('.day');
     if (d && !d.classList.contains('out') && !d.classList.contains('past')) toggleDay(d.dataset.day);
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { closeMenu(); } });
   $('modalClose').addEventListener('click', closeModal);
   $('modal').addEventListener('click', function (ev) { if (ev.target === $('modal')) closeModal(); });
 
@@ -2499,12 +2447,12 @@ function planikaStart() {
     var f = function (x) { return String(x).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/[,;]/g, function (c) { return '\\' + c; }); };
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     var all = rows.map(function (r) {
-      if (r.e) { var t = icsText(planEvent(r)); return t.slice(t.indexOf('BEGIN:VEVENT'), t.indexOf('END:VCALENDAR')); }
+      if (r.e) { var t = calendar.icsText(calendarEvent(planEvent(r))); return t.slice(t.indexOf('BEGIN:VEVENT'), t.indexOf('END:VCALENDAR')); }
       var nt = noteTimes(r);
       return ['BEGIN:VEVENT', 'UID:nota-' + r.d + '-' + (r.t || '').replace(':', '') + '-' + slug(r.note).slice(0, 30) + '@planikaapp.com', 'DTSTAMP:' + stamp,
         nt.allDay ? 'DTSTART;VALUE=DATE:' + nt.start : 'DTSTART;TZID=Europe/Madrid:' + nt.start,
         nt.allDay ? 'DTEND;VALUE=DATE:' + nt.end : 'DTEND;TZID=Europe/Madrid:' + nt.end,
-        'SUMMARY:' + f(r.note), 'DESCRIPTION:' + f(noteDetails())].concat(icsAlarm(nt.allDay, f(r.note)), ['END:VEVENT', '']).join('\r\n');
+        'SUMMARY:' + f(r.note), 'DESCRIPTION:' + f(noteDetails())].concat(calendar.icsAlarm(nt.allDay, f(r.note)), ['END:VEVENT', '']).join('\r\n');
     }).join('');
     var txt = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Planika//planikaapp.com//ES\r\nCALSCALE:GREGORIAN\r\n' + all + 'END:VCALENDAR';
     var blob = new Blob([txt], { type: 'text/calendar;charset=utf-8' });
@@ -2521,6 +2469,7 @@ function planikaStart() {
       '&details=' + enc(noteDetails()) + '&ctz=Europe/Madrid';
   }
   function renderPlanCal() {
+    if (!calendar) { toast(tr('No se ha podido cambiar. Prueba en un rato.')); return; }
     var rows = calRows(), box = $('planCal');
     if (!rows.length) { box.hidden = true; toast(tr('Añade algo a tu plan primero')); return; }
     need(rows.filter(function (r) { return r.e; }).map(function (r) { return r.e; }));
@@ -2534,7 +2483,7 @@ function planikaStart() {
       rows.map(function (r) {
         var head = r.d !== last ? '<p class="plan-gcal-day">' + esc(cap(fmtDayName.format(fromIso(r.d)))) + '</p>' : '';
         last = r.d;
-        var url = r.e ? links(planEvent(r)).google : gcalNote(r);
+        var url = r.e ? calendar.links(calendarEvent(planEvent(r))).google : gcalNote(r);
         var what = r.e ? title(r.e) : r.note;
         var when = r.e ? r.t : noteSpan(r);
         return head + '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener" data-gcal="1">＋ ' + (when ? when + ' · ' : '') + esc(what) + '</a>';
