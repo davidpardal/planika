@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-atrapa-al-elfo-en-bilbao-f96f0a.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-bilbao-f96f0a.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Bilbao",
+   "caption": "⭐ Plan destacado en Bilbao: Atrapa al Elfo en Bilbao\n\n🗓️ Del 1 al 6 de enero\n📍 Parque de Doña Casilda Iturrizar · Bilbao\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Bilbao #PlanesBilbao #QueHacerEnBilbao #PlanesConNiños",
+   "sub": "a652d88ff96f0a",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-cordoba-a86254.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-cordoba-a86254.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Córdoba",
+   "caption": "⭐ Plan destacado en Córdoba: Atrapa al Elfo en Córdoba\n\n🗓️ Del 1 al 6 de enero\n📍 Jardines de la Victoria · Córdoba\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Cordoba #PlanesCordoba #QueHacerEnCordoba #PlanesConNiños",
+   "sub": "9902c88fa86254",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-valladolid-400a14.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-valladolid-400a14.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Valladolid",
+   "caption": "⭐ Plan destacado en Valladolid: Atrapa al Elfo en Valladolid\n\n🗓️ Del 1 al 6 de enero\n📍 Parque Campo Grande · Valladolid\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Valladolid #PlanesValladolid #QueHacerEnValladolid #PlanesConNiños",
+   "sub": "62d0c11a400a14",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-barcelona-91a269.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-barcelona-91a269.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Barcelona",
+   "caption": "⭐ Plan destacado en Barcelona: Atrapa al Elfo en Barcelona\n\n🗓️ Del 1 al 6 de enero\n📍 Parc de la Ciutadella · Barcelona\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #PlanesConNiños",
+   "sub": "45aa1bb791a269",
+   "tag": ""
+  },
+  {
    "file": "destacado-atrapa-al-elfo-en-alicante-93d472.mp4",
    "poster": "destacado-atrapa-al-elfo-en-alicante-93d472.jpg",
    "kind": "destacado",
