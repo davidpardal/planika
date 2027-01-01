@@ -407,6 +407,10 @@ def is_online(e):
 
 def event_jsonld(e, canonical, t0=None):
     t0 = t0 or iso(today())
+    if e.get("unavailable"):
+        # La ficha sigue siendo informativa, sin anunciar una sesión ni atribuirle una cancelación.
+        return {"@context": "https://schema.org", "@type": "WebPage", "name": display_title(e),
+                "url": canonical, "description": e.get("description") or e.get("price") or ""}
     if is_permanent(e):
         return place_jsonld(e, canonical)
     start = next_session(e, t0)
@@ -650,7 +654,7 @@ def meta_description(e, t0):
 def _answer(e, t0):
     """Respuesta directa «cuándo y dónde», como se busca («cuando es…», «a que hora…» en Search Console):
     una frase con fecha, hora, lugar y precio solo si constan. Sin inventar: sin hora ni precio, no se dicen."""
-    if is_permanent(e):
+    if is_permanent(e) or e.get("unavailable"):
         return ""
     where = " · ".join(x for x in (e.get("venue"), e.get("city"), e.get("province")) if x)
     when = _when(e, t0)
@@ -679,7 +683,7 @@ def event_faq(e, t0):
     """Preguntas frecuentes de la ficha, solo con datos que constan (fecha, precio, lugar, entradas).
     El mismo texto se pinta visible y se declara en FAQPage; sin precio no se inventa: se dice que
     el organizador no lo ha publicado. Los locales permanentes no llevan FAQ de evento."""
-    if is_permanent(e):
+    if is_permanent(e) or e.get("unavailable"):
         return []
     title = display_title(e)
     where = " · ".join(x for x in (e.get("venue"), e.get("address"), e.get("city")) if x)

@@ -783,6 +783,19 @@ class TestLocalesDeOcio(unittest.TestCase):
         self.assertEqual(reel_destacado.when_long(juego, util.today()), "Fecha flexible")
         self.assertIn("2 planes de fecha flexible", publish._intro([juego, pausa], "en Madrid", juego["start"]))
 
+    def test_juego_pausado_no_anuncia_sesiones_en_buscadores(self):
+        raw = self._lugar(kind="evento", category="infantil", start="2099-01-01", end="2099-01-06",
+                          description="Juego pausado por el espectáculo de luces.", sin_entradas=True,
+                          price="Pausado esta Navidad", tickets_url="https://example.org/reserva")
+        juego, = self._fetch([raw])
+        ficha = static.event_page(juego)
+        self.assertIn(raw["description"], ficha)
+        self.assertIn(raw["url"], ficha)
+        self.assertNotIn(raw["tickets_url"], ficha)
+        self.assertNotIn("EventScheduled", ficha)
+        self.assertNotIn("Preguntas frecuentes", ficha)
+        self.assertNotIn("Resumen del plan", ficha)
+
     def test_empty_organizer_categories_have_no_page_nor_link(self):
         other = util.event("Agenda", "2", "Concierto", "2099-05-01", province_code="01", city="Vitoria-Gasteiz", category="musica")
         with tempfile.TemporaryDirectory() as tmp:
