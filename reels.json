@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-atrapa-al-elfo-en-gijon-a7bfdd.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-gijon-a7bfdd.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Gijón",
+   "caption": "⭐ Plan destacado en Gijón: Atrapa al Elfo en Gijón\n\n🗓️ Del 1 al 6 de enero\n📍 Avenida de Castilla · Gijón\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Gijon #PlanesGijon #QueHacerEnGijon #PlanesConNiños",
+   "sub": "c00e1963a7bfdd",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-sevilla-05369e.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-sevilla-05369e.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Sevilla",
+   "caption": "⭐ Plan destacado en Sevilla: Atrapa al Elfo en Sevilla\n\n🗓️ Del 1 al 6 de enero\n📍 Parque de María Luisa · Sevilla\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Sevilla #PlanesSevilla #QueHacerEnSevilla #PlanesConNiños",
+   "sub": "b6d0109905369e",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-zaragoza-65da6f.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-zaragoza-65da6f.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Zaragoza",
+   "caption": "⭐ Plan destacado en Zaragoza: Atrapa al Elfo en Zaragoza\n\n🗓️ Del 1 al 6 de enero\n📍 Parque Grande José Antonio Labordeta · Zaragoza\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Zaragoza #PlanesZaragoza #QueHacerEnZaragoza #PlanesConNiños",
+   "sub": "afc38d5565da6f",
+   "tag": ""
+  },
+  {
+   "file": "destacado-el-elfo-y-la-maquina-de-los-inventos-69ec63.mp4",
+   "poster": "destacado-el-elfo-y-la-maquina-de-los-inventos-69ec63.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-31",
+   "title": "Destacado: El elfo y la máquina de los inventos (Madrid)",
+   "caption": "⭐ Plan destacado en Madrid: El elfo y la máquina de los inventos\n\n🗓️ Fecha flexible\n📍 Puerta Real del Parque del Retiro · Madrid\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #PlanesConNiños",
+   "sub": "792a6aee69ec63",
+   "tag": ""
+  },
+  {
    "file": "destacado-atrapa-al-elfo-en-bilbao-f96f0a.mp4",
    "poster": "destacado-atrapa-al-elfo-en-bilbao-f96f0a.jpg",
    "kind": "destacado",
