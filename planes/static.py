@@ -324,6 +324,7 @@ def write_data(out_dir, payload, qualities=None):
     rows = []
     for e in events:
         flags = (1 if e.get("free") else 0) | (2 if safe_url(e.get("tickets_url")) else 0) | (4 if e.get("xmas") else 0) | (8 if e.get("featured") else 0)
+        flags |= (16 if e.get("flexible") else 0) | (32 if e.get("unavailable") else 0)
         rows.append(_trim([
             e["id"], e["title"], CAT_KEYS.index(e["category"]) if e["category"] in CAT_KEYS else len(CAT_KEYS) - 1,
             e.get("subtype") or "", e["start"], e["end"], e.get("time") or "", e["province_code"],
@@ -569,6 +570,8 @@ def _pop(eid):
 def permanent_label(e):
     """Lo que se pone en lugar de la fecha: «Todo el año» en locales de ocio (escape rooms, parques de bolas…),
     «Visita permanente» en museos, monumentos y espacios naturales."""
+    if e.get("flexible"):
+        return "Fecha flexible"
     return "Todo el año" if e.get("category") in ORGANIZER_ONLY else "Visita permanente"
 
 
@@ -745,7 +748,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     # Gratis, precio conocido o precio no indicado: la falta de precio no se da por gratis
     price = '<span class="badge free">Gratis</span>' if e.get("free") else (
         '<span class="badge">%s</span>' % esc(e["price"]) if e.get("price") else '<span class="badge noprice">Precio no indicado</span>')
-    if is_permanent(e):
+    if is_permanent(e) and not e.get("flexible"):
         price += '<span class="badge">Permanente</span>'
     facts = []
     description = e.get("description") or ""

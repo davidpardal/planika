@@ -49,7 +49,8 @@ def pending(events, reels, today, limit=MAX_PER_RUN):
     """Destacados aprobados en el panel que todavía no tienen reel (reels.json: campo «sub»), y que no han pasado."""
     done = {r.get("sub") for r in reels if r.get("sub")}
     now = iso(today)
-    out = [e for e in events if e.get("source") == SOURCE and e.get("featured") and e.get("id") not in done
+    out = [e for e in events if e.get("source") == SOURCE and e.get("featured") and not e.get("unavailable")
+           and e.get("id") not in done
            and (is_place(e) or (e.get("end") or e.get("start") or "") >= now)]
     out.sort(key=lambda e: ("" if is_place(e) else e.get("start") or "", e.get("id") or ""))
     return out[:limit]
@@ -69,7 +70,7 @@ def _day(d, today, month=True):
 def when_long(e, today):
     """«Sábado 13 de diciembre · 21:00», «Del 15 al 17 de enero de 2027», «Abierto todo el año»."""
     if is_place(e):
-        return "Abierto todo el año"
+        return "Fecha flexible" if e.get("flexible") else "Abierto todo el año"
     a, b = _d(e["start"]), _d(e.get("end") or e["start"])
     if a == b:
         s = _day(a, today)
@@ -85,7 +86,7 @@ def when_long(e, today):
 def when_short(e, today):
     """Para el gancho, en grande: «Sábado 13 dic», «15–17 ene», «Todo el año»."""
     if is_place(e):
-        return "Todo el año"
+        return "Fecha flexible" if e.get("flexible") else "Todo el año"
     a, b = _d(e["start"]), _d(e.get("end") or e["start"])
     if a == b:
         return "%s %d %s" % (_DIAS[a.weekday()], a.day, _MES[a.month - 1][:3])

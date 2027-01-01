@@ -797,7 +797,7 @@ def _card(e, up="../", t0=None, *, show_actions=True):
     link = up + "e/" + static.event_file(e)  # la ficha propia del plan: enlazado interno para buscadores
     badges = ("<span class=\"badge featured\">⭐ Destacado</span>" if e.get("featured") else "") + (
         "<span class=\"badge free\">Gratis</span>" if e.get("free") else "") + (
-        "<span class=\"badge\">Permanente</span>" if is_permanent(e) and e.get("category") not in ORGANIZER_ONLY else "")
+        "<span class=\"badge\">Permanente</span>" if is_permanent(e) and not e.get("flexible") and e.get("category") not in ORGANIZER_ONLY else "")
     if is_permanent(e) and e.get("source") == "Organizadores" and not e.get("free"):
         badges += '<span class="badge">%s</span>' % html.escape(e.get("price") or "Precio no indicado")
     desc = static.clip(e.get("description") or "", 220)
@@ -909,17 +909,18 @@ def _intro(items, scope, t0, cities=True, soon=True):
     from collections import Counter
     dated = [e for e in items if not is_permanent(e)]
     # Lo permanente son museos y monumentos, o locales de ocio que publican sus dueños (escape rooms, parques de bolas…)
-    places = sum(1 for e in items if is_permanent(e) and e["category"] in ORGANIZER_ONLY)
-    perm = len(items) - len(dated) - places
+    flexible = sum(1 for e in items if e.get("flexible"))
+    places = sum(1 for e in items if is_permanent(e) and not e.get("flexible") and e["category"] in ORGANIZER_ONLY)
+    perm = len(items) - len(dated) - places - flexible
     out = []
-    parts = ["%s planes con fecha" % fmt_n(len(dated))] if dated or not places else []
+    parts = ["%s planes con fecha" % fmt_n(len(dated))] if dated or not (places or flexible) else []
+    if flexible:
+        parts.append("%s %s" % (fmt_n(flexible), "plan de fecha flexible" if flexible == 1 else "planes de fecha flexible"))
     if perm:
         parts.append("%s visitas permanentes (museos, monumentos y espacios naturales)" % fmt_n(perm))
     if places:
         parts.append("%s %s" % (fmt_n(places), "local abierto todo el año" if places == 1 else "locales abiertos todo el año"))
     first = "Hay %s %s" % (_join_es(parts), scope)
-    if not dated and not perm and places == 1:
-        first = "Hay 1 local abierto todo el año %s" % scope
     out.append(first + ".")
     cats = Counter(e["category"] for e in dated).most_common(3)
     if len(cats) > 1:
