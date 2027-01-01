@@ -168,10 +168,10 @@ class TestStatic(unittest.TestCase):
         # de la interfaz) y el registro del service worker
         favorites = '<script defer src="../agenda-actions.js"></script>'
         self.assertEqual(page.count(favorites), 1)
-        calendar = '<script defer src="../calendar.js"></script>'
+        calendar = '<script defer src="../calendar.js?v=2"></script>'
         self.assertEqual(page.count(calendar), 1)
         self.assertIn('data-calendar="%s"' % e["id"], page)
-        self.assertIn('>＋ Calendario</a>', page)
+        self.assertIn('>Añadir al calendario</a>', page)
         self.assertNotIn('>＋ Google Calendar', page)
         self.assertEqual(page.replace(favorites, "").replace(calendar, "").count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
         self.assertIn("Teatro &lt;Real&gt;", page)
@@ -578,6 +578,8 @@ class TestOrganizadores(unittest.TestCase):
         raw = src_organizadores.from_submission(row)
         self.assertEqual((raw["end"], raw["end_time"]), ("2027-01-01", "06:00"))
         self.assertIn("+21", raw["audience"])
+        self.assertEqual(raw["price"], "Desde 15 €")
+        self.assertIn("Primeras entradas en puerta: 15 €", raw["description"])
         evs = src_organizadores.fetch(lambda m: None, rows=[row])
         # fetch descarta pasados; si el test corre después, basta la entrada corregida
         evs = [e for e in evs if "Bambú" in e["title"]]

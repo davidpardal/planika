@@ -62,26 +62,26 @@ def main():
                 return pg.eval_on_selector_all("#quick button.on", "e => e.map(x => x.dataset.range)")
 
             pg = phone("móvil")
-            check(shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"], "al entrar: Todo, Hoy, Fin de semana y ＋ (%s)" % shown(pg))
+            check(shown(pg) == ["Todo", "＋"], "al entrar: Todo y ＋, Hoy y Fin de semana van en las tarjetas (%s)" % shown(pg))
             tops = pg.eval_on_selector_all("#quick button", "e => e.filter(x => x.offsetParent).map(x => x.offsetTop)")
             check(len(set(tops)) == 1, "en el móvil caben en una sola fila")
             check(pg.get_attribute("#quickMore", "aria-expanded") == "false" and pg.get_attribute("#quickMore", "aria-label") == "Más fechas",
                   "＋ dice «Más fechas» y está recogido")
             pg.click("#quickMore")
-            check(shown(pg) == ["Todo", "Hoy", "Fin de semana", "7 días", "30 días", "Fechas…", "－"], "al tocar ＋ salen todas (%s)" % shown(pg))
+            check(shown(pg) == ["Todo", "7 días", "30 días", "Fechas…", "－"], "al tocar ＋ salen todas (%s)" % shown(pg))
             check(pg.get_attribute("#quickMore", "aria-expanded") == "true" and pg.get_attribute("#quickMore", "aria-label") == "Menos fechas",
                   "abierto: «Menos fechas»")
             pg.click("#quick [data-range='7']"); pg.wait_for_timeout(200)
-            check(on(pg) == ["7"] and shown(pg) == ["Todo", "Hoy", "Fin de semana", "7 días", "＋"],
+            check(on(pg) == ["7"] and shown(pg) == ["Todo", "7 días", "＋"],
                   "al elegir 7 días se recoge, pero 7 días sigue a la vista y marcado (%s)" % shown(pg))
             check("en los próximos 7 días" in (pg.text_content("#countCtx") or ""), "y filtra los próximos 7 días (%r)" % pg.text_content("#countCtx"))
-            pg.click("#quick [data-range='today']"); pg.wait_for_timeout(200)
-            check(on(pg) == ["today"] and shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"], "al pasar a Hoy, 7 días vuelve a esconderse")
+            pg.click("[data-go='today']"); pg.wait_for_timeout(200)
+            check(on(pg) == ["today"] and shown(pg) == ["Todo", "＋"], "al pasar a Hoy desde su tarjeta, 7 días vuelve a esconderse")
             pg.click("#quickMore"); pg.click("#quick [data-range='dates']"); pg.wait_for_timeout(200)
-            check(pg.evaluate("document.getElementById('adv').open") and shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"],
+            check(pg.evaluate("document.getElementById('adv').open") and shown(pg) == ["Todo", "＋"],
                   "Fechas… abre la búsqueda avanzada y se recoge")
             pg.fill("#from", "2030-01-01"); pg.dispatch_event("#from", "change"); pg.wait_for_timeout(200)
-            check(on(pg) == [] and shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"], "con fechas a mano, ninguno marcado")
+            check(on(pg) == [] and shown(pg) == ["Todo", "＋"], "con fechas a mano, ninguno marcado")
             # En el móvil, «Fechas…» abre la hoja de filtros: «Ver planes» la cierra
             check(pg.is_visible("#sheetApply"), "en el móvil, las fechas se eligen en la hoja de filtros")
             pg.click("#sheetApply"); pg.wait_for_timeout(200)
@@ -96,7 +96,7 @@ def main():
             pg.context.close()
 
             pg = phone("escritorio", desktop=True)
-            check(shown(pg) == ["Todo", "Hoy", "Fin de semana", "＋"], "escritorio: igual")
+            check(shown(pg) == ["Todo", "＋"], "escritorio: igual")
             pg.context.close()
             b.close()
     finally:

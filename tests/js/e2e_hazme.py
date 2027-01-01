@@ -90,6 +90,8 @@ def main():
                 pg.click("#expWhen [data-v='dia']"); pg.fill("#expDate", day); pg.dispatch_event("#expDate", "change")
                 pg.click("#expWho [data-v='%s']" % who); pg.click("#expPace [data-v='%s']" % pace)
                 if pg.is_checked("#expFree") != free:
+                    if not pg.evaluate("document.getElementById('expOptions').open"):
+                        pg.click("#expOptions summary")
                     pg.click("#expFree")
                 pg.click("#expForm button[type=submit]")
                 pg.wait_for_selector("#expOut:not([hidden])", timeout=5000)
