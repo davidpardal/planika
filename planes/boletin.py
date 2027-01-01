@@ -59,7 +59,7 @@ def short_range(a, b):
 
 
 def _in_weekend(e, a, b):
-    if is_permanent(e):
+    if is_permanent(e) or e.get("unavailable"):
         return False
     if e.get("sessions"):
         return any(a <= d <= b for d in e["sessions"])

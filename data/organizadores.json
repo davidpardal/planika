@@ -295,7 +295,7 @@
    "province": "Murcia",
    "venue": "Jardines del Malecón",
    "address": "Calle Alcalde Gaspar de la Peña, 30004 Murcia",
-   "description": "Juego pausado esta Navidad: un espectáculo de luces en el parque obstaculiza el recorrido, así que de momento no se venden entradas. En Jardines del Malecón, seguid el mapa del móvil para encontrar los objetos mágicos del elfo y resolver acertijos en familia. El inicio está en la entrada frente al Mercado de Verónicas. Recomendado para niños de 4 a 8 años acompañados de un adulto. La partida dura unos 45–60 minutos (máximo 90). Necesitáis un móvil compatible con MooveGoXR, conexión a internet y ubicación activada. Cada entrada corresponde a un dispositivo. Activad el código dentro del mes siguiente a la compra y consultad los horarios de acceso antes de ir.",
+   "description": "Global Team ha pausado el juego esta Navidad porque el espectáculo de luces de los Jardines del Malecón ocupa parte del recorrido. No hay sesiones a la venta en Murcia.",
    "category": "infantil",
    "audience": "De 4 a 8 años con un adulto",
    "free": false,
@@ -311,7 +311,8 @@
    "sent": "2027-01-01",
    "checked": "2027-01-01",
    "destacado": true,
-   "destacado_hasta": "2027-01-06"
+   "destacado_hasta": "2027-01-06",
+   "sin_entradas": true
   },
   {
    "id": "org-elfo-2026-845766",
@@ -510,8 +511,8 @@
    "city": "Granada",
    "province": "Granada",
    "venue": "Parque Federico García Lorca",
-   "address": "Calle Virgen Blanca, Granada",
-   "description": "Venta hasta el 6 de enero de 2027, sujeta a disponibilidad. En el Parque Federico García Lorca, seguid el mapa del móvil para encontrar los objetos mágicos del elfo y resolver acertijos en familia. El juego empieza en el mirador del estanque, con acceso por la calle Virgen Blanca. Recomendado para niños de 4 a 8 años acompañados de un adulto. La partida dura unos 45–60 minutos (máximo 90). Necesitáis un móvil compatible con MooveGoXR, conexión a internet y ubicación activada. Cada entrada corresponde a un dispositivo. Activad el código dentro del mes siguiente a la compra y consultad los horarios de acceso antes de ir.",
+   "address": "Mirador del estanque, acceso por la calle Virgen Blanca",
+   "description": "El juego empieza en el mirador del estanque del Parque Federico García Lorca, con acceso por la calle Virgen Blanca. Seguid las pistas del móvil en familia por un recorrido de 1,5 km. Venta hasta el 6 de enero.",
    "category": "infantil",
    "audience": "De 4 a 8 años con un adulto",
    "free": false,
@@ -528,6 +529,65 @@
    "checked": "2027-01-01",
    "destacado": true,
    "destacado_hasta": "2027-01-06"
+  },
+  {
+   "id": "org-globalteam-872791",
+   "title": "El elfo y la máquina de los inventos",
+   "kind": "lugar",
+   "fecha_flexible": true,
+   "city": "Madrid",
+   "province": "Madrid",
+   "venue": "Puerta Real del Parque del Retiro",
+   "address": "Junto a la Puerta de Alcalá, 28009 Madrid",
+   "lat": 40.4196637,
+   "lon": -3.687912,
+   "description": "Ayudad a Eli a recuperar las piezas de su máquina en una ruta de 1,5 km por el Retiro. La partida dura de 60 a 90 minutos. Necesitáis un móvil con MooveGoXR, internet y GPS. Tenéis 30 días desde la compra para jugar.",
+   "category": "infantil",
+   "audience": "De 4 a 8 años, con retos extra de 6 a 8 años",
+   "price": "14,95 € por partida familiar",
+   "free": false,
+   "url": "https://feverup.com/m/872791",
+   "tickets_url": "https://feverup.com/m/872791",
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/9da250a3-1b3c-4e0d-9c2c-9d1629ebb3ab.png",
+   "organizer": "Global Team",
+   "plan": "gratis",
+   "refs": [
+    "https://feverup.com/m/872791"
+   ],
+   "sent": "2027-01-01",
+   "checked": "2027-01-01",
+   "destacado": true,
+   "destacado_hasta": "2027-01-31"
+  },
+  {
+   "id": "org-globalteam-551036",
+   "title": "Misión Agente K-42",
+   "kind": "lugar",
+   "fecha_flexible": true,
+   "city": "Madrid",
+   "province": "Madrid",
+   "venue": "Plaza del Carmen",
+   "address": "Calle del Carmen, 28013",
+   "lat": 40.4185837,
+   "lon": -3.7037833,
+   "description": "Por ahora, Fever no ofrece entradas. La misión empieza en la plaza del Carmen. Tenéis 90 minutos para seguir las pistas del móvil y descifrar códigos por el centro de Madrid. Ruta accesible en silla de ruedas.",
+   "category": "ocio",
+   "audience": "Individual, en grupo o por equipos",
+   "price": "Sin entradas disponibles",
+   "sin_entradas": true,
+   "free": false,
+   "url": "https://feverup.com/m/551036",
+   "tickets_url": "",
+   "image": "https://applications-media.feverup.com/image/upload/f_auto,ar_15:8,c_fill/fever2/plan/photo/de4685b6-f07a-11f0-a484-46d277c3f960.png",
+   "organizer": "Global Team",
+   "plan": "gratis",
+   "refs": [
+    "https://feverup.com/m/551036"
+   ],
+   "sent": "2027-01-01",
+   "checked": "2027-01-01",
+   "destacado": true,
+   "destacado_hasta": "2027-01-31"
   }
  ]
 }

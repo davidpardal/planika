@@ -9,6 +9,8 @@ data/destacados.json). Se vuelve a mezclar en cada ejecución y lo que ya ha pas
 
 Locales abiertos todo el año ("kind": "lugar": escape rooms, boleras, parques de bolas…): no tienen fecha. Se publican
 como las visitas permanentes de data/curated.json (empiezan hoy y se reescriben cada día) con «Todo el año».
+En las fichas manuales, fecha_flexible indica que se elige día sin garantizar apertura todo el año.
+sin_entradas conserva la información del plan sin vender ni recomendar sesiones no disponibles.
 
 Destacados: una entrada con "destacado": true (y opcionalmente "destacado_hasta": "AAAA-MM-DD") sale arriba en las
 listas de su provincia y su categoría con la etiqueta «Destacado» hasta esa fecha (o hasta el día del evento). Un local
@@ -237,6 +239,7 @@ def fetch(log, rows=None):
                   audience=fix.get("audience") or raw.get("audience") or "", description=desc,
                   category=raw.get("category") or "otros", province=raw.get("province"), city=raw.get("city"),
                   venue=raw.get("venue") or "", address=raw.get("address") or "", url=raw["url"],
+                  lat=raw.get("lat"), lon=raw.get("lon"),
                   tickets_url=raw.get("tickets_url") or "",
                   image=_image_override(raw.get("title"), raw.get("start")) or raw.get("image") or "",
                   price=fix.get("price") or raw.get("price") or "")
@@ -248,6 +251,11 @@ def fetch(log, rows=None):
         if not ev or not ev.get("province_code"):
             skipped += 1
             continue
+        if lugar and raw.get("fecha_flexible"):
+            ev["flexible"] = True
+        if raw.get("sin_entradas"):
+            ev["unavailable"] = True
+            ev["tickets_url"] = ""
         if is_featured(raw, now):
             ev["featured"] = True
         if raw.get("instagram"):  # para etiquetar al organizador en el reel y el post (planes/reel_destacado.py)

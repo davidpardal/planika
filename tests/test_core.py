@@ -760,6 +760,42 @@ class TestLocalesDeOcio(unittest.TestCase):
         self.assertEqual(static.event_jsonld(dict(ev, category="bienestar"), "https://x")["@type"], "DaySpa")
         self.assertNotIn(">Permanente<", publish._card(ev, "", util.iso(util.today())))
 
+    def test_juegos_flexibles_con_y_sin_entradas(self):
+        from planes import boletin, reel_destacado, src_organizadores
+        raw = self._lugar(fecha_flexible=True, destacado=True, destacado_hasta="2099-01-31",
+                          tickets_url="https://example.org/reserva", lat=40.41966, lon=-3.68791)
+        self.assertTrue(src_organizadores.is_featured(raw, "2099-01-31"))
+        self.assertFalse(src_organizadores.is_featured(raw, "2099-02-01"))
+        juego, pausa = self._fetch([raw, dict(raw, id="org-pausa", sin_entradas=True, price="Sin entradas disponibles")])
+        self.assertTrue(juego["featured"] and pausa["featured"])
+        self.assertEqual(static.permanent_label(juego), "Fecha flexible")
+        self.assertIn("Fecha flexible", publish._card(juego))
+        ficha = static.event_page(juego)
+        self.assertIn("destination=40.41966%2C-3.68791", ficha)
+        self.assertIn("Reservar", ficha)
+        self.assertNotIn(">Permanente<", ficha)
+        self.assertFalse(pausa["tickets_url"])
+        self.assertNotIn("https://example.org/reserva", static.event_page(pausa))
+        self.assertIn("Sin entradas disponibles", publish._card(pausa))
+        self.assertFalse(boletin._in_weekend(dict(pausa, subtype=""), pausa["start"], pausa["start"]))
+        self.assertEqual(reel_destacado.pending([juego, pausa], [], util.today()), [juego])
+        self.assertEqual(reel_destacado.when_short(juego, util.today()), "Fecha flexible")
+        self.assertEqual(reel_destacado.when_long(juego, util.today()), "Fecha flexible")
+        self.assertIn("2 planes de fecha flexible", publish._intro([juego, pausa], "en Madrid", juego["start"]))
+
+    def test_juego_pausado_no_anuncia_sesiones_en_buscadores(self):
+        raw = self._lugar(kind="evento", category="infantil", start="2099-01-01", end="2099-01-06",
+                          description="Juego pausado por el espectáculo de luces.", sin_entradas=True,
+                          price="Pausado esta Navidad", tickets_url="https://example.org/reserva")
+        juego, = self._fetch([raw])
+        ficha = static.event_page(juego)
+        self.assertIn(raw["description"], ficha)
+        self.assertIn(raw["url"], ficha)
+        self.assertNotIn(raw["tickets_url"], ficha)
+        self.assertNotIn("EventScheduled", ficha)
+        self.assertNotIn("Preguntas frecuentes", ficha)
+        self.assertNotIn("Resumen del plan", ficha)
+
     def test_empty_organizer_categories_have_no_page_nor_link(self):
         other = util.event("Agenda", "2", "Concierto", "2099-05-01", province_code="01", city="Vitoria-Gasteiz", category="musica")
         with tempfile.TemporaryDirectory() as tmp:

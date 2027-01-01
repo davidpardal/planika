@@ -19,6 +19,7 @@ function planikaStart() {
     var e = { i: i, id: r[0], title: r[1], category: c.key || 'otros', subtype: r[3] || '', start: r[4], end: r[5], time: r[6] || '',
       province_code: r[7], province: p.name || '', ccaa: p.ccaa || '', city: r[8] || '', venue: r[9] || '',
       lat: r[10] == null ? null : r[10], lon: r[11] == null ? null : r[11], price: r[12] || '', free: !!(r[13] & 1), tk: !!(r[13] & 2), xm: !!(r[13] & 4), ft: !!(r[13] & 8),
+      flexible: !!(r[13] & 16), unavailable: !!(r[13] & 32),
       audience: r[14] || '', source: DATA.srcNames[r[15]] || '', sessions: r[16] || null, title_es: r[17] || '', tc: r[18] || '',
       q: r[19] || 0, cc: /^[A-Za-z]{2}/.test(r[7] || '') ? r[7].slice(0, 2) : 'ES',  // nota de la ficha (planes/rank.py) y país
       description: '', url: '', tickets_url: '', image: '', address: '', _d: false };
@@ -157,6 +158,7 @@ function planikaStart() {
   // Locales que publican sus dueños (escape rooms, parques de bolas…): abiertos todo el año, no «visitas»
   var ALL_YEAR = { ocio: 1, parques: 1, aventura: 1, bienestar: 1, experiencias: 1, escapadas: 1 };
   function whenText(e) {
+    if (e.flexible) return tr('Fecha flexible');
     if (isPermanent(e)) return tr(ALL_YEAR[e.category] ? 'Todo el año' : 'Visita permanente');
     if (e.sessions) {
       var n = nextSession(e); var rest = e.sessions.filter(function (d) { return d > n; }).length;
@@ -742,7 +744,7 @@ function planikaStart() {
     var pop = opts.i != null ? opts.i % 4 : popOf(e.id);
     var c = CATS[e.category] || { icon: '✨', name: 'Otros planes' };
     var ongoing = !e.sessions && !isPermanent(e) && e.start < TODAY && e.end >= TODAY;
-    var permBadge = isPermanent(e) && !ALL_YEAR[e.category] ? '<span class="badge">' + tr('Permanente') + '</span>' : '';
+    var permBadge = isPermanent(e) && !e.flexible && !ALL_YEAR[e.category] ? '<span class="badge">' + tr('Permanente') + '</span>' : '';
     var img = e.image ? '<img src="' + esc(e.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
     var where = [e.venue, e.city, e.province && e.province !== e.city ? e.province : '', e.cc !== HOME_CC ? tr(e.ccaa || e.cc) : ''].filter(Boolean).join(' · ');
     var lg = textLang(e);
@@ -1112,7 +1114,8 @@ function planikaStart() {
   }
   function details(e) {
     var parts = [];
-    if (isPermanent(e)) parts.push(tr('Visita permanente, sin una fecha única. Este aviso es un recordatorio de un día.'));
+    if (e.flexible) parts.push(tr('Fecha flexible'));
+    else if (isPermanent(e)) parts.push(tr('Visita permanente, sin una fecha única. Este aviso es un recordatorio de un día.'));
     if (e.description) parts.push(e.description);
     if (e.sessions) parts.push(tr('Otras fechas:') + ' ' + e.sessions.join(', '));
     if (e.price) parts.push(tr('Precio:') + ' ' + e.price); else if (e.free) parts.push(tr('Entrada gratuita'));
@@ -1822,7 +1825,7 @@ function planikaStart() {
     var o = { timed: $('expTimed').checked, budget: exp.free || amount === '' ? null : Math.round(Number(amount) * 100),
       days: ds, who: exp.who, pace: exp.pace, free: exp.free, approx: approxPoint, now: { day: TODAY, min: nowMin() },
       // lo que sale en la web ese día (con lo que ya ha empezado hoy) y, además, las visitas permanentes (sin días fijos)
-      avail: function (e, d) { return isPermanent(e) || onDay(e, d); } };
+      avail: function (e, d) { return !e.unavailable && (isPermanent(e) || onDay(e, d)); } };
     exp.place = null;
     if (exp.where === 'geo' && state.geo) { o.center = state.geo; o.radius = Math.min(state.radius, 10); }
     else {

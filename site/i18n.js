@@ -2280,6 +2280,7 @@
 "Experiencias": ["Esperientziak", "Experiències", "Experiencias", "Experiences"],
 "Explora locales y actividades sin fecha fija": ["Ezagutu data finkorik gabeko lekuak eta jarduerak", "Explora locals i activitats sense data fixa", "Explora locais e actividades sen data fixa", "Explore venues and activities without a fixed date"],
 "Reservar": ["Erreserbatu", "Reserva", "Reservar", "Book"],
+"Fecha flexible": ["Data malgua", "Data flexible", "Data flexible", "Flexible date"],
 "Todo el año": [
 "Urte osoan",
 "Tot l'any",
