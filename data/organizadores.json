@@ -120,7 +120,9 @@
         "https://feverup.com/m/529500"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-530291",
@@ -145,7 +147,9 @@
         "https://feverup.com/m/530291"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-94749",
@@ -170,7 +174,9 @@
         "https://feverup.com/m/94749"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-94753",
@@ -195,7 +201,9 @@
         "https://feverup.com/m/94753"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-94748",
@@ -220,7 +228,9 @@
         "https://feverup.com/m/94748"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-844513",
@@ -245,7 +255,9 @@
         "https://feverup.com/m/844513"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-844569",
@@ -270,7 +282,9 @@
         "https://feverup.com/m/844569"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-845765",
@@ -295,7 +309,9 @@
         "https://feverup.com/m/845765"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-845766",
@@ -320,7 +336,9 @@
         "https://feverup.com/m/845766"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-845768",
@@ -345,7 +363,9 @@
         "https://feverup.com/m/845768"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-867106",
@@ -370,7 +390,9 @@
         "https://feverup.com/m/867106"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-867142",
@@ -395,7 +417,9 @@
         "https://feverup.com/m/867142"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-867105",
@@ -420,7 +444,9 @@
         "https://feverup.com/m/867105"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-867108",
@@ -445,7 +471,9 @@
         "https://feverup.com/m/867108"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     },
     {
       "id": "org-elfo-2026-867107",
@@ -470,7 +498,9 @@
         "https://feverup.com/m/867107"
       ],
       "sent": "2027-01-01",
-      "checked": "2027-01-01"
+      "checked": "2027-01-01",
+      "destacado": true,
+      "destacado_hasta": "2027-01-06"
     }
   ]
 }
