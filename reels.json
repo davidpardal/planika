@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-atrapa-al-elfo-en-segovia-6bc401.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-segovia-6bc401.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Segovia",
+   "caption": "⭐ Plan destacado en Segovia: Atrapa al Elfo en Segovia\n\n🗓️ Del 1 al 6 de enero\n📍 Acueducto de Segovia · Segovia\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Segovia #PlanesSegovia #QueHacerEnSegovia #PlanesConNiños",
+   "sub": "e3910aa16bc401",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-malaga-72ce2a.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-malaga-72ce2a.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Málaga",
+   "caption": "⭐ Plan destacado en Málaga: Atrapa al Elfo en Málaga\n\n🗓️ Del 1 al 6 de enero\n📍 Parque de Málaga · Málaga\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga #PlanesConNiños",
+   "sub": "da25f9bd72ce2a",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-vigo-7b705e.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-vigo-7b705e.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Vigo",
+   "caption": "⭐ Plan destacado en Vigo: Atrapa al Elfo en Vigo\n\n🗓️ Del 1 al 6 de enero\n📍 Parque Infantil O Castro · Vigo\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Vigo #PlanesVigo #QueHacerEnVigo #PlanesConNiños",
+   "sub": "d81ce3597b705e",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-granada-35f867.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-granada-35f867.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Granada",
+   "caption": "⭐ Plan destacado en Granada: Atrapa al Elfo en Granada\n\n🗓️ Del 1 al 6 de enero\n📍 Parque Federico García Lorca · Granada\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Granada #PlanesGranada #QueHacerEnGranada #PlanesConNiños",
+   "sub": "c54478c435f867",
+   "tag": ""
+  },
+  {
    "file": "destacado-atrapa-al-elfo-en-gijon-a7bfdd.mp4",
    "poster": "destacado-atrapa-al-elfo-en-gijon-a7bfdd.jpg",
    "kind": "destacado",
