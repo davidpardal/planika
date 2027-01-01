@@ -27,6 +27,48 @@
 
   /*DICT*/
   var K = {
+"Novedades": [
+"Berritasunak",
+"Novetats",
+"Novidades",
+"New plans"
+],
+"Marcar como vistos": [
+"Ikusitzat jo",
+"Marca com a vistos",
+"Marcar como vistos",
+"Mark as seen"
+],
+"Hoy cerca de mí": [
+"Gaur nire inguruan",
+"Avui a prop meu",
+"Hoxe preto de min",
+"Near me today"
+],
+"Avisarme de novedades al volver": [
+"Itzultzean berritasunak erakutsi",
+"Avisa’m de novetats quan torni",
+"Avisarme de novidades ao volver",
+"Show new plans when I return"
+],
+"Verás las novedades al volver a Planika": [
+"Planikara itzultzean berritasunak ikusiko dituzu",
+"Veuràs les novetats quan tornis a Planika",
+"Verás as novidades ao volver a Planika",
+"You’ll see new plans when you return to Planika"
+],
+"Desactivar avisos": [
+"Desaktibatu abisuak",
+"Desactiva els avisos",
+"Desactivar avisos",
+"Turn off alerts"
+],
+"Avisos desactivados": [
+"Abisuak desaktibatuta",
+"Avisos desactivats",
+"Avisos desactivados",
+"Alerts off"
+],
 "Abre el archivo en tu calendario.": [
 "Ireki fitxategia zure egutegian.",
 "Obre el fitxer al calendari.",

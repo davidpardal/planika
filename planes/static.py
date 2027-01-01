@@ -769,7 +769,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         meta = " · ".join(filter(None, (_when(r, t0), r.get("city"), "Gratis" if r.get("free") else "")))
         cards.append('<li><a href="%s">%s<span>%s<small>%s</small></span></a></li>' %
                      (esc(event_file(r)), visual, esc(display_title(r)), esc(meta)))
-    rel = '<ul class="nearby">%s</ul>' % "".join(cards) if cards else ""
+    rel = '<ul class="nearby" aria-label="Planes relacionados">%s</ul>' % "".join(cards) if cards else ""
     ld_event = event_jsonld(e, canonical, t0)
     ld_event.pop("@context", None)
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL + "/"}]
@@ -927,6 +927,10 @@ def write_event_pages(site_dir, events, prov_slugs, cities=None, updated="", sta
             if r["id"] not in seen:
                 seen.add(r["id"])
                 related.append(r)
+        # Primero la misma ciudad y, dentro de ella, los planes de fecha más cercana.
+        related.sort(key=lambda r: (norm(r.get("city") or "") != norm(e.get("city") or ""),
+                                    abs((datetime.fromisoformat(next_session(r, t0)) -
+                                         datetime.fromisoformat(next_session(e, t0))).days)))
         related = related[:6]
         fn = event_file(e)
         place = e.get("city") or e.get("province") or "España"

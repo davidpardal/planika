@@ -424,6 +424,7 @@ function planikaStart() {
   var goPending = '';  // «Cerca de mí» pulsado: esperando a la ubicación para llevar a los resultados
   function syncGo() {
     var g = $('goGrid'); if (!g) return;
+    $('nearToday').setAttribute('aria-pressed', String(goOn('today')));
     $('goTodayN').textContent = goLabel(goCount('today'));
     $('goWeekendN').textContent = goLabel(goCount('weekend'));
     // Sin ubicación no hay número fiable que dar; mientras se espera o si no se ha podido, lo dice
@@ -1290,6 +1291,12 @@ function planikaStart() {
   });
   $('nearOff').addEventListener('click', function () { geoOff(); });
   $('nearCancel').addEventListener('click', function () { geoOff(); });
+  $('nearToday').addEventListener('click', function () {
+    NOW_MIN = nowMin(); CUR = null;
+    setRange(goOn('today') ? 'all' : 'today');
+    if (state.view !== 'list') setView('list');
+    goResults();
+  });
   $('nearRetry').addEventListener('click', function () { goPending = 'near'; requestGeo('retry'); });
   $('nearManual').addEventListener('click', function () {
     GEO.show = false; syncGeo();
@@ -2860,6 +2867,7 @@ function planikaStart() {
     try { var p = JSON.parse(localStorage.getItem('planika_prefs') || 'null'); return p && typeof p === 'object' && !Array.isArray(p) ? p : null; } catch (e) { return null; }
   }
   function storePrefs(fromCloud) {
+    if (newsEnabled()) saveSeen(false);
     try { if (prefs) localStorage.setItem('planika_prefs', JSON.stringify(prefs)); else localStorage.removeItem('planika_prefs'); } catch (e) { /* sin almacenamiento */ }
     if (SYNC && !fromCloud) SYNC.prefs();
   }
@@ -2907,7 +2915,42 @@ function planikaStart() {
     closePrefsMenu();
   }
   function closePrefsMenu() { var m = $('prefsMenu'); if (m && !m.hidden) { m.hidden = true; $('prefsBtn').setAttribute('aria-expanded', 'false'); } }
+  // Solo en este navegador, al volver a la portada con las preferencias guardadas.
+  var newsKey = 'planika_seen_plans';
+  function newsEnabled() {
+    try { return localStorage.getItem(newsKey) !== null; } catch (_) { return false; }
+  }
+  function saveSeen(enabled) {
+    try {
+      if (enabled) {
+        if (!EVENTS.length || DATA.total > EVENTS.length) return false;
+        localStorage.setItem(newsKey, JSON.stringify(EVENTS.map(function (e) { return e.id; })));
+      } else localStorage.removeItem(newsKey);
+      $('planNews').hidden = true;
+      return true;
+    } catch (_) { return false; }
+  }
+  function showNews() {
+    if (!prefs || !newsEnabled() || !samePrefs(curPrefs(), prefs) || DATA.total > EVENTS.length) return;
+    var seen;
+    try { seen = new Set(JSON.parse(localStorage.getItem(newsKey))); } catch (_) { return; }
+    var fresh = filtered().filter(function (e) { return !seen.has(e.id); });
+    if (!fresh.length) { saveSeen(true); return; }
+    var box = $('planNews');
+    box.querySelector('summary').textContent = '🔔 ' + tr('Novedades') + ' (' + num(fresh.length) + ') · ' + prefsLabel(prefs);
+    box.querySelector('ul').innerHTML = fresh.map(function (e) {
+      return '<li><a href="' + esc(evFile(e)) + '">' + esc(title(e)) + '</a> · ' + esc(whenText(e)) + '</li>';
+    }).join('');
+    box.querySelector('button').textContent = tr('Marcar como vistos');
+    box.querySelector('button').onclick = function () { saveSeen(true); };
+    box.hidden = false;
+  }
   function prefsAct(a) {
+    if (a === 'news') {
+      var enable = !newsEnabled();
+      if (!saveSeen(enable)) toast(tr('No se ha podido cambiar. Prueba en un rato.'));
+      else toast(enable ? tr('Verás las novedades al volver a Planika') : tr('Avisos desactivados'));
+    }
     if (a === 'save') { prefs = curPrefs(); storePrefs(); toast(tr('Al entrar verás: {x}', { x: prefsLabel(prefs) })); track('prefs_save'); }
     else if (a === 'del') { prefs = null; storePrefs(); toast(tr('Preferencias quitadas')); track('prefs_delete'); }
     else if (a === 'use') { usePrefs(); track('prefs_use'); }
@@ -2918,10 +2961,11 @@ function planikaStart() {
     var m = $('prefsMenu');
     if (!m.hidden) { closePrefsMenu(); return; }
     var has = Object.keys(curPrefs()).length, on = !!prefs && samePrefs(curPrefs(), prefs), items = [];
-    if (!prefs && has) { prefsAct('save'); return; }  // lo normal: un toque y guardado
+    if (!prefs && has) { prefsAct('save'); on = true; }
     if (!prefs) { toast(tr('Elige un lugar o un tipo de plan y guárdalo como tus preferencias')); return; }
     if (!on) items.push(['use', '★ ' + tr('Volver a mis preferencias')]);
     if (!on && has) items.push(['save', '☆ ' + tr('Guardar estos filtros como preferencias')]);
+    if (on) items.push(['news', newsEnabled() ? tr('Desactivar avisos') : tr('Avisarme de novedades al volver')]);
     if (on) items.push(['del', '✕ ' + tr('Quitar mis preferencias')]);
     m.innerHTML = '<p>' + esc(tr('Tus preferencias')) + ': <b>' + esc(prefsLabel(prefs)) + '</b></p>' +
       items.map(function (x) { return '<button type="button" role="menuitem" data-prefs="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('');
@@ -3089,7 +3133,8 @@ function planikaStart() {
 
   // ---------- arranque
   var openId = readURL();
-  if (prefs && !URL_FILTERS.some(function (k) { return new URLSearchParams(location.search).has(k); })) setPrefsState(prefs);
+  var fromPrefs = prefs && !URL_FILTERS.some(function (k) { return new URLSearchParams(location.search).has(k); });
+  if (fromPrefs) setPrefsState(prefs);
   window.PLANIKA_D = applyChunk;
   (window.PLANIKA_Q || []).forEach(function (a) { applyChunk(a[0], a[1], a[2]); });
   window.PLANIKA_Q = [];
@@ -3098,6 +3143,7 @@ function planikaStart() {
   else if (state.from || state.to) { clearQuick(); refresh(); } else setRange('all');
   if (advCount()) $('adv').open = true;
   if (state.view !== 'list') setView(state.view);
+  if (fromPrefs) showNews();
   if (openId) openModal(openId);
   planFromURL();
   livePull();  // planes compartidos en vivo: trae lo que hayan cambiado los demás
