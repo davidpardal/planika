@@ -386,6 +386,7 @@
 "18|granada|museo de bellas artes de granada": {"checked": "2026-11-27", "lat": 37.176929, "lon": -3.589678, "nombre": "Museo de Bellas Artes", "ok": true, "osm": "node/1351215450", "q": "Museo de Bellas Artes de Granada", "tipo": "tourism=museum"},
 "18|granada|palacio de congresos y exposiciones de granada": {"checked": "2026-11-27", "ok": false},
 "18|granada|palacio de los deportes": {"checked": "2026-12-21", "lat": 37.153471, "lon": -3.594078, "nombre": "Palacio Municipal de Deportes de Granada", "ok": true, "osm": "way/123568534", "q": "deportes", "tipo": "leisure=sports_hall"},
+"18|granada|parque federico garcia lorca": {"checked": "2027-01-01", "lat": 37.170859, "lon": -3.609253, "nombre": "Parque Federico García Lorca", "ok": true, "osm": "way/24450810", "q": "Parque Federico García Lorca", "tipo": "leisure=park"},
 "18|granada|plaza de toros de granada": {"checked": "2026-12-17", "lat": 37.189057, "lon": -3.607653, "nombre": "Plaza de Toros de Granada", "ok": true, "osm": "way/28238899", "q": "Plaza de Toros de Granada", "tipo": "leisure=stadium"},
 "18|granada|recorrido a avd de la constitucion boulevard junto a frascuelo": {"checked": "2026-12-12", "ok": false},
 "18|granada|sala aliatar": {"checked": "2026-11-27", "ok": false},
