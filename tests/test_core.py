@@ -165,7 +165,7 @@ class TestStatic(unittest.TestCase):
         page = static.event_page(e, t0="2026-11-14", prov_slug="madrid")
         self.assertNotIn("javascript:alert", page)
         # solo los cierres propios: el bloque JSON-LD, consent.js (GA4 solo se carga si se acepta), i18n.js (idioma
-        # de la interfaz) y el registro del service worker
+        # de la interfaz), footer.js (copyright automático) y el registro del service worker
         favorites = '<script defer src="../agenda-actions.js"></script>'
         self.assertEqual(page.count(favorites), 1)
         calendar = '<script defer src="../calendar.js?v=2"></script>'
@@ -173,7 +173,7 @@ class TestStatic(unittest.TestCase):
         self.assertIn('data-calendar="%s"' % e["id"], page)
         self.assertIn('>Añadir al calendario</a>', page)
         self.assertNotIn('>＋ Google Calendar', page)
-        self.assertEqual(page.replace(favorites, "").replace(calendar, "").count("</script>"), 3 + static.PWA_HEAD.count("</script>"))
+        self.assertEqual(page.replace(favorites, "").replace(calendar, "").count("</script>"), 4 + static.PWA_HEAD.count("</script>"))
         self.assertIn("Teatro &lt;Real&gt;", page)
         ld = json.loads(page.split('<script type="application/ld+json">')[1].split("</script>")[0])
         self.assertIn("</script>", ld["@graph"][0]["description"])
