@@ -32,6 +32,14 @@ class TestMarca(unittest.TestCase):
     def test_same_drawing_as_the_homepage(self):
         self.assertHasLogo(read(ROOT, "site", "index.html"), "portada")
 
+    def test_automatic_copyright_footer(self):
+        self.assertIn('src="/footer.js"', static.BEACON)
+        self.assertIn('src="/footer.js"', read(ROOT, "site", "index.html"))
+        footer = read(ROOT, "site", "footer.js")
+        self.assertIn("new Date().getFullYear()", footer)
+        self.assertIn("2026–", footer)
+        self.assertIn("Planika. Todos los derechos reservados.", footer)
+
     def test_fixed_pages(self):
         for name in ("index.html", "404.html", "offline.html", "panel.html"):
             page = read(ROOT, "site", name)

@@ -21,7 +21,8 @@ from .util import SMALL_WORDS, clean_title, country, display_title, is_permanent
 SITE_URL = (os.environ.get("PLANIKA_SITE_URL") or "https://planikaapp.com").rstrip("/")
 # GA4 se carga desde consent.js únicamente tras aceptación explícita.
 # i18n.js: idioma de la interfaz (menús, botones y pie) en las páginas generadas; el contenido sigue en español
-BEACON = '<script defer src="/consent.js"></script><script defer src="/i18n.js"></script>'
+BEACON = ('<script defer src="/consent.js"></script><script defer src="/i18n.js"></script>'
+          '<script defer src="/footer.js"></script>')
 CHUNK = 250  # planes por bloque de detalles
 CORE_CHUNK = 1000  # planes en core.js; el resto va en data/c/<n>.js y se carga tras el primer pintado
 CAT_NAME = {k: n for k, n, _ in CATEGORIES}
