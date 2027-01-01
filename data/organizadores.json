@@ -446,6 +446,31 @@
       ],
       "sent": "2027-01-01",
       "checked": "2027-01-01"
+    },
+    {
+      "id": "org-elfo-2026-867107",
+      "title": "Atrapa al Elfo en Córdoba",
+      "start": "2027-01-01",
+      "end": "2027-01-06",
+      "city": "Córdoba",
+      "province": "Córdoba",
+      "venue": "Jardines de la Victoria",
+      "address": "Jardines de la Victoria, Córdoba",
+      "description": "Venta hasta el 6 de enero de 2027, sujeta a disponibilidad. En los Jardines de la Victoria, seguid las pistas del móvil para encontrar los objetos mágicos del elfo. Cada parada desbloquea acertijos y minijuegos en familia. Recomendado para niños de 4 a 8 años acompañados de un adulto. La partida dura unos 45–60 minutos (máximo 90). Necesitáis un móvil compatible con MooveGoXR, conexión a internet y ubicación activada. Cada entrada corresponde a un dispositivo. Activad el código dentro del mes siguiente a la compra y consultad los horarios de acceso antes de ir.",
+      "category": "infantil",
+      "audience": "De 4 a 8 años con un adulto",
+      "free": false,
+      "price": "Desde 13,95 € por dispositivo",
+      "url": "https://feverup.com/m/867107",
+      "tickets_url": "https://feverup.com/m/867107",
+      "image": "https://planikaapp.com/carteles/atrapa-al-elfo.png",
+      "organizer": "Global Team",
+      "plan": "gratis",
+      "refs": [
+        "https://feverup.com/m/867107"
+      ],
+      "sent": "2027-01-01",
+      "checked": "2027-01-01"
     }
   ]
 }
