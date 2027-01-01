@@ -2,6 +2,17 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-atrapa-al-elfo-en-las-palmas-de-gran-canaria-c29d64.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-las-palmas-de-gran-canaria-c29d64.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Las Palmas de Gran Canaria",
+   "caption": "⭐ Plan destacado en Las Palmas de Gran Canaria: Atrapa al Elfo en Las Palmas de Gran Canaria\n\n🗓️ Del 1 al 6 de enero\n📍 Parque de las Rehoyas · Las Palmas de Gran Canaria\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #LasPalmasDeGranCanaria #PlanesLasPalmasDeGranCanaria #QueHacerEnLasPalmasDeGranCanaria #PlanesConNiños",
+   "sub": "feca6a3cc29d64",
+   "tag": ""
+  },
+  {
    "file": "destacado-atrapa-al-elfo-en-segovia-6bc401.mp4",
    "poster": "destacado-atrapa-al-elfo-en-segovia-6bc401.jpg",
    "kind": "destacado",
