@@ -5545,7 +5545,7 @@
    }
   ]
  },
- "updated_at": "2027-01-01T18:32",
+ "updated_at": "2027-01-01T18:56",
  "alerts": [
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 224 planes recuperados (el más antiguo del 2026-12-29)",
   "Ayuntamiento de Málaga: sin datos nuevos · 33 planes recuperados (el más antiguo del 2026-12-31)"
