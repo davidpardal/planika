@@ -442,7 +442,7 @@
 "p/madrid-fin-de-semana.html":{"d":"2027-01-01","i":1,"n":106},
 "p/madrid-gastro.html":{"d":"2027-01-01","i":1,"n":34},
 "p/madrid-gratis.html":{"d":"2027-01-01","i":1,"n":682},
-"p/madrid-infantil.html":{"d":"2027-01-01","i":1,"n":268},
+"p/madrid-infantil.html":{"d":"2027-01-01","i":1,"n":269},
 "p/madrid-musica.html":{"d":"2027-01-01","i":1,"n":246},
 "p/madrid-naturaleza.html":{"d":"2027-01-01","i":1,"n":49},
 "p/madrid-navidad.html":{"d":"2027-01-01","i":1,"n":111},
@@ -536,11 +536,11 @@
 "t/expos.html":{"d":"2027-01-01","i":1,"n":1389},
 "t/fiestas.html":{"d":"2027-01-01","i":1,"n":214},
 "t/gastro.html":{"d":"2027-01-01","i":1,"n":175},
-"t/infantil.html":{"d":"2027-01-01","i":1,"n":851},
+"t/infantil.html":{"d":"2027-01-01","i":1,"n":852},
 "t/musica.html":{"d":"2027-01-01","i":1,"n":2416},
 "t/naturaleza.html":{"d":"2027-01-01","i":1,"n":324},
 "t/navidad.html":{"d":"2027-01-01","i":1,"n":580},
-"t/ocio.html":{"d":"2027-01-01","i":0,"n":6},
+"t/ocio.html":{"d":"2027-01-01","i":0,"n":7},
 "t/otros.html":{"d":"2027-01-01","i":1,"n":376},
 "t/parques.html":{"d":"2027-01-01","i":0,"n":4}
 }
