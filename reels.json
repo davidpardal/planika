@@ -2,6 +2,50 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-atrapa-al-elfo-en-alicante-93d472.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-alicante-93d472.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Alicante",
+   "caption": "⭐ Plan destacado en Alicante: Atrapa al Elfo en Alicante\n\n🗓️ Del 1 al 6 de enero\n📍 Parque El Palmeral · Alicante\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Alicante #PlanesAlicante #QueHacerEnAlicante #PlanesConNiños",
+   "sub": "43ddb21993d472",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-madrid-4f303b.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-madrid-4f303b.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Madrid",
+   "caption": "⭐ Plan destacado en Madrid: Atrapa al Elfo en Madrid\n\n🗓️ Del 1 al 6 de enero\n📍 Parque del Retiro · Madrid\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Madrid #PlanesMadrid #QueHacerEnMadrid #PlanesConNiños",
+   "sub": "3cfe1fb14f303b",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-murcia-55c9f5.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-murcia-55c9f5.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Murcia",
+   "caption": "⭐ Plan destacado en Murcia: Atrapa al Elfo en Murcia\n\n🗓️ Del 1 al 6 de enero\n📍 Jardines del Malecón · Murcia\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Murcia #PlanesMurcia #QueHacerEnMurcia #PlanesConNiños",
+   "sub": "180f1c6655c9f5",
+   "tag": ""
+  },
+  {
+   "file": "destacado-atrapa-al-elfo-en-valencia-b4f8d7.mp4",
+   "poster": "destacado-atrapa-al-elfo-en-valencia-b4f8d7.jpg",
+   "kind": "destacado",
+   "made": "2027-01-01",
+   "until": "2027-01-06",
+   "title": "Destacado: Atrapa al Elfo en Valencia",
+   "caption": "⭐ Plan destacado en Valencia: Atrapa al Elfo en Valencia\n\n🗓️ Del 1 al 6 de enero\n📍 Parque Gulliver · Jardín del Turia · Valencia\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Valencia #PlanesValencia #QueHacerEnValencia #PlanesConNiños",
+   "sub": "0a464b4cb4f8d7",
+   "tag": ""
+  },
+  {
    "file": "destacado-nochevieja-2026-en-bambu-music-drinks-fb77d3.mp4",
    "poster": "destacado-nochevieja-2026-en-bambu-music-drinks-fb77d3.jpg",
    "kind": "destacado",
