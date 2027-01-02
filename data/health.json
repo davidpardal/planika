@@ -730,7 +730,7 @@
    },
    {
     "date": "2027-01-02",
-    "count": 933,
+    "count": 934,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -1835,9 +1835,9 @@
    {
     "date": "2027-01-02",
     "count": 28,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "error": "HTTPError: 500 Server Error: Internal Server Error for url: https://www.cartagena.es/api/turismo_agenda/csv.asp",
+    "reused_count": 28,
+    "stale_from": "2027-01-02"
    }
   ],
   "lorca": [
@@ -3159,10 +3159,10 @@
    },
    {
     "date": "2027-01-02",
-    "count": 486,
-    "error": "",
-    "reused_count": 0,
-    "stale_from": ""
+    "count": 460,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.zaragoza.es', port=443): Max retries exceeded with url: /sede/servicio/actividades/evento/",
+    "reused_count": 460,
+    "stale_from": "2027-01-02"
    }
   ],
   "murcia": [
@@ -3528,9 +3528,9 @@
    {
     "date": "2027-01-02",
     "count": 138,
-    "error": "Ayuntamiento de Teruel, página 1 (HTTPError)",
-    "reused_count": 5,
-    "stale_from": "2027-01-02"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "vitoria": [
@@ -4447,10 +4447,10 @@
    },
    {
     "date": "2027-01-02",
-    "count": 21,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page=",
-    "reused_count": 21,
-    "stale_from": "2027-01-02"
+    "count": 56,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "burdeos": [
@@ -5627,11 +5627,11 @@
    }
   ]
  },
- "updated_at": "2027-01-02T14:34",
+ "updated_at": "2027-01-02T14:49",
  "alerts": [
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 218 planes recuperados (el más antiguo del 2026-12-29)",
   "Ayuntamiento de Málaga: sin datos nuevos · 33 planes recuperados (el más antiguo del 2026-12-31)",
-  "Salas Jimmy Jazz y Kubik: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page= · 21 planes recuperados (el más antiguo del 2027-01-02)",
-  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError) · 5 planes recuperados (el más antiguo del 2027-01-02)"
+  "Ayuntamiento de Zaragoza: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='www.zaragoza.es', port=443): Max retries exceeded with url: /sede/servicio/actividades/evento/ · 460 planes recuperados (el más antiguo del 2027-01-02)",
+  "Ayuntamiento de Cartagena: sin datos nuevos · HTTPError: 500 Server Error: Internal Server Error for url: https://www.cartagena.es/api/turismo_agenda/csv.asp · 28 planes recuperados (el más antiguo del 2027-01-02)"
  ]
 }
