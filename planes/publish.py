@@ -817,6 +817,28 @@ def _card(e, up="../", t0=None, *, show_actions=True):
         ("<div class=\"src\">Fuente: %s</div>" % html.escape(e["source"])) if e.get("source") else "")
 
 
+def _hidden_categories(events):
+    # Los tipos exclusivos de organizadores solo tienen página si se ha publicado algún plan.
+    present = {e["category"] for e in events}
+    return set(ORGANIZER_ONLY) - present
+
+
+def _footer_directories(page, events, t0):
+    """Enlaces reales en la portada, también sin JS. Usar las mismas rutas que write_pages."""
+    codes = {e["province_code"] for e in events}
+    provinces = ['<a href="p/%s.html">%s</a>' % (slug(name), html.escape(name))
+                 for code, name, _ in sorted(PROVINCIAS, key=lambda p: norm(p[1])) if code in codes]
+    cities = ['<a href="c/%s.html">%s</a>' % (html.escape(city_file), html.escape(name))
+              for name, city_file in sorted(find_cities(events, t0).values(), key=lambda city: norm(city[0]))]
+    hidden = _hidden_categories(events)
+    types = ['<a href="t/%s.html">%s %s</a>' % (key, icon, html.escape(name))
+             for key, name, icon in CATEGORIES if key not in hidden]
+    for nav_id, links in (("seoLinks", provinces), ("agendaCiudades", cities), ("tiposPlan", types)):
+        page = re.sub(r'(<nav id="%s"[^>]*>).*?(</nav>)' % nav_id,
+                      lambda m: m.group(1) + "".join(links) + m.group(2), page, count=1, flags=re.S)
+    return page
+
+
 def prerender_index(site_dir, events, t0=None, n=24):
     """Pinta en la portada (index.html) los primeros planes de la lista y el recuento, en HTML estático.
     Sin esto la portada llega vacía hasta que se descargan los datos (core.js, varios MB): los buscadores
@@ -842,17 +864,12 @@ def prerender_index(site_dir, events, t0=None, n=24):
                  lambda m: m.group(1) + "%s planes" % fmt_n(standing) + m.group(2), out, count=1, flags=re.S)
     # Enlace a la página del puente de diciembre solo en temporada: la portada es lo que Google visita cada día,
     # así descubre la página a tiempo (si no, solo la enlazan las páginas de provincia).
-    puente = '<a href="puente-diciembre.html">Puente de diciembre</a> · ' if puente_planes(events, t0) else ""
+    puente = '<a href="puente-diciembre.html">Puente de diciembre</a>' if puente_planes(events, t0) else ""
     out = re.sub(r'(<span id="puenteLink">).*?(</span>)', lambda m: m.group(1) + puente + m.group(2), out, count=1, flags=re.S)
-    season = "".join(l + " · " for l in season_links(events, t0))
+    season = "".join(season_links(events, t0))
     out = re.sub(r'(<span id="temporadaLinks">).*?(</span>)', lambda m: m.group(1) + season + m.group(2), out, count=1, flags=re.S)
-    menu = "".join(season_links(events, t0))
-    out = re.sub(r'(<span[^>]*id="temporadaMenu">).*?(</span>)', lambda m: m.group(1) + menu + m.group(2), out, count=1, flags=re.S)
-    agendas = ['<a href="c/%s.html">%s</a>' % (html.escape(city_file), html.escape(name))
-               for name, city_file in sorted(find_cities(events, t0).values(), key=lambda city: norm(city[0]))]
-    city_nav = "<p>Agendas por ciudad: %s</p>" % " · ".join(agendas) if agendas else ""
-    out = re.sub(r'(<nav id="agendaCiudades" aria-label="Agendas por ciudad">).*?(</nav>)',
-                 lambda m: m.group(1) + city_nav + m.group(2), out, count=1, flags=re.S)
+    out = re.sub(r'(<span[^>]*id="temporadaMenu">).*?(</span>)', lambda m: m.group(1) + season + m.group(2), out, count=1, flags=re.S)
+    out = _footer_directories(out, events, t0)
     if out != page:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(out)
@@ -1699,8 +1716,7 @@ def write_pages(site_dir, events, sources=None, updated_at="", state_path=None, 
     def nat(up):
         return [l % up for l in nat_links]
 
-    # Los tipos que solo llenan los organizadores (escape rooms, parques de bolas…) no tienen página mientras estén vacíos
-    hidden = {k for k in ORGANIZER_ONLY if not any(in_cat(e, k) for e in events)}
+    hidden = _hidden_categories(events)
 
     def type_links(up):
         return ['<a href="%st/%s.html">%s</a>' % (up, k, html.escape(CAT_INTENT[k])) for k, _, _ in CATEGORIES if k not in hidden]

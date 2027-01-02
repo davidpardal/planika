@@ -624,7 +624,7 @@ class TestTemporada(unittest.TestCase):
                          '<span id="puenteLink"></span><span id="temporadaLinks"></span><span class="sm-dyn" id="temporadaMenu"></span>')
             publish.prerender_index(tmp, self._evs())
             home = read(tmp, "index.html")
-            self.assertIn('<span id="temporadaLinks"><a href="encendido-luces-navidad.html">Encendido de luces de Navidad</a> · </span>', home)
+            self.assertIn('<span id="temporadaLinks"><a href="encendido-luces-navidad.html">Encendido de luces de Navidad</a></span>', home)
             self.assertIn('<span class="sm-dyn" id="temporadaMenu"><a href="encendido-luces-navidad.html">', home)
             self.assertNotIn("cabalgatas-reyes.html", home)
 
@@ -779,6 +779,30 @@ class TestAssets(unittest.TestCase):
             self.assertFalse(publish.prerender_index(tmp, evs))  # sin cambios: no reescribe
             self.assertEqual(page.count('<section id="list"'), 1)
 
+    def test_footer_links_without_javascript(self):
+        # Usar el pie real para detectar cambios en las marcas que rellena prerender_index.
+        footer = re.search(r"<footer\b.*?</footer>", read(ROOT, "site", "index.html"), re.S).group()
+        self.assertEqual(len(re.findall(r"<details>", footer)), 5)
+        self.assertIn('href="promociona-tu-evento.html#publicar"', footer)
+        self.assertIn('href="privacidad.html#cookies" data-privacy-settings', footer)
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "index.html"), "w", encoding="utf-8") as fh:
+                fh.write(footer)
+            events = [rich(1, province_code="30", city="Cartagena", category="ocio")]
+            self.assertTrue(publish.prerender_index(tmp, events))
+            html = read(tmp, "index.html")
+            groups = re.findall(r"<details>(.*?)</details>", html, re.S)
+            for group, href in zip(groups, ("planes-hoy.html", "p/murcia.html", "c/cartagena.html",
+                                            "t/ocio.html", "blog/publicar-evento-gratis-organizadores.html")):
+                self.assertIn('href="%s"' % href, group)
+            self.assertNotIn('href="p/bizkaia.html"', html)
+            self.assertFalse(publish.prerender_index(tmp, events))
+            self.assertTrue(publish.prerender_index(tmp, [rich(2)]))
+            html = read(tmp, "index.html")
+            self.assertIn('href="p/bizkaia.html"', html)
+            for href in ("p/murcia.html", "c/cartagena.html", "t/ocio.html"):
+                self.assertNotIn('href="%s"' % href, html)
+
     def test_home_and_sitemap_link_to_cartagena_with_few_current_events(self):
         with _Day("2026-12-16"), tempfile.TemporaryDirectory() as tmp:
             expo = rich(1, province_code="30", city="Cartagena", category="expos")
@@ -809,7 +833,7 @@ class TestAssets(unittest.TestCase):
             evs = [util.event("Agenda", str(i), "Plan %d" % i, "2026-12-0%d" % (5 + i % 4), city="Bilbao", province_code="48")
                    for i in range(publish.PUENTE_MIN)]
             publish.prerender_index(tmp, evs, t0="2026-11-25")
-            self.assertIn('<span id="puenteLink"><a href="puente-diciembre.html">Puente de diciembre</a> · </span>', read(tmp, "index.html"))
+            self.assertIn('<span id="puenteLink"><a href="puente-diciembre.html">Puente de diciembre</a></span>', read(tmp, "index.html"))
             publish.prerender_index(tmp, evs, t0="2026-12-09")  # pasado el puente: el enlace se quita
             self.assertIn('<span id="puenteLink"></span>', read(tmp, "index.html"))
             publish.prerender_index(tmp, evs[:-1], t0="2026-11-25")  # pocos planes: tampoco se enlaza
