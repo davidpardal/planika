@@ -420,11 +420,23 @@ def main():
                 over = pg.evaluate("""() => { const r = [...document.querySelectorAll('#planBar .tb-l')].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
                     return r.slice(1).filter((b, k) => b.left < r[k].right - 0.5).length + r.filter(b => b.left < 0 || b.right > innerWidth).length; }""")
                 check(over == 0, "%d px: las cinco etiquetas de abajo caben sin pisarse" % w)
-                pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300)
-                gap = pg.evaluate("""() => { const bar = document.getElementById('planBar').getBoundingClientRect().top;
-                    const els = [...document.querySelectorAll('footer *, .foot *')].filter(x => x.offsetParent && x.children.length === 0);
-                    return Math.round(bar - Math.max(...els.map(x => x.getBoundingClientRect().bottom))); }""")
-                check(gap >= 0, "%d px: al final de la página, la barra no tapa nada (%d px de margen)" % (w, gap))
+                # Los hijos de un <details> cerrado pueden tener offsetParent y caja aunque no se vean.
+                # Medir solo el contenido visible y comprobar también el pie con un directorio abierto.
+                groups = pg.locator("footer details")
+                check(groups.count() == 5 and not pg.locator("footer details[open]").count(),
+                      "%d px: cinco apartados plegados en el pie" % w)
+                for opened in (False, True):
+                    if opened:
+                        pg.locator("footer details:has(#seoLinks) summary").tap()
+                    pg.evaluate("window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300)
+                    visible, gap = pg.evaluate("""() => {
+                        const bar = document.getElementById('planBar').getBoundingClientRect().top;
+                        const els = [...document.querySelectorAll('footer *, .foot *')].filter(x => !x.children.length && x.checkVisibility());
+                        const bottom = Math.max(...els.map(x => x.getBoundingClientRect().bottom));
+                        return [document.querySelector('#seoLinks a').checkVisibility(), Math.round(bar - bottom)];
+                    }""")
+                    check(visible == opened and gap >= 0, "%d px: la barra no tapa el pie %s (%d px de margen)" %
+                          (w, "desplegado" if opened else "plegado", gap))
                 pg.click("#planBar [data-tab='hazme']"); pg.wait_for_timeout(400)
                 check(pg.evaluate("document.getElementById('expDlg').open"), "%d px: el botón central abre «Hazme un plan»" % w)
                 ctx.close()
