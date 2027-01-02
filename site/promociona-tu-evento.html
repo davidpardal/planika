@@ -220,7 +220,7 @@
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
         started = contactReached = attempted = false;
         f.reset(); more.open = false; setKind();
-        show('¡Recibido! (referencia ' + r.j + '). Revisa tu correo. Si recibes un enlace para confirmar una nueva fecha, úsalo en 24 horas. En los demás casos revisamos tu envío. ' +
+        show('¡Recibido! (referencia ' + r.j + '). Tu envío está en revisión. Si recibes un enlace para confirmar una nueva fecha, úsalo en 24 horas. ' +
           (scheduledText(p.start) || 'Si lo aprobamos, se incluirá en la agenda.') +
           ' Te avisaremos por correo cuando esté visible.', true);
         track('publica_evento_enviado', { plan: p.plan, tipo: p.kind });
