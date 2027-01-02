@@ -178,10 +178,10 @@
    },
    {
     "date": "2027-01-02",
-    "count": 905,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
-    "reused_count": 905,
-    "stale_from": "2027-01-02"
+    "count": 1010,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "barcelona": [
@@ -730,7 +730,7 @@
    },
    {
     "date": "2027-01-02",
-    "count": 934,
+    "count": 935,
     "error": "",
     "reused_count": 0,
     "stale_from": ""
@@ -1650,10 +1650,10 @@
    },
    {
     "date": "2027-01-02",
-    "count": 104,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.cultura.gal', port=443): Max retries exceeded with url: /gl/rssaxenda (Caused by ConnectTi",
-    "reused_count": 104,
-    "stale_from": "2027-01-02"
+    "count": 114,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "cartagena": [
@@ -2056,9 +2056,9 @@
    {
     "date": "2027-01-02",
     "count": 35,
-    "error": "ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6",
-    "reused_count": 35,
-    "stale_from": "2027-01-02"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "sportsdb": [
@@ -3528,9 +3528,9 @@
    {
     "date": "2027-01-02",
     "count": 138,
-    "error": "Ayuntamiento de Teruel, página 1 (HTTPError)",
-    "reused_count": 5,
-    "stale_from": "2027-01-02"
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "vitoria": [
@@ -4447,10 +4447,10 @@
    },
    {
     "date": "2027-01-02",
-    "count": 21,
-    "error": "HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page=",
-    "reused_count": 21,
-    "stale_from": "2027-01-02"
+    "count": 56,
+    "error": "",
+    "reused_count": 0,
+    "stale_from": ""
    }
   ],
   "burdeos": [
@@ -5627,14 +5627,9 @@
    }
   ]
  },
- "updated_at": "2027-01-02T15:27",
+ "updated_at": "2027-01-02T15:58",
  "alerts": [
-  "Ayuntamiento de Madrid: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json · 905 planes recuperados (el más antiguo del 2027-01-02)",
   "Diputació de Barcelona: sin datos nuevos · RuntimeError: ningún conjunto de datos disponible · 218 planes recuperados (el más antiguo del 2026-12-29)",
-  "Ayuntamiento de Málaga: sin datos nuevos · 33 planes recuperados (el más antiguo del 2026-12-31)",
-  "Salas Jimmy Jazz y Kubik: sin datos nuevos · HTTPError: 403 Client Error: Forbidden for url: https://jimmyjazzgasteiz.com/wp-json/wp/v2/posts?categories=1336&per_page=100&page= · 21 planes recuperados (el más antiguo del 2027-01-02)",
-  "Agendas municipales: descarga parcial · Ayuntamiento de Teruel, página 1 (HTTPError) · 5 planes recuperados (el más antiguo del 2027-01-02)",
-  "Axenda de Cultura de Galicia: sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='www.cultura.gal', port=443): Max retries exceeded with url: /gl/rssaxenda (Caused by ConnectTi · 104 planes recuperados (el más antiguo del 2027-01-02)",
-  "Cabildo de Tenerife (deportes): sin datos nuevos · ConnectTimeout: HTTPSConnectionPool(host='datos.tenerife.es', port=443): Max retries exceeded with url: /ckan/dataset/6cde1436-8d6f-4cf6 · 35 planes recuperados (el más antiguo del 2027-01-02)"
+  "Ayuntamiento de Málaga: sin datos nuevos · 33 planes recuperados (el más antiguo del 2026-12-31)"
  ]
 }
