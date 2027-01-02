@@ -23,22 +23,69 @@
     status.textContent = count ? 'Campos completados: '+count+'. Revisa los datos y completa lo que falte.' :
       'No hemos encontrado datos nuevos. Puedes rellenar el formulario a mano.';
   }
-  function parse(raw) {
+  async function parse(raw, poster=false) {
     const lines = raw.split(/\n/).map(x=>x.trim()).filter(Boolean);
     const s = clean(raw);
     const label = name => lines.find(x=>clean(x).startsWith(name+':'))?.split(':').slice(1).join(':').trim();
     const months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
-    const date = s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/) ||
+    let date = s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/) ||
       s.match(/\b(\d{1,2}) (?:de )?([a-z]+) (?:de )?(20\d\d)\b/);
+    const esMonth = months.findIndex(m=>new RegExp('\\b'+m+'\\b').test(s));
+    const euMonth = 'urtarrilak otsailak martxoak apirilak maiatzak ekainak uztailak abuztuak irailak urriak azaroak abenduak'.split(' ').findIndex(m=>s.includes(m));
+    const month = esMonth>=0 ? esMonth : euMonth;
+    let inferred=false;
+    if (!date && month>=0) {
+      const day = s.match(new RegExp('\\b(0?[1-9]|[12]\\d|3[01])\\s+(?:de\\s+)?'+months[month]+'\\b'))?.[1] ||
+        lines.find(x=>/^(0?[1-9]|[12]\d|3[01])$/.test(x));
+      if(day) {
+        const today=window.PlanikaPublication?.today() || new Date().toISOString().slice(0,10);
+        let year=s.match(/\b20\d{2}\b/)?.[0];
+        inferred=!year;
+        if(!year) year=Number(today.slice(0,4))+(pad(month+1)+'-'+pad(day)<today.slice(5)?1:0);
+        const dt=new Date(Date.UTC(+year,month,+day));
+        const weekday=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'].findIndex(w=>s.includes(w));
+        if(dt.getUTCMonth()===month && (!inferred || weekday<0 || weekday===dt.getUTCDay())) date=[null,day,month+1,year];
+      }
+    }
     const time = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-    const city = label('ciudad') || label('municipio') || lines.find(x=>/^(vitoria-gasteiz|bilbao|donostia|madrid|barcelona)$/i.test(x));
+    const site=raw.replace(/www\s*\.\s*/ig,'www.').match(/(?:https?:\/\/|www\.)[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s<>"]*)?/i)?.[0];
+    const hell=/\bhell\s*dorado\b/.test(s) || /helldorado\.net/i.test(site||'');
+    const city = label('ciudad') || label('municipio') || (hell && "Vitoria-Gasteiz") || lines.find(x=>/^(vitoria-gasteiz|bilbao|donostia|madrid|barcelona)$/i.test(x));
     const province = {'vitoria-gasteiz':'01',bilbao:'48',donostia:'20',madrid:'28',barcelona:'08'}[clean(city||'')];
-    const title = label('titulo') || lines.find(x=>/[a-záéíóú]{3}/i.test(x) && !/:|@|www\.|\d{4}/i.test(x));
-    suggest({title,city,province_code:province,venue:label('lugar')||label('sala'),
-      start:date && date[3]+'-'+pad(+date[2]||months.indexOf(date[2])+1)+'-'+pad(date[1]),
+    const start=date && date[3]+'-'+pad(+date[2]||months.indexOf(date[2])+1)+'-'+pad(date[1]);
+    let hit;
+    if(hell && start && city==='Vitoria-Gasteiz'){
+      try {
+        const r=await fetch('c/vitoria-gasteiz-musica.html',{signal:AbortSignal.timeout(4500)});
+        if(r.ok) {
+          const cards=(await r.text()).split('<article class="card">').slice(1);
+          const matches=[];
+          for(const card of cards){
+            const part=card.split('</article>')[0];
+            const m=part.match(/<h3><a href="\.\.\/(e\/[\w-]+\.html)">([^<]+)<\/a>/);
+            const when=part.match(/class="when">([^<]+)/)?.[1]||'';
+            if(!m || !/class="where">[^<]*helldorado/i.test(part) ||
+               !when.replace(/^\D+/,'').startsWith(+date[1]+' '+months[+start.slice(5,7)-1].slice(0,3)+' '+date[3])) continue;
+            const words=new Set(clean(m[2]).match(/[a-z]{4,}/g)||[]);
+            if([...words].filter(w=>s.includes(w)).length>=2) matches.push({path:m[1],name:m[2],when});
+          }
+          if(matches.length===1) hit=matches[0];
+        }
+      } catch {}
+    }
+    const title = hit?.name || label('titulo') || lines.find(x=>/[a-záéíóú]{3}/i.test(x) && !/:|@|www\.|\d{4}/i.test(x));
+    suggest({title,city,province_code:province,venue:label('lugar')||label('sala')||(hell?'Helldorado':''),
+      start,
       time:time && pad(time[1])+':'+time[2], price:s.match(/\bgratis\b|\b\d+(?:[,.]\d{1,2})?\s*€/)?.[0],
-      category:/\b(concierto|musica|dj)\b/.test(s)?'musica':/\b(teatro|danza)\b/.test(s)?'escena':'',
-      url:raw.match(/https:\/\/[^\s<>"]+/i)?.[0],description:label('descripcion') || (raw.length>=20?raw:'')});
+      category:hell || /\b(concierto|musica|dj)\b/.test(s)?'musica':/\b(teatro|danza)\b/.test(s)?'escena':'',
+      url:site && (/^www\./i.test(site)?'https://'+site:site),description:label('descripcion') || (!poster && raw.length>=20?raw:'')});
+    if(inferred && date) status.textContent+=' Año sugerido, compruébalo.';
+    if(hit){
+      const link=document.createElement('a');
+      link.href=hit.path;
+      link.textContent='Ver ficha existente';
+      status.append(' Posible duplicado. La agenda indica '+hit.when+'. Comprueba la hora antes de enviar. ',link);
+    }
   }
   get('readText').onclick = () => parse(source.value);
   get('readLink').onclick = async function () {
@@ -95,14 +142,40 @@
           script.onerror=reject;
           document.head.append(script);
         });
-        worker=await window.Tesseract.createWorker('spa');
-        return (await worker.recognize(file)).data.text.trim();
+        worker=await window.Tesseract.createWorker('eng');
+        const img=new Image();
+        const url=URL.createObjectURL(file);
+        try { img.src=url; await img.decode(); } finally { URL.revokeObjectURL(url); }
+        const canvas=document.createElement('canvas');
+        const scale=Math.min(1,1330/Math.max(img.width,img.height));
+        canvas.width=Math.round(img.width*scale);
+        canvas.height=Math.round(img.height*scale);
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        await worker.setParameters({tessedit_pageseg_mode:'11'});
+        let main=(await worker.recognize(canvas)).data.text;
+        if(img.height<=img.width) return main.trim();
+        if(!/\b\d{1,2}:\d{2}\b/.test(main)){
+          const left=Math.floor(canvas.width*.8),top=Math.floor(canvas.height*.73);
+          const corner=await worker.recognize(canvas,{rectangle:{left,top,width:canvas.width-left,height:canvas.height-top}});
+          main+='\n'+corner.data.text;
+        }
+        canvas.width=Math.round(canvas.width*.55);
+        canvas.height=Math.round(canvas.height*.36);
+        ctx.drawImage(img,0,0,Math.round(img.width*scale),Math.round(img.height*scale));
+        const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const p=pixels.data;
+        for(let i=0;i<p.length;i+=4) p[i]=p[i+1]=p[i+2]=p[i]*.21+p[i+1]*.72+p[i+2]*.07>204?0:255;
+        ctx.putImageData(pixels,0,0);
+        await worker.setParameters({tessedit_pageseg_mode:'6'});
+        const header=(await worker.recognize(canvas)).data.text;
+        return (header.split('\n').filter(l=>/^[A-Z]{4,}[.,!]?$/.test(l.trim())).join('\n')+'\n'+main).trim();
       };
       const raw=await Promise.race([run(),new Promise((_,reject)=>{timer=setTimeout(reject,60000);})]);
       if (!raw) throw Error();
       source.value=raw;
       source.closest('details').open=true;
-      parse(raw);
+      await parse(raw,true);
     } catch {
       status.textContent='No se ha podido leer el cartel. Pega el texto o rellena los campos a mano.';
     } finally {
