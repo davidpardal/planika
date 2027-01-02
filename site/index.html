@@ -197,6 +197,20 @@
 </header>
 
 <main class="wrap">
+  <nav aria-label="Agenda próxima" style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;padding:6px 0">
+    <a id="reyes2027" hidden href="cabalgatas-reyes.html"><strong>Cabalgatas de Reyes 2027 · Horarios por ciudad para el 5 de enero</strong></a>
+    <a href="planes-hoy.html">Planes de hoy</a>
+    <a href="planes-este-fin-de-semana.html">Este fin de semana</a>
+    <a href="planes-gratis.html">Planes gratis</a>
+  </nav>
+  <script>
+  (function () {
+    var now = Date.now();
+    if (now >= Date.parse('2027-01-01T00:00:00+01:00') && now < Date.parse('2027-01-06T00:00:00+01:00')) {
+      document.getElementById('reyes2027').hidden = false;
+    }
+  })();
+  </script>
   <section class="bar">
     <div class="countbox">
       <div class="countwrap"><h2 class="count" id="count" aria-live="polite">11.915 planes</h2><button type="button" class="linkbtn" id="clearAll" hidden>Borrar filtros</button></div>
