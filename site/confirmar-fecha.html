@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Confirmar nueva fecha · Planika</title>
+<style>body{background:#fffaf0;color:#1a1033;font:18px/1.5 system-ui;margin:10vh auto;max-width:31rem;padding:24px}button{background:#ffd23f;padding:14px 20px;font:bold 1rem system-ui;border:2px solid;border-radius:14px;cursor:pointer}a{color:inherit}</style></head>
+<body><main><a href="/">← Planika</a><h1>Confirma la nueva fecha</h1>
+<p id="info" role="status">Comprueba los datos del correo. Si solicitaste el cambio y todo es correcto, confirma la publicación de esta nueva sesión. La anterior se conserva.</p>
+<button type="button" disabled>Confirmar publicación</button></main>
+<script>
+const token=location.hash.slice(1);
+history.replaceState(null,'',location.pathname);
+const button=document.querySelector('button'), info=document.querySelector('#info');
+if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(token)) button.disabled=false;
+else info.textContent='Abre el enlace completo desde el correo que recibiste.';
+button.onclick=async()=>{
+ button.disabled=true;
+ try {
+  const r=await fetch('https://rqjrrdtdscvcimwzrwxj.supabase.co/rest/v1/rpc/confirm_repeat',{
+   method:'POST',headers:{apikey:'sb_publishable_1gASlwY1wubC872dD5SJMw_4txaahRF','Content-Type':'application/json'},body:JSON.stringify({p_token:token})});
+  if(!r.ok) throw Error();
+  info.textContent=await r.json()===true?'Fecha confirmada. La sesión se incluirá en una próxima actualización de la agenda.':'El enlace ya se usó, caducó o la ficha requiere revisión. No hace falta volver a enviarla.';
+  button.hidden=true;
+ } catch { info.textContent='No hemos podido comprobar el estado. Inténtalo de nuevo.'; button.disabled=false; }
+};
+</script></body></html>
