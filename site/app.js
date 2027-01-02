@@ -2684,7 +2684,6 @@ function planikaStart() {
   }
   $('planPill').addEventListener('click', openPlan);
   $('planBarAll').addEventListener('click', function () { openPlans(); track('plans_bar'); });
-  document.body.classList.add('has-bar');
   $('planClose').addEventListener('click', function () { $('planDlg').close(); });
   $('planDlg').addEventListener('click', function (ev) { if (ev.target === $('planDlg')) $('planDlg').close(); });
   $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; dayEdit = null; dayDup = null; savePlan(); });
