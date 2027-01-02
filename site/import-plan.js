@@ -26,6 +26,7 @@
   async function parse(raw, poster=false) {
     const lines = raw.split(/\n/).map(x=>x.trim()).filter(Boolean);
     const s = clean(raw);
+    const dates = lines.map(x=>x.match(/(?:^|[|»])\s*(0?[1-9]|[12]\d|3[01])$/)?.[1]).filter(Boolean);
     const label = name => lines.find(x=>clean(x).startsWith(name+':'))?.split(':').slice(1).join(':').trim();
     const months = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
     let date = s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b/) ||
@@ -36,7 +37,7 @@
     let inferred=false;
     if (!date && month>=0) {
       const day = s.match(new RegExp('\\b(0?[1-9]|[12]\\d|3[01])\\s+(?:de\\s+)?'+months[month]+'\\b'))?.[1] ||
-        lines.find(x=>/^(0?[1-9]|[12]\d|3[01])$/.test(x));
+        (new Set(dates).size===1 && dates[0]);
       if(day) {
         const today=window.PlanikaPublication?.today() || new Date().toISOString().slice(0,10);
         let year=s.match(/\b20\d{2}\b/)?.[0];
@@ -47,7 +48,8 @@
         if(dt.getUTCMonth()===month && (!inferred || weekday<0 || weekday===dt.getUTCDay())) date=[null,day,month+1,year];
       }
     }
-    const time = s.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+    const time = s.match(/\b([01]\d|2[0-3]):([0-5]\d)\b/) ||
+      (!poster && s.match(/\b(\d):([0-5]\d)\b/));
     const site=raw.replace(/www\s*\.\s*/ig,'www.').match(/(?:https?:\/\/|www\.)[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s<>"]*)?/i)?.[0];
     const hell=/\bhell\s*dorado\b/.test(s) || /helldorado\.net/i.test(site||'');
     const city = label('ciudad') || label('municipio') || (hell && "Vitoria-Gasteiz") || lines.find(x=>/^(vitoria-gasteiz|bilbao|donostia|madrid|barcelona)$/i.test(x));
@@ -78,7 +80,8 @@
       start,
       time:time && pad(time[1])+':'+time[2], price:s.match(/\bgratis\b|\b\d+(?:[,.]\d{1,2})?\s*€/)?.[0],
       category:hell || /\b(concierto|musica|dj)\b/.test(s)?'musica':/\b(teatro|danza)\b/.test(s)?'escena':'',
-      url:site && (/^www\./i.test(site)?'https://'+site:site),description:label('descripcion') || (!poster && raw.length>=20?raw:'')});
+      url:site && (/^www\./i.test(site)?'https://'+site:site) || (hell?'https://helldorado.net/':''),description:label('descripcion') || (!poster && raw.length>=20?raw:'')});
+    if(poster && !time) status.textContent+=' Comprueba la hora en el cartel.';
     if(inferred && date) status.textContent+=' Año sugerido, compruébalo.';
     if(hit){
       const link=document.createElement('a');
@@ -155,10 +158,18 @@
         await worker.setParameters({tessedit_pageseg_mode:'11'});
         let main=(await worker.recognize(canvas)).data.text;
         if(img.height<=img.width) return main.trim();
-        if(!/\b\d{1,2}:\d{2}\b/.test(main)){
+        if(!/\b\d{2}:\d{2}\b/.test(main)){
           const left=Math.floor(canvas.width*.8),top=Math.floor(canvas.height*.73);
           const corner=await worker.recognize(canvas,{rectangle:{left,top,width:canvas.width-left,height:canvas.height-top}});
           main+='\n'+corner.data.text;
+          if(!/\b\d{2}:\d{2}\b/.test(main)){
+            const zoom=document.createElement('canvas');
+            const w=Math.ceil(img.width*.22),h=Math.ceil(img.height*.29);
+            zoom.width=Math.min(600,w*2);
+            zoom.height=Math.min(1100,Math.round(h*zoom.width/w));
+            zoom.getContext('2d').drawImage(img,img.width-w,img.height-h,w,h,0,0,zoom.width,zoom.height);
+            main+='\n'+(await worker.recognize(zoom)).data.text;
+          }
         }
         canvas.width=Math.round(canvas.width*.55);
         canvas.height=Math.round(canvas.height*.36);
@@ -174,8 +185,9 @@
       const raw=await Promise.race([run(),new Promise((_,reject)=>{timer=setTimeout(reject,60000);})]);
       if (!raw) throw Error();
       source.value=raw;
-      source.closest('details').open=true;
+      source.closest('details').open=false;
       await parse(raw,true);
+      status.scrollIntoView({block:'center'});
     } catch {
       status.textContent='No se ha podido leer el cartel. Pega el texto o rellena los campos a mano.';
     } finally {
