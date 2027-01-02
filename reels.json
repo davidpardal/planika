@@ -2,6 +2,42 @@
  "about": "Reels de Planika para Instagram. tools/instagram.py --reels los publica en planikaapp.com/ig/ (noindex): los más nuevos primero; los que tienen «until» dejan de salir al día siguiente.",
  "reels": [
   {
+   "file": "destacado-el-asado-stand-up-con-acento-argentino-7304b2.mp4",
+   "poster": "destacado-el-asado-stand-up-con-acento-argentino-7304b2.jpg",
+   "kind": "destacado",
+   "made": "2027-01-02",
+   "until": "2027-04-16",
+   "title": "Destacado: El Asado · Stand up con acento argentino (Barcelona)",
+   "template": "entrada",
+   "caption": "⭐ Plan destacado en Barcelona: El Asado · Stand up con acento argentino\n\n🗓️ Del 12 de febrero al 16 de abril · 20:00\n📍 Café Teatro Tinta Roja · Barcelona\n💶 Desde 10 €\n🙌 Organiza: @argencomicos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Teatro",
+   "sub": "ce65c55d7304b2",
+   "tag": "@argencomicos"
+  },
+  {
+   "file": "destacado-microfono-negro-open-mic-de-humor-negro-95faf6.mp4",
+   "poster": "destacado-microfono-negro-open-mic-de-humor-negro-95faf6.jpg",
+   "kind": "destacado",
+   "made": "2027-01-02",
+   "until": "2027-02-21",
+   "title": "Destacado: Micrófono Negro · Open mic de humor negro (Barcelona)",
+   "template": "clasica",
+   "caption": "⭐ Plan destacado en Barcelona: Micrófono Negro · Open mic de humor negro\n\n🗓️ Del 10 de enero al 21 de febrero · 19:30\n📍 Club Cronopios · Barcelona\n💶 Desde 7 €\n🙌 Organiza: @argencomicos\n\nToda la información y las entradas en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Barcelona #PlanesBarcelona #QueHacerEnBarcelona #Teatro",
+   "sub": "e6ed4cbf95faf6",
+   "tag": "@argencomicos"
+  },
+  {
+   "file": "destacado-bambu-music-drinks-bb046a.mp4",
+   "poster": "destacado-bambu-music-drinks-bb046a.jpg",
+   "kind": "destacado",
+   "made": "2027-01-02",
+   "until": "2027-02-01",
+   "title": "Destacado: Bambú Music & Drinks (Málaga)",
+   "template": "cartel",
+   "caption": "⭐ Plan destacado en Málaga: Bambú Music & Drinks\n\n🗓️ Abierto todo el año\n📍 Bambú Music & Drinks · Málaga\n\nToda la información en planikaapp.com\n📌 Guárdalo y compártelo con quien se venga.\n\n#Planika #Malaga #PlanesMalaga #QueHacerEnMalaga",
+   "sub": "f28dad40bb046a",
+   "tag": ""
+  },
+  {
    "file": "destacado-atrapa-al-elfo-en-las-palmas-de-gran-canaria-c29d64.mp4",
    "poster": "destacado-atrapa-al-elfo-en-las-palmas-de-gran-canaria-c29d64.jpg",
    "kind": "destacado",
