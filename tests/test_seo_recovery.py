@@ -38,6 +38,34 @@ class TestSeasonRecovery(unittest.TestCase):
         self.assertEqual(temporada.parade_duplicates([a, c]), {})
         self.assertEqual(temporada.parade_duplicates([a, dict(a, id="unique", time="18:00")]), {})
 
+    def test_vitoria_roundup_is_not_a_second_parade(self):
+        def event(i, title, time, **kwargs):
+            return util.event("Agenda", i, title, "2027-01-05", province_code="01",
+                              city="Vitoria-Gasteiz", category="navidad", time=time,
+                              venue="Plaza de Bilbao", url="https://agenda.example/" + str(i), **kwargs)
+        roundup = dict(event(1, "Programa Cabalgata Reyes Magos 2026-2027 en Vitoria-Gasteiz", "11:00"),
+                       id="866b9eef235104")
+        arrival = event(2, "Llegada y saludo de los Reyes Magos de Oriente", "11:00")
+        parade = dict(event(3, "Cabalgata de Reyes Magos", "19:00"), id="7b436c3362cda3")
+        district = event(4, "Cabalgata de Reyes de otro barrio", "17:00")
+        padding = [event(i, "Cabalgata del distrito %d" % i, "18:00") for i in range(10, 22)]
+        events = [roundup, arrival, parade, district] + padding
+        selected = temporada.items("cabalgatas", events, "2026-12-31")
+        self.assertNotIn(roundup, selected)
+        self.assertIn(parade, selected)
+        self.assertIn(district, selected)
+        with _Day("2026-12-31"), tempfile.TemporaryDirectory() as tmp:
+            build(tmp, events)
+            page = read(tmp, "cabalgatas-reyes.html")
+            self.assertNotIn(static.event_file(roundup), page)
+            self.assertNotIn("11:00", page)
+            self.assertIn("19:00", page)
+            self.assertIn(static.event_file(parade), page)
+            self.assertIn(static.event_file(district), page)
+            for e in (roundup, arrival):
+                self.assertIn(static.event_file(e), read(tmp, "c/vitoria-gasteiz-navidad.html"))
+                self.assertTrue(Path(tmp, "e", static.event_file(e)).is_file())
+
     def test_time_from_description_never_guessed(self):
         e = self.parade(1, "Cabalgata Reyes", time="", description="Salida: 17:30. Recorrido por el centro.")
         self.assertEqual(temporada.published_time(e), "17:30")

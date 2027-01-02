@@ -111,6 +111,10 @@ def items(key, events, t0):
     """Planes de la página que aún no han terminado (en temporada o no)."""
     selected = [e for e in events if e["end"] >= t0 and matches(key, e)]
     if key == "cabalgatas":
+        # El programa general de Vitoria del 5/1/2027 comienza con la llegada en tren
+        # a las 11:00. No es otra cabalgata: la salida municipal es a las 19:00.
+        # Mantener su ficha y su presencia en la agenda; excluir solo de esta página.
+        selected = [e for e in selected if not (e["id"] == "866b9eef235104" and e["start"] == "2027-01-05")]
         duplicates = parade_duplicates(selected)
         selected = [e for e in selected if e["id"] not in duplicates]
     return selected
