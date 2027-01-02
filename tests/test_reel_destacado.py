@@ -63,6 +63,24 @@ class TestReelDestacado(unittest.TestCase):
         self.assertLessEqual(len(largo["title"]), 89)
         self.assertTrue(largo["title"].endswith("…"))
 
+    def test_plantillas_por_envio(self):
+        elegidas = set()
+        for i in range(30):
+            e = ev(str(i))
+            cfg = R.config(e, TODAY)
+            plantilla = cfg["template"]
+            elegidas.add(plantilla)
+            # Editar el título o reintentar mañana conserva la elección.
+            self.assertEqual(R.config(dict(e, title="Otro título"), date(2026, 12, 8))["template"], plantilla)
+            self.assertEqual(R.entry(e, TODAY, R.file_base(e))["template"], plantilla)
+            self.assertIn('"template": "' + plantilla + '"', R.page(cfg))
+            self.assertEqual(R.poster_time(cfg), 8.5)
+        self.assertEqual(elegidas, {"clasica", "entrada", "cartel"})
+
+    def test_entrada_antigua_sin_plantilla(self):
+        e = place("antiguo")
+        self.assertEqual(R.pending([e], [{"sub": e["id"]}], TODAY), [])
+
     def test_caption_y_entrada(self):
         e = ev("a", tickets_url="https://entradas.example/1")
         cap = R.caption(e, TODAY)
