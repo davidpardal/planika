@@ -588,6 +588,32 @@
    "checked": "2027-01-01",
    "destacado": true,
    "destacado_hasta": "2027-01-31"
+  },
+  {
+   "id": "org-bambu-20270102",
+   "title": "Tardeo y fiesta en Bambú Music & Drinks",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "time": "17:00",
+   "horario": "Tardeo y fiesta desde las 17:00; sesión nocturna desde las 22:00",
+   "audience": "Solo mayores de 21 años (+21)",
+   "city": "Málaga",
+   "province": "Málaga",
+   "venue": "Bambú Music & Drinks",
+   "address": "Calle Santa Lucía 11, Málaga",
+   "description": "Tardeo y fiesta hoy sábado en Bambú Music & Drinks, en el centro de Málaga, desde las 17:00 y solo para mayores de 21 años. Por la noche, sesión desde las 22:00 publicada en Nyxell, con anticipadas de 7/12 € según modalidad y disponibilidad. Ese precio de anticipada no se aplica al tardeo sin confirmar. Acceso sujeto a aforo y admisión.",
+   "category": "musica",
+   "price": "Desde 7 €",
+   "free": false,
+   "url": "https://open.nyxell.com/city/discotecas-malaga/site/bambu-malaga/event/32567-sabado--02-de-enero",
+   "tickets_url": "https://open.nyxell.com/city/discotecas-malaga/site/bambu-malaga/event/32567-sabado--02-de-enero",
+   "organizer": "Bambú Music & Drinks",
+   "plan": "gratis",
+   "destacado": false,
+   "refs": [
+    "https://open.nyxell.com/city/discotecas-malaga/site/bambu-malaga/event/32567-sabado--02-de-enero"
+   ],
+   "checked": "2027-01-02"
   }
  ]
 }
