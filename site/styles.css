@@ -338,10 +338,65 @@ body:has(#menu[open]) { overflow: hidden; }
 
 /* ---------- pie */
 .foot { font-size: 14px; padding: 24px 20px 52px; border-top: 3px dashed var(--ink); margin-top: 34px; }
-.brandfoot { margin: 0 0 16px; font-size: 16px; }
 .foot .sticker { font-size: 16px; margin-bottom: 12px; }
 .foot ul { margin: 0 0 12px; padding-left: 18px; }
 .foot a { font-weight: 700; }
+
+/* Pie de la portada. Las listas están en el HTML y se pueden abrir sin JavaScript. */
+.wrap.home-foot { padding: 22px 16px 32px; }
+.foot-grid { display: grid; align-items: start; gap: 20px; }
+.foot-groups { border: var(--b); border-radius: var(--r); background: var(--white); box-shadow: var(--sh); }
+.foot-groups details:has(nav:empty) { display: none; }
+.foot-groups details + details { border-top: 1px solid #e1ddea; }
+.foot-groups summary {
+  display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; min-height: 52px;
+  padding: 8px 18px 8px 12px; font-size: 16px; font-weight: 800; line-height: 1.25; border-radius: 14px;
+}
+.foot-groups summary::-webkit-details-marker { display: none; }
+.foot-groups summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0;
+  margin-left: auto; transform: translateY(-2px) rotate(45deg);
+}
+.foot-groups details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.foot-groups summary span {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; font-size: 19px;
+  border: var(--b2); border-radius: 10px; background: var(--ink); box-shadow: 1px 1px var(--ink);
+}
+.foot-groups details:nth-child(2) summary span { background: var(--teal); }
+.foot-groups details:nth-child(3) summary span { background: var(--lilac); }
+.foot-groups details:nth-child(4) summary span { background: var(--pink); }
+.foot-groups details:nth-child(5) summary span { background: var(--yellow); }
+.foot-groups summary:hover, .foot-groups details[open] summary { background: #f5f2ff; }
+.foot-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); gap: 0 8px; padding: 6px 12px 12px; }
+.foot-links:is(#seoLinks, #agendaCiudades) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr)); }
+.foot-links > span { display: contents; }
+.foot-links a {
+  display: flex; align-items: center; min-height: 44px; padding: 6px; border-radius: 8px;
+  overflow-wrap: anywhere; line-height: 1.35; text-decoration-color: #b6aecb;
+}
+.foot-links a:hover { background: #fff3bd; text-decoration-color: currentColor; }
+.home-foot :is(a, summary) { scroll-margin-block: 80px calc(100px + env(safe-area-inset-bottom)); }
+.foot-info { text-align: center; color: var(--ink-2); }
+.home-foot .foot-publish {
+  display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; max-width: 390px;
+  margin: 0 auto 12px; background: var(--yellow); border: var(--b); font-size: 18px; font-weight: 900; padding: 8px 14px;
+}
+.foot-publish span { font-size: 22px; line-height: 1; }
+.foot-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 16px; }
+.foot-meta a { display: inline-flex; align-items: center; min-height: 38px; text-decoration-thickness: 1px; }
+.foot-legal { font-size: 13px; column-gap: 12px; }
+.foot-legal a { color: var(--ink-2); font-weight: 600; }
+.foot-info p, .home-foot [data-planika-copyright] { margin: 8px auto 0; max-width: 44ch; color: var(--ink-2); font-size: 13px; text-align: center; }
+.home-foot [data-planika-copyright] a { display: inline-block; padding: 8px 0; }
+@media (max-width: 380px) {
+  .foot-meta { column-gap: 10px; font-size: 13px; }
+}
+@media (min-width: 820px) {
+  .foot-grid { grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr); gap: 40px; }
+  .foot-info { padding-top: 14px; }
+  .home-foot [data-planika-copyright] { margin-top: 16px; }
+}
+
 .linklike { border: 0; background: none; color: var(--ink); font-weight: 700; text-decoration: underline; padding: 0; font-size: inherit; }
 
 @media (max-width: 640px) {

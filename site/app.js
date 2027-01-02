@@ -257,11 +257,6 @@ function planikaStart() {
     // El número: los planes que siguen en pie (current(), como el contador de la lista).
     var from = DATA.from > TODAY ? DATA.from : TODAY;
     $('meta').textContent = updatedText(DATA.updated_at) + ' · ' + tr('{n} planes del {a} al {b}', { n: num(current().length), a: fmtD(from), b: fmtD(DATA.to) });
-    var pc = provCounts();
-    $('seoLinks').innerHTML = DATA.provinces.filter(function (p) { return pc[p.code]; }).sort(function (a, b) { return a.name.localeCompare(b.name, 'es'); })
-      .map(function (p) { return '<a href="p/' + slug(p.name) + '.html">' + esc(p.name) + '</a>'; }).join(' · ') + '<br>' +
-      DATA.categories.filter(function (c) { return !ALL_YEAR[c.key] || EVENTS.some(function (e) { return e.category === c.key; }); })
-        .map(function (c) { return '<a href="t/' + c.key + '.html">' + c.icon + ' ' + esc(tr(c.name)) + '</a>'; }).join(' · ');
     $('q').value = state.q; $('from').value = state.from; $('to').value = state.to; $('free').checked = state.free; $('tickets').checked = state.tickets;
     $('tod').value = state.tod; $('aud').value = state.aud; $('pmax').value = state.pmax; $('favs').checked = state.favs; $('radius').value = String(state.radius);
     saveFavs();
@@ -2689,7 +2684,6 @@ function planikaStart() {
   }
   $('planPill').addEventListener('click', openPlan);
   $('planBarAll').addEventListener('click', function () { openPlans(); track('plans_bar'); });
-  document.body.classList.add('has-bar');
   $('planClose').addEventListener('click', function () { $('planDlg').close(); });
   $('planDlg').addEventListener('click', function (ev) { if (ev.target === $('planDlg')) $('planDlg').close(); });
   $('planDlg').addEventListener('close', function () { sharedPlan = null; noteEdit = null; dayEdit = null; dayDup = null; savePlan(); });

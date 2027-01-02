@@ -27,6 +27,48 @@
 
   /*DICT*/
   var K = {
+"Explorar por provincia": [
+"Arakatu probintziaka",
+"Explora per província",
+"Explorar por provincia",
+"Explore by province"
+],
+"Explorar por ciudad": [
+"Arakatu hirika",
+"Explora per ciutat",
+"Explorar por cidade",
+"Explore by city"
+],
+"Tipos de planes": [
+"Plan motak",
+"Tipus de plans",
+"Tipos de plans",
+"Types of activities"
+],
+"Blog de Planika": [
+"Planikaren bloga",
+"Blog de Planika",
+"Blog de Planika",
+"Planika blog"
+],
+"Madrid este finde": [
+"Madril asteburu honetan",
+"Madrid aquest cap de setmana",
+"Madrid esta fin de semana",
+"Madrid this weekend"
+],
+"Planes gratis con niños": [
+"Doako planak haurrekin",
+"Plans gratis amb nens",
+"Plans de balde con nenos",
+"Free activities with kids"
+],
+"Guía para organizadores": [
+"Antolatzaileentzako gida",
+"Guia per a organitzadors",
+"Guía para organizadores",
+"Guide for organisers"
+],
 "Abre el archivo en tu calendario.": [
 "Ireki fitxategia zure egutegian.",
 "Obre el fitxer al calendari.",
