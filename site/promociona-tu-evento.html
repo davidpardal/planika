@@ -46,13 +46,15 @@
 <p class="lead">11.860 planes de 50 provincias · Sin registro · <a href="#precios">Ver condiciones</a></p></div></header>
 <main class="wrap">
 <section class="pf" id="publicar" style="margin:20px auto">
-<h2 style="margin:0">Empieza con tu cartel</h2>
-<p>Leemos el texto en tu dispositivo para rellenar la ficha. La imagen no se adjunta.</p>
+<h2 style="margin:0">Pega el enlace de tu evento</h2>
+<p>Usa la ficha pública del evento o la página de entradas. Comprueba los datos antes de enviar.</p>
+<label>Enlace del evento<input type="url" required id="sourceUrl" placeholder="https://…" autocapitalize="off" spellcheck="false"></label>
+<button class="btn primary" type="button" id="readLink">Rellenar formulario</button>
+<small>Solo enlaces públicos. Consultaremos la página para leer el evento. Algunas webs bloquean la lectura.</small>
+<details><summary>Usar un cartel o pegar texto</summary>
+<p>El cartel se lee en tu dispositivo y no se adjunta.</p>
 <label>Elegir cartel <small>JPG, PNG o WebP · Hasta 8 MB</small>
 <input id="poster" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<details><summary>Importar desde un enlace o texto</summary>
-<label>Web pública del evento<input type="url" required id="sourceUrl" placeholder="https://"></label>
-<button class="btn" type="button" id="readLink">Leer enlace</button>
 <label>Texto del evento<textarea id="sourceText" placeholder="Pega aquí el anuncio completo"></textarea></label>
 <button class="btn" type="button" id="readText">Extraer datos</button></details>
 <p id="importStatus" role="status"></p>
@@ -116,7 +118,7 @@
 <p class="src">Al enviar el formulario confirmas que tienes derecho a publicar el evento y su imagen. La exactitud de fechas, horarios y precios es responsabilidad del organizador.</p>
 <nav class="foot" style="border:0;margin-top:30px"><h2>Otras páginas</h2><p><a href="./">Inicio</a> · <a href="planes-este-fin-de-semana.html">Planes este fin de semana</a> · <a href="t/musica.html">Conciertos</a> · <a href="fuentes.html">Fuentes</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
 </main>
-<script defer src="import-plan.js?v=4"></script>
+<script defer src="import-plan.js?v=5"></script>
 <script src="publication-window.js"></script>
 <script>
 (function () {
