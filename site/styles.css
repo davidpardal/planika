@@ -342,7 +342,7 @@ body:has(#menu[open]) { overflow: hidden; }
 .foot ul { margin: 0 0 12px; padding-left: 18px; }
 .foot a { font-weight: 700; }
 
-/* Pie de la portada. Las listas están en el HTML y se pueden abrir sin JavaScript. */
+/* Pie de la portada y de las páginas interiores. Los enlaces locales funcionan sin JavaScript. */
 .wrap.home-foot { padding: 22px 16px 32px; }
 .foot-grid { display: grid; align-items: start; gap: 20px; }
 .foot-groups { border: var(--b); border-radius: var(--r); background: var(--white); box-shadow: var(--sh); }
@@ -368,8 +368,11 @@ body:has(#menu[open]) { overflow: hidden; }
 .foot-groups details:nth-child(5) summary span { background: var(--yellow); }
 .foot-groups summary:hover, .foot-groups details[open] summary { background: #f5f2ff; }
 .foot-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr)); gap: 0 8px; padding: 6px 12px 12px; }
-.foot-links:is(#seoLinks, #agendaCiudades) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr)); }
+.foot-groups details:nth-child(2) .foot-links, .foot-groups details:nth-child(3) .foot-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr)); }
 .foot-links > span { display: contents; }
+.foot-links a small { margin-left: 5px; font-size: 12px; color: var(--ink-2); }
+.foot-links a[data-directory] { grid-column: 1 / -1; }
+.foot-info .lang-row select { min-height: 40px; font: inherit; color: var(--ink); }
 .foot-links a {
   display: flex; align-items: center; min-height: 44px; padding: 6px; border-radius: 8px;
   overflow-wrap: anywhere; line-height: 1.35; text-decoration-color: #b6aecb;
@@ -463,7 +466,9 @@ body:has(#menu[open]) { overflow: hidden; }
 .evpage .when { font-size: 17px; }
 .evpage .where { font-size: 15px; }
 .evpage .desc { display: block; overflow: visible; padding-bottom: 8px; border-bottom: 0; font-size: 15.5px; line-height: 1.55; }
-.evnav { max-width: 760px; margin-left: auto; margin-right: auto; }
+.evnav { max-width: 760px; margin: 32px auto 0; font-size: 14px; }
+.evnav a { font-weight: 700; }
+.evnav .sticker { font-size: 16px; }
 .crumbs { max-width: 760px; margin: 16px auto 10px; font-size: 14px; }
 .crumbs a { font-weight: 700; }
 .crumbs span { opacity: .75; }

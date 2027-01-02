@@ -27,6 +27,30 @@
 
   /*DICT*/
   var K = {
+"Todas las provincias": [
+"Probintzia guztiak",
+"Totes les províncies",
+"Todas as provincias",
+"All provinces"
+],
+"Todas las ciudades": [
+"Hiri guztiak",
+"Totes les ciutats",
+"Todas as cidades",
+"All cities"
+],
+"Experiencias todo el año": [
+"Esperientziak urte osoan",
+"Experiències tot l’any",
+"Experiencias todo o ano",
+"Year-round experiences"
+],
+"Experiencias en toda España": [
+"Esperientziak Espainia osoan",
+"Experiències a tot Espanya",
+"Experiencias en toda España",
+"Experiences across Spain"
+],
 "Explorar por provincia": [
 "Arakatu probintziaka",
 "Explora per província",
@@ -4146,7 +4170,7 @@
   // Selector: <select class="lang-sel">; en las páginas generadas se añade al pie automáticamente
   function selectors() {
     if (!document.querySelector('.lang-sel')) {
-      var navs = document.querySelectorAll('nav.foot');
+      var navs = document.querySelectorAll('nav.foot, footer .foot-info');
       var host = navs[navs.length - 1];
       if (host) {
         var p = document.createElement('p'); p.className = 'lang-row';

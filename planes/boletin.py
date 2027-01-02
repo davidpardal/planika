@@ -17,7 +17,7 @@ import os
 import re
 from datetime import date, datetime, timedelta, timezone
 
-from . import seo, static
+from . import footer, seo, static
 from .classify import CATEGORIES
 from .marca import brand
 from .util import country, display_title, is_permanent, iso, norm
@@ -260,7 +260,7 @@ _PAGE = """<!doctype html>
 <meta name="robots" content="%(robots)s">%(canonical)s
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
 <meta property="og:title" content="%(title)s"><meta property="og:description" content="%(desc)s"><meta property="og:image" content="%(site)s/og.jpg">
-<meta name="theme-color" content="#ffd23f"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffd23f"><link rel="stylesheet" href="/styles.css?v=3"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Planika · Boletín «Planes del finde»" href="/feeds/boletin.xml">
 %(analytics)s
 </head><body>
@@ -271,8 +271,8 @@ _PAGE = """<!doctype html>
 <main class="wrap" style="max-width:680px">
 %(email)s
 %(archive)s
-<nav class="foot" style="border:0;margin-top:30px"><p><a href="/">Inicio</a> · <a href="/planes-este-fin-de-semana.html">Planes este fin de semana</a> · <a href="/feeds/boletin.xml">RSS del boletín</a> · <a href="/privacidad.html">Privacidad y cookies</a> · <a href="/privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="/aviso-legal.html">Aviso legal</a></p></nav>
-</main></body></html>
+</main>
+%(footer)s</body></html>
 """
 
 
@@ -298,7 +298,7 @@ def web_page(ed, email, config, archive=(), is_index=True):
     canonical = '<link rel="canonical" href="%s/boletin/">' % SITE_URL if is_index else ""
     return _PAGE % dict(title=_esc(title), desc=_esc(preview(ed)), robots=robots, canonical=canonical, site=SITE_URL,
                         analytics=static.BEACON, h1=_esc("Boletín «Planes del finde»" if is_index else title), lead=_esc(lead),
-                        signup=signup, email=_body_only(email), archive=arch)
+                        signup=signup, email=_body_only(email), archive=arch, footer=footer.render("/", newsletter=True))
 
 
 # ---------------------------------------------------------------- feed RSS (para «RSS a email»)
@@ -350,7 +350,7 @@ def write(site_dir, events, t0=None, config=None):
         labels.append((fn, short_range(fri, fri + timedelta(days=2))))
         with open(os.path.join(out, fn), encoding="utf-8") as fh:
             page = fh.read()
-        m = re.search(r"<main[^>]*>(.*?)(<h2 style=\"margin:26px 0 8px\">Ediciones anteriores|<nav class=\"foot\")", page, re.S)
+        m = re.search(r"<main[^>]*>(.*?)(<h2 style=\"margin:26px 0 8px\">Ediciones anteriores|</main>|<nav class=\"foot\")", page, re.S)
         t = re.search(r"<title>(.*?) · Planika</title>", page)
         d = re.search(r'<meta name="description" content="([^"]*)"', page)
         editions.append((fri, html.unescape(t.group(1)) if t else fn, html.unescape(d.group(1)) if d else "",

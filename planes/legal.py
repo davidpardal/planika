@@ -8,7 +8,7 @@ import html
 import json
 import os
 
-from . import static
+from . import footer, static
 from .marca import brand
 
 SITE_URL = static.SITE_URL
@@ -53,7 +53,7 @@ _PAGE = """<!doctype html>
 <meta property="og:site_name" content="Planika"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
 <meta property="og:title" content="%(title)s · Planika"><meta property="og:description" content="%(desc)s"><meta property="og:url" content="%(site)s/%(file)s">
 <meta property="og:image" content="%(site)s/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3"><link rel="icon" href="icon.svg" type="image/svg+xml">
 %(analytics)s
 </head><body>
 <header class="hero"><div class="wrap">""" + brand("./") + """
@@ -61,8 +61,8 @@ _PAGE = """<!doctype html>
 <p class="meta"><a class="btn primary" href="./">Explorar Planika</a> &nbsp; Última actualización: %(updated)s</p></div></header>
 <main class="wrap legal" style="max-width:820px;line-height:1.6">
 %(body)s
-<nav class="foot" style="border:0;margin-top:30px"><h2>Otras páginas</h2><p><a href="./">Inicio</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a> · <a href="fuentes.html">Fuentes de datos</a></p></nav>
-</main></body></html>
+</main>
+%(footer)s</body></html>
 """
 
 
@@ -103,7 +103,7 @@ def privacy_page(cfg=None):
 """ % dict(holder=_holder(cfg), contact=_contact(cfg))
     return _PAGE % dict(title="Privacidad y cookies", file="privacidad.html", site=SITE_URL, analytics=static.BEACON,
                         desc="Qué datos trata Planika, cómo utiliza Google Analytics 4 con consentimiento y cómo ejercer tus derechos.",
-                        updated=UPDATED, body=body)
+                        updated=UPDATED, body=body, footer=footer.render())
 
 
 def legal_page(cfg=None):
@@ -136,7 +136,7 @@ def legal_page(cfg=None):
 """ % dict(site=SITE_URL, holder=_holder(cfg), contact=_contact(cfg))
     return _PAGE % dict(title="Aviso legal", file="aviso-legal.html", site=SITE_URL, analytics=static.BEACON,
                         desc="Titular, condiciones de uso y responsabilidad de Planika, agenda gratuita de planes de ocio en España.",
-                        updated=UPDATED, body=body)
+                        updated=UPDATED, body=body, footer=footer.render())
 
 
 def write_legal_pages(site_dir, cfg=None):

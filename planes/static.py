@@ -13,7 +13,7 @@ try:
 except ImportError:  # pragma: no cover - Python < 3.9
     ZoneInfo = None
 
-from . import seo, temporada
+from . import footer, seo, temporada
 from .classify import CATEGORIES, ORGANIZER_ONLY, classify as classify_category
 from .marca import evbrand
 from .util import SMALL_WORDS, clean_title, country, display_title, is_permanent, iso, norm, series_split, today
@@ -537,7 +537,7 @@ _EVENT_PAGE = """<!doctype html>
 <meta property="og:title" content="%(seo_title)s"><meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(canonical)s"><meta property="og:image" content="%(og_image)s">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(seo_title)s"><meta name="twitter:description" content="%(desc)s"><meta name="twitter:image" content="%(og_image)s"><meta name="theme-color" content="#ffd23f">
-<link rel="stylesheet" href="../styles.css?v=2"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=3"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 <script type="application/ld+json">%(jsonld)s</script>
 %(analytics)s
 </head><body>
@@ -559,10 +559,16 @@ _EVENT_PAGE = """<!doctype html>
 %(faq)s
 <div class="src">Fuente: %(source)s%(srclink)s. %(updated)sComprueba siempre fechas y precios en la web del organizador. %(report)s</div>
 </div></article>
-<nav class="foot evnav"><h2 class="sticker">Más planes</h2>%(related)s
-<p>%(season_link)s%(city_link)s<a href="../p/%(prov_file)s">Todos los planes en %(province)s</a> · %(prov_cat_link)s<a href="../t/%(cat_key)s.html">%(cat)s en toda España</a> · <a href="../promociona-tu-evento.html">Publica tu evento gratis</a> · <a href="../">Buscar en Planika</a> · <a href="../privacidad.html">Privacidad y cookies</a> · <a href="../privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="../aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
-</main></body></html>
+%(related)s
+</main>
+%(footer)s</body></html>
 """
+
+
+def _nearby(title, items):
+    """Las recomendaciones son contenido de la ficha y quedan visibles antes del pie."""
+    return ('<section class="evnav" data-i18n><h2 class="sticker">%s</h2>%s</section>'
+            % (title, items)) if items else ""
 
 
 def _pop(eid):
@@ -798,22 +804,31 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
     faq_html = ('<section class="faq"><h2>Preguntas frecuentes</h2>%s</section>'
                 % "".join("<h3>%s</h3><p>%s</p>" % (esc(q), esc(a)) for q, a in faq)) if faq else ""
     ld = json.dumps(ld_doc, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    provinces, cities, types = [], [], []
+    if prov_slug:
+        provinces.append(footer.link("../p/%s.html" % prov_slug, "Todos los planes en " + (e.get("province") or "España")))
+    if city:
+        cities.append(footer.link("../c/%s.html" % city[1], "Planes en " + city[0]))
+    if prov_cat and prov_slug:
+        types.append(footer.link("../p/%s-%s.html" % (prov_slug, e["category"]), "%s en %s" % (cat, e.get("province") or "España")))
+    types.append(footer.link("../t/%s.html" % e["category"], cat + " en toda España"))
+    featured = None
+    if season:
+        featured = [footer.link("../" + season[0], season[1] + ": día y hora por ciudad")]
+        featured += [footer.link("../" + path, name) for path, name in footer.FEATURED]
     return _EVENT_PAGE % dict(
         title=esc(title), seo_title=esc(heading), page_title=esc(_page_title(heading)), desc=esc(desc), canonical=esc(canonical),
         robots="index,follow,max-image-preview:large" if indexable else "noindex,follow",
         updated=(('<span class="upd">Datos de la fuente del %s. Consulta la agenda oficial para confirmar. </span>' % esc(fmt_day(stale_from)))
                  if stale_from else ('<span class="upd">Agenda actualizada el %s. </span>' % esc(updated)) if updated else ""),
         report=report_link(e, canonical),
-        city_link=('<a href="../c/%s.html">Planes en %s</a> · ' % (esc(city[1]), esc(city[0]))) if city else "",
-        season_link=('<a href="../%s"><b>%s: día y hora por ciudad</b></a> · ' % (esc(season[0]), esc(season[1]))) if season else "",
-        prov_cat_link=('<a href="../p/%s-%s.html">%s en %s</a> · ' % (esc(prov_slug), esc(e["category"]), esc(cat), esc(e.get("province") or "España")))
-        if prov_cat and prov_slug else "",
-        og_image=esc(image or SITE_URL + "/og.jpg"), jsonld=ld, analytics=BEACON, cat=esc(cat), cat_key=esc(e["category"]),
+        footer=footer.render("../", provinces=provinces, cities=cities, types=types, featured=featured, local=True),
+        og_image=esc(image or SITE_URL + "/og.jpg"), jsonld=ld, analytics=BEACON, cat=esc(cat),
         crumbs=('<nav class="crumbs" aria-label="Migas de pan"><a href="../">Inicio</a> › '
                 + ('<a href="../p/%s.html">%s</a> › ' % (esc(prov_slug), esc(e.get("province") or "Provincia")) if prov_slug else '')
                 + ('<a href="../c/%s.html">%s</a> › ' % (esc(city[1]), esc(city[0])) if city else '')
                 + '<span aria-current="page">%s</span></nav>' % esc(title)),
-        province=esc(e.get("province") or "España"), prov_file=esc(prov_slug) + ".html", pop=_pop(e["id"]),
+        province=esc(e.get("province") or "España"), pop=_pop(e["id"]),
         img=('<img src="%s" alt="%s" fetchpriority="high" decoding="async" onerror="this.remove()">' % (esc(image), esc(title))) if image else "",
         price=price, when=esc(when), sessions=sessions, where=esc(where or place),
         faq=('<details class="event-questions"><summary>Preguntas frecuentes</summary>' + faq_html + '</details>') if faq_html else "",
@@ -821,7 +836,7 @@ def event_page(e, related=(), t0=None, prov_slug="", city=None, title_place=None
         facts=('<div class="evfacts">%s</div>' % "".join(facts)) if facts else "",
         body=(('<p class="desc">%s</p>' % esc(description)) if description else "") +
              "".join('<p class="desc">%s</p>' % esc(credit) for credit in credits),
-        save_id=esc(e["id"]), actions="".join(actions), source=esc(e["source"]), related=rel,
+        save_id=esc(e["id"]), actions="".join(actions), source=esc(e["source"]), related=_nearby("Más planes", rel),
         srclink=(' · <a href="%s" target="_blank" rel="noopener">%s ↗</a>' % (
             esc(url or tickets), "ver la fuente" if e.get("source") == "Selección Planika" else "ver en la web oficial"))
                  if (url or tickets) else "")
@@ -969,7 +984,7 @@ _GONE_PAGE = """<!doctype html>
 <meta name="robots" content="%(robots)s">
 <link rel="canonical" href="%(canonical)s">%(refresh)s
 <meta name="theme-color" content="#ffd23f">
-<link rel="stylesheet" href="../styles.css"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=3"><link rel="icon" href="../icon.svg" type="image/svg+xml">
 %(analytics)s
 </head><body>
 <header class="hero evhero"><div class="wrap">""" + evbrand("../") + """
@@ -984,9 +999,9 @@ _GONE_PAGE = """<!doctype html>
 %(history)s
 <div class="actions">%(actions)s</div>
 </div></article>
-<nav class="foot evnav"><h2 class="sticker">%(rel_title)s</h2>%(related)s
-<p>%(links)s</p></nav>
-</main></body></html>
+%(related)s
+</main>
+%(footer)s</body></html>
 """
 
 
@@ -1069,12 +1084,12 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
         related = "<ul>%s</ul>" % "".join('<li><a href="%s">%s</a> · %s%s</li>' % (
             esc(event_file(r)), esc(display_title(r)), esc(_when(r, t0)),
             (" · " + esc(r["city"])) if r.get("city") else "") for r in pool)
-    links = []
+    groups = {"p": [], "c": [], "t": []}
     # Los hubs locales y temáticos retienen la demanda cuando una ficha caduca.
     # Enlaza únicamente destinos indexables que se generaron en esta ejecución.
     def hub(path, label):
         if hub_paths is None or path in hub_paths:
-            links.append('<a href="../%s">%s</a>' % (esc(path), esc(label)))
+            groups[path.split("/")[0]].append(footer.link("../" + path, label))
 
     if hub_paths is not None:
         if city:
@@ -1086,7 +1101,6 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
     if prov_slug:
         hub("p/%s.html" % prov_slug, "Todos los planes en %s" % (m.get("p") or "la provincia"))
     hub("t/%s.html" % kind, "%s en toda España" % cat)
-    links.append('<a href="../">Buscar en Planika</a>')
     # Título con ciudad y fecha con año, como la ficha viva: quien busca «encendido luces pamplona 2026»
     # tras el día sigue encontrando qué fue y cuándo, aunque la ficha ya sea noindex.
     gone_place = m.get("c") or m.get("p") or ""
@@ -1106,7 +1120,8 @@ def gone_page(fn, m, t0, upcoming=(), prov_slug="", city=None, moved_to=None, hi
         title=esc(title), seo_title=esc(seo_t), state=state, badge=badge, msg=esc(msg), canonical=esc(canonical), refresh=refresh,
         desc=esc(clip("%s. %s. %s" % (seo_t, where, msg), 158)), analytics=BEACON, cat=esc(cat),
         province=esc(m.get("p") or "España"), when=esc(_gone_when(m)), where=esc(where), actions=actions,
-        rel_title="Planes parecidos próximos" if pool else "Más planes", related=related, links=" · ".join(links))
+        related=_nearby("Planes parecidos próximos", related),
+        footer=footer.render("../", provinces=groups["p"], cities=groups["c"], types=groups["t"], local=True))
 
 
 def write_gone_pages(site_dir, events, state_path, prov_slugs, cities=None, t0=None, cancelled=None, archive_path=None,
