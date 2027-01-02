@@ -249,14 +249,26 @@ _PROMO = """<!doctype html>
 <header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Publica tu evento gratis</h1>
 %(launch)s
-<p class="lead">Publica un evento con fecha o un local abierto todo el año en la agenda de tu provincia.</p>
-<p class="meta"><a class="btn primary" href="#publicar">Publicar mi evento</a> &nbsp; <a class="btn" href="?tipo=lugar#publicar">Publicar mi local</a> &nbsp; <a class="btn" href="#precios">Ver precios</a></p>
-<p class="meta">%(n_events)s planes de %(n_provs)d provincias · Actualización diaria · Sin registro</p></div></header>
+<p class="lead">Sin registro · <a href="#precios">Ver condiciones</a></p></div></header>
 <main class="wrap">
-<h2 style="margin:26px 0 10px">¿Tu evento ya está en Planika?</h2>
+<section class="pf" id="publicar" style="margin:20px auto">
+<h2 style="margin:0">Empieza con tu cartel</h2>
+<p>Leemos el texto en tu dispositivo para rellenar la ficha. La imagen no se adjunta.</p>
+<label>Elegir cartel <small>JPG, PNG o WebP · Hasta 8 MB</small>
+<input id="poster" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<details><summary>Importar desde un enlace o texto</summary>
+<label>Web pública del evento<input type="url" required id="sourceUrl" placeholder="https://"></label>
+<button class="btn" type="button" id="readLink">Leer enlace</button>
+<label>Texto del evento<textarea id="sourceText" placeholder="Pega aquí el anuncio completo"></textarea></label>
+<button class="btn" type="button" id="readText">Extraer datos</button></details>
+<p id="importStatus" role="status"></p>
+<a href="#pf">Rellenar a mano ↓</a>
+</section>
+<details style="margin:16px auto"><summary>¿Ya está en la agenda? Buscar mi plan</summary>
 <p>Muchos eventos llegan solos desde las agendas de ayuntamientos y diputaciones. Búscalo antes de enviarlo: si ya está y ves algo mal, mándanos la corrección con el formulario.</p>
 <form class="find" action="./" method="get" role="search"><input type="search" name="q" placeholder="Nombre del evento o del local" aria-label="Buscar tu evento" required><button class="btn" type="submit">Buscar</button></form>
-<h2 id="publicar" style="margin:26px 0 10px">Publica tu evento o tu local</h2>
+</details>
+<h2 style="margin:20px 0 10px">Revisa y envía tu plan</h2>
 <form class="pf" id="pf" novalidate>
 %(plan_block)s
 <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:900;margin-bottom:8px">¿Qué publicas?</legend><div class="opts">
@@ -285,7 +297,7 @@ _PROMO = """<!doctype html>
 <div class="hp" aria-hidden="true"><label>Web<input name="hp" tabindex="-1" autocomplete="off"></label></div>
 <label class="chk"><input type="checkbox" name="ok" required> <span>Confirmo que puedo publicar este evento o local y su imagen, que los datos son correctos y que he leído la <a href="privacidad.html#organizadores">política de privacidad</a>.</span></label>
 <p class="msg" id="pfMsg" role="status" hidden></p>
-<button class="btn primary" type="submit" id="pfSend">Enviar</button>
+<button class="btn primary" type="submit" id="pfSend">Enviar a revisión</button>
 </form>
 <h2 style="margin:22px 0 10px">Así quedará tu evento</h2>
 <p>Una ficha propia que Google entiende (fecha, lugar y entradas), y tu evento en los listados de su provincia, su ciudad y su tipo de plan. Este es un plan publicado hoy:</p>
@@ -310,6 +322,7 @@ _PROMO = """<!doctype html>
 <p class="src">Al enviar el formulario confirmas que tienes derecho a publicar el evento y su imagen. La exactitud de fechas, horarios y precios es responsabilidad del organizador.</p>
 <nav class="foot" style="border:0;margin-top:30px"><h2>Otras páginas</h2><p><a href="./">Inicio</a> · <a href="planes-este-fin-de-semana.html">Planes este fin de semana</a> · <a href="t/musica.html">Conciertos</a> · <a href="fuentes.html">Fuentes</a> · <a href="privacidad.html">Privacidad y cookies</a> · <a href="privacidad.html#cookies" data-privacy-settings>Configurar cookies</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="https://www.instagram.com/planikaapp/" target="_blank" rel="noopener">Instagram</a></p></nav>
 </main>
+<script defer src="import-plan.js"></script>
 <script src="publication-window.js"></script>
 <script>
 (function () {
