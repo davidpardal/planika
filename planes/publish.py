@@ -282,8 +282,8 @@ _PROMO = """<!doctype html>
 <label data-ev>Lugar * <small>(sala, teatro, plaza…)</small><input name="venue" required minlength="2" maxlength="120"></label>
 <div id="pfAddrMain"></div>
 <label><span data-ev>Tipo de plan</span><span data-lu hidden>Tipo de local *</span><select name="category"><option value="">Elige…</option>%(cat_opts)s</select></label>
-<label>Web con la información * <small>(empieza por https://)</small><input type="url" name="url" required maxlength="400" placeholder="https://"></label>
-<label>Descripción * <small>(qué es, para quién, qué lo hace especial)</small><textarea name="description" required minlength="20" maxlength="2000"></textarea></label>
+<label>Web del evento, entradas o perfil oficial <small>Si añades las entradas o Instagram en los detalles, puedes dejarlo en blanco.</small><input type="url" name="url" maxlength="400" placeholder="https://"></label>
+<label>Descripción <small>Si la dejas vacía, usaremos el nombre y la ubicación.</small><textarea name="description" minlength="20" maxlength="2000"></textarea></label>
 <label>Tu correo * <small>(solo para avisarte; no se publica)</small><input type="email" name="email" required maxlength="160" autocomplete="email"></label>
 <details id="pfMore"><summary>Añadir más detalles <small>(opcional: precio, entradas, imagen, Instagram…)</small></summary>
 <label data-ev>Último día <small>(solo si dura varios días)</small><input type="date" name="end" min="%(today)s"></label>
@@ -314,7 +314,7 @@ _PROMO = """<!doctype html>
 <h2 style="margin:26px 0 10px">Cómo funciona</h2>
 <ol>
 <li><strong>Rellenas el formulario</strong> con los datos de tu evento o tu local. Te llega un correo de confirmación.</li>
-<li><strong>Lo revisamos</strong> a mano, normalmente en 24–48 horas. Si falta algo, te escribimos.</li>
+<li><strong>Revisamos tu plan</strong> en 24–48 horas habitualmente. Si solo cambia la fecha de un evento ya aprobado, podrás recibir un enlace para confirmar la publicación.</li>
 <li><strong>Publicamos los envíos aprobados</strong> en su provincia, ciudad y tipo de plan. Si tu evento es a más de %(agenda_days)d días, esperará a entrar en ese plazo. Te avisamos por correo con el enlace.</li>
 </ol>
 <h2 style="margin:26px 0 10px">Preguntas frecuentes</h2>
@@ -407,6 +407,16 @@ _PROMO = """<!doctype html>
     var pl = f.elements.plan;
     p.plan = (pl && pl.type === 'hidden' ? pl.value : (f.querySelector('input[name=plan]:checked') || {}).value) || 'local_basico';
     p.kind = kind();
+    p.confirm_repeat = true;
+    if (!p.url) {
+      var handle = p.instagram.replace(/^@/, '');
+      p.url = p.tickets_url || (/^[a-zA-Z0-9._]{1,30}$/.test(handle) ? 'https://www.instagram.com/' + handle + '/' : '');
+      if (!p.url) {
+        show('Añade una web pública, un enlace de entradas o tu usuario de Instagram en los detalles.', false);
+        f.elements.url.focus(); return;
+      }
+    }
+    if (!p.description) p.description = p.title + ' en ' + (p.venue || p.address) + ', ' + p.city + '. Consulta la información actualizada del organizador en el enlace oficial.';
     if (p.kind === 'lugar') { p.start = p.end = p.time = ''; p.venue = p.title; } else p.horario = '';
     if (p.end && p.end < p.start) { more.open = true; track('publica_form_error', { campo: 'end', origen: 'navegador', tipo: p.kind }); show('El último día no puede ser anterior a la fecha de inicio.', false); return; }
     btn.disabled = true; btn.textContent = 'Enviando…';
@@ -416,7 +426,7 @@ _PROMO = """<!doctype html>
         if (!r.ok) throw new Error((r.j && r.j.message) || 'error');
         started = contactReached = attempted = false;
         f.reset(); more.open = false; setKind();
-        show('¡Recibido! (referencia ' + r.j + '). Tu envío está en revisión. ' +
+        show('¡Recibido! (referencia ' + r.j + '). Tu envío está en revisión. Si recibes un enlace para confirmar una nueva fecha, úsalo en 24 horas. ' +
           (scheduledText(p.start) || 'Si lo aprobamos, se incluirá en la agenda.') +
           ' Te avisaremos por correo cuando esté visible.', true);
         track('publica_evento_enviado', { plan: p.plan, tipo: p.kind });
@@ -427,12 +437,13 @@ _PROMO = """<!doctype html>
           address: 'la dirección', horario: 'el horario', 'categoría': 'el tipo de local', instagram: 'el usuario de Instagram' };
         var bad = Object.keys(F).filter(function (k) { return m.indexOf(k) === 0; })[0];
         track('publica_form_error', { campo: bad || (/demasiados/.test(m) ? 'limite' : 'otro'), origen: 'servidor', tipo: kind() });
+        if (/envío duplicado/.test(m)) { show('Ya hemos recibido esta misma ficha. No hace falta enviarla otra vez.', false); return; }
         show(/demasiados/.test(m) ? 'Has enviado muchos hoy. Prueba mañana.'
           : bad ? 'Revisa ' + F[bad] + '.'
           : /no válid/.test(m) ? 'Revisa el formulario: ' + m + '.'
           : 'No se ha podido enviar. Comprueba la conexión y vuelve a probar.', false);
       })
-      .then(function () { btn.disabled = false; btn.textContent = 'Enviar'; });
+      .then(function () { btn.disabled = false; btn.textContent = 'Enviar a revisión'; });
   });
 })();
 </script>
