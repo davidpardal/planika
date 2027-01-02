@@ -572,6 +572,8 @@ class TestOrganizadores(unittest.TestCase):
             self.assertEqual(fh.read(2), b"\xff\xd8")  # JPEG
 
     def test_bambu_correction_age_and_overnight_hours(self):
+        from datetime import date
+        from unittest.mock import patch
         from planes import src_organizadores, static
         row = self._row(title="Nochevieja 2026 en Bambú Music & Drinks", start="2026-12-31", end="2026-12-31",
                         time="22:00", city="Málaga", province_code="29", venue="Bambú Music & Drinks")
@@ -580,15 +582,16 @@ class TestOrganizadores(unittest.TestCase):
         self.assertIn("+21", raw["audience"])
         self.assertEqual(raw["price"], "Desde 15 €")
         self.assertIn("Primeras entradas en puerta: 15 €", raw["description"])
-        evs = src_organizadores.fetch(lambda m: None, rows=[row])
-        # fetch descarta pasados; si el test corre después, basta la entrada corregida
-        evs = [e for e in evs if "Bambú" in e["title"]]
-        if evs:
-            ev = evs[0]
-            self.assertEqual(ev["end_time"], "06:00")
-            self.assertIn("22:00–06:00", static._when(ev, "2026-12-31"))
-            self.assertIn("20270101T060000", static._gcal(ev, "2026-12-31"))
-            self.assertIn("2027-01-01T06:00", static.event_jsonld(ev, "https://x", "2026-12-31")["endDate"])
+        # Aislar el envío de otros eventos del local y probarlo antes de que caduque.
+        with patch.object(src_organizadores, "today", return_value=date(2026, 12, 31)), \
+                patch.object(src_organizadores, "load", return_value=[]):
+            evs = src_organizadores.fetch(lambda m: None, rows=[row])
+        self.assertEqual(len(evs), 1)
+        ev = evs[0]
+        self.assertEqual(ev["end_time"], "06:00")
+        self.assertIn("22:00–06:00", static._when(ev, "2026-12-31"))
+        self.assertIn("20270101T060000", static._gcal(ev, "2026-12-31"))
+        self.assertIn("2027-01-01T06:00", static.event_jsonld(ev, "https://x", "2026-12-31")["endDate"])
 
     def test_panel_approvals_are_published_with_the_file_and_never_by_default_from_tests(self):
         from planes import src_organizadores

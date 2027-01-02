@@ -8,6 +8,7 @@ destacados llevan reel, los textos, la página HTML que se graba fotograma a fot
 Igual que los carruseles: no se inventa nada (día, hora, lugar y precio tal como los mandó el organizador y se
 aprobaron) y no se usan fotos del organizador; el reel es de texto, con los colores de Planika.
 """
+import hashlib
 import json
 import re
 from datetime import date, timedelta
@@ -21,6 +22,7 @@ SOURCE = "Organizadores"   # lo aprobado en el panel (planes/src_organizadores.p
 KIND = "destacado"         # en reels.json; planikaapp.com/ig lo enseña como «Destacado»
 MAX_PER_RUN = 4            # como mucho, reels nuevos en cada actualización (cada uno tarda menos de 1 min)
 PLACE_DAYS = 30            # un local destacado sale 30 días (src_organizadores.PLACE_FEATURED_DAYS)
+TEMPLATES = ("clasica", "entrada", "cartel")
 FPS = 30
 W, H = 1080, 1920
 
@@ -114,6 +116,13 @@ def title_size(t):
     return 118 if n <= 16 else 104 if n <= 26 else 92 if n <= 40 else 80 if n <= 60 else 70
 
 
+def template_for(e):
+    """Sorteo estable por envío, independiente de la fecha, el lote y los reintentos."""
+    key = str(e.get("id") or file_base(e)).encode("utf-8")
+    index = int.from_bytes(hashlib.sha256(key).digest()[:4], "big") % len(TEMPLATES)
+    return TEMPLATES[index]
+
+
 def config(e, today):
     """Todo lo que la página necesita para dibujar el reel (se pasa como JSON y se pinta con textContent)."""
     cat = e.get("category") if e.get("category") in CAT else "otros"
@@ -138,6 +147,7 @@ def config(e, today):
     for k, r in enumerate(rows):
         r["t"] = round(t0 + 0.55 * k, 3)
     return {
+        "template": template_for(e),
         "tag": "⭐ PLAN DESTACADO",
         "hook": hook, "words": [round(0.4 + 0.13 * i, 3) for i in range(len(hook))],
         "hsub": "%s %s" % (icon, cname), "hsubT": round(0.55 + 0.13 * len(hook), 3),
@@ -189,7 +199,7 @@ def entry(e, today, base):
     city = short_city(e.get("city") or "")
     return {"file": base + ".mp4", "poster": base + ".jpg", "kind": KIND, "made": iso(today), "until": until,
             "title": "Destacado: %s%s" % (display_title(e), " (%s)" % city if city and city.lower() not in display_title(e).lower() else ""),
-            "caption": caption(e, today), "sub": e.get("id"), "tag": handle(e)}
+            "template": template_for(e), "caption": caption(e, today), "sub": e.get("id"), "tag": handle(e)}
 
 
 def page(cfg):
@@ -210,8 +220,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1033;font-fam
 #b3{width:660px;height:660px;background:#4fd6c8;opacity:.5;left:-200px;top:1380px}
 #tag{position:absolute;left:0;right:0;top:170px;text-align:center;z-index:3}
 #tag span{display:inline-block;background:#fff;color:#1a1033;border:5px solid #0d0820;border-radius:999px;padding:12px 34px;font-weight:900;font-size:40px;letter-spacing:.05em;box-shadow:7px 7px 0 #ff3d81}
-#hook{position:absolute;left:70px;right:60px;top:520px;z-index:5}
-#hook .w{display:inline-block;font-weight:900;font-size:138px;line-height:1.02;letter-spacing:-.045em;margin-right:30px;transform-origin:30% 80%}
+#hook{font-size:138px;line-height:1.02;position:absolute;left:70px;right:60px;top:520px;z-index:5}
+#hook .w{display:inline-block;max-width:100%;overflow-wrap:anywhere;font-weight:900;line-height:1.02;letter-spacing:-.045em;margin-right:30px;transform-origin:30% 80%}
 #hook .y{color:#ffd23f}
 #hsub{position:absolute;left:70px;right:60px;top:1260px;font-weight:800;font-size:58px;color:#cfc8ea;z-index:5}
 #card{position:absolute;left:56px;right:56px;top:380px;z-index:6;background:#fff;color:#1a1033;border:6px solid #0d0820;border-radius:40px;box-shadow:14px 14px 0 #0d0820;opacity:0}
@@ -223,7 +233,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1033;font-fam
 #rows{padding:16px 48px 60px}
 .row{display:flex;align-items:flex-start;gap:24px;margin-top:34px;opacity:0}
 .row .e{flex:none;width:80px;font-size:62px;line-height:1.1;text-align:center}
-.row .t{font-weight:800;font-size:54px;line-height:1.16;color:#2a2440;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .t{font-weight:800;font-size:54px;line-height:1.16;color:#2a2440;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #foot{position:absolute;left:0;right:0;bottom:130px;text-align:center;font-weight:800;font-size:44px;color:#cfc8ea;z-index:5;opacity:0}
 #end{position:absolute;inset:0;z-index:20;background:#ff3d81;clip-path:circle(0% at 50% 100%)}
 #end .x{position:absolute;left:60px;right:60px;text-align:center;opacity:0}
@@ -232,6 +242,57 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a1033;font-fam
 #l2{top:920px;font-weight:900;font-size:124px;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:0;text-shadow:8px 8px 0 #1a1033}
 #l3{top:1200px}
 #l3 span{display:inline-block;background:#fff;color:#1a1033;border:5px solid #0d0820;border-radius:999px;padding:16px 38px;font-weight:900;font-size:52px;box-shadow:8px 8px 0 #0d0820}
+#title,.row .t{overflow-wrap:anywhere}
+
+/* Entrada: papel troquelado sobre un fondo turquesa de rayas. */
+.entrada{background:#4fd6c8;color:#1a1033}
+.entrada #dots{background:repeating-linear-gradient(-35deg,transparent 0 46px,#1a103313 46px 55px)}
+.entrada .blob,.cartel .blob{filter:none;opacity:1;border:8px solid #1a1033}
+.entrada #b1{background:#ffd23f;top:-380px}
+.entrada #b2{background:#ff6fb5;right:-440px}
+.entrada #b3{background:#a78bfa;top:1510px}
+.entrada #hook{text-align:center;font-size:132px}
+.entrada #hook .y{background:#1a1033;color:#fff;padding:6px 16px;margin:6px;border-radius:20px}
+.entrada #hsub,.entrada #foot{color:#1a1033;text-align:center}
+.entrada #card{background:#fffaf0;border-radius:22px;box-shadow:18px 18px #1a1033}
+.entrada #band{height:166px;border-radius:16px 16px 0 0}
+.entrada #band .em{width:108px;height:108px;font-size:62px}
+.entrada #band .cat{font-size:48px}
+.entrada #stk{background:#1a1033;color:#ffd23f;top:-64px}
+.entrada #title{padding:42px 44px 34px}
+.entrada #rows{position:relative;padding:0 44px 38px;border-top:6px dashed #1a1033}
+.entrada #rows:before,.entrada #rows:after{content:"";position:absolute;top:-33px;width:30px;height:60px;background:#4fd6c8;border:6px solid #1a1033}
+.entrada #rows:before{left:-6px;border-left:none;border-radius:0 40px 40px 0}
+.entrada #rows:after{right:-6px;border-right:none;border-radius:40px 0 0 40px}
+.entrada .row{margin-top:24px}
+.entrada #card:after{content:"";display:block;margin:0 46px 36px;height:54px;background:repeating-linear-gradient(90deg,#1a1033 0 5px,transparent 5px 12px,#1a1033 12px 26px,transparent 26px 30px,#1a1033 30px 33px,transparent 33px 40px,#1a1033 40px 48px,transparent 48px 60px)}
+.entrada #end{background:#ffd23f}
+.entrada #l2{color:#1a1033;text-shadow:7px 7px #fff}
+
+/* Cartel: trama de puntos, titular amarillo y pegatinas sobre violeta. */
+.cartel{background:#a78bfa;color:#1a1033}
+.cartel #dots{background:radial-gradient(#1a103333 4px,transparent 5px) 0 0/34px 34px}
+.cartel .blob{border-radius:0;border:none;clip-path:polygon(50% 0,58% 32%,85% 15%,68% 42%,100% 50%,68% 58%,85% 85%,58% 68%,50% 100%,42% 68%,15% 85%,32% 58%,0 50%,32% 42%,15% 15%,42% 32%)}
+.cartel #b1{background:#ffd23f;left:-200px;top:-175px}
+.cartel #b2{background:#4fd6c8;right:-320px;top:530px}
+.cartel #b3{background:#ff3d81;left:540px;top:1370px}
+.cartel #hook,.cartel #title{color:#fff;-webkit-text-stroke:9px #1a1033;paint-order:stroke fill;text-shadow:6px 8px #1a1033}
+.cartel #hook .y,.cartel #title{color:#ffd23f}
+.cartel #hsub{right:auto;max-width:920px;background:#1a1033;color:white;padding:10px 24px}
+.cartel #card{background:none;border:0;box-shadow:none}
+.cartel #band{width:fit-content;max-width:94%;height:auto;min-height:110px;border:6px solid #1a1033;border-radius:26px;padding:8px 26px;gap:18px;transform:rotate(-3deg);box-shadow:7px 7px #1a1033}
+.cartel #band .em{width:84px;height:84px;font-size:48px;border-width:4px}
+.cartel #band .cat{font-size:46px}
+.cartel #stk{top:-108px;right:8px;background:#1a1033;color:#fff;z-index:1}
+.cartel #title{padding:48px 12px 34px;line-height:1.08;letter-spacing:-.025em}
+.cartel #rows{padding:0 12px 0 0}
+.cartel .row{width:fit-content;max-width:100%;margin-top:20px;gap:14px;align-items:center;padding:12px 26px 12px 14px;background:white;border:5px solid #1a1033;border-radius:24px;box-shadow:7px 7px #1a1033}
+.cartel .row:nth-child(even){background:#4fd6c8}
+.cartel .row .e{font-size:52px}
+.cartel .row .t{font-size:49px}
+.cartel #foot{color:#1a1033;background:#fff;width:fit-content;margin:auto;padding:10px 24px;border:5px solid #1a1033;border-radius:20px}
+.cartel #end{background:#4fd6c8}
+.cartel #l2{color:#ffd23f;-webkit-text-stroke:9px #1a1033;paint-order:stroke fill}
 </style></head><body>
 <div id="dots"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
 <div id="tag"><span id="tagt"></span></div>
@@ -248,6 +309,8 @@ const prog = (t, a, d) => clamp((t - a) / d);
 const outCubic = x => 1 - Math.pow(1 - x, 3);
 const inCubic = x => x * x * x;
 const outBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const entrada = C.template === "entrada", cartel = C.template === "cartel";
+document.body.className = C.template || "clasica";
 $("tagt").textContent = C.tag;
 $("hsub").textContent = C.hsub;
 $("icon").textContent = C.icon;
@@ -262,6 +325,25 @@ const rows = C.rows.map(r => { const d = document.createElement("div"); d.classN
   const e = document.createElement("div"); e.className = "e"; e.textContent = r.em;
   const x = document.createElement("div"); x.className = "t"; x.textContent = r.tx;
   d.appendChild(e); d.appendChild(x); $("rows").appendChild(d); return d; });
+// Medir una vez, antes de animar. Mantener el título y las filas dentro de la zona de lectura.
+function fit(el, height, min) {
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (size > min && (el.scrollWidth > el.clientWidth || el.scrollHeight > height + 1 ||
+                        (el === $("title") && el.scrollHeight > el.clientHeight + 1))) {
+    size -= 2;
+    el.style.fontSize = size + "px";
+  }
+}
+fit($("hook"), 650, 56);
+if (entrada || cartel) {
+  $("hook").style.top = Math.round(850 - $("hook").offsetHeight / 2) + "px";
+  $("hsub").style.top = Math.round(950 + $("hook").offsetHeight / 2) + "px";
+}
+fit($("title"), 480, 48);
+rows.forEach((r, i) => fit(r.lastChild, C.rows[i].tx.startsWith("@") ? 64 : 130, 36));
+const card = $("card");
+const scale = Math.min(1, 1250 / card.offsetHeight);
+card.style.top = Math.round(900 - card.offsetHeight / 2) + "px";
 function setT(t) {
   $("b1").style.transform = "translate(" + 40 * Math.sin(t * 0.7) + "px," + 30 * Math.cos(t * 0.5) + "px)";
   $("b2").style.transform = "translate(" + -35 * Math.sin(t * 0.6) + "px," + 40 * Math.sin(t * 0.4) + "px)";
@@ -276,11 +358,15 @@ function setT(t) {
   $("hook").style.opacity = 1 - out; $("hook").style.transform = "translateY(" + -out * 240 + "px)";
   const hs = prog(t, C.hsubT, 0.35);
   $("hsub").style.opacity = outCubic(hs) * (1 - out); $("hsub").style.transform = "translateY(" + (1 - outCubic(hs)) * 40 + "px)";
+  if (entrada) $("hook").style.transform = "translateX(" + (-1150 * out) + "px)";
+  if (cartel) $("hook").style.transform = "rotate(-5deg) scale(" + (1 + out) + ")";
   // ficha del plan
   const cp = prog(t, C.tCard, 0.6), ce = outCubic(cp);
-  $("card").style.top = Math.max(300, Math.round((1920 - $("card").offsetHeight) / 2 - 60)) + "px";
-  $("card").style.opacity = cp > 0 ? 1 : 0;
-  $("card").style.transform = "translateY(" + (1 - ce) * 1500 + "px) rotate(" + (1 - ce) * -5 + "deg)";
+  card.style.opacity = cp > 0 ? 1 : 0;
+  let motion = "translateY(" + (1 - ce) * 1500 + "px) rotate(" + (1 - ce) * -5 + "deg)";
+  if (entrada) motion = "translateX(" + (1 - ce) * 1250 + "px) rotate(" + (1 - ce) * 9 + "deg)";
+  if (cartel) motion = "scale(" + outBack(cp) + ") rotate(" + (1 - ce) * -12 + "deg)";
+  card.style.transform = motion + " scale(" + scale + ")";
   const tt = prog(t, C.tCard + 0.35, 0.4);
   $("title").style.opacity = tt; $("title").style.transform = "translateY(" + (1 - outCubic(tt)) * 30 + "px)";
   const sp = prog(t, C.tCard + 0.6, 0.4);
@@ -292,6 +378,8 @@ function setT(t) {
   // cierre: la web
   const ep = outCubic(prog(t, C.tEnd, 0.5));
   $("end").style.clipPath = "circle(" + ep * 160 + "% at 50% 100%)";
+  if (entrada) $("end").style.clipPath = "inset(0 0 0 " + (1 - ep) * 100 + "%)";
+  if (cartel) $("end").style.clipPath = "circle(" + ep * 80 + "% at 50% 50%)";
   [["logo", 0.35], ["l1", 0.5], ["l2", 0.65], ["l3", 1.15]].forEach(([id, d]) => { const p = prog(t, C.tEnd + d, 0.4);
     $(id).style.opacity = clamp(p * 3); $(id).style.transform = "scale(" + (0.4 + 0.6 * outBack(p)) + ")"; });
 }
