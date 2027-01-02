@@ -249,7 +249,7 @@ _PROMO = """<!doctype html>
 <header class="hero"><div class="wrap">""" + brand("./") + """
 <h1 class="tagline">Publica tu evento gratis</h1>
 %(launch)s
-<p class="lead">Sin registro · <a href="#precios">Ver condiciones</a></p></div></header>
+<p class="lead">%(n_events)s planes de %(n_provs)d provincias · Sin registro · <a href="#precios">Ver condiciones</a></p></div></header>
 <main class="wrap">
 <section class="pf" id="publicar" style="margin:20px auto">
 <h2 style="margin:0">Empieza con tu cartel</h2>
